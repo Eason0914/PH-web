@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选课冲突检查器 | OpenPH</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="preview">预览版：页面上的数字、工具和痛点都是示例数据。</div>
+
+<header class="top">
+<div class="top-in">
+<a class="logo" href="index.html"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></a>
+<nav class="navs" aria-label="主导航">
+<a class="navlink" href="tools.html" aria-current="page">工具</a>
+<a class="navlink" href="index.html#study">学习资源</a>
+<a class="navlink" href="board.html">许愿池</a>
+<a class="navlink" href="impact.html">影响力</a>
+</nav>
+<a class="btn o sm" href="#submit">投稿</a>
+<a class="btn ghost sm" href="#login">登录</a>
+</div>
+</header>
+
+<main class="wrap" style="padding-top: 24px; gap: 48px;">
+<nav aria-label="当前位置" class="small muted" style="display: flex; gap: 8px; flex-wrap: wrap;"><a href="tools.html">工具</a><span aria-hidden="true">/</span><span>校园生活</span><span aria-hidden="true">/</span><span style="color: #111A15;">选课冲突检查器</span></nav>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+<div class="card" style="flex: 999 1 520px; padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+<span class="badge-solved">已解决痛点 #012</span>
+<h1 class="dsp tool-h1" style="font-size: 44px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em;">选课冲突检查器</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3D4642; max-width: 560px;">勾选你想选的课，马上看到哪几节撞在同一时间。不用再把五六门课的时间抄到纸上一格一格对。</p>
+<div class="tags"><span class="tag">G9–12</span><span class="tag">校园生活</span><span class="tag">单文件 HTML</span><span class="tag">开源</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px;">
+<a class="btn" href="#demo">打开工具</a>
+<button class="toggle" type="button" data-vote="tool-course-clash" data-base="87" data-aria-off="点赞这个工具" data-aria-on="取消点赞">好用　<b class="dsp" data-count>87</b></button>
+<button class="toggle" type="button" data-save="tool-course-clash">收藏</button>
+</div>
+<span class="small muted">正式版会在独立域名 course-clash.openph-apps.org 打开，学生作品读不到你的登录信息。预览版里请先在下方试用。</span>
+</div>
+
+<nav class="card mint" aria-label="页面目录" style="flex: 1 1 280px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<b style="font-size: 13px;">直接看</b>
+<a class="card" href="#demo" style="padding: 11px 14px; display: flex; justify-content: space-between; font-size: 15px;"><b>先在这里试一下</b><span class="muted">示例课表</span></a>
+<a class="card" href="#howto" style="padding: 11px 14px; display: flex; justify-content: space-between; font-size: 15px;"><b>怎么用</b><span class="muted">3 步</span></a>
+<a class="card" href="#usage" style="padding: 11px 14px; display: flex; justify-content: space-between; font-size: 15px;"><b>有多少人在用</b><span class="muted">318 人</span></a>
+<a class="card" href="#feedback" style="padding: 11px 14px; display: flex; justify-content: space-between; font-size: 15px;"><b>同学反馈</b><span class="muted">12 条</span></a>
+<a class="card" href="#versions" style="padding: 11px 14px; display: flex; justify-content: space-between; font-size: 15px;"><b>版本记录</b><span class="muted">v1.2</span></a>
+</nav>
+</section>
+
+<section id="demo" class="sec" aria-labelledby="demo-h">
+<div class="sec-h"><h2 id="demo-h">先在这里试一下</h2><span class="aside">示例课表，点课程名切换</span></div>
+<div class="card" style="overflow: hidden;" data-clash-demo>
+<div class="demo-bar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F5A42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>course-clash.openph-apps.org</span></div>
+<div class="demo-body">
+<div class="chips" role="group" aria-label="选择课程" data-courses></div>
+<div class="tt-wrap"><div class="tt" data-grid></div></div>
+<div class="result" role="status" data-result></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+<div class="card peach" style="flex: 1 1 380px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<span class="small st-solved">它解决的痛点</span>
+<p class="dsp" style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45;">“每次选课都要把五六门课的时间抄到纸上一格一格对，对完还是会漏。”</p>
+<span class="small muted">#012　G9 同学在许愿池提出　87 位同学投票</span>
+<ol class="timeline">
+<li><b>9 月 8 日</b>在许愿池提出</li>
+<li><b>9 月 20 日</b>AI 社团第 1 期工作坊认领</li>
+<li><b>10 月 4 日</b>审核通过，上线 v1.0</li>
+<li><b>11 月 15 日</b>痛点标记为已解决</li>
+</ol>
+<a href="board.html" class="small" style="font-weight: 600;">查看原帖</a>
+</div>
+<div id="howto" class="card" style="flex: 1 1 380px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<h2 class="dsp" style="font-size: 22px; font-weight: 800;">怎么用</h2>
+<div class="step"><span class="num">1</span><div><b>勾选想选的课</b><div class="small muted">支持 AP 全部课程，IB 课程下个版本加入</div></div></div>
+<div class="step"><span class="num">2</span><div><b>看课表里的红色格子</b><div class="small muted">红色就是两门课撞在同一节</div></div></div>
+<div class="step"><span class="num">3</span><div><b>导出图片</b><div class="small muted">发给选课老师或者家长</div></div></div>
+</div>
+</section>
+
+<section id="usage" class="card" aria-labelledby="usage-h" style="padding: 28px; display: flex; flex-wrap: wrap; gap: 32px;">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;">
+<h2 id="usage-h" class="dsp" style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">有多少人在用</h2>
+<span class="big" style="font-size: 64px;">318</span>
+<b style="font-size: 15px;">位认证同学用过</b>
+<span class="small muted" style="line-height: 1.6;">只统计学校账号登录后打开的人数，每人一次。另有 1,204 次匿名打开，单独记录，不相加。</span>
+<a href="impact.html#method" class="small" style="font-weight: 600;">统计口径</a>
+</div>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; font-size: 14px; gap: 8px; flex-wrap: wrap;"><b>每周认证用户</b><span class="muted">选课周达到高峰</span></div>
+<div class="bars" role="img" aria-label="过去 10 周每周认证用户数：6、9、14、22、61、88、47、28、24、19，选课周最高">
+<div><span class="v">6</span><div class="b" style="height:10px"></div></div>
+<div><span class="v">9</span><div class="b" style="height:14px"></div></div>
+<div><span class="v">14</span><div class="b" style="height:22px"></div></div>
+<div><span class="v">22</span><div class="b" style="height:35px"></div></div>
+<div><span class="v">61</span><div class="b hi" style="height:97px"></div></div>
+<div><span class="v">88</span><div class="b hi" style="height:140px"></div></div>
+<div><span class="v">47</span><div class="b" style="height:75px"></div></div>
+<div><span class="v">28</span><div class="b" style="height:45px"></div></div>
+<div><span class="v">24</span><div class="b" style="height:38px"></div></div>
+<div><span class="v">19</span><div class="b" style="height:30px"></div></div>
+</div>
+<div class="axis" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span></div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="team-h">
+<div class="sec-h"><h2 id="team-h">谁做的</h2><span class="aside">创作者默认只显示昵称和年级段</span></div>
+<div class="grid g-240">
+<div class="soft" style="padding: 16px; display: flex; gap: 12px; align-items: center;"><span class="icon i-peach" style="border-radius: 999px;">橙</span><span><b>橙子</b><br><span class="small muted">G10　界面和交互</span></span></div>
+<div class="soft" style="padding: 16px; display: flex; gap: 12px; align-items: center;"><span class="icon i-green" style="border-radius: 999px;">K</span><span><b>Kai</b><br><span class="small muted">G11　课表数据</span></span></div>
+<div class="soft" style="padding: 16px; display: flex; gap: 12px; align-items: center;"><span class="icon i-lav" style="border-radius: 999px;">鱼</span><span><b>小鱼</b><br><span class="small muted">G9　第一次做工具</span></span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+<div id="feedback" class="sec" style="flex: 999 1 460px; min-width: 0;">
+<div class="sec-h"><h2>同学反馈</h2><a href="#report" style="color: #B2262C;">报告问题</a></div>
+<div class="soft" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;"><div class="small muted">G11 同学　2 天前</div><div style="font-size: 15px; line-height: 1.65;">选课那周救了我，原来 Physics C 和 Calc 撞了两次我都没发现。希望能加上 IB 课程。</div><div class="mint" style="border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b>橙子（创作者）</b>　IB 课程在做了，下个版本加上。</div></div>
+<div class="soft" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;"><div class="small muted">G10 同学　1 周前</div><div style="font-size: 15px; line-height: 1.65;">手机上用很顺。要是能把结果截图分享到班群就更好了。</div></div>
+<a class="btn o sm" href="#login" style="align-self: flex-start;">登录后写反馈</a>
+</div>
+<div id="versions" class="sec" style="flex: 1 1 300px; min-width: 0;">
+<div class="sec-h"><h2>版本记录</h2></div>
+<div>
+<div class="vrow"><b>v1.2</b><div style="flex: 1;"><div style="font-size: 14px;">支持导入学校导出的课表</div><div class="small muted">11 月 10 日审核通过</div></div><span class="small st-adopted">当前</span></div>
+<div class="vrow"><b>v1.1</b><div style="flex: 1;"><div style="font-size: 14px;">手机上课表可以横向滑动</div><div class="small muted">10 月 18 日</div></div></div>
+<div class="vrow"><b>v1.0</b><div style="flex: 1;"><div style="font-size: 14px;">首次上线</div><div class="small muted">10 月 4 日</div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+<div class="sec-h"><h2 id="rel-h">你可能也需要</h2><a href="tools.html">全部工具</a></div>
+<div class="grid g-240">
+<a class="soft" href="tools.html?q=IB" style="padding: 16px; display: flex; flex-direction: column; gap: 4px;"><b class="dsp" style="font-size: 17px;">IB 预估分计算器</b><span class="small muted">选完课，算算预估总分</span></a>
+<a class="soft" href="tools.html?q=社团" style="padding: 16px; display: flex; flex-direction: column; gap: 4px;"><b class="dsp" style="font-size: 17px;">社团招新地图</b><span class="small muted">开学第二件要排的事</span></a>
+<a class="soft" href="tools.html?q=EE" style="padding: 16px; display: flex; flex-direction: column; gap: 4px;"><b class="dsp" style="font-size: 17px;">EE 进度追踪</b><span class="small muted">把 EE 节点放进同一张表</span></a>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="foot-in">
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px;">
+<span class="logo"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></span>
+<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.65; max-width: 420px;">由 PH AI 社团的学生志愿者制作和维护。</p>
+<span class="ok">所有工具运行正常</span>
+</div>
+<div class="col" style="flex: 1 1 140px;"><h4>使用</h4><a href="tools.html">工具</a><a href="index.html#study">学习资源</a><a href="board.html">许愿池</a></div>
+<div class="col" style="flex: 1 1 140px;"><h4>关于</h4><a href="impact.html">影响力报告</a><a href="#rules">社区规范</a><a href="#privacy">隐私说明</a></div>
+</div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

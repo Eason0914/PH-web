@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>痛点许愿池 | OpenPH</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="preview">预览版：页面上的痛点和票数都是示例数据，投票只保存在你自己的浏览器里。</div>
+
+<header class="top">
+<div class="top-in">
+<a class="logo" href="index.html"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></a>
+<nav class="navs" aria-label="主导航">
+<a class="navlink" href="tools.html">工具</a>
+<a class="navlink" href="index.html#study">学习资源</a>
+<a class="navlink" href="board.html" aria-current="page">许愿池</a>
+<a class="navlink" href="impact.html">影响力</a>
+</nav>
+<a class="btn o sm" href="#submit">投稿</a>
+<a class="btn ghost sm" href="#login">登录</a>
+</div>
+</header>
+
+<section class="page-head mint">
+<div class="wrap page-head-in">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px;">
+<span class="pill"><span class="dot"></span>不用登录就能投票</span>
+<h1>校园痛点许愿池</h1>
+<p style="margin: 0; font-size: 16px; color: #3D4642; line-height: 1.65;">写下校园和学习里让你头疼的事，也给别人的痛点投一票“我也是”。每学期票数最高的 5 个，会成为 AI 社团工作坊的课题。</p>
+</div>
+<a class="btn" href="#new">提一个痛点</a>
+</div>
+</section>
+
+<div class="wrap with-side" data-filter-root>
+<section aria-label="痛点列表">
+<div class="chips" role="group" aria-label="按状态筛选" data-filter-group="status">
+<button class="chip" type="button" data-value="all" aria-pressed="true">全部 <span class="n">6</span></button>
+<button class="chip" type="button" data-value="open" aria-pressed="false">待认领 <span class="n">2</span></button>
+<button class="chip" type="button" data-value="adopted" aria-pressed="false">社团已立项 <span class="n">1</span></button>
+<button class="chip" type="button" data-value="progress" aria-pressed="false">开发中 <span class="n">1</span></button>
+<button class="chip" type="button" data-value="solved" aria-pressed="false">已解决 <span class="n">2</span></button>
+</div>
+<span class="sr-only" aria-live="polite">显示 <span data-filter-count>6</span> 个痛点</span>
+
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<article class="soft" data-filter-item data-status="open" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p27" data-base="87" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>87</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#027　校园生活　G10 同学　3 天前　12 条评论</span><span class="small st-open">待认领</span></div>
+<b style="font-size: 17px; line-height: 1.45;">食堂当天的菜单只有到现场才知道</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">每天中午排到窗口才知道今天吃什么，有过敏的同学更麻烦。</span>
+</div>
+</article>
+
+<article class="soft" data-filter-item data-status="adopted" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p21" data-base="64" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>64</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#021　学习　G11 同学　1 周前</span><span class="small st-adopted">社团已立项</span></div>
+<b style="font-size: 17px; line-height: 1.45;">IA / EE 截止日期散落在不同老师的邮件里</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">每个老师通知方式不一样，邮件、群消息、课上口头都有，很容易漏。</span>
+<span class="small" style="color: #0F5A42; font-weight: 600;">已被 AI 社团第 2 期工作坊认领</span>
+</div>
+</article>
+
+<article class="soft" data-filter-item data-status="progress" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p18" data-base="41" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>41</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#018　校园生活　G12 同学　2 周前</span><span class="small st-progress">开发中</span></div>
+<b style="font-size: 17px; line-height: 1.45;">找空闲自习室要一间一间推门看</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">午休和放学后想找安静的地方自习，经常转一圈都没找到。</span>
+<span class="small" style="color: #0F5A42; font-weight: 600;">2 位同学正在开发</span>
+</div>
+</article>
+
+<article class="soft" data-filter-item data-status="open" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p31" data-base="29" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>29</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#031　社团活动　G9 同学　5 天前</span><span class="small st-open">待认领</span></div>
+<b style="font-size: 17px; line-height: 1.45;">社团活动时间和教室经常临时变，通知不到</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">社团负责人在不同群里发通知，新成员经常错过。</span>
+</div>
+</article>
+
+<article class="soft" data-filter-item data-status="solved" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p12" data-base="87" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>87</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#012　学习　G9 同学　上学期</span><span class="small st-solved">已解决</span></div>
+<b style="font-size: 17px; line-height: 1.45;">选课时手动排查上课时间冲突</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">每次选课都要把课表抄到纸上一格一格对。</span>
+<a class="card peach" href="tool.html" style="align-self: flex-start; padding: 8px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; flex-wrap: wrap;"><b>已由「选课冲突检查器」解决</b><span class="muted">318 人用过</span></a>
+</div>
+</article>
+
+<article class="soft" data-filter-item data-status="solved" style="padding: 16px; display: flex; gap: 16px; align-items: flex-start;">
+<button class="vote-big" type="button" data-vote="p09" data-base="52" data-aria-off="为这个痛点投票" data-aria-on="取消投票"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><b data-count>52</b><small data-label>我也是</small></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span class="small muted">#009　学习　G11 同学　上学期</span><span class="small st-solved">已解决</span></div>
+<b style="font-size: 17px; line-height: 1.45;">不知道 IB 预估分加起来够不够申请目标学校</b>
+<span style="font-size: 14px; color: #3D4642; line-height: 1.6;">各科预估分和 TOK / EE 加分怎么算总分，每次都要问人。</span>
+<a class="card peach" href="tool.html" style="align-self: flex-start; padding: 8px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; flex-wrap: wrap;"><b>已由「IB 预估分计算器」解决</b><span class="muted">142 人用过</span></a>
+</div>
+</article>
+</div>
+</section>
+
+<aside>
+<div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+<b class="dsp" style="font-size: 18px;">本学期课题</b>
+<span class="small muted">AI 社团根据认证同学的票数选出</span>
+<div style="display: flex; gap: 10px; font-size: 14px;"><b class="dsp" style="width: 18px;">1</b><span style="flex: 1;">IA / EE 截止日期汇总</span><span class="small st-adopted">已立项</span></div>
+<div style="display: flex; gap: 10px; font-size: 14px;"><b class="dsp" style="width: 18px;">2</b><span style="flex: 1;">空闲自习室查询</span><span class="small st-progress">开发中</span></div>
+<div style="display: flex; gap: 10px; font-size: 14px;"><b class="dsp" style="width: 18px;">3</b><span style="flex: 1;">食堂每日菜单</span><span class="small st-open">待认领</span></div>
+<div class="mint" style="border-radius: 8px; padding: 12px; font-size: 14px; display: flex; flex-direction: column; gap: 6px;"><b>下一次工作坊</b><span class="muted">时间和地点：[待定]</span><a href="#signup" style="font-weight: 600;">报名参加</a></div>
+</div>
+<div class="soft" style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+<b class="dsp" style="font-size: 16px;">怎么写一个好痛点</b>
+<div style="font-size: 14px; line-height: 1.6;"><b style="color: #0F5A42;">好</b>　“选课时要把五六门课的时间抄到纸上一格一格对”</div>
+<div style="font-size: 14px; line-height: 1.6; color: #6B736F;"><b>不太好</b>　“选课系统太烂了”</div>
+<span class="small muted">写清楚什么时候遇到、多久一次、你现在怎么凑合解决。</span>
+</div>
+<div class="soft" style="padding: 20px; display: flex; flex-direction: column; gap: 6px;">
+<b class="dsp" style="font-size: 16px;">关于票数</b>
+<span class="small muted" style="line-height: 1.6;">不登录也能投票，每个痛点每台设备一票。社团选题和影响力报告只计算学校账号的认证票。</span>
+</div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="foot-in">
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px;">
+<span class="logo"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></span>
+<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.65; max-width: 420px;">由 PH AI 社团的学生志愿者制作和维护。</p>
+<span class="ok">所有工具运行正常</span>
+</div>
+<div class="col" style="flex: 1 1 140px;"><h4>使用</h4><a href="tools.html">工具</a><a href="index.html#study">学习资源</a><a href="board.html">许愿池</a></div>
+<div class="col" style="flex: 1 1 140px;"><h4>关于</h4><a href="impact.html">影响力报告</a><a href="#rules">社区规范</a><a href="#privacy">隐私说明</a></div>
+</div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
