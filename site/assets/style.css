@@ -185,7 +185,7 @@ main.wrap{display:flex;flex-direction:column;gap:64px;padding-top:56px}
 .step .num{width:32px;height:32px;border-radius:999px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;flex-shrink:0}
 .timeline{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
 .timeline li{display:flex;gap:10px}
-.timeline b{width:72px;flex-shrink:0}
+.timeline b{width:88px;flex-shrink:0;white-space:nowrap}
 .vrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .vrow:last-child{border-bottom:none}
 .vrow b{width:44px;font-family:var(--display)}
