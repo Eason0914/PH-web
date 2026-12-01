@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具 | OpenPH</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="preview">预览版：页面上的数字、工具和痛点都是示例数据。</div>
+
+<header class="top">
+<div class="top-in">
+<a class="logo" href="index.html"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></a>
+<nav class="navs" aria-label="主导航">
+<a class="navlink" href="tools.html" aria-current="page">工具</a>
+<a class="navlink" href="index.html#study">学习资源</a>
+<a class="navlink" href="board.html">许愿池</a>
+<a class="navlink" href="impact.html">影响力</a>
+</nav>
+<a class="btn o sm" href="#submit">投稿</a>
+<a class="btn ghost sm" href="#login">登录</a>
+</div>
+</header>
+
+<div data-filter-root>
+<section class="page-head mint">
+<div class="wrap page-head-in">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h1>工具</h1>
+<p style="margin: 0; font-size: 16px; color: #3D4642;">24 个工具，全部由 PH 同学制作，每个都在独立沙箱里运行。</p>
+</div>
+<label class="searchbox">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B5550" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<span class="sr-only">搜索工具</span>
+<input type="search" placeholder="选课、IB、自习室" data-filter-search>
+</label>
+</div>
+</section>
+
+<div class="wrap with-side">
+<aside>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<b class="dsp" style="font-size: 15px;">场景</b>
+<div class="chips" role="group" aria-label="按场景筛选" data-filter-group="scene">
+<button class="chip" type="button" data-value="all" aria-pressed="true">全部</button>
+<button class="chip" type="button" data-value="life" aria-pressed="false">校园生活</button>
+<button class="chip" type="button" data-value="exam" aria-pressed="false">考试复习</button>
+<button class="chip" type="button" data-value="prod" aria-pressed="false">提效</button>
+<button class="chip" type="button" data-value="club" aria-pressed="false">社团活动</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<b class="dsp" style="font-size: 15px;">课程体系</b>
+<div class="chips" role="group" aria-label="按课程体系筛选" data-filter-group="track">
+<button class="chip" type="button" data-value="all" aria-pressed="true">不限</button>
+<button class="chip" type="button" data-value="AP" aria-pressed="false">AP</button>
+<button class="chip" type="button" data-value="IB" aria-pressed="false">IB</button>
+<button class="chip" type="button" data-value="A-Level" aria-pressed="false">A-Level</button>
+</div>
+</div>
+<div class="soft mint" style="padding: 16px; border-color: #C9DDD1; display: flex; flex-direction: column; gap: 8px;">
+<b style="font-size: 14px;">没找到想要的？</b>
+<span class="small muted">把它提到许愿池，也许下一期工作坊就做它。</span>
+<a class="btn o sm" href="board.html" style="align-self: flex-start;">提一个痛点</a>
+</div>
+</aside>
+
+<section aria-label="工具列表">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+<span class="small muted" aria-live="polite">显示 <b style="color: #111A15;" data-filter-count>7</b> 个工具，按最多人用排序</span>
+<button class="btn ghost sm" type="button" data-filter-reset style="text-decoration: underline;">清除筛选</button>
+</div>
+<div class="grid g-260">
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="life" data-track="">
+<div class="thumb mint" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#0F5A42"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#F07B22;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>选课冲突检查器</b><span class="flag">已解决痛点</span></div>
+<span style="font-size: 14px; color: #3D4642;">勾选想选的课，马上看到哪几节撞在一起。</span>
+<div class="tags"><span class="tag">G9–12</span><span class="tag">校园生活</span></div>
+<div class="tool-foot"><span class="small muted">by 橙子 等 3 人</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">318</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="club" data-track="">
+<div class="thumb mint" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#0F5A42"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#0F5A42;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>社团招新地图</b></div>
+<span style="font-size: 14px; color: #3D4642;">招新日一眼找到想去的社团摊位。</span>
+<div class="tags"><span class="tag">G9–10</span><span class="tag">社团活动</span></div>
+<div class="tool-foot"><span class="small muted">by 橙子</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">204</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="exam" data-track="IB">
+<div class="thumb peach" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#8A4A10"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#111A15;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>IB 预估分计算器</b></div>
+<span style="font-size: 14px; color: #3D4642;">输入各科预估分，自动换算 IB 总分。</span>
+<div class="tags"><span class="tag">G11–12</span><span class="tag">IB</span></div>
+<div class="tool-foot"><span class="small muted">by Kai</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">142</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="exam" data-track="AP">
+<div class="thumb" style="background:#E8E5F3" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#3E3584"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#F07B22;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>AP Calc 可视化复习</b></div>
+<span style="font-size: 14px; color: #3D4642;">拖动曲线，看懂导数和积分在算什么。</span>
+<div class="tags"><span class="tag">G11–12</span><span class="tag">AP</span></div>
+<div class="tool-foot"><span class="small muted">by 小鱼</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">96</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="exam" data-track="A-Level">
+<div class="thumb" style="background:#E8E5F3" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#3E3584"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#111A15;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>A-Level 公式速查</b></div>
+<span style="font-size: 14px; color: #3D4642;">输入关键词，秒找需要的公式。</span>
+<div class="tags"><span class="tag">G11–12</span><span class="tag">A-Level</span></div>
+<div class="tool-foot"><span class="small muted">by Leo</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">77</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="prod" data-track="IB">
+<div class="thumb peach" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#8A4A10"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#0F5A42;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>EE 进度追踪</b></div>
+<span style="font-size: 14px; color: #3D4642;">把 Extended Essay 的节点和导师反馈放在一处。</span>
+<div class="tags"><span class="tag">G11–12</span><span class="tag">IB</span><span class="tag">AI</span></div>
+<div class="tool-foot"><span class="small muted">by Mia</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">58</b> 人用过</span></div></div>
+</a>
+
+<a class="card tool-card" href="tool.html" data-filter-item data-scene="prod" data-track="">
+<div class="thumb" style="background:#F1F2F0" aria-hidden="true"><div class="card drop"><div class="bar" style="height:10px;width:52%;background:#111A15"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:62%"></div><div style="height:18px;width:54px;border-radius:5px;background:#0F5A42;margin-top:2px"></div></div></div>
+<div class="tool-body"><div class="title"><b>番茄钟自习计时</b></div>
+<span style="font-size: 14px; color: #3D4642;">和同学一起开自习房间，互相监督。</span>
+<div class="tags"><span class="tag">全年级</span><span class="tag">提效</span></div>
+<div class="tool-foot"><span class="small muted">by 阿杰</span><span class="small"><b class="dsp" style="font-size:16px;color:#0F5A42">51</b> 人用过</span></div></div>
+</a>
+</div>
+
+<div class="soft empty" data-filter-empty hidden>
+<b class="dsp" style="font-size: 18px;">这个分类还没有工具</b>
+<span class="muted">要不要把你的需求提到许愿池？</span>
+<a class="btn sm" href="board.html">提一个痛点</a>
+</div>
+</section>
+</div>
+</div>
+
+<footer class="foot">
+<div class="foot-in">
+<div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 12px;">
+<span class="logo"><span class="logo-mark">PH</span><span class="logo-word">OpenPH</span></span>
+<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.65; max-width: 420px;">由 PH AI 社团的学生志愿者制作和维护。</p>
+<span class="ok">所有工具运行正常</span>
+</div>
+<div class="col" style="flex: 1 1 140px;"><h4>使用</h4><a href="tools.html">工具</a><a href="index.html#study">学习资源</a><a href="board.html">许愿池</a></div>
+<div class="col" style="flex: 1 1 140px;"><h4>关于</h4><a href="impact.html">影响力报告</a><a href="#rules">社区规范</a><a href="#privacy">隐私说明</a></div>
+</div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
