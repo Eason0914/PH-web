@@ -1,0 +1,28 @@
+# OpenPH static preview — Caddy site block
+# Installed to /etc/caddy/conf.d/openph.caddy (the main Caddyfile already has
+# `import /etc/caddy/conf.d/*.caddy`). The repo is cloned to /opt/openph.
+#
+# No domain yet: sslip.io resolves openph.47-76-156-205.sslip.io to the server's
+# IP, and Caddy gets an HTTPS certificate for it automatically. When a real
+# domain is bought, replace the hostname below and reload Caddy.
+
+openph.47-76-156-205.sslip.io {
+	root * /opt/openph/site
+	encode gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+		-Server
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=604800"
+
+	@hidden path /.*
+	respond @hidden 404
+
+	file_server
+}

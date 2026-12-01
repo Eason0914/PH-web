@@ -26,9 +26,13 @@ python3 -m http.server 8765 --directory site
 
 ## 部署
 
-纯静态文件，任何 Web 服务器都可以。`deploy/nginx.conf` 是给 nginx 的配置：把 `site/` 里的内容放到 `/var/www/openph`，再把配置放到 `/etc/nginx/conf.d/openph.conf`，`nginx -t && systemctl reload nginx`。
+纯静态文件，任何 Web 服务器都可以。
 
-还没有域名，配置先监听服务器公网 IP 的 80 端口。买好域名后把 `server_name` 改成域名，并用 certbot 等工具加上 HTTPS。
+**当前服务器（Caddy）**：仓库克隆到 `/opt/openph`，`deploy/openph.caddy` 复制到 `/etc/caddy/conf.d/openph.caddy`（主 Caddyfile 已经 `import /etc/caddy/conf.d/*.caddy`），然后 `caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy`。更新时只需在 `/opt/openph` 里 `git pull`，静态文件不需要重启。
+
+还没有域名时，用 sslip.io 的临时地址 `openph.47-76-156-205.sslip.io`，Caddy 会自动申请 HTTPS 证书。买好域名后把 `openph.caddy` 里的主机名换成域名，再 reload Caddy。
+
+**其他服务器（nginx）**：`deploy/nginx.conf` 是等价的 nginx 配置。
 
 ## 设计
 
