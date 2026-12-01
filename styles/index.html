@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPH 风格投票：五种风格预览</title>
+<meta name="description" content="同一个首页，五种不同风格。看完回到问卷，选出你最喜欢的一种。">
+<style>
+@font-face{font-family:"Lexend";font-weight:800;font-display:swap;src:url(../assets/fonts/lexend-latin-800-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F5F3;color:#111A15;font-family:Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 24px 64px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font:800 36px/1.2 Lexend,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-0.01em}
+.intro{margin:0;font-size:17px;color:#4B5550;max-width:640px}
+.how{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:14px;color:#3D4642;background:#FFFFFF;border:1px solid #DDE0DC;border-radius:12px;padding:14px 18px}
+.how b{color:#111A15}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#FFFFFF;border:1.5px solid #111A15;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .15s ease-out}
+.card:hover{transform:translateY(-3px)}
+.card img{display:block;width:100%;aspect-ratio:1280/820;object-fit:cover;object-position:top;border-bottom:1.5px solid #111A15}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#111A15;color:#FFFFFF;font:800 15px Lexend,sans-serif}
+.name{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+.desc{font-size:14px;color:#4B5550}
+.open{margin-top:6px;font-size:14px;font-weight:600;text-decoration:underline}
+.note{font-size:13px;color:#6B736F}
+:focus-visible{outline:3px solid #F07B22;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (max-width:600px){h1{font-size:28px}.wrap{padding:28px 16px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OpenPH 长什么样，由你来选</h1>
+<p class="intro">OpenPH 是 PH 同学自己做的校园工具、学习资料和痛点许愿池。下面是同一个首页的五种风格，内容完全一样，只有样子不同。</p>
+<div class="how"><span><b>1.</b> 点开每一种看看，手机上也可以看</span><span><b>2.</b> 每页顶部可以切到上一个、下一个</span><span><b>3.</b> 回到问卷，选出你最喜欢的一种</span></div>
+
+<div class="grid">
+<a class="card" href="a.html"><img src="shots/a.png" alt="风格 A 白底墨线的首页截图"><div class="card-body"><span class="name"><span class="letter">A</span>白底墨线</span><span class="desc">白底、细黑描边、浅薄荷色分区。干净清楚，像一个认真做的校园产品。</span><span class="open">打开看看</span></div></a>
+<a class="card" href="b.html"><img src="shots/b.png" alt="风格 B 夜读深色的首页截图"><div class="card-body"><span class="name"><span class="letter">B</span>夜读深色</span><span class="desc">深色背景，亮绿色强调。晚上自习时看不刺眼，有点像开发者工具。</span><span class="open">打开看看</span></div></a>
+<a class="card" href="c.html"><img src="shots/c.png" alt="风格 C 柔和圆角的首页截图"><div class="card-body"><span class="name"><span class="letter">C</span>柔和圆角</span><span class="desc">没有描边，大圆角加柔和阴影。轻松友好，像手机里的 App。</span><span class="open">打开看看</span></div></a>
+<a class="card" href="d.html"><img src="shots/d.png" alt="风格 D 报刊排版的首页截图"><div class="card-body"><span class="name"><span class="letter">D</span>报刊排版</span><span class="desc">衬线大标题、细线分栏、几乎不用色块。安静、有书卷气，像校报。</span><span class="open">打开看看</span></div></a>
+<a class="card" href="e.html"><img src="shots/e.png" alt="风格 E 撞色活力的首页截图"><div class="card-body"><span class="name"><span class="letter">E</span>撞色活力</span><span class="desc">大块校绿和橙色，粗描边和硬阴影。最有活力，也最显眼。</span><span class="open">打开看看</span></div></a>
+</div>
+
+<p class="note">所有页面里的工具、数字和痛点都是示例内容，只用来比较风格。</p>
+</div>
+</body>
+</html>

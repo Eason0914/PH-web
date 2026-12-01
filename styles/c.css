@@ -1,0 +1,27 @@
+/* C 柔和圆角：没有描边，大圆角和柔和阴影，像手机 App */
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --fg:#1F2430; --muted:#5F6675; --line:#E6E8EF; --hero:#E7F3EC;
+  --accent:#1F7A55; --primary:#1F7A55; --primary-fg:#FFFFFF; --hot:#F2802E; --hot-text:#B95A14;
+  --radius:14px; --radius-lg:22px; --bw:0px;
+  --display:var(--body); --h1-weight:700; --h1-track:-0.01em;
+  --shadow:0 14px 34px -14px rgba(31,36,48,.28); --tile-shadow:0 8px 24px -14px rgba(31,36,48,.22);
+  --k1-bg:#E3F3EA; --k2-bg:#FFEBDC; --k3-bg:#ECE9FA;
+  --photo:#E9E2D8; --story:#FFFFFF;
+}
+.nav{border-bottom:1px solid var(--line)}
+.hero{border-bottom:0}
+.head{border-bottom:0;padding-bottom:0}
+.head h2{font-weight:700}
+.foot{border-top:1px solid var(--line)}
+.badge{border:0;box-shadow:var(--tile-shadow)}
+.search{border:1px solid var(--line);border-radius:999px}
+.btn{border:0;border-radius:999px;padding:0 24px}
+.btn.secondary{box-shadow:var(--tile-shadow)}
+.mini{border:0}
+.m1{transform:rotate(-2deg)} .m2{transform:rotate(2deg)} .m3{transform:rotate(1deg)} .m4{transform:rotate(-2deg)}
+.tile,.pain{border:0}
+.ico{border:0;border-radius:14px}
+.vote{border:0;background:var(--k1-bg);color:var(--k1-fg);border-radius:16px}
+.story{border:0;box-shadow:var(--tile-shadow)}
+.mark{border-radius:10px}
+.word,.score,.vote b,.story-text h2{font-family:var(--body)}
