@@ -1,0 +1,24 @@
+/* E 撞色活力：大块校绿 + 橙色，粗描边和硬阴影，最有活力 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --fg:#0B0B0B; --muted:#3A3A3A; --line:#0B0B0B; --hero:#0F5A42;
+  --accent:#0F5A42; --primary:#FF7A1A; --primary-fg:#0B0B0B; --hot:#FF7A1A; --hot-text:#B34A00;
+  --radius:10px; --radius-lg:16px; --bw:3px;
+  --shadow:6px 6px 0 #0B0B0B; --tile-shadow:4px 4px 0 #0B0B0B;
+  --k1-bg:#B6F09C; --k1-fg:#0B3B12; --k2-bg:#FFC08A; --k2-fg:#5A2600; --k3-bg:#CDBEFF; --k3-fg:#2A1A6B;
+  --photo:#FFE08A; --photo-fg:#5A4300; --story:#FFFFFF;
+}
+.hero h1{color:#FFFFFF}
+.hero .lead{color:#D7EBDF}
+.hero .proof{color:#D7EBDF}
+.hero .proof b{color:#FFFFFF}
+.badge{background:#FF7A1A;color:#0B0B0B;font-weight:600}
+.badge .dot{background:#0B0B0B}
+.btn.secondary{background:#FFFFFF}
+.btn{box-shadow:4px 4px 0 #0B0B0B}
+.tile,.pain{border:3px solid #0B0B0B}
+.head h2{font-size:30px}
+.story{box-shadow:var(--shadow)}
+.vote{background:#B6F09C}
+.links a.on{border-bottom:3px solid #FF7A1A}
+.tt i{background:#EDEDED}
+.plot .axis{stroke:#CFCFCF}

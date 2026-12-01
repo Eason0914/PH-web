@@ -1,0 +1,16 @@
+/* B 夜读深色：深色背景，亮绿强调，适合晚上用 */
+:root{
+  --bg:#0E1512; --surface:#16201B; --fg:#E8EEEA; --muted:#A3B0A9; --line:#2C3832; --hero:#122019;
+  --accent:#4CC38A; --accent-fg:#0E1512; --primary:#4CC38A; --primary-fg:#0B1410; --hot:#FF8A3D; --hot-text:#FFA463;
+  --bw:1px; --radius:10px; --radius-lg:14px;
+  --k1-bg:#1B3A2D; --k1-fg:#86E5B5; --k2-bg:#3A2616; --k2-fg:#FFB784; --k3-bg:#27243F; --k3-fg:#BDB3FF;
+  --photo:#2A2620; --photo-fg:#CBBBA7; --story:#1B1712;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+}
+.nav,.hero,.head,.foot,.story{border-color:var(--line)}
+.mini,.badge,.search,.vote,.btn.secondary{border-color:var(--line)}
+.ico{border-color:transparent}
+.tt i.x{background:#4A1F22;outline-color:#FF6B6B}
+.warn{color:#FF8A8A}
+.links a.on{border-bottom-color:var(--accent)}
+.btn.secondary{background:transparent}

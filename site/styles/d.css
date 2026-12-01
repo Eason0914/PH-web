@@ -1,0 +1,37 @@
+/* D 报刊排版：衬线大标题、细线分栏、几乎不用色块，像校报 */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --fg:#151515; --muted:#555555; --line:#D6D6D6; --hero:#FFFFFF;
+  --accent:#0F5A42; --primary:#151515; --primary-fg:#FFFFFF; --hot:#C8551B; --hot-text:#A8440F;
+  --radius:0px; --radius-lg:0px; --bw:1px;
+  --display:Georgia,"Times New Roman",var(--cn-serif); --h1:60px; --h1-weight:700; --h1-track:-0.01em;
+  --k1-bg:transparent; --k2-bg:transparent; --k3-bg:transparent; --k1-fg:#151515; --k2-fg:#151515; --k3-fg:#151515;
+  --photo:#E8E8E6; --photo-fg:#444; --story:#FFFFFF;
+}
+.nav{border-bottom:3px double var(--fg)}
+.nav-in{padding-top:18px;padding-bottom:14px}
+.word{font-size:26px;font-family:var(--display)}
+.mark{border-radius:0}
+.hero{border-bottom:1px solid var(--fg)}
+.badge{border-radius:0;border-width:0 0 1px;padding:0 0 2px;background:transparent}
+.lead{font-family:var(--cn-serif);font-size:19px}
+.btn{border-radius:0}
+.search{border-width:0 0 1px;border-radius:0;padding:0}
+.mini{transform:none;border-color:var(--fg)}
+.m1{top:0;left:0} .m2{top:0;right:0} .m3{bottom:0;left:0} .m4{bottom:0;right:0}
+.head{border-bottom:3px double var(--fg)}
+.head h2{font-family:var(--display);font-weight:700}
+.tiles{gap:0;border-top:1px solid var(--fg)}
+.tile{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:16px}
+.ico{border:0;width:auto;height:auto;justify-content:flex-start;font:700 26px var(--display)}
+.pains{gap:0;grid-template-columns:1fr}
+.pain{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.vote{border:0;border-right:1px solid var(--line);border-radius:0;width:72px}
+.vote b{font-family:var(--display);font-size:24px}
+.pain-title{font-family:var(--cn-serif);font-size:18px}
+.story{border-width:3px 0 1px;border-style:double none solid;border-color:var(--fg)}
+.story-text h2{font-family:var(--display);font-weight:700;font-size:26px}
+.score{font-family:var(--display)}
+.tt i{background:#EEEEEC}
+.tt i.c1,.tt i.c2,.tt i.c3{background:#9A9A96}
+.map{background:#F2F2F0;border:1px solid var(--line)}
+@media (max-width:760px){:root{--h1:36px}}
