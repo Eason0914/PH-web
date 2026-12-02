@@ -1,0 +1,62 @@
+name: Deploy Study Site to ECS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'study/**'
+      - 'deploy/study.caddy'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-study-ecs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ECS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Pull latest study/ and reload Caddy if needed
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@${{ secrets.ECS_HOST }}" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+
+          echo "==> Pulling /opt/openph"
+          git -C /opt/openph fetch origin
+          git -C /opt/openph pull --ff-only origin main
+
+          # Ensure legacy classflow service is stopped (preserves /opt/classflow/data)
+          if systemctl is-active --quiet classflow.service 2>/dev/null; then
+            systemctl disable --now classflow.service || true
+            echo "==> Stopped classflow.service to free RAM"
+          fi
+
+          # Sync Caddy site config only when changed
+          if ! cmp -s /opt/openph/deploy/study.caddy /etc/caddy/conf.d/study.caddy 2>/dev/null; then
+            echo "==> Updating /etc/caddy/conf.d/study.caddy"
+            cp /etc/caddy/conf.d/study.caddy /etc/caddy/conf.d/study.caddy.bak 2>/dev/null || true
+            cp /opt/openph/deploy/study.caddy /etc/caddy/conf.d/study.caddy
+            if caddy validate --config /etc/caddy/Caddyfile; then
+              systemctl reload caddy
+              rm -f /etc/caddy/conf.d/study.caddy.bak
+              echo "==> Caddy reloaded"
+            else
+              echo "Caddy validation failed, rolling back!" >&2
+              [ -f /etc/caddy/conf.d/study.caddy.bak ] && mv /etc/caddy/conf.d/study.caddy.bak /etc/caddy/conf.d/study.caddy
+              exit 1
+            fi
+          else
+            echo "==> Caddy config unchanged, no reload needed"
+          fi
+
+          echo "==> Verifying https://classflow.asia/"
+          curl -sfI https://classflow.asia/ | head -n 5
+          REMOTE
