@@ -1,0 +1,45 @@
+# 考前大作战（study/）独立静态复习站 — Caddy 配置（挂载至 classflow.asia）
+# 安装路径：/etc/caddy/conf.d/study.caddy
+#
+# 说明：
+# - 替换原 classflow.asia 反向代理，静态托管 /opt/openph/study
+# - 主站壳子保持严格 CSP 且屏蔽 /tools/*
+# - /materials/* 单独放行 HTML 学习资料所需的内联脚本与 KaTeX / Marked 等 CDN
+
+classflow.asia {
+	root * /opt/openph/study
+	encode zstd gzip
+
+	# 禁止外部访问本地导入工作台脚本与隐藏文件
+	@blocked path /tools/* /.*
+	respond @blocked 404
+
+	# 基础安全头
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	# 主站壳子：自托管字体、零外部脚本，保持严格 CSP
+	@shell not path /materials/*
+	header @shell Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+	# 学习资料目录（/materials/*）：放行内联交互脚本、公式 CDN 与本地 PDF 嵌入
+	@materials path /materials/*
+	header @materials Content-Security-Policy "default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'"
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=604800"
+
+	# data/catalog.js 和 data/config.js 更新频繁，避免浏览器强缓存
+	@data path /data/*
+	header @data Cache-Control "no-cache"
+
+	file_server
+}
+
+www.classflow.asia {
+	redir https://classflow.asia{uri} permanent
+}

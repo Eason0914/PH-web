@@ -1,0 +1,1041 @@
+(() => {
+  const CFG = window.STUDY_CONFIG || { site: {}, exams: [], subjects: [] };
+  const ALL_ITEMS = Array.isArray(window.STUDY_CATALOG) ? window.STUDY_CATALOG : [];
+  const EXAMS = Array.isArray(CFG.exams) ? CFG.exams : [];
+  const SUBJECTS = Array.isArray(CFG.subjects) ? CFG.subjects : [];
+  const SUBJ_MAP = Object.fromEntries(SUBJECTS.map((s) => [s.id, s]));
+  const EXAM_MAP = Object.fromEntries(EXAMS.map((e) => [e.id, e]));
+
+  const $ = (id) => document.getElementById(id);
+  const WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[c]));
+
+  // ---------- Storage ----------
+  const loadSet = (k) => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(k) || '[]');
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const saveSet = (k, set) => {
+    try {
+      localStorage.setItem(k, JSON.stringify([...set]));
+    } catch {
+      /* private browsing */
+    }
+  };
+  const loadStr = (k) => {
+    try {
+      return localStorage.getItem(k) || '';
+    } catch {
+      return '';
+    }
+  };
+  const saveStr = (k, v) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {
+      /* private browsing */
+    }
+  };
+
+  let fav = loadSet('study:fav');
+  let done = loadSet('study:done');
+  let mySubjects = loadSet('study:my-subjects'); // empty means show all
+
+  // Drop stale subject IDs no longer in config
+  for (const id of [...mySubjects]) {
+    if (!SUBJ_MAP[id]) mySubjects.delete(id);
+  }
+
+  // ---------- Time & Urgency Helpers ----------
+  const dayStart = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const formatMD = (d) => `${d.getMonth() + 1}月${d.getDate()}日`;
+  const formatTime = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+  function calcExamStatus(iso) {
+    if (!iso) {
+      return {
+        unset: true,
+        over: false,
+        ms: Number.POSITIVE_INFINITY,
+        days: Number.POSITIVE_INFINITY,
+        num: '—',
+        unit: '',
+        dateLabel: '待定时间',
+        relLabel: '时间待定',
+        urgency: 'calm',
+        sfx: '📌 时间待更新',
+      };
+    }
+    const exam = new Date(iso);
+    if (Number.isNaN(exam.getTime())) return calcExamStatus('');
+    const now = new Date();
+    const ms = exam - now;
+    const diffDays = Math.round((dayStart(exam) - dayStart(now)) / 864e5);
+    const dateLabel = `${formatMD(exam)} ${WEEK[exam.getDay()]} · ${formatTime(exam)}`;
+
+    if (ms <= 0) {
+      return {
+        unset: false,
+        over: true,
+        ms,
+        days: diffDays,
+        num: formatMD(exam),
+        unit: '',
+        dateLabel,
+        relLabel: '已考完',
+        urgency: 'over',
+        sfx: '🏆 本期已通关',
+      };
+    }
+
+    const relLabel =
+      diffDays === 0 ? '今天开考' :
+      diffDays === 1 ? '明天开考' :
+      diffDays === 2 ? '后天开考' :
+      `${formatMD(exam)} ${WEEK[exam.getDay()]}`;
+
+    if (ms <= 48 * 36e5) {
+      const hours = Math.floor(ms / 36e5);
+      const mins = Math.floor(ms / 6e4) % 60;
+      return {
+        unset: false,
+        over: false,
+        ms,
+        days: diffDays,
+        num: String(hours),
+        unit: '小时',
+        subUnit: `${mins} 分`,
+        dateLabel,
+        relLabel,
+        urgency: 'critical',
+        sfx: diffDays === 0 ? '🔥 今日决战！' : '🔥 终极倒计时！',
+      };
+    }
+
+    const urgency = diffDays <= 7 ? 'urgent' : diffDays <= 18 ? 'soon' : 'calm';
+    const sfx =
+      diffDays <= 3 ? `🔥 决战倒计时 ${diffDays} 天！` :
+      diffDays <= 7 ? `⚡ 紧急雷达 · 剩 ${diffDays} 天` :
+      diffDays <= 21 ? `🎯 冲刺蓄力 · 剩 ${diffDays} 天` :
+      `📅 提前布局 · 剩 ${diffDays} 天`;
+
+    return {
+      unset: false,
+      over: false,
+      ms,
+      days: diffDays,
+      num: String(diffDays),
+      unit: '天',
+      subUnit: '',
+      dateLabel,
+      relLabel,
+      urgency,
+      sfx,
+    };
+  }
+
+  function pickInitialExam() {
+    const saved = loadStr('study:exam');
+    if (saved && EXAM_MAP[saved]) return saved;
+    if (!EXAMS.length) return '';
+    // Pick earliest exam with an upcoming subject
+    let best = EXAMS[0].id;
+    let bestMs = Number.POSITIVE_INFINITY;
+    for (const ex of EXAMS) {
+      for (const s of SUBJECTS) {
+        const st = calcExamStatus(s.exams?.[ex.id]);
+        if (!st.over && !st.unset && st.ms < bestMs) {
+          bestMs = st.ms;
+          best = ex.id;
+        }
+      }
+    }
+    return best;
+  }
+
+  // ---------- App State ----------
+  let activeExam = pickInitialExam();
+  let subjectFilter = 'all';
+  let quickFilter = 'all'; // all | essential | html | pdf | link | fav | todo
+  let query = '';
+  let lastFilteredIds = [];
+
+  function visibleSubjects() {
+    if (!mySubjects.size || SUBJECTS.length <= 1) return SUBJECTS;
+    const filtered = SUBJECTS.filter((s) => mySubjects.has(s.id));
+    return filtered.length ? filtered : SUBJECTS;
+  }
+
+  function sortedSubjectsForExam(examId, list = visibleSubjects()) {
+    return [...list].sort((a, b) => {
+      const sa = calcExamStatus(a.exams?.[examId]);
+      const sb = calcExamStatus(b.exams?.[examId]);
+      if (sa.over !== sb.over) return sa.over ? 1 : -1;
+      if (sa.unset !== sb.unset) return sa.unset ? 1 : -1;
+      return sa.ms - sb.ms;
+    });
+  }
+
+  function materialsInSeason(examId = activeExam) {
+    const allowed = new Set(visibleSubjects().map((s) => s.id));
+    return ALL_ITEMS.filter((m) => {
+      if (allowed.size && SUBJ_MAP[m.subject] && !allowed.has(m.subject)) return false;
+      if (!examId) return true;
+      if (!Array.isArray(m.exams) || !m.exams.length) return true;
+      return m.exams.includes(examId);
+    });
+  }
+
+  function matchItem(m, q) {
+    if (!q) return { ok: true };
+    const needle = q.toLowerCase();
+    if (String(m.title || '').toLowerCase().includes(needle)) return { ok: true, where: 'title' };
+    const secHit = (m.sections || []).find((s) => String(s.title || '').toLowerCase().includes(needle));
+    if (secHit) return { ok: true, where: 'section', hit: secHit.title, anchor: secHit.id };
+    const tagHit = (m.tags || []).find((t) => String(t).toLowerCase().includes(needle));
+    if (tagHit) return { ok: true, where: 'tag', hit: tagHit };
+    const text = String(m.searchText || m.summary || '');
+    const idx = text.toLowerCase().indexOf(needle);
+    if (idx >= 0) {
+      const start = Math.max(0, idx - 22);
+      const end = Math.min(text.length, idx + needle.length + 46);
+      const snippet = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+      return { ok: true, where: 'body', hit: snippet };
+    }
+    return { ok: false };
+  }
+
+  function highlight(text, q) {
+    const src = String(text ?? '');
+    if (!q) return esc(src);
+    const i = src.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return esc(src);
+    return (
+      esc(src.slice(0, i)) +
+      '<mark>' +
+      esc(src.slice(i, i + q.length)) +
+      '</mark>' +
+      esc(src.slice(i + q.length))
+    );
+  }
+
+  const fileUrl = (p) => String(p || '').split('/').map(encodeURIComponent).join('/');
+
+  function typeLabel(type) {
+    if (type === 'pdf') return '📄 PDF 讲义';
+    if (type === 'link') return '🔗 外部精选';
+    return '🌐 交互网页 HTML';
+  }
+
+  function prettyDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso + 'T00:00');
+    if (Number.isNaN(d.getTime())) return iso;
+    return `${d.getMonth() + 1}月${d.getDate()}日整理`;
+  }
+
+  // ---------- Render Chrome & Season Switcher ----------
+  function renderMasthead() {
+    const site = CFG.site || {};
+    const curExam = EXAM_MAP[activeExam] || EXAMS[0] || {};
+    document.body.dataset.seasonAccent = curExam.accent || 'magenta';
+
+    $('siteIssue').textContent = site.issue || 'ISSUE #01';
+    $('siteSub').textContent = site.subtitle || 'PH 考神特刊';
+    $('siteTitle').textContent = site.title || '考前大作战！';
+    $('siteTagline').textContent = curExam.desc || site.tagline || '';
+    $('examTagBadge').textContent = curExam.tag || curExam.name || '复习特刊';
+    document.title = `${site.title || '考前大作战！'} · ${curExam.short || '复习特刊'}`;
+
+    // Next urgent alert in ticker
+    const ranked = sortedSubjectsForExam(activeExam);
+    const nextUp = ranked.find((s) => {
+      const st = calcExamStatus(s.exams?.[activeExam]);
+      return !st.over && !st.unset;
+    });
+    if (nextUp) {
+      const st = calcExamStatus(nextUp.exams?.[activeExam]);
+      const el = $('nextAlert');
+      el.hidden = false;
+      el.classList.toggle('is-hot', st.urgency === 'critical' || st.urgency === 'urgent');
+      el.textContent = `⚡ 最近开考：${nextUp.name} · 剩 ${st.num}${st.unit}`;
+    } else {
+      $('nextAlert').hidden = true;
+    }
+
+    // Show "My Subjects" button whenever 2+ subjects exist
+    const msBtn = $('mySubjectsBtn');
+    msBtn.hidden = SUBJECTS.length <= 1;
+    if (!msBtn.hidden) {
+      const activeCount = mySubjects.size;
+      msBtn.classList.toggle('is-active', activeCount > 0);
+      msBtn.textContent = activeCount > 0
+        ? `🎯 我的课表 (${activeCount}/${SUBJECTS.length})`
+        : '🎯 筛选我的课表';
+    }
+
+    // Exam season switcher buttons
+    $('examSwitch').innerHTML = EXAMS.map((ex) => {
+      const topSubj = sortedSubjectsForExam(ex.id)[0];
+      const st = topSubj ? calcExamStatus(topSubj.exams?.[ex.id]) : null;
+      const chip = st && !st.unset
+        ? `<span class="sb-days">${st.over ? '已完' : `${st.num}${st.unit}`}</span>`
+        : '';
+      return `<button class="season-btn" role="tab" type="button" data-exam="${esc(ex.id)}" aria-selected="${ex.id === activeExam}">
+        <span>${esc(ex.short || ex.name)}</span>${chip}
+      </button>`;
+    }).join('');
+
+    $('examSwitch').querySelectorAll('[data-exam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeExam = btn.dataset.exam;
+        saveStr('study:exam', activeExam);
+        renderAll();
+      });
+    });
+  }
+
+  // ---------- Render Manga Spread Hero ----------
+  function renderHero() {
+    const subs = sortedSubjectsForExam(activeExam);
+    const seasonMats = materialsInSeason(activeExam);
+    const curExam = EXAM_MAP[activeExam] || {};
+
+    const doneCount = seasonMats.filter((m) => done.has(m.id)).length;
+    const essCount = seasonMats.filter((m) => m.essential).length;
+    $('spreadStatus').textContent = `${curExam.name || ''} · 共 ${seasonMats.length} 份资料 · 已搞定 ${doneCount}/${seasonMats.length}`;
+
+    if (!subs.length) {
+      $('heroSpread').innerHTML = `<div class="empty-box"><p>还没有配置科目，运行本地工作台 <code>node tools/studio.mjs</code> 添加科目吧。</p></div>`;
+      return;
+    }
+
+    // MODE 1: Single-Subject Special Cover Spread (epic 3-panel manga layout for Chemistry right now!)
+    if (subs.length === 1) {
+      const s = subs[0];
+      const st = calcExamStatus(s.exams?.[activeExam]);
+      const mine = seasonMats.filter((m) => m.subject === s.id);
+      const got = mine.filter((m) => done.has(m.id)).length;
+      const pct = mine.length ? Math.round((got / mine.length) * 100) : 0;
+
+      // Aggregate real content stats across all materials in this season
+      const totals = mine.reduce(
+        (acc, m) => {
+          acc.sections += m.stats?.sections || (m.heads?.length || 0);
+          acc.quizzes += m.stats?.quizzes || 0;
+          acc.labs += m.stats?.labs || 0;
+          return acc;
+        },
+        { sections: 0, quizzes: 0, labs: 0 }
+      );
+      const firstEssential = mine.find((m) => m.essential) || mine[0];
+
+      // Build dual-exam route timeline nodes
+      const routeHtml = EXAMS.map((ex, idx) => {
+        const est = calcExamStatus(s.exams?.[ex.id]);
+        const active = ex.id === activeExam;
+        const shortDate = s.exams?.[ex.id] ? formatMD(new Date(s.exams[ex.id])) : '待定';
+        const rem = est.over ? '已通关 ✓' : est.unset ? '待设定' : `剩 ${est.num} ${est.unit}`;
+        const arrow = idx < EXAMS.length - 1 ? '<div class="route-arrow" aria-hidden="true">➜</div>' : '';
+        return `<button class="route-node${active ? ' is-active' : ''}" type="button" data-jump-exam="${esc(ex.id)}">
+          <span class="rn-tag">${esc(ex.short || ex.name)}</span>
+          <span class="rn-date">${esc(shortDate)}</span>
+          <span class="rn-rem">${esc(rem)}</span>
+        </button>${arrow}`;
+      }).join('');
+
+      const countBlock = st.over
+        ? `<div class="boss-count"><span class="boss-num" style="font-size:clamp(46px,6vw,72px)">考完啦</span></div>`
+        : `<div class="boss-count">
+            <span class="boss-num">${esc(st.num)}</span>
+            <span class="boss-unit">${esc(st.unit)}${st.subUnit ? ` ${esc(st.subUnit)}` : ''}</span>
+          </div>`;
+
+      $('heroSpread').innerHTML = `
+        <div class="spread-solo">
+          <article class="manga-boss" data-color="${esc(s.color || 'magenta')}">
+            <span class="boss-glyph" aria-hidden="true">${esc(s.glyph || s.code || '')}</span>
+            <div class="boss-top">
+              <span class="code-tag">${esc(s.code || s.id.toUpperCase())} · SPECIAL ISSUE</span>
+              <span class="radar-sfx ${st.urgency === 'urgent' || st.urgency === 'critical' ? 'is-urgent' : st.over ? 'is-over' : ''}">${esc(st.sfx)}</span>
+            </div>
+            <div class="boss-mid">
+              <h2 class="boss-name">${esc(s.name)}</h2>
+              <p class="boss-en">${esc(s.en || '')}</p>
+              <div class="boss-countdown-row">
+                ${countBlock}
+                <span class="boss-date-pill">📅 ${esc(st.dateLabel)} · ${esc(curExam.short || '')}</span>
+              </div>
+            </div>
+            <div class="boss-foot">
+              <div class="prog-wrap">
+                <div class="prog-label">
+                  <span>复习通关进度</span>
+                  <span>${got} / ${mine.length} 份 (${pct}%)</span>
+                </div>
+                <div class="prog-bar"><i style="width:${pct}%" data-empty="${pct === 0}"></i></div>
+              </div>
+              ${firstEssential
+                ? `<button class="comic-btn" type="button" data-quick-open="${esc(firstEssential.id)}">⚡ 立即冲刺必背 →</button>`
+                : `<a class="comic-btn" href="#deck">看资料库 ↓</a>`}
+            </div>
+          </article>
+
+          <aside class="side-panel">
+            <div class="panel-kicker">
+              <span>🗓️ 双考期作战航线</span>
+              <small>EXAM TIMELINE</small>
+            </div>
+            <div class="exam-route">${routeHtml}</div>
+            <p class="route-tip">点击节点随时切换考期；月考整理的精华资料会自动复用到期末复习池，备考不走弯路。</p>
+          </aside>
+
+          <aside class="side-panel is-cyan">
+            <div class="panel-kicker">
+              <span>⚡ 本期弹药库总览</span>
+              <small>STUDY ARSENAL</small>
+            </div>
+            <div class="arsenal-grid">
+              <div class="stat-cell"><b>${mine.length}</b><span>份资料</span></div>
+              <div class="stat-cell"><b>${totals.sections}</b><span>个专题</span></div>
+              <div class="stat-cell"><b>${totals.quizzes}</b><span>道自测</span></div>
+              <div class="stat-cell"><b>${totals.labs}</b><span>个实验台</span></div>
+            </div>
+            <div class="arsenal-foot">
+              <span class="sfx-badge">🔥 必背精华 ${essCount} 份</span>
+              <button class="comic-btn ghost" style="padding:6px 12px;font-size:13px" type="button" id="heroEssBtn">只看必背精华</button>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      $('heroSpread').querySelectorAll('[data-jump-exam]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeExam = btn.dataset.jumpExam;
+          saveStr('study:exam', activeExam);
+          renderAll();
+        });
+      });
+      const qo = $('heroSpread').querySelector('[data-quick-open]');
+      if (qo) {
+        qo.addEventListener('click', () => openMaterialById(qo.dataset.quickOpen));
+      }
+      const heb = $('heroEssBtn');
+      if (heb) {
+        heb.addEventListener('click', () => {
+          quickFilter = quickFilter === 'essential' ? 'all' : 'essential';
+          renderFilters();
+          renderMaterials();
+          $('deck').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      return;
+    }
+
+    // MODE 2: Multi-Subject Urgency Radar Spread (2–12+ subjects)
+    const [boss, ...others] = subs;
+    const bst = calcExamStatus(boss.exams?.[activeExam]);
+    const bossMats = seasonMats.filter((m) => m.subject === boss.id);
+    const bossGot = bossMats.filter((m) => done.has(m.id)).length;
+    const bossPct = bossMats.length ? Math.round((bossGot / bossMats.length) * 100) : 0;
+
+    const othersHtml = others.map((s) => {
+      const st = calcExamStatus(s.exams?.[activeExam]);
+      const sm = seasonMats.filter((m) => m.subject === s.id);
+      const sg = sm.filter((m) => done.has(m.id)).length;
+      const sel = subjectFilter === s.id;
+      return `<button class="mini-panel${sel ? ' is-selected' : ''}${st.over ? ' is-over' : ''}" type="button" data-color="${esc(s.color || 'cobalt')}" data-pick-subj="${esc(s.id)}">
+        <div class="mp-top">
+          <span class="mp-name">${esc(s.name)}</span>
+          <span class="mp-date">${esc(st.relLabel)}</span>
+        </div>
+        <div class="mp-num">${st.over ? '通关' : `${esc(st.num)}<small>${esc(st.unit)}</small>`}</div>
+        <div class="mp-foot">
+          <span>${esc(s.code || '')}</span>
+          <span>已复习 ${sg}/${sm.length}</span>
+        </div>
+      </button>`;
+    }).join('');
+
+    $('heroSpread').innerHTML = `
+      <div class="spread-multi">
+        <article class="manga-boss" data-color="${esc(boss.color || 'magenta')}">
+          <span class="boss-glyph" aria-hidden="true">${esc(boss.glyph || boss.code || '')}</span>
+          <div class="boss-top">
+            <span class="code-tag">🔥 最紧迫 TOP 1 · ${esc(boss.code || '')}</span>
+            <span class="radar-sfx ${bst.urgency === 'urgent' || bst.urgency === 'critical' ? 'is-urgent' : bst.over ? 'is-over' : ''}">${esc(bst.sfx)}</span>
+          </div>
+          <div class="boss-mid">
+            <h2 class="boss-name">${esc(boss.name)}</h2>
+            <p class="boss-en">${esc(boss.en || '')}</p>
+            <div class="boss-countdown-row">
+              <div class="boss-count">
+                <span class="boss-num">${bst.over ? '通关' : esc(bst.num)}</span>
+                ${bst.over ? '' : `<span class="boss-unit">${esc(bst.unit)}${bst.subUnit ? ` ${esc(bst.subUnit)}` : ''}</span>`}
+              </div>
+              <span class="boss-date-pill">📅 ${esc(bst.dateLabel)}</span>
+            </div>
+          </div>
+          <div class="boss-foot">
+            <div class="prog-wrap">
+              <div class="prog-label"><span>本季复习进度</span><span>${bossGot}/${bossMats.length} (${bossPct}%)</span></div>
+              <div class="prog-bar"><i style="width:${bossPct}%" data-empty="${bossPct === 0}"></i></div>
+            </div>
+            <button class="comic-btn" type="button" data-pick-subj="${esc(boss.id)}">看 ${esc(boss.name)} 资料 ↓</button>
+          </div>
+        </article>
+        <div class="multi-grid">${othersHtml}</div>
+      </div>
+    `;
+
+    $('heroSpread').querySelectorAll('[data-pick-subj]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        subjectFilter = subjectFilter === btn.dataset.pickSubj ? 'all' : btn.dataset.pickSubj;
+        renderFilters();
+        renderMaterials();
+        $('deck').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  // ---------- Render Subject Tabs & Quick Filter Chips ----------
+  function renderFilters() {
+    const subs = visibleSubjects();
+    const seasonMats = materialsInSeason(activeExam);
+
+    // Subject Tabs (only shown when 2+ subjects exist)
+    const subNav = $('subjectTabs');
+    if (subs.length > 1) {
+      subNav.hidden = false;
+      const items = [
+        { id: 'all', name: '全部科目', color: '', count: seasonMats.length },
+        ...subs.map((s) => ({
+          id: s.id,
+          name: s.name,
+          color: s.color || 'magenta',
+          count: seasonMats.filter((m) => m.subject === s.id).length,
+        })),
+      ];
+      subNav.innerHTML = items
+        .map(
+          (it) =>
+            `<button class="sub-tab" type="button" ${it.color ? `data-color="${esc(it.color)}"` : ''} data-sf="${esc(it.id)}" aria-pressed="${subjectFilter === it.id}">
+              ${esc(it.name)}<small>${it.count}</small>
+            </button>`
+        )
+        .join('');
+      subNav.querySelectorAll('[data-sf]').forEach((b) => {
+        b.addEventListener('click', () => {
+          subjectFilter = b.dataset.sf;
+          renderFilters();
+          renderMaterials();
+        });
+      });
+    } else {
+      subNav.hidden = true;
+      subjectFilter = 'all';
+    }
+
+    // Scoped materials (after subject filter, before quick filter)
+    const scoped = seasonMats.filter((m) => subjectFilter === 'all' || m.subject === subjectFilter);
+    const presentTypes = new Set(scoped.map((m) => m.type));
+
+    const chips = [
+      { id: 'all', label: '全部资料', count: scoped.length, cls: '' },
+      { id: 'essential', label: '⚡ 必背精华', count: scoped.filter((m) => m.essential).length, cls: 'is-ess' },
+    ];
+    if (presentTypes.size > 1) {
+      if (presentTypes.has('html')) chips.push({ id: 'html', label: '🌐 交互 HTML', count: scoped.filter((m) => m.type === 'html').length, cls: '' });
+      if (presentTypes.has('pdf')) chips.push({ id: 'pdf', label: '📄 PDF 讲义', count: scoped.filter((m) => m.type === 'pdf').length, cls: '' });
+      if (presentTypes.has('link')) chips.push({ id: 'link', label: '🔗 外部精选', count: scoped.filter((m) => m.type === 'link').length, cls: '' });
+    }
+    chips.push(
+      { id: 'fav', label: '★ 我的收藏', count: scoped.filter((m) => fav.has(m.id)).length, cls: '' },
+      { id: 'todo', label: '○ 还没复习', count: scoped.filter((m) => !done.has(m.id)).length, cls: '' }
+    );
+
+    $('filterBar').innerHTML = chips
+      .map(
+        (c) =>
+          `<button class="f-chip ${c.cls}" type="button" data-qf="${c.id}" aria-pressed="${quickFilter === c.id}">
+            ${esc(c.label)}<small>${c.count}</small>
+          </button>`
+      )
+      .join('');
+
+    $('filterBar').querySelectorAll('[data-qf]').forEach((b) => {
+      b.addEventListener('click', () => {
+        quickFilter = b.dataset.qf;
+        renderFilters();
+        renderMaterials();
+      });
+    });
+  }
+
+  // ---------- Render Manga Material Cards ----------
+  function renderMaterials() {
+    const seasonMats = materialsInSeason(activeExam);
+    const curExam = EXAM_MAP[activeExam] || {};
+
+    const filtered = seasonMats
+      .filter((m) => subjectFilter === 'all' || m.subject === subjectFilter)
+      .filter((m) => {
+        if (quickFilter === 'essential') return !!m.essential;
+        if (quickFilter === 'fav') return fav.has(m.id);
+        if (quickFilter === 'todo') return !done.has(m.id);
+        if (quickFilter === 'html' || quickFilter === 'pdf' || quickFilter === 'link') return m.type === quickFilter;
+        return true;
+      })
+      .map((m) => ({ m, hit: matchItem(m, query) }))
+      .filter((x) => x.hit.ok);
+
+    lastFilteredIds = filtered.filter((x) => x.m.type !== 'link').map((x) => x.m.id);
+
+    $('deckCount').textContent = `${filtered.length} 份`;
+    $('deckNote').textContent =
+      curExam.id === 'final'
+        ? '当前展示适用于期末总攻的资料（包含月考篇可复用精华）'
+        : `当前展示适用于「${curExam.name || '本期考试'}」的复习资料，点击卡片或章节直达护眼阅读器`;
+
+    const listEl = $('materialList');
+    const isSolo = filtered.length === 1;
+    listEl.classList.toggle('is-solo', isSolo);
+
+    if (!filtered.length) {
+      let msg = '<p>当前筛选条件下没有资料。</p>';
+      if (query) {
+        msg = `<p>没有搜到「<b>${esc(query)}</b>」，换个章节词或公式关键词试试（比如「电离」「水解」「三行表」「Hess」）。</p>`;
+      } else if (quickFilter === 'fav') {
+        msg = '<p>还没有收藏资料。点卡片下方的「☆ 收藏」，考前就能在这里一眼找到重点！</p>';
+      } else if (quickFilter === 'todo') {
+        msg = '<p>🎉 太强了！当前列表里的资料已经全部标记「搞定!!」了！</p>';
+      } else if (quickFilter === 'essential') {
+        msg = '<p>本期暂时没有标为「⚡ 必背精华」的资料，先切回「全部资料」看看吧。</p>';
+      }
+      listEl.innerHTML = `<div class="empty-box">${msg}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(({ m, hit }) => {
+        const subj = SUBJ_MAP[m.subject] || { name: m.subject, code: m.subject.toUpperCase(), color: 'magenta' };
+        const isFav = fav.has(m.id);
+        const isDone = done.has(m.id);
+        const isLink = m.type === 'link';
+
+        const examBadges = (m.exams || [])
+          .map((eid) => EXAM_MAP[eid]?.short || eid)
+          .map((txt) => `<span class="ch-exam">${esc(txt)}</span>`)
+          .join('');
+
+        // Build stats pills
+        const pills = [];
+        if (m.stats?.sections) pills.push(`<span class="stat-pill">📚 ${m.stats.sections} 个专题</span>`);
+        if (m.stats?.quizzes) pills.push(`<span class="stat-pill">✍️ ${m.stats.quizzes} 道自测</span>`);
+        if (m.stats?.labs) pills.push(`<span class="stat-pill">🧪 ${m.stats.labs} 个交互实验</span>`);
+        if (m.size) pills.push(`<span class="stat-pill is-plain">${esc(m.size)}</span>`);
+        if (m.date) pills.push(`<span class="stat-pill is-plain">${esc(prettyDate(m.date))}</span>`);
+        if (m.author) pills.push(`<span class="stat-pill is-plain">整理：${esc(m.author)}</span>`);
+
+        const tagsHtml = (m.tags || [])
+          .map((t) => `<span class="c-tag"># ${query ? highlight(t, query) : esc(t)}</span>`)
+          .join('');
+
+        // Chapter direct-jump portal
+        const sections = Array.isArray(m.sections) ? m.sections : [];
+        const maxShown = isSolo ? sections.length : 4;
+        const shownSecs = sections.slice(0, maxShown);
+        const portalHtml =
+          !isLink && shownSecs.length
+            ? `<div class="portal">
+                <div class="portal-hd">
+                  <span>🚀 章节直达传送门（点击任意专题直接跳到对应位置）</span>
+                  <span>${sections.length} 节</span>
+                </div>
+                <div class="portal-grid">
+                  ${shownSecs
+                    .map(
+                      (sec, idx) =>
+                        `<button class="chap-pill" type="button" data-act="open" data-anchor="${esc(sec.id || '')}">
+                          <span class="chap-num">${String(idx + 1).padStart(2, '0')}</span>
+                          <span class="chap-txt">${query ? highlight(sec.title, query) : esc(sec.title)}</span>
+                        </button>`
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : '';
+
+        const hitBanner =
+          query && hit.hit
+            ? `<p class="c-hit">${hit.where === 'section' ? '🎯 命中章节：' : hit.where === 'tag' ? '🏷️ 命中标签：' : '🔎 命中内容：'}${highlight(hit.hit, query)}</p>`
+            : '';
+
+        const primaryCta = isLink
+          ? `<a class="comic-btn primary" href="${esc(m.url)}" target="_blank" rel="noopener">前往外链复习 ↗</a>`
+          : `<button class="comic-btn primary" type="button" data-act="open">${m.type === 'pdf' ? '打开 PDF 讲义 →' : '开始沉浸复习 →'}</button>`;
+
+        return `<article class="card" data-id="${esc(m.id)}" data-color="${esc(subj.color || 'magenta')}">
+          <div class="card-head">
+            <div class="ch-left">
+              <span class="ch-subj">${esc(subj.code || subj.name)}</span>
+              <span class="ch-type">${esc(typeLabel(m.type))}</span>
+              ${examBadges}
+            </div>
+            <div class="ch-right">
+              ${m.essential ? '<span class="ess-sticker">⚡ 必背精华!</span>' : ''}
+            </div>
+          </div>
+
+          <div class="card-body">
+            ${isLink
+              ? `<a class="c-title-btn" href="${esc(m.url)}" target="_blank" rel="noopener"><h3 class="c-title">${query ? highlight(m.title, query) : esc(m.title)}</h3></a>`
+              : `<button class="c-title-btn" type="button" data-act="open"><h3 class="c-title">${query ? highlight(m.title, query) : esc(m.title)}</h3></button>`}
+            ${m.summary ? `<p class="c-summary">${esc(m.summary)}</p>` : ''}
+            ${hitBanner}
+            <div class="c-meta-row">${pills.join('')}${tagsHtml}</div>
+            ${portalHtml}
+          </div>
+
+          <div class="card-foot">
+            ${primaryCta}
+            <div class="cf-acts">
+              <button class="mini-chip" type="button" data-act="fav" aria-pressed="${isFav}">${isFav ? '★ 已收藏' : '☆ 收藏'}</button>
+              <button class="mini-chip" type="button" data-act="done" aria-pressed="${isDone}">${isDone ? '✓ 已搞定' : '标记搞定'}</button>
+            </div>
+          </div>
+
+          ${isDone ? '<span class="done-stamp" aria-hidden="true">搞定!!</span>' : ''}
+        </article>`;
+      })
+      .join('');
+  }
+
+  // ---------- Card Actions ----------
+  $('materialList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const card = btn.closest('.card');
+    if (!card) return;
+    const id = card.dataset.id;
+    const act = btn.dataset.act;
+
+    if (act === 'open') {
+      openMaterialById(id, btn.dataset.anchor || '');
+    } else if (act === 'fav') {
+      toggleSet(fav, 'study:fav', id);
+      renderAll();
+    } else if (act === 'done') {
+      const nowDone = toggleSet(done, 'study:done', id);
+      renderAll();
+      if (nowDone) slamStamp(id);
+    }
+  });
+
+  function toggleSet(set, key, id) {
+    const on = !set.has(id);
+    on ? set.add(id) : set.delete(id);
+    saveSet(key, set);
+    return on;
+  }
+
+  function slamStamp(id) {
+    const card = [...document.querySelectorAll('.card')].find((c) => c.dataset.id === id);
+    if (!card) return;
+    card.querySelector('.done-stamp')?.classList.add('slam');
+    card.classList.add('shake');
+  }
+
+  // ---------- Calm Immersive Reader ----------
+  let activeReaderId = '';
+  let pendingAnchor = '';
+
+  function openMaterialById(id, anchor = '') {
+    const m = ALL_ITEMS.find((x) => x.id === id);
+    if (!m) return;
+    if (m.type === 'link' && m.url) {
+      window.open(m.url, '_blank', 'noopener');
+      return;
+    }
+    const suffix = anchor ? `@@${encodeURIComponent(anchor)}` : '';
+    location.hash = 'read/' + encodeURIComponent(id) + suffix;
+  }
+
+  function parseRouteHash() {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw.startsWith('read/')) return null;
+    const rest = raw.slice(5);
+    const sepIdx = rest.indexOf('@@');
+    if (sepIdx >= 0) {
+      return {
+        id: decodeURIComponent(rest.slice(0, sepIdx)),
+        anchor: decodeURIComponent(rest.slice(sepIdx + 2)),
+      };
+    }
+    return { id: decodeURIComponent(rest), anchor: '' };
+  }
+
+  function scrollIframeToAnchor(anchor) {
+    if (!anchor) return;
+    const frame = $('rFrame');
+    let tries = 0;
+    const attempt = () => {
+      tries += 1;
+      try {
+        const doc = frame.contentDocument;
+        const target = doc && doc.getElementById(anchor);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      } catch {
+        return;
+      }
+      if (tries < 14) setTimeout(attempt, 120);
+    };
+    setTimeout(attempt, 120);
+  }
+
+  function wireIframeHelpers() {
+    const frame = $('rFrame');
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      // Make class-sum's top-left "../index.html" link cleanly exit back to our catalog instead of 404ing
+      doc.querySelectorAll('a[href="../index.html"], a[href="./index.html"]').forEach((a) => {
+        a.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          location.hash = '';
+        });
+      });
+    } catch {
+      /* cross-origin or pdf */
+    }
+  }
+
+  $('rFrame').addEventListener('load', () => {
+    wireIframeHelpers();
+    if (pendingAnchor) {
+      const target = pendingAnchor;
+      pendingAnchor = '';
+      scrollIframeToAnchor(target);
+    }
+  });
+
+  function updateReaderButtons(id) {
+    const isFav = fav.has(id);
+    const isDone = done.has(id);
+    $('rFav').textContent = isFav ? '★ 已收藏' : '☆ 收藏';
+    $('rFav').setAttribute('aria-pressed', isFav);
+    $('rDone').textContent = isDone ? '✓ 已搞定' : '标记搞定';
+    $('rDone').setAttribute('aria-pressed', isDone);
+
+    const pos = lastFilteredIds.indexOf(id);
+    const hasMulti = lastFilteredIds.length > 1 && pos >= 0;
+    $('rPrev').hidden = !hasMulti;
+    $('rNext').hidden = !hasMulti;
+    if (hasMulti) {
+      $('rPrev').disabled = pos <= 0;
+      $('rNext').disabled = pos >= lastFilteredIds.length - 1;
+    }
+  }
+
+  function closeTocMenu() {
+    $('rTocMenu').hidden = true;
+    $('rTocBtn').setAttribute('aria-expanded', 'false');
+  }
+
+  function syncRoute() {
+    const parsed = parseRouteHash();
+    const m = parsed && ALL_ITEMS.find((x) => x.id === parsed.id && x.type !== 'link');
+
+    if (!m) {
+      if (!$('reader').hidden) {
+        $('reader').hidden = true;
+        closeTocMenu();
+        $('rFrame').src = 'about:blank';
+        activeReaderId = '';
+        pendingAnchor = '';
+        document.body.style.overflow = '';
+        renderAll();
+      }
+      return;
+    }
+
+    const subj = SUBJ_MAP[m.subject] || { name: m.subject, code: m.subject.toUpperCase(), color: 'magenta' };
+    $('readerBar').dataset.color = subj.color || 'magenta';
+    $('rSubj').textContent = subj.name;
+    $('rTitle').textContent = m.title;
+    $('rEss').hidden = !m.essential;
+
+    const url = fileUrl(m.file);
+    $('rOpen').href = url;
+    $('rPdfBar').hidden = m.type !== 'pdf';
+    if (m.type === 'pdf') $('rPdfLink').href = url;
+
+    // Populate chapter jump dropdown
+    const secs = Array.isArray(m.sections) ? m.sections.filter((s) => s.id) : [];
+    $('rTocWrap').hidden = secs.length === 0;
+    closeTocMenu();
+    if (secs.length) {
+      $('rTocMenu').innerHTML = secs
+        .map((s, i) => `<button class="r-toc-item" type="button" data-toc-id="${esc(s.id)}">${i + 1}. ${esc(s.title)}</button>`)
+        .join('');
+      $('rTocMenu').querySelectorAll('[data-toc-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeTocMenu();
+          scrollIframeToAnchor(btn.dataset.tocId);
+        });
+      });
+    }
+
+    if (activeReaderId !== m.id) {
+      activeReaderId = m.id;
+      pendingAnchor = parsed.anchor || '';
+      $('rFrame').src = m.type === 'pdf' ? `${url}#view=FitH` : url;
+    } else if (parsed.anchor) {
+      scrollIframeToAnchor(parsed.anchor);
+    }
+
+    updateReaderButtons(m.id);
+    $('reader').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('rBack').focus();
+  }
+
+  $('rBack').addEventListener('click', () => { location.hash = ''; });
+  $('rFav').addEventListener('click', () => {
+    if (!activeReaderId) return;
+    toggleSet(fav, 'study:fav', activeReaderId);
+    updateReaderButtons(activeReaderId);
+  });
+  $('rDone').addEventListener('click', () => {
+    if (!activeReaderId) return;
+    toggleSet(done, 'study:done', activeReaderId);
+    updateReaderButtons(activeReaderId);
+  });
+  $('rPrev').addEventListener('click', () => {
+    const pos = lastFilteredIds.indexOf(activeReaderId);
+    if (pos > 0) openMaterialById(lastFilteredIds[pos - 1]);
+  });
+  $('rNext').addEventListener('click', () => {
+    const pos = lastFilteredIds.indexOf(activeReaderId);
+    if (pos >= 0 && pos < lastFilteredIds.length - 1) openMaterialById(lastFilteredIds[pos + 1]);
+  });
+  $('rTocBtn').addEventListener('click', () => {
+    const open = $('rTocMenu').hidden;
+    $('rTocMenu').hidden = !open;
+    $('rTocBtn').setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!$('rTocMenu').hidden && !e.target.closest('#rTocWrap')) closeTocMenu();
+  });
+
+  // ---------- My Subjects Modal ----------
+  function openSubjectModal() {
+    const modal = $('subjectModal');
+    const selected = mySubjects.size ? mySubjects : new Set(SUBJECTS.map((s) => s.id));
+    $('subjectPickerGrid').innerHTML = SUBJECTS.map(
+      (s) =>
+        `<label class="pick-card" data-color="${esc(s.color || 'magenta')}">
+          <input type="checkbox" value="${esc(s.id)}"${selected.has(s.id) ? ' checked' : ''}>
+          <span class="pick-dot" aria-hidden="true"></span>
+          <span>${esc(s.name)}</span>
+        </label>`
+    ).join('');
+    modal.hidden = false;
+  }
+
+  function closeSubjectModal() {
+    $('subjectModal').hidden = true;
+  }
+
+  $('mySubjectsBtn').addEventListener('click', openSubjectModal);
+  $('subjectModal').querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', closeSubjectModal));
+  $('pickAllBtn').addEventListener('click', () => {
+    mySubjects.clear();
+    saveSet('study:my-subjects', mySubjects);
+    subjectFilter = 'all';
+    closeSubjectModal();
+    renderAll();
+  });
+  $('pickSaveBtn').addEventListener('click', () => {
+    const checked = [...$('subjectPickerGrid').querySelectorAll('input:checked')].map((i) => i.value);
+    if (!checked.length || checked.length === SUBJECTS.length) {
+      mySubjects.clear();
+    } else {
+      mySubjects = new Set(checked);
+    }
+    saveSet('study:my-subjects', mySubjects);
+    if (subjectFilter !== 'all' && mySubjects.size && !mySubjects.has(subjectFilter)) {
+      subjectFilter = 'all';
+    }
+    closeSubjectModal();
+    renderAll();
+  });
+
+  // ---------- Search & Keyboard Shortcuts ----------
+  $('searchInput').addEventListener('input', (e) => {
+    query = e.target.value.trim();
+    $('searchClear').hidden = !query;
+    if (query && (quickFilter === 'fav' || quickFilter === 'todo')) quickFilter = 'all';
+    renderFilters();
+    renderMaterials();
+  });
+  $('searchClear').addEventListener('click', () => {
+    query = '';
+    $('searchInput').value = '';
+    $('searchClear').hidden = true;
+    renderFilters();
+    renderMaterials();
+    $('searchInput').focus();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!$('rTocMenu').hidden) return closeTocMenu();
+      if (!$('subjectModal').hidden) return closeSubjectModal();
+      if (!$('reader').hidden) location.hash = '';
+      return;
+    }
+    if (e.key === '/' && $('reader').hidden && $('subjectModal').hidden && document.activeElement?.tagName !== 'INPUT') {
+      e.preventDefault();
+      $('searchInput').focus();
+    }
+  });
+
+  window.addEventListener('hashchange', syncRoute);
+  window.addEventListener('storage', () => {
+    fav = loadSet('study:fav');
+    done = loadSet('study:done');
+    mySubjects = loadSet('study:my-subjects');
+    renderAll();
+    if (activeReaderId) updateReaderButtons(activeReaderId);
+  });
+
+  function renderAll() {
+    renderMasthead();
+    renderHero();
+    renderFilters();
+    renderMaterials();
+  }
+
+  renderAll();
+  syncRoute();
+  setInterval(() => {
+    renderMasthead();
+    renderHero();
+  }, 60e3);
+})();

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考前大作战！· 多巴胺漫画复习特刊</title>
+<meta name="description" content="高能多巴胺漫画风月考与期末复习平台：双考期紧迫度雷达、必背精华标记、交互式 HTML 笔记沉浸阅读。">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <!-- 顶部漫画周刊眉条 -->
+  <div class="ticker">
+    <div class="ticker-in">
+      <div class="ticker-left">
+        <span class="ticker-issue" id="siteIssue">ISSUE #03</span>
+        <span class="ticker-sub" id="siteSub">PH 考神特刊</span>
+      </div>
+      <div class="ticker-right">
+        <span class="ticker-alert" id="nextAlert" hidden></span>
+        <button class="ticker-btn" id="mySubjectsBtn" type="button" hidden>🎯 我的课表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 热血日漫刊头 + 双考期切换器 -->
+  <header class="mast">
+    <div class="mast-brand">
+      <div class="mast-top">
+        <span class="issue-burst" id="examTagBadge">VOL.1 月考冲刺</span>
+        <span class="mast-kicker" id="mastKicker">WEEKLY EXAM JUMP</span>
+      </div>
+      <h1 class="mast-title" id="siteTitle">考前大作战！</h1>
+      <p class="mast-tagline" id="siteTagline"></p>
+    </div>
+
+    <div class="season-dock" aria-label="考期切换">
+      <span class="season-label">切换考期篇目</span>
+      <div class="season-switch" id="examSwitch" role="tablist"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 漫画跨页分镜：考前紧迫度雷达 -->
+    <section class="spread-frame" aria-label="考试倒计时与紧迫度雷达">
+      <div class="spread-meta">
+        <span>PAGE 01 · EXAM RADAR</span>
+        <span id="spreadStatus"></span>
+      </div>
+      <div id="heroSpread"></div>
+    </section>
+
+    <!-- 资料库主区域 -->
+    <section class="deck" id="deck" aria-label="复习资料库">
+      <div class="deck-bar">
+        <div class="deck-head">
+          <h2 class="deck-title">
+            <span class="deck-sfx" aria-hidden="true">必胜!</span>
+            <span>复习资料库</span>
+            <span class="deck-count" id="deckCount">0 份</span>
+          </h2>
+          <p class="deck-note" id="deckNote"></p>
+        </div>
+
+        <label class="speech-search">
+          <span class="sr-only">搜索复习资料</span>
+          <svg class="s-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="M13.8 13.8L18 18" stroke-linecap="round"></path>
+          </svg>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="搜章节、公式或考点，如「水解」「三行表」「Hess」…">
+          <button class="s-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
+        </label>
+      </div>
+
+      <!-- 科目胶囊栏（多科目时自动显示） -->
+      <nav class="sub-tabs" id="subjectTabs" aria-label="按科目筛选" hidden></nav>
+
+      <!-- 快速状态 & 类型筛选 -->
+      <div class="filter-bar" id="filterBar" aria-label="快捷筛选"></div>
+
+      <!-- 资料漫画卡片流 -->
+      <div class="cards" id="materialList"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span id="footSummary">考前大作战 · 纯静态高速访问，收藏与「已搞定」自动保存在当前浏览器</span>
+      <span class="foot-tip">按 <code>/</code> 快捷搜索 · <code>Esc</code> 退出阅读器</span>
+    </div>
+  </footer>
+
+  <!-- 我的课表筛选弹窗（多科目时可勾选自己考的课） -->
+  <div class="modal" id="subjectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge">MY SCHEDULE</span>
+          <h2 id="modalTitle">勾选我这次要考的科目</h2>
+        </div>
+        <button class="m-close" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <p class="modal-desc">勾选后，顶部的考前紧迫度雷达与下方资料库都会自动聚焦到你自己的考程（保存在本机浏览器，随时可切回全部科目）。</p>
+      <div class="modal-grid" id="subjectPickerGrid"></div>
+      <div class="modal-foot">
+        <button class="comic-btn ghost" id="pickAllBtn" type="button">全部显示</button>
+        <button class="comic-btn primary" id="pickSaveBtn" type="button">搞定，聚焦我的考程！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 护眼纯净沉浸阅读器 -->
+  <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <header class="reader-bar" id="readerBar">
+      <button class="r-btn r-back" id="rBack" type="button">← 返回目录</button>
+      <div class="r-info">
+        <span class="r-subj" id="rSubj"></span>
+        <h2 class="r-title" id="rTitle"></h2>
+        <span class="r-ess" id="rEss" hidden>⚡ 必背</span>
+      </div>
+      <div class="r-acts">
+        <div class="r-toc-wrap" id="rTocWrap" hidden>
+          <button class="r-btn" id="rTocBtn" type="button" aria-expanded="false">📑 章节跳转</button>
+          <div class="r-toc-menu" id="rTocMenu" hidden></div>
+        </div>
+        <button class="r-btn r-nav" id="rPrev" type="button" title="上一份资料" hidden>‹</button>
+        <button class="r-btn r-nav" id="rNext" type="button" title="下一份资料" hidden>›</button>
+        <button class="r-btn" id="rFav" type="button"></button>
+        <button class="r-btn" id="rDone" type="button"></button>
+        <a class="r-btn r-open" id="rOpen" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </header>
+    <div class="reader-body">
+      <div class="reader-pdf-bar" id="rPdfBar" hidden>
+        <span>手机/微信内置浏览器如仅显示第一页，请点击右侧在新窗口打开或下载完整 PDF</span>
+        <a class="r-pdf-link" id="rPdfLink" target="_blank" rel="noopener">打开完整 PDF ↗</a>
+      </div>
+      <iframe
+        id="rFrame"
+        title="复习资料阅读器"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"
+      ></iframe>
+    </div>
+  </div>
+
+  <script src="./data/config.js"></script>
+  <script src="./data/catalog.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
