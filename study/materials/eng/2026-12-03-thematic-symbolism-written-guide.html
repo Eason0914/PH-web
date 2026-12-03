@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly Test Sprint: Thematic Sentences, Symbolism & Written Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,60&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none}
+.side-list a:hover{background:var(--hover)}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+.progress{margin:6px 10px 0;font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:760px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:44px 0 14px;padding-top:4px;color:var(--ink)}
+.article h3{font:600 18px/1.4 var(--sans);margin:24px 0 10px}
+.article p{margin:0 0 16px;color:var(--ink-2)}
+.article li{color:var(--ink-2);margin:4px 0}
+.article strong{color:var(--ink);font-weight:600}
+.article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.article table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;font-size:14.5px}
+.article th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+.article th,.article td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article tr:last-child td{border-bottom:0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border:1px solid var(--note-line);background:var(--note-soft);border-radius:12px;color:var(--ink-2)}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--clay-soft);border-color:var(--clay-line)} .callout.tip .ic{color:var(--clay)}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line)} .callout.warn .ic{color:var(--warn)}
+.callout.note{background:var(--note-soft);border-color:var(--note-line)} .callout.note .ic{color:var(--note)}
+.viz{margin:4px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.quiz{margin:8px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.quiz-hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.q{padding:16px;border-bottom:1px solid var(--line);transition:background .2s}
+.q:last-child{border-bottom:0}
+.q .stem{color:var(--ink);margin-bottom:10px}
+.q .stem p{margin:0;color:var(--ink)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.q label:hover{background:var(--hover)}
+.q label input{margin-top:5px;accent-color:var(--clay)}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.q.correct{background:var(--ok-soft)} .q.wrong{background:var(--bad-soft)}
+.q .verdict{display:none;font:600 13px var(--sans);margin-top:10px}
+.q.correct .verdict{display:block;color:var(--ok)} .q.wrong .verdict{display:block;color:var(--bad)}
+.q .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.q.revealed .explain{display:block}
+.chk{margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.chk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink-2)}
+.chk label:last-child{border-bottom:0}
+.chk label input{margin-top:4px;accent-color:var(--clay);flex:none}
+.chk label.done{background:var(--ok-soft);color:var(--muted)}
+.chk label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .icon-btn .txt{display:none}
+}
+</style>
+</head>
+<body>
+<script id="lesson-data" type="application/json">
+{
+  "subject": "Pre-AP English 2",
+  "title": "12/4 月考冲刺：Thematic Sentences、Symbolism 与 Written Section 写作攻略",
+  "date": "2026-12-03",
+  "lang": "en",
+  "summary": "针对 12 月 4 日 Pre-AP English 2 月考题型（MCQs + Written Section）定制的三大考点合集：如何写出满分 Thematic Sentence（主题句）、如何结合上下文精准论证 Symbolism（象征）、以及如何套用 Analysis Starter 把修辞/象征串成高分 Written Response！",
+  "key_points": [
+    "**Exam Format (Dec 4)**: Mix of **MCQs** + **Written Section**, covering **Thematic Sentences**, **Symbolism**, and **Figurative Language**.",
+    "**Thematic Sentence ≠ Topic / Moral / Plot**: Must be a complete, universal, debatable statement about human nature or society — **NO** single-word topics, **NO** character names, **NO** clichés, **NO** “you / should / must”.",
+    "**Symbolism Golden Rule**: A symbol must do two things at once: play a **literal role** in the story AND represent a **larger abstract idea supported by context** (repetition, turning points, tone, contrast).",
+    "**Written Section Winning Formula**: **Claim (Thematic Idea)** → **Short Embedded Quote** → **Analysis Starter** (*The writer uses [device/symbol] in “[quote]” to suggest [idea], creating a [tone/mood] and emphasising [larger meaning]*) → **Link to Universal Theme**."
+  ],
+  "sections": [
+    {
+      "id": "thematic-sentences",
+      "title": "1. Thematic Sentences（主题句写作法则与避坑）",
+      "body_md": "A **thematic sentence** (theme statement) states the author's **insight about human nature, relationships, power, or society** revealed through the text.\n\n### The 5 Non-Negotiable Rules\n\n1. **Complete sentence, not a topic**: *“Ambition”* or *“freedom vs. control”* is only a **topic**, not a theme.\n2. **Universal, not plot-specific**: Never name characters (*Maya*, *Noor*), settings, or specific plot events in the thematic sentence itself.\n3. **Analytical observation, not a command/moral**: Avoid *“You should never give up”* or *“People must be honest.”* State what **happens** in human experience, not what the reader *ought* to do.\n4. **Zero clichés**: Avoid *“Don't judge a book by its cover”*, *“Money can't buy happiness”*, or *“Actions speak louder than words.”*\n5. **Show complexity or tension**: High-scoring thematic sentences often use *when*, *even though*, *while*, or *can both… and…*.\n\n### Weak vs. High-Score Upgrades\n\n| ❌ Weak (Loses Points) | Why It Fails | ✅ Strong Thematic Sentence |\n|---|---|---|\n| *Freedom and confinement.* | Fragment / topic only | *When external barriers restrict a person's autonomy, small acts of defiance become essential to preserving dignity.* |\n| *Maya learns not to be nervous on stage.* | Plot summary + character name | *Although public performance intensifies self-doubt, quiet support from loved ones can steady a person through fear.* |\n| *You should never judge others by wealth.* | Preachy moral + “you should” | *Stark material inequality exposes how society often confuses visible luxury with human worth.* |\n| *Practice makes perfect.* | Cliché | *Creative work rarely arrives finished; real clarity emerges only when a writer remains willing to reshape early imperfections.* |\n\n> **Reusable Thematic Sentence Frames**:<br>- *When [human situation/pressure], [abstract idea] often reveals/leads to [deeper consequence].*<br>- *Although [surface condition], true [abstract concept] requires [nuanced insight].*<br>- *Through [conflict/contrast], individuals discover that [universal observation about human nature].*",
+      "quiz": [
+        {
+          "type": "choice",
+          "q": "Which of the following is the **strongest thematic sentence** for a Pre-AP English 2 exam?",
+          "options": [
+            "When fear of failure dominates a person's thoughts, even ordinary pressure can feel overwhelming until supportive relationships restore perspective.",
+            "Nervousness and confidence.",
+            "Maya overcomes her stage fright when her father smiles at her.",
+            "You should always believe in yourself because practice makes perfect."
+          ],
+          "answer": 0,
+          "explain": "**A** is a complete, universal, nuanced observation without character names, clichés, or preachy commands. (B = topic fragment; C = plot summary; D = moral + cliché.)"
+        },
+        {
+          "type": "choice",
+          "q": "Why would a teacher mark down the thematic statement *“People should never let greed ruin their friendships”*?",
+          "options": [
+            "It is written as a moral command (“should never”) instead of an objective observation about human behavior",
+            "It is too long to be a complete sentence",
+            "It uses figurative language",
+            "It mentions a character's name"
+          ],
+          "answer": 0,
+          "explain": "Pre-AP thematic statements avoid prescriptive commands (*should / must / never*). Upgrade it to: *“Unchecked greed gradually erodes the trust that sustains genuine friendship.”*"
+        }
+      ]
+    },
+    {
+      "id": "symbolism",
+      "title": "2. Symbolism（如何精准识别并论证象征）",
+      "body_md": "Remember the Cheat Sheet definition: **Symbolism** uses an object, person, place, or action to represent a **larger idea beyond its literal role** — and **context must support this reading**.\n\n### The 3-Step Symbolism Check (Don't Over-Reach!)\n\n1. **Literal Role First**: What is the object/place literally doing in the scene? (e.g., *a locked gate blocks a character's exit*).\n2. **Context Clues (Proof It's Symbolic)**:\n   - Does the author **repeat** or linger on it with vivid **imagery**?\n   - Does it appear at an **emotional turning point** or in the opening/closing lines?\n   - Does a character's **reaction** to the object carry more emotional weight than the object alone explains?\n3. **Abstract Meaning → Theme**: Connect the concrete object to an **abstract noun** (e.g., *restricted freedom, fragile pride, unspoken grief, class division*) and show what it reveals about the story's **theme**.\n\n### Common Symbol Clues (Always Verify Against Context!)\n\n| Concrete Element | Often Suggests (Context-Dependent!) | Example Contextual Proof |\n|---|---|---|\n| **Locked gate / wall / cage** | Restricted freedom, social barriers, isolation | Trapped character repeatedly struggles to open it |\n| **Light / dawn / candle** | Hope, truth, awareness, fragile guidance | Appears right as confusion lifts or fear fades |\n| **Storm / rain / fog** | Inner turmoil, conflict, uncertainty | Intensifies during an argument or moral crisis |\n| **Cracked glass / faded ink / wet clay** | Fragility, memory loss, or adaptability/change | *“wet clay”* in Noor's draft signals flexibility to reshape |\n| **Palace beside a crumbling hut** | Unequal wealth & class divide (also **juxtaposition**) | Contrasting settings placed directly side by side |",
+      "quiz": [
+        {
+          "type": "choice",
+          "q": "In a short story, a character repeatedly polishes a cracked pocket watch inherited from her grandfather, refusing to replace it even though it no longer keeps time. Which statement best analyzes its **symbolism**?",
+          "options": [
+            "The broken watch symbolises the character's attachment to family memory and reluctance to let go of the past, even when holding on no longer serves the present.",
+            "The watch is a simile because it compares time to glass.",
+            "The watch proves the character cannot afford a new watch.",
+            "Every watch in literature always means a character is running late."
+          ],
+          "answer": 0,
+          "explain": "**A** pairs contextual clues (repeatedly polishing, inherited, refuses to replace despite being broken) with a defensible abstract meaning."
+        },
+        {
+          "type": "choice",
+          "q": "Why does the Pre-AP Cheat Sheet warn that *“context must support this reading”* when identifying a symbol?",
+          "options": [
+            "An object is only symbolic when textual details (repetition, tone, character reaction, or plot moments) point beyond its literal role",
+            "Because symbols only exist in poems, never in prose",
+            "Because a symbol can never have a literal role in the story",
+            "Because only colors can be symbols"
+          ],
+          "answer": 0,
+          "explain": "Not every door or raindrop is a symbol! Context (repetition, emphasis, emotional resonance, contrast) is what proves symbolic meaning."
+        }
+      ]
+    },
+    {
+      "id": "written-builder",
+      "title": "3. Written Section Blueprint & Interactive Paragraph Builder",
+      "body_md": "On the **Written Section**, you will likely be asked to write a **thematic sentence** and/or a short analytical paragraph explaining how **figurative language** or **symbolism** develops meaning, tone, or theme.\n\n### 4-Sentence High-Score Paragraph Structure\n\n1. **Claim / Thematic Focus**: State the specific insight or theme the author develops.\n2. **Context + Embedded Quote**: Introduce the moment briefly and weave in a short, precise quotation (not a 4-line block quote!).\n3. **Analysis (Use the Page 4 Analysis Starter!)**:\n   > *The writer uses **[device / symbol]** in **“[quotation]”** to suggest **[specific idea]**, creating a **[tone or mood]** and emphasising **[larger meaning]**.*\n4. **Zoom Out to Theme**: Explain how this craft choice reinforces the broader thematic message about human experience.\n\nUse the **Interactive Written Response Builder** below to practice assembling a clean analytical response before tomorrow's test!",
+      "viz_html": "<div id='wb-app'><div style='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px'><button type='button' id='wb-ex1' class='btn ghost' style='height:28px;font-size:12px'>Example 1: Maya (Figurative Language)</button><button type='button' id='wb-ex2' class='btn ghost' style='height:28px;font-size:12px'>Example 2: Locked Gate (Symbolism)</button><button type='button' id='wb-clr' class='btn ghost' style='height:28px;font-size:12px'>Clear Fields</button></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;font-size:13px'><label><b>Device / Symbol</b><input id='wb-dev' type='text' placeholder='e.g. metaphor / symbolism of the locked gate' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label><label><b>Short Quotation</b><input id='wb-quo' type='text' placeholder='e.g. the audience was a restless sea' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label><label><b>What It Suggests (Idea)</b><input id='wb-idea' type='text' placeholder='e.g. the crowd feels vast and unpredictable' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label><label><b>Tone or Mood Created</b><input id='wb-tone' type='text' placeholder='e.g. tense, intimidating mood' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label></div><div style='display:grid;gap:8px;margin-top:8px;font-size:13px'><label><b>Larger Meaning / Connection to Theme</b><input id='wb-mean' type='text' placeholder='e.g. how public scrutiny amplifies a performer’s inner vulnerability before finding composure' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label><label><b>Universal Thematic Sentence (Optional 2nd Sentence)</b><input id='wb-thm' type='text' placeholder='e.g. Although public performance intensifies self-doubt, quiet support from loved ones helps people push past fear.' style='width:100%;margin-top:3px;padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:var(--page);color:var(--ink)'></label></div><div style='margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--note-soft);border:1px solid var(--note-line)'><div style='font-size:12px;font-weight:600;color:var(--link);margin-bottom:4px'>Generated Written Response Preview:</div><div id='wb-out' style='font:15px/1.7 var(--serif);color:var(--ink)'></div></div></div><script>(function(){var g=function(i){return document.getElementById(i)};var ids=['wb-dev','wb-quo','wb-idea','wb-tone','wb-mean','wb-thm'];function upd(){var dev=g('wb-dev').value.trim()||'[device]',quo=g('wb-quo').value.trim()||'[quotation]',idea=g('wb-idea').value.trim()||'[idea]',tone=g('wb-tone').value.trim()||'[tone or mood]',mean=g('wb-mean').value.trim()||'[larger meaning]',thm=g('wb-thm').value.trim();var s='The writer uses <b>'+dev+'</b> in “'+quo+'” to suggest '+idea+', creating a '+tone+' and emphasising '+mean+'.';if(thm)s+=' Ultimately, the passage illustrates that '+thm.charAt(0).toLowerCase()+thm.slice(1).replace(/\\.$/,'')+'.';g('wb-out').innerHTML=s;}function load(o){g('wb-dev').value=o.dev;g('wb-quo').value=o.quo;g('wb-idea').value=o.idea;g('wb-tone').value=o.tone;g('wb-mean').value=o.mean;g('wb-thm').value=o.thm;upd();}ids.forEach(function(id){g(id).addEventListener('input',upd)});g('wb-ex1').onclick=function(){load({dev:'a metaphor',quo:'the audience was a restless sea',idea:'that the crowd feels vast, unpredictable, and potentially overwhelming to the young violinist',tone:'tense, intimidating mood',mean:'how public scrutiny amplifies self-doubt right before a pivotal moment',thm:'Although public performance intensifies fear of judgment, steady emotional support can help individuals regain confidence.'})};g('wb-ex2').onclick=function(){load({dev:'symbolism through the locked gate',quo:'repeatedly struggles to open a locked gate',idea:'that external barriers continually block the character’s autonomy',tone:'claustrophobic, urgent tone',mean:'the emotional toll of restricted freedom',thm:'When oppressive structures limit personal freedom, persistent resistance becomes essential to preserving human dignity.'})};g('wb-clr').onclick=function(){load({dev:'',quo:'',idea:'',tone:'',mean:'',thm:''})};g('wb-ex1').click()})();<\/script>",
+      "checklist_title": "Written Section 交卷前 5 秒自查清单",
+      "checklist": [
+        "**Thematic sentence check**: Complete sentence? Universal (no character names / plot summary)? No cliché? No “you / should / must”?",
+        "**Device / Symbol accuracy**: Did I name the exact device (e.g., *metaphor* vs *simile*, *verbal* vs *situational* vs *dramatic irony*) correctly?",
+        "**Evidence embedded**: Did I quote a short, accurate phrase from the passage instead of only paraphrasing?",
+        "**Effect explained**: Did I go beyond naming the device to explain **what it suggests** and **how it shapes tone or meaning**?",
+        "**Context check for symbolism**: Did I explain *why* the passage's context supports my symbolic reading?"
+      ]
+    }
+  ],
+  "pitfalls": [
+    "**Confusing Topic with Theme**: *“Identity”* or *“Growing up”* gets 0–1 point; turn it into a full universal insight about *what* the text reveals about identity or growing up.",
+    "**Writing Plot Summary in a Thematic Sentence**: Never include character names (*Maya*, *Ben*, *Noor*) in a thematic statement — save character names for your evidence & analysis sentences!",
+    "**Name-Dropping Devices Without Analysis**: Simply writing *“The author uses a metaphor in ‘wet clay’”* is only Step 1. Always explain the **association**, **tone**, and **larger meaning**.",
+    "**Inventing Unsupported Symbols**: If the text mentions a blue pen once with zero emphasis, don't force a symbol. Anchor symbolism to **repeated details, vivid imagery, contrasts, or turning points**."
+  ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Contents">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="reset-btn" type="button"><span class="txt" id="reset-txt"></span></button>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  const T = {brand:'Exam Sprint', kp:'Dec 4 Test Blueprint', pit:'Top Written-Section Mistakes', quiz:'Exam Practice Check', chk:'Self-Check', check:'Check', show:'Show Answer', right:'✓ Correct', wrong:'✗ Try again', ans:'Answer: ', score:(a,b)=>`Check ${a}/${b} correct`, chkScore:(a,b)=>`Checklist ${a}/${b}`, reset:'Reset progress', g1:'Sprint Modules', g2:'Pitfalls'};
+  const KEY = 'class-sum:' + (D.subject||'') + ':' + (D.date||'') + ':' + (D.title||'');
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    warn:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3l7.5 13h-15z"/><path d="M10 8.5v3.5M10 14.3v.2"/></svg>',
+    note:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.4"/></svg>'
+  };
+  function md(src){ return window.marked ? marked.parse(String(src||'')) : String(src||'').replace(/\n/g,'<br>'); }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+  function buildQuiz(sec, si){
+    const wrap = el('div','quiz');
+    wrap.appendChild(el('div','quiz-hd', ICON.check + T.quiz));
+    sec.quiz.forEach((q, qi) => {
+      const qid = si + '.' + qi, box = el('div','q');
+      box.appendChild(el('div','stem', md(q.q)));
+      const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+      q.options.forEach((o, oi) => {
+        const lab = el('label'); const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'q'+qid; inp.value = oi;
+        lab.appendChild(inp); lab.appendChild(el('span', null, '<strong>' + String.fromCharCode(65+oi) + '.</strong> ' + mdInline(o))); box.appendChild(lab);
+      });
+      const getVal = () => [...box.querySelectorAll('input:checked')].map(i => +i.value);
+      const checkVal = v => v.length === ans.length && ans.every(a => v.includes(+a));
+      const row = el('div','row');
+      const b1 = el('button', 'btn', T.check); b1.type = 'button';
+      const b2 = el('button', 'btn ghost', T.show); b2.type = 'button';
+      row.append(b1, b2); box.appendChild(row);
+      const verdict = el('div','verdict'); box.appendChild(verdict);
+      const ansText = ans.map(a => String.fromCharCode(65 + +a)).join(', ');
+      box.appendChild(el('div','explain', '<p><strong>' + T.ans + '</strong>' + ansText + '</p>' + (q.explain ? md(q.explain) : '')));
+      function apply(st){
+        box.classList.toggle('correct', st.ok === true);
+        box.classList.toggle('wrong', st.ok === false);
+        box.classList.toggle('revealed', !!st.revealed || st.ok !== undefined);
+        verdict.textContent = st.ok === true ? T.right : st.ok === false ? T.wrong : '';
+      }
+      b1.addEventListener('click', () => { const v = getVal(); const st = store.get(); st[qid] = {v, ok: checkVal(v), revealed:true}; store.set(st); apply(st[qid]); score(); });
+      b2.addEventListener('click', () => { const st = store.get(); st[qid] = Object.assign(st[qid]||{}, {revealed:true}); store.set(st); apply(st[qid]); });
+      const saved = store.get()[qid];
+      if(saved){ if(saved.v) box.querySelectorAll('input').forEach(i => i.checked = saved.v.includes(+i.value)); apply(saved); }
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function buildChecklist(sec, si){
+    const wrap = el('div','chk');
+    const hd = el('div','chk-hd', '<span>' + (sec.checklist_title || T.chk) + '</span><span class="cnt"></span>');
+    wrap.appendChild(hd);
+    const cnt = hd.querySelector('.cnt');
+    const total = sec.checklist.length;
+    function updCnt(){ cnt.textContent = wrap.querySelectorAll('input:checked').length + '/' + total; }
+    sec.checklist.forEach((item, ci) => {
+      const cid = 'chk:' + si + '.' + ci;
+      const lab = el('label'); const inp = document.createElement('input'); inp.type = 'checkbox';
+      const saved = !!store.get()[cid]; inp.checked = saved; lab.classList.toggle('done', saved);
+      lab.appendChild(inp); lab.appendChild(el('span', null, mdInline(item)));
+      inp.addEventListener('change', () => { const st = store.get(); st[cid] = inp.checked; store.set(st); lab.classList.toggle('done', inp.checked); updCnt(); score(); });
+      wrap.appendChild(lab);
+    });
+    updCnt();
+    return wrap;
+  }
+  function score(){
+    const qAll = document.querySelectorAll('.q').length;
+    const cAll = document.querySelectorAll('.chk input[type=checkbox]').length;
+    const p = document.getElementById('progress'); if(!p || (!qAll && !cAll)) return;
+    const st = store.get();
+    const qOk = Object.entries(st).filter(([k,v]) => !k.startsWith('chk:') && v && v.ok).length;
+    const cOk = Object.entries(st).filter(([k,v]) => k.startsWith('chk:') && v === true).length;
+    const parts = [];
+    if(qAll) parts.push(T.score(qOk, qAll));
+    if(cAll) parts.push(T.chkScore(cOk, cAll));
+    p.querySelector('.txt').textContent = parts.join(' · ');
+    p.querySelector('.bar>span').style.width = (100 * (qOk + cOk) / (qAll + cAll)) + '%';
+  }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+  function render(){
+    document.getElementById('brand-name').textContent = T.brand;
+    document.getElementById('brand-subj').textContent = D.subject;
+    document.getElementById('reset-txt').textContent = T.reset;
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date, 'Dec 4 Test'].map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', D.title));
+    if(D.summary) art.appendChild(el('p','lede', D.summary));
+    if(D.key_points?.length) art.appendChild(callout('tip', T.kp, '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    const lessonNav = [], reviewNav = [];
+    D.sections.forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      const body = el('div', 'body', md(sec.body_md));
+      body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
+      art.appendChild(body);
+      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
+      if(sec.checklist?.length) art.appendChild(buildChecklist(sec, si));
+      if(sec.quiz?.length) art.appendChild(buildQuiz(sec, si));
+      lessonNav.push([id, sec.title]);
+    });
+    if(D.pitfalls?.length){
+      art.appendChild(el('hr'));
+      const h = el('h2', null, T.pit); h.id = 'pitfalls'; art.appendChild(h);
+      art.appendChild(callout('warn', '', '<ul>' + D.pitfalls.map(p => '<li>' + mdInline(p) + '</li>').join('') + '</ul>'));
+      reviewNav.push(['pitfalls', T.pit]);
+    }
+    const sb = document.getElementById('sidebar');
+    const group = (label, items) => items.length ? '<div class="side-group"><div class="side-label">' + label + '</div><ul class="side-list">' + items.map(([id,t]) => '<li><a href="#' + id + '">' + t + '</a></li>').join('') + '</ul></div>' : '';
+    sb.innerHTML = group(T.g1, lessonNav) + group(T.g2, reviewNav) + '<div class="progress" id="progress"><span class="txt"></span><div class="bar"><span></span></div></div>';
+    runScripts(art); score();
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){ let cur = heads[0]?.id; for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; } links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur)); }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    links.forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => { store.set({}); location.reload(); });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

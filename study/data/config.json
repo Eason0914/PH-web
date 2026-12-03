@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "考前大作战！",
-    "subtitle": "PH 考神特刊 · 化学月考 & 期末冲刺",
+    "subtitle": "PH 考神特刊 · 月考 & 期末多科冲刺",
     "issue": "ISSUE #03 · 2026 WINTER",
     "tagline": "把每一章硬骨头，刷成热血漫画通关现场！"
   },
@@ -12,7 +12,7 @@
       "short": "月考篇",
       "tag": "VOL.1 月考冲刺",
       "accent": "magenta",
-      "desc": "先打赢 12 月月考！聚焦高频考点、必背公式与 FRQ 规范。"
+      "desc": "12/4 物理 & 英语先打头阵，12/7 化学压轴决胜！按紧迫度自动排兵布阵。"
     },
     {
       "id": "final",
@@ -24,6 +24,30 @@
     }
   ],
   "subjects": [
+    {
+      "id": "phys",
+      "name": "AP 物理 C 力学",
+      "en": "AP Physics C: Mechanics",
+      "code": "PHYS",
+      "glyph": "F=ma",
+      "color": "tangerine",
+      "exams": {
+        "monthly": "2026-12-04T08:30",
+        "final": ""
+      }
+    },
+    {
+      "id": "eng",
+      "name": "Pre-AP 英语 2",
+      "en": "Pre-AP English 2",
+      "code": "ENG2",
+      "glyph": "Aa",
+      "color": "cobalt",
+      "exams": {
+        "monthly": "2026-12-04T10:30",
+        "final": ""
+      }
+    },
     {
       "id": "chem",
       "name": "AP 化学",

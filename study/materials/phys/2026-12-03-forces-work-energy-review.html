@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Physics C: Mechanics Review — Forces, Work & Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,60&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none}
+.side-list a:hover{background:var(--hover)}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+.progress{margin:6px 10px 0;font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:760px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:44px 0 14px;padding-top:4px;color:var(--ink)}
+.article h3{font:600 18px/1.4 var(--sans);margin:26px 0 10px}
+.article p{margin:0 0 16px;color:var(--ink-2)}
+.article li{color:var(--ink-2);margin:4px 0}
+.article strong{color:var(--ink);font-weight:600}
+.article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.article table{width:max-content;max-width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;font-size:15px;display:block;overflow-x:auto}
+.article th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+.article th,.article td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article tr:last-child td{border-bottom:0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border:1px solid var(--note-line);background:var(--note-soft);border-radius:12px;color:var(--ink-2)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:10px 14px;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;margin:14px 0 18px}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--clay-soft);border-color:var(--clay-line)} .callout.tip .ic{color:var(--clay)}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line)} .callout.warn .ic{color:var(--warn)}
+.callout.note{background:var(--note-soft);border-color:var(--note-line)} .callout.note .ic{color:var(--note)}
+.viz{margin:4px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.viz input[type=range]{accent-color:var(--clay)}
+.quiz{margin:8px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.quiz-hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.q{padding:16px;border-bottom:1px solid var(--line);transition:background .2s}
+.q:last-child{border-bottom:0}
+.q .stem{color:var(--ink);margin-bottom:10px}
+.q .stem p{margin:0;color:var(--ink)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.q label:hover{background:var(--hover)}
+.q label input{margin-top:5px;accent-color:var(--clay)}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.q.correct{background:var(--ok-soft)} .q.wrong{background:var(--bad-soft)}
+.q .verdict{display:none;font:600 13px var(--sans);margin-top:10px}
+.q.correct .verdict{display:block;color:var(--ok)} .q.wrong .verdict{display:block;color:var(--bad)}
+.q .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.q.revealed .explain{display:block}
+details.sol{margin:10px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+details.sol summary{padding:10px 14px;cursor:pointer;font-weight:600;color:var(--clay);list-style:none;user-select:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol[open] summary{border-bottom:1px solid var(--line);background:var(--clay-soft)}
+details.sol .sol-bd{padding:12px 16px;font-size:15px}
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .icon-btn .txt{display:none}
+}
+</style>
+</head>
+<body>
+<script id="lesson-data" type="application/json">
+{
+  "subject": "AP Physics C: Mechanics",
+  "title": "AP Physics C: Mechanics Review — Forces, Work & Energy",
+  "date": "2026-12-03",
+  "lang": "en",
+  "summary": "Eason 整理的 AP Physics C 力学月考冲刺全解（完整渲染所有 LaTeX 公式 + 交互式阻尼速度曲线与势能 U(x) 图像实验台）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs、Common FRQ Mistakes 与 5 道完整例题（MCQ + FRQ）。",
+  "key_points": [
+    "**Spring force**: $\\vec{F}_s = -k\\,\\Delta\\vec{x}$ is **not constant** (never use constant-acceleration kinematics!); always measure $\\Delta x$ from the spring's **natural (relaxed) length**.",
+    "**Resistive drag ODE (FRQ classic)**: For $F = -bv$ falling from rest, separate variables from $m\\frac{dv}{dt} = mg - bv$ to get $v(t) = v_T(1 - e^{-t/\\tau})$ where $v_T = \\frac{mg}{b}$ and $\\tau = \\frac{m}{b}$. Always state **“net force = 0 at terminal velocity”**!",
+    "**Work by a variable force**: Always integrate $W = \\int \\vec{F}\\cdot d\\vec{r}$ (or signed area under $F$–$x$). Power is $P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}$.",
+    "**Work–Energy Theorem**: $W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$ holds for **any** forces (conservative or non-conservative). Know the $\\int m\\frac{dv}{dt}dx = \\int mv\\,dv$ derivation for FRQs!",
+    "**Sign of Potential Energy & Force**: $\\Delta U = -W_{\\text{cons}}$ and $F(x) = -\\frac{dU}{dx}$ — **forgetting the minus sign is the #1 FRQ mistake**. Force always points downhill on a $U(x)$ graph!"
+  ],
+  "sections": [
+    {
+      "id": "spring-force",
+      "title": "1. Spring force",
+      "body_md": "A spring pushes or pulls opposite to its displacement from equilibrium, with magnitude proportional to that displacement (**Hooke's law**).\n\n$$\\vec{F}_s = -k\\,\\Delta\\vec{x}$$\n\n- $k$ = spring constant ($\\text{N/m}$); larger $k$ means a stiffer spring.\n- $\\Delta x$ is measured from the spring's **natural (relaxed) length**, not from where the object started.\n- The minus sign means the force is **restoring**: it always points back toward equilibrium.\n- The force is **not constant**, so you cannot use constant-acceleration kinematics with a spring.\n\n**Vertical spring.** Hanging mass $m$ stretches the spring to a new equilibrium where $k x_0 = mg$. Measured from that new equilibrium, gravity and the spring combine into a single restoring force $-k y$, so the motion looks exactly like a horizontal spring.\n\n### Combining springs\n\n| Arrangement | Effective constant | Why |\n|---|---|---|\n| **Parallel (side by side)** | $k_{\\text{eff}} = k_1 + k_2$ | Same stretch, forces add |\n| **Series (end to end)** | $\\frac{1}{k_{\\text{eff}}} = \\frac{1}{k_1} + \\frac{1}{k_2}$ | Same force, stretches add |\n\nCutting a spring in half **doubles its $k$** (each half stretches half as much under the same force).\n\n**Link to SHM.** Newton's second law with only the spring force gives $m x'' = -kx$, so $x(t) = A\\cos(\\omega t + \\varphi)$.\n\n$$\\omega = \\sqrt{\\frac{k}{m}}, \\qquad T = 2\\pi\\sqrt{\\frac{m}{k}}$$"
+    },
+    {
+      "id": "drag-force",
+      "title": "2. Resistive (drag) force",
+      "body_md": "A resistive force opposes velocity and grows with speed, so an object approaches a **terminal velocity** exponentially instead of accelerating forever. This is the topic where AP C expects you to set up and solve a **separable differential equation**.\n\n$$\\vec{F}_r = -b\\,\\vec{v} \\quad \\text{(linear, low speed)} \\qquad\\quad F_r = c\\,v^2 \\quad \\text{(quadratic, high speed)}$$\n\n**Terminal velocity.** Terminal speed is reached when **net force = 0**, so drag balances gravity:\n\n$$mg = b\\,v_T \\;\\Rightarrow\\; v_T = \\frac{mg}{b} \\qquad\\qquad mg = c\\,v_T^2 \\;\\Rightarrow\\; v_T = \\sqrt{\\frac{mg}{c}}$$\n\n### Falling from rest with $F = -bv$ (down = positive)\n\n1. **Newton's second law**: $m\\frac{dv}{dt} = mg - bv$.\n2. **Separate variables**: $\\frac{dv}{mg - bv} = \\frac{dt}{m}$.\n3. **Integrate** from $v = 0$ at $t = 0$ to $v$ at $t$: $-\\frac{m}{b}\\ln\\!\\left(\\frac{mg - bv}{mg}\\right) = t$.\n4. **Solve for $v$**, then integrate again for position or differentiate for acceleration:\n\n$$v(t) = v_T\\left(1 - e^{-t/\\tau}\\right), \\qquad a(t) = g\\,e^{-t/\\tau}, \\qquad \\tau = \\frac{m}{b}$$\n\n- $\\tau = m/b$ is the **time constant**: after one $\\tau$, $v$ reaches about **63%** of $v_T$; after $5\\tau$, over **99%**.\n- At $t = 0$, $a = g$ (no drag yet). As $t \\to \\infty$, $a \\to 0$.\n\n**Horizontal coasting with only drag** (initial speed $v_0$, e.g. a boat cutting its engine):\n\n$$v(t) = v_0\\,e^{-bt/m}, \\qquad x_{\\max} = \\frac{m v_0}{b}$$\n\n**Thrown upward with drag:** both gravity and drag point down on the way up, so the ball decelerates faster than $g$; on the way down drag points up, so $a < g$. **Time up is shorter than time down.**\n\n**Graph shapes to recognise:** $v$–$t$ rises and flattens to $v_T$; $a$–$t$ decays from $g$ to $0$; the slope of $v$–$t$ at $t = 0$ equals $g$.",
+      "viz_html": "<div id='dr-lab'><div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px'><b style='font-size:14px'>Interactive Linear Drag Lab（F = −bv 下落曲线）</b><button type='button' id='dr-q4' class='btn ghost' style='height:28px;font-size:12px'>Load Practice Q4 (m=2.0 kg, b=4.0 kg/s)</button></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px;font-size:13px'><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Mass m: <b id='dr-mv'>2.0</b> kg<input id='dr-m' type='range' min='0.5' max='6' step='0.1' value='2.0' style='width:100%'></label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Drag coeff b: <b id='dr-bv'>4.0</b> kg/s<input id='dr-b' type='range' min='0.5' max='8' step='0.1' value='4.0' style='width:100%'></label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Probe time t: <b id='dr-tv'>1.0</b> s<input id='dr-t' type='range' min='0' max='3' step='0.05' value='1.0' style='width:100%'></label></div><svg id='dr-svg' viewBox='0 0 560 190' style='width:100%;height:auto;display:block;border-radius:8px;background:var(--page);border:1px solid var(--line)'></svg><div id='dr-out' style='margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink-2)'></div></div><script>(function(){var g=function(i){return document.getElementById(i)};var G=9.8;function draw(){var m=+g('dr-m').value,b=+g('dr-b').value,tp=+g('dr-t').value;g('dr-mv').textContent=m.toFixed(1);g('dr-bv').textContent=b.toFixed(1);g('dr-tv').textContent=tp.toFixed(2);var vt=m*G/b,tau=m/b,tmax=Math.max(3,5.2*tau);if(tp>tmax)tp=tmax;var vp=vt*(1-Math.exp(-tp/tau)),ap=G*Math.exp(-tp/tau),yp=vt*(tp-tau*(1-Math.exp(-tp/tau)));var ptsV=[],ptsA=[],N=70;var x0=44,x1=536,y0=160,y1=22,w=x1-x0,h=y0-y1;var vmax=Math.max(vt*1.15,1);for(var i=0;i<=N;i++){var t=tmax*i/N,x=x0+w*(t/tmax);var v=vt*(1-Math.exp(-t/tau)),a=G*Math.exp(-t/tau);ptsV.push(x.toFixed(1)+','+(y0-h*(v/vmax)).toFixed(1));ptsA.push(x.toFixed(1)+','+(y0-h*(a/G)).toFixed(1));}var xTau=x0+w*(tau/tmax),yVt=y0-h*(vt/vmax),xP=x0+w*(tp/tmax),yVP=y0-h*(vp/vmax);var svg='<line x1=\"'+x0+'\" y1=\"'+y0+'\" x2=\"'+x1+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/><line x1=\"'+x0+'\" y1=\"'+y1+'\" x2=\"'+x0+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/><line x1=\"'+x0+'\" y1=\"'+yVt.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yVt.toFixed(1)+'\" stroke=\"var(--clay)\" stroke-dasharray=\"5 4\" opacity=\"0.7\"/><text x=\"'+(x1-4)+'\" y=\"'+(yVt-5).toFixed(1)+'\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--clay)\">v_T = '+vt.toFixed(2)+' m/s</text>';if(xTau<x1-10){svg+='<line x1=\"'+xTau.toFixed(1)+'\" y1=\"'+y1+'\" x2=\"'+xTau.toFixed(1)+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-dasharray=\"3 3\" opacity=\"0.6\"/><text x=\"'+(xTau+4).toFixed(1)+'\" y=\"'+(y1+12)+'\" font-size=\"10.5\" fill=\"var(--muted)\">τ='+tau.toFixed(2)+'s (63%)</text>';}svg+='<polyline fill=\"none\" stroke=\"var(--clay)\" stroke-width=\"2.6\" points=\"'+ptsV.join(' ')+'\"/><polyline fill=\"none\" stroke=\"var(--link)\" stroke-width=\"2\" stroke-dasharray=\"6 3\" points=\"'+ptsA.join(' ')+'\"/><circle cx=\"'+xP.toFixed(1)+'\" cy=\"'+yVP.toFixed(1)+'\" r=\"5\" fill=\"var(--clay)\"/><text x=\"'+x0+'\" y=\"178\" font-size=\"10.5\" fill=\"var(--muted)\">t = 0</text><text x=\"'+x1+'\" y=\"178\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">t = '+tmax.toFixed(1)+' s</text><text x=\"'+(x0+8)+'\" y=\"15\" font-size=\"11\" fill=\"var(--clay)\">━ v(t)</text><text x=\"'+(x0+62)+'\" y=\"15\" font-size=\"11\" fill=\"var(--link)\">┄ a(t)/g</text>';g('dr-svg').innerHTML=svg;g('dr-out').innerHTML='v_T = mg/b = <b>'+vt.toFixed(2)+' m/s</b> · τ = m/b = <b>'+tau.toFixed(2)+' s</b><br>At t = '+tp.toFixed(2)+' s: v(t) = <b style=\"color:var(--clay)\">'+vp.toFixed(2)+' m/s</b> ('+(vp/vt*100).toFixed(1)+'% of v_T) · a(t) = <b style=\"color:var(--link)\">'+ap.toFixed(2)+' m/s²</b> · y(t) = <b>'+yp.toFixed(2)+' m</b>';}['dr-m','dr-b','dr-t'].forEach(function(id){g(id).addEventListener('input',draw)});g('dr-q4').onclick=function(){g('dr-m').value=2.0;g('dr-b').value=4.0;g('dr-t').value=1.0;draw()};draw()})();<\/script>"
+    },
+    {
+      "id": "work-done",
+      "title": "3. Work done",
+      "body_md": "Work is the energy a force transfers to an object as it moves; only the component of force along the displacement counts. In AP C, **work by a variable force is always an integral**.\n\n$$W = \\int_{\\vec{r}_i}^{\\vec{r}_f} \\vec{F}\\cdot d\\vec{r} \\qquad\\Rightarrow\\qquad W = F\\,d\\cos\\theta \\;\\text{ (constant force, straight line)}$$\n\n- **Unit**: joule ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$). Work is a scalar and can be positive, negative or zero.\n- $\\theta < 90^\\circ$: positive work (speeds up). $\\theta > 90^\\circ$: negative work (slows down). $\\theta = 90^\\circ$: zero work (e.g. normal force on a level surface, centripetal force in uniform circular motion).\n- Graphically, $W =$ **signed area** under the $F$–$x$ graph.\n- With $F(x)$ given as a function, $W = \\int F(x)\\,dx$; with $F(t)$ or $F(v)$ given, convert first (e.g. use $dx = v\\,dt$).\n\n### Work by common forces\n\n| Force | Work | Notes |\n|---|---|---|\n| Gravity (near Earth) | $W_g = -mg\\Delta y$ | Path-independent; negative when rising |\n| Spring, from $x_1$ to $x_2$ | $W_s = -\\frac{1}{2}k(x_2^2 - x_1^2)$ | Area of a triangle/trapezoid on $F$–$x$ |\n| Kinetic friction | $W_f = -\\mu_k N \\cdot (\\text{path length})$ | Always negative; depends on path |\n| Normal force (fixed surface) | $0$ | Perpendicular to motion |\n| Universal gravity, $r_1$ to $r_2$ | $W = GMm\\left(\\frac{1}{r_2} - \\frac{1}{r_1}\\right)$ | From $\\int (-GMm/r^2)\\,dr$ |\n| Linear drag | $W = -\\int b v^2\\,dt$ | Always negative |\n\n**Net work** = sum of works by each force = work done by the net force.\n\n**Power** is the rate of doing work:\n\n$$P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}$$"
+    },
+    {
+      "id": "work-energy",
+      "title": "4. Kinetic energy and the work–energy theorem",
+      "body_md": "The net work done on an object equals its change in kinetic energy. **This holds for any forces, conservative or not.**\n\n$$K = \\tfrac{1}{2}mv^2 \\qquad\\qquad W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2$$\n\n**Derivation (know this for FRQs):**\n\n$$W_{\\text{net}} = \\int F_{\\text{net}}\\,dx = \\int m\\frac{dv}{dt}\\,dx = \\int m\\,v\\,dv = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2$$\n\n- $K$ is never negative and depends only on speed, not direction.\n- Doubling $v$ quadruples $K$; doubling $m$ doubles $K$.\n- If speed is constant, $W_{\\text{net}} = 0$ even though individual forces may do work (e.g. lifting a box at constant speed: $W_{\\text{you}} = +mgh$, $W_g = -mgh$).\n- Use the theorem when the question gives **distance** and asks for **speed** (or vice versa) with **no time involved**.\n- Relation to momentum: $K = \\frac{p^2}{2m}$."
+    },
+    {
+      "id": "potential-energy",
+      "title": "5. Potential energy, Conservation & U(x) graphs",
+      "body_md": "Potential energy exists **only for conservative forces**, and it is defined so that the force does work equal to minus the change in $U$. **Force is the negative slope of $U$.**\n\n$$\\Delta U = -W_{\\text{cons}} = -\\int_{x_i}^{x_f} F(x)\\,dx \\qquad\\qquad F(x) = -\\frac{dU}{dx}$$\n\n### Conservative vs non-conservative\n\n| Conservative | Non-conservative |\n|---|---|\n| Work is path-independent | Work depends on path |\n| Work around a closed loop $= 0$ | Closed-loop work $\\ne 0$ |\n| Has a $U$: gravity, spring, electric | No $U$: friction, drag, applied push, tension (in general) |\n\n### Potential energy functions\n\n| Force | $U$ | Zero point |\n|---|---|---|\n| Gravity near Earth | $U = mgh$ | Any height you choose |\n| Spring | $U = \\frac{1}{2}kx^2$ | Natural length ($x = 0$) |\n| Universal gravity | $U = -\\frac{GMm}{r}$ | $r = \\infty$ |\n\n- Only $\\Delta U$ is physical; you may put $U = 0$ anywhere (except where the formula fixes it, as for $-GMm/r$).\n- $U = -GMm/r$ is always negative: a bound object has negative total energy.\n- **Escape speed**: set $\\frac{1}{2}mv^2 - \\frac{GMm}{R} = 0$, giving $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}$.\n\n### Energy conservation\n\n$$K_i + U_i + W_{\\text{nc}} = K_f + U_f \\qquad\\qquad W_{\\text{nc}} = \\Delta E_{\\text{mech}}$$\n\nWith no non-conservative work, mechanical energy $E = K + U$ is constant. Friction gives $W_{\\text{nc}} = -f\\cdot d$, which turns into thermal energy.\n\n### Reading a $U(x)$ graph\n\n- **Force direction**: $F = -dU/dx$, so the force always points **downhill** on the $U$ graph.\n- **Equilibrium**: $dU/dx = 0$. A **minimum** is stable; a **maximum** is unstable; a flat region is neutral.\n- Draw a horizontal line at total energy $E$. $K = E - U$ at each $x$, so the object is only allowed where $U \\le E$.\n- **Turning points** are where $E = U$ ($K = 0$). Motion between two turning points is bound and oscillates.\n- Near a stable minimum, $U \\approx \\frac{1}{2}k_{\\text{eff}}(x - x_0)^2$ with $k_{\\text{eff}} = \\frac{d^2U}{dx^2}$, so small oscillations are SHM with $\\omega = \\sqrt{k_{\\text{eff}}/m}$.",
+      "viz_html": "<div id='ux-lab'><div style='font-size:14px;font-weight:600;margin-bottom:8px'>Interactive U(x) Graph Explorer — Practice Q3: U(x) = 2x³ − 6x (J)</div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:10px;font-size:13px'><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Total Energy E: <b id='ux-ev'>0.0</b> J<input id='ux-e' type='range' min='-5' max='6' step='0.2' value='0' style='width:100%'></label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Particle position x: <b id='ux-xv'>1.0</b> m<input id='ux-x' type='range' min='-2' max='2.2' step='0.05' value='1.0' style='width:100%'></label></div><svg id='ux-svg' viewBox='0 0 560 205' style='width:100%;height:auto;display:block;border-radius:8px;background:var(--page);border:1px solid var(--line)'></svg><div id='ux-out' style='margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink-2)'></div></div><script>(function(){var g=function(i){return document.getElementById(i)};function U(x){return 2*x*x*x-6*x}function F(x){return -(6*x*x-6)}function draw(){var E=+g('ux-e').value,xp=+g('ux-x').value;g('ux-ev').textContent=E.toFixed(1);g('ux-xv').textContent=xp.toFixed(2);var x0=42,x1=536,y0=182,y1=20,w=x1-x0,h=y0-y1,xmin=-2.1,xmax=2.3,umin=-7,umax=8;var sx=function(x){return x0+w*(x-xmin)/(xmax-xmin)};var sy=function(u){return y0-h*(u-umin)/(umax-umin)};var pts=[];for(var i=0;i<=110;i++){var x=xmin+(xmax-xmin)*i/110,u=U(x);if(u>=umin-1&&u<=umax+1)pts.push(sx(x).toFixed(1)+','+sy(u).toFixed(1));}var up=U(xp),fp=F(xp),kp=E-up;var yZero=sy(0),xZero=sx(0),yE=sy(E),px=sx(xp),py=sy(Math.max(umin,Math.min(umax,up)));var svg='<line x1=\"'+x0+'\" y1=\"'+yZero.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yZero.toFixed(1)+'\" stroke=\"var(--muted)\" opacity=\"0.4\"/><line x1=\"'+xZero.toFixed(1)+'\" y1=\"'+y1+'\" x2=\"'+xZero.toFixed(1)+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" opacity=\"0.4\"/><line x1=\"'+x0+'\" y1=\"'+yE.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yE.toFixed(1)+'\" stroke=\"var(--link)\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"'+(x1-4)+'\" y=\"'+(yE-5).toFixed(1)+'\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--link)\">E = '+E.toFixed(1)+' J</text><polyline fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.4\" points=\"'+pts.join(' ')+'\"/><circle cx=\"'+sx(-1).toFixed(1)+'\" cy=\"'+sy(4).toFixed(1)+'\" r=\"4.5\" fill=\"var(--bad)\"/><text x=\"'+sx(-1).toFixed(1)+'\" y=\"'+(sy(4)-9).toFixed(1)+'\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--bad)\">x=-1 (unstable max)</text><circle cx=\"'+sx(1).toFixed(1)+'\" cy=\"'+sy(-4).toFixed(1)+'\" r=\"4.5\" fill=\"var(--ok)\"/><text x=\"'+sx(1).toFixed(1)+'\" y=\"'+(sy(-4)+16).toFixed(1)+'\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--ok)\">x=+1 (stable min)</text>';if(kp>=0){svg+='<line x1=\"'+px.toFixed(1)+'\" y1=\"'+py.toFixed(1)+'\" x2=\"'+px.toFixed(1)+'\" y2=\"'+yE.toFixed(1)+'\" stroke=\"var(--ok)\" stroke-width=\"3\"/>';}svg+='<circle cx=\"'+px.toFixed(1)+'\" cy=\"'+py.toFixed(1)+'\" r=\"6\" fill=\"'+(kp>=0?'var(--clay)':'var(--muted)')+'\"/>';g('ux-svg').innerHTML=svg;g('ux-out').innerHTML='At x = <b>'+xp.toFixed(2)+' m</b>: U(x) = <b>'+up.toFixed(2)+' J</b> · F(x) = −dU/dx = <b style=\"color:var(--clay)\">'+fp.toFixed(2)+' N</b> ('+(Math.abs(fp)<0.05?'equilibrium':(fp>0?'points +x':'points −x'))+')<br>'+(kp>=0?'<span style=\"color:var(--ok)\">Allowed region (U ≤ E): Kinetic energy K = E − U = <b>'+kp.toFixed(2)+' J</b></span>':'<span style=\"color:var(--bad)\">Classically forbidden (U > E): particle cannot reach x = '+xp.toFixed(2)+' m!</span>');}g('ux-e').addEventListener('input',draw);g('ux-x').addEventListener('input',draw);draw()})();<\/script>"
+    },
+    {
+      "id": "practice-problems",
+      "title": "6. Practice problems (Q1–Q5 MCQ & FRQ)",
+      "body_md": "Use $g = 9.8\\text{ m/s}^2$. Try each problem before checking or revealing the solution!\n\n### Q3 (short answer)\nA particle has $U(x) = 2x^3 - 6x\\text{ (J)}$. (a) Find the equilibrium positions and classify them. (b) Find the force at $x = 2\\text{ m}$.\n\n<details class=\"sol\"><summary>Reveal Q3 Solution</summary><div class=\"sol-bd\"><p>(a) $\\frac{dU}{dx} = 6x^2 - 6 = 0 \\implies x = \\pm 1\\text{ m}$. $\\frac{d^2U}{dx^2} = 12x$: positive at $x = +1$ (minimum, <strong>stable</strong>), negative at $x = -1$ (maximum, <strong>unstable</strong>).</p><p>(b) $F = -\\frac{dU}{dx} = -(6\\cdot 4 - 6) = \\mathbf{-18\\text{ N}}$ (pointing in $-x$).</p></div></details>\n\n### Q4 (FRQ, drag)\nA $2.0\\text{ kg}$ object is released from rest and falls with a resistive force $F = -bv$, where $b = 4.0\\text{ kg/s}$.\n(a) Find the terminal speed. (b) Derive $v(t)$. (c) Find the speed and the distance fallen at $t = 1.0\\text{ s}$. (d) How much work does drag do in the first $1.0\\text{ s}$?\n\n<details class=\"sol\"><summary>Reveal Q4 Step-by-Step Solution</summary><div class=\"sol-bd\"><ol><li><strong>(a)</strong> At terminal speed $\\sum F = 0$: $mg = bv_T \\implies v_T = \\frac{(2.0)(9.8)}{4.0} = \\mathbf{4.9\\text{ m/s}}$.</li><li><strong>(b)</strong> $m\\frac{dv}{dt} = mg - bv \\implies \\int_0^v \\frac{dv}{mg - bv} = \\int_0^t \\frac{dt}{m} \\implies v(t) = \\frac{mg}{b}\\left(1 - e^{-bt/m}\\right) = \\mathbf{4.9(1 - e^{-2t})\\text{ m/s}}$. Time constant $\\tau = m/b = 0.50\\text{ s}$.</li><li><strong>(c)</strong> $v(1.0) = 4.9(1 - e^{-2}) = 4.9(0.865) \\approx \\mathbf{4.24\\text{ m/s}}$. Integrating $v(t)$: $y(t) = v_T\\left[t - \\tau(1 - e^{-t/\\tau})\\right] = 4.9[1 - 0.5(0.865)] \\approx \\mathbf{2.78\\text{ m}}$.</li><li><strong>(d)</strong> Work–energy: $W_g + W_{\\text{drag}} = \\Delta K$. $W_g = mgy = 19.6 \\times 2.78 \\approx 54.5\\text{ J}$; $\\Delta K = \\frac{1}{2}(2.0)(4.24)^2 \\approx 18.0\\text{ J}$. So $W_{\\text{drag}} \\approx 18.0 - 54.5 = \\mathbf{-36.6\\text{ J}}$.</li></ol></div></details>\n\n### Q5 (FRQ, energy with friction and spring)\nA $2.0\\text{ kg}$ block starts from rest and slides $1.5\\text{ m}$ down a $30^\\circ$ incline ($\\mu_k = 0.20$), then hits a spring ($k = 500\\text{ N/m}$) parallel to the incline.\n(a) Find the block's speed just before it touches the spring. (b) Find the maximum compression of the spring.\n\n<details class=\"sol\"><summary>Reveal Q5 Step-by-Step Solution</summary><div class=\"sol-bd\"><ol><li>Forces along the incline while moving down: $mg\\sin 30^\\circ = 9.8\\text{ N}$ (down the slope); friction $\\mu_k mg\\cos 30^\\circ = 0.20 \\times 19.6 \\times 0.866 \\approx 3.39\\text{ N}$ (up the slope). Net driving force $\\approx 6.41\\text{ N}$.</li><li><strong>(a)</strong> $W_{\\text{net}} = \\Delta K$ over $1.5\\text{ m}$: $6.41 \\times 1.5 \\approx 9.61\\text{ J} = \\frac{1}{2}(2.0)v^2$, so $v \\approx \\mathbf{3.10\\text{ m/s}}$.</li><li><strong>(b)</strong> From the start to maximum compression $x$ (gravity and friction act over $1.5 + x$): $6.41(1.5 + x) = \\frac{1}{2}(500)x^2 \\implies 250x^2 - 6.41x - 9.61 = 0$.</li><li>Quadratic formula (positive root): $x = \\frac{6.41 + \\sqrt{6.41^2 + 4\\cdot 250\\cdot 9.61}}{500} \\approx \\mathbf{0.21\\text{ m}}$.</li><li><em>Check</em>: ignoring the extra distance $x$ would give $0.196\\text{ m}$, so friction and gravity during compression matter here!</li></ol></div></details>",
+      "quiz": [
+        {
+          "type": "choice",
+          "q": "**Q1 (MCQ).** A spring ($k = 200\\text{ N/m}$) is compressed $0.10\\text{ m}$ and launches a $0.50\\text{ kg}$ block across a frictionless floor. What is the block's speed?",
+          "options": ["1.0 m/s", "2.0 m/s", "2.8 m/s", "4.0 m/s"],
+          "answer": 1,
+          "explain": "$\\frac{1}{2}kx^2 = \\frac{1}{2}(200)(0.10)^2 = 1.0\\text{ J} = \\frac{1}{2}mv^2$, so $v^2 = 2(1.0)/0.50 = 4 \\implies v = \\mathbf{2.0\\text{ m/s}}$ **(B)**."
+        },
+        {
+          "type": "choice",
+          "q": "**Q2 (MCQ).** A force $F(x) = 3x^2 - 2x$ (N, $x$ in m) acts on an object. How much work does it do from $x = 0$ to $x = 2\\text{ m}$?",
+          "options": ["4 J", "8 J", "12 J", "16 J"],
+          "answer": 0,
+          "explain": "$W = \\int_0^2 (3x^2 - 2x)\\,dx = [x^3 - x^2]_0^2 = 8 - 4 = \\mathbf{4\\text{ J}}$ **(A)**."
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    "**Measuring spring stretch from the wrong point**: $x$ is always from the **natural (relaxed) length**.",
+    "**Using $W = Fd$ for a spring or any variable force**: Integrate $W = \\int F(x)\\,dx$, or take signed area under $F$–$x$.",
+    "**Sign of $U$**: $\\Delta U = -W_{\\text{cons}}$. Forgetting the minus sign is the most common FRQ error.",
+    "**Writing $F = +dU/dx$**: It is **$F = -dU/dx$**.",
+    "**Counting a force twice**: either include gravity as $W_g$ OR as $\\Delta U_g$, never both.",
+    "**Drag ODE**: keep the sign convention consistent (choose down = positive for falling objects) and show the separation and limits of integration.",
+    "**Writing $v_T = mg/b$ without saying “net force = 0 at terminal velocity”**: FRQs reward stating the condition.",
+    "**Treating static friction as doing work on a rolling or walking object**: it does **no work** when there is no slipping.",
+    "**Choosing a method**: time involved → Newton's laws/kinematics; distance and speed only → energy; collisions → momentum.",
+    "**“Justify” or “derive” questions**: start from a fundamental equation ($\\sum F = ma$, $W = \\int \\vec{F}\\cdot d\\vec{r}$, $F = -dU/dx$) and substitute step by step."
+  ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Contents">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="reset-btn" type="button"><span class="txt" id="reset-txt"></span></button>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  const T = {brand:'Review Sheet', kp:'Core Exam Equations & Rules', pit:'Common Mistakes & Exam Tips', quiz:'Interactive MCQ Check', check:'Check', show:'Show Answer', right:'✓ Correct', wrong:'✗ Try again', ans:'Answer: ', score:(a,b)=>`MCQ ${a}/${b} correct`, reset:'Reset progress', g1:'Topics', g2:'Exam Tips'};
+  const KEY = 'class-sum:' + (D.subject||'') + ':' + (D.date||'') + ':' + (D.title||'');
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    warn:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3l7.5 13h-15z"/><path d="M10 8.5v3.5M10 14.3v.2"/></svg>',
+    note:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.4"/></svg>'
+  };
+  function md(src){
+    src = String(src||'');
+    const math = [];
+    src = src.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^\$\n]+?\$/g, m => { math.push(m); return '\u0000M' + (math.length-1) + '\u0000'; });
+    let html = window.marked ? marked.parse(src) : src.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    return html.replace(/\u0000M(\d+)\u0000/g, (_,i) => math[+i].replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+  }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+  function renderMath(root){
+    if(window.renderMathInElement) renderMathInElement(root, {delimiters:[
+      {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}], throwOnError:false});
+  }
+  function buildQuiz(sec, si){
+    const wrap = el('div','quiz');
+    wrap.appendChild(el('div','quiz-hd', ICON.check + T.quiz));
+    sec.quiz.forEach((q, qi) => {
+      const qid = si + '.' + qi, box = el('div','q');
+      box.appendChild(el('div','stem', md(q.q)));
+      const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+      q.options.forEach((o, oi) => {
+        const lab = el('label'); const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'q'+qid; inp.value = oi;
+        lab.appendChild(inp); lab.appendChild(el('span', null, '<strong>' + String.fromCharCode(65+oi) + '.</strong> ' + mdInline(o))); box.appendChild(lab);
+      });
+      const getVal = () => [...box.querySelectorAll('input:checked')].map(i => +i.value);
+      const checkVal = v => v.length === ans.length && ans.every(a => v.includes(+a));
+      const row = el('div','row');
+      const b1 = el('button', 'btn', T.check); b1.type = 'button';
+      const b2 = el('button', 'btn ghost', T.show); b2.type = 'button';
+      row.append(b1, b2); box.appendChild(row);
+      const verdict = el('div','verdict'); box.appendChild(verdict);
+      const ansText = ans.map(a => String.fromCharCode(65 + +a)).join(', ');
+      box.appendChild(el('div','explain', '<p><strong>' + T.ans + '</strong>' + ansText + '</p>' + (q.explain ? md(q.explain) : '')));
+      function apply(st){
+        box.classList.toggle('correct', st.ok === true);
+        box.classList.toggle('wrong', st.ok === false);
+        box.classList.toggle('revealed', !!st.revealed || st.ok !== undefined);
+        verdict.textContent = st.ok === true ? T.right : st.ok === false ? T.wrong : '';
+      }
+      b1.addEventListener('click', () => { const v = getVal(); const st = store.get(); st[qid] = {v, ok: checkVal(v), revealed:true}; store.set(st); apply(st[qid]); score(); renderMath(box); });
+      b2.addEventListener('click', () => { const st = store.get(); st[qid] = Object.assign(st[qid]||{}, {revealed:true}); store.set(st); apply(st[qid]); renderMath(box); });
+      const saved = store.get()[qid];
+      if(saved){ if(saved.v) box.querySelectorAll('input').forEach(i => i.checked = saved.v.includes(+i.value)); apply(saved); }
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function score(){
+    const qAll = document.querySelectorAll('.q').length;
+    const p = document.getElementById('progress'); if(!p || !qAll) return;
+    const st = store.get();
+    const qOk = Object.values(st).filter(v => v && v.ok).length;
+    p.querySelector('.txt').textContent = T.score(qOk, qAll);
+    p.querySelector('.bar>span').style.width = (100 * qOk / qAll) + '%';
+  }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+  function render(){
+    document.getElementById('brand-name').textContent = T.brand;
+    document.getElementById('brand-subj').textContent = D.subject;
+    document.getElementById('reset-txt').textContent = T.reset;
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date, 'By Eason'].map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', D.title));
+    if(D.summary) art.appendChild(el('p','lede', D.summary));
+    if(D.key_points?.length) art.appendChild(callout('tip', T.kp, '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    const lessonNav = [], reviewNav = [];
+    D.sections.forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      const body = el('div', 'body', md(sec.body_md));
+      body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
+      art.appendChild(body);
+      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
+      if(sec.quiz?.length) art.appendChild(buildQuiz(sec, si));
+      lessonNav.push([id, sec.title]);
+    });
+    if(D.pitfalls?.length){
+      art.appendChild(el('hr'));
+      const h = el('h2', null, T.pit); h.id = 'pitfalls'; art.appendChild(h);
+      art.appendChild(callout('warn', '', '<ul>' + D.pitfalls.map(p => '<li>' + mdInline(p) + '</li>').join('') + '</ul>'));
+      reviewNav.push(['pitfalls', T.pit]);
+    }
+    const sb = document.getElementById('sidebar');
+    const group = (label, items) => items.length ? '<div class="side-group"><div class="side-label">' + label + '</div><ul class="side-list">' + items.map(([id,t]) => '<li><a href="#' + id + '">' + t + '</a></li>').join('') + '</ul></div>' : '';
+    sb.innerHTML = group(T.g1, lessonNav) + group(T.g2, reviewNav) + '<div class="progress" id="progress"><span class="txt"></span><div class="bar"><span></span></div></div>';
+    runScripts(art); renderMath(document.body); score();
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){ let cur = heads[0]?.id; for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; } links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur)); }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    links.forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => { store.set({}); location.reload(); });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

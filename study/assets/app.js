@@ -456,14 +456,19 @@
       const sm = seasonMats.filter((m) => m.subject === s.id);
       const sg = sm.filter((m) => done.has(m.id)).length;
       const sel = subjectFilter === s.id;
+      const numHtml = st.over
+        ? '通关'
+        : st.unset
+          ? '待定'
+          : `${esc(st.num)}<small>${esc(st.unit)}${st.subUnit ? ` ${esc(st.subUnit)}` : ''}</small>`;
       return `<button class="mini-panel${sel ? ' is-selected' : ''}${st.over ? ' is-over' : ''}" type="button" data-color="${esc(s.color || 'cobalt')}" data-pick-subj="${esc(s.id)}">
         <div class="mp-top">
           <span class="mp-name">${esc(s.name)}</span>
           <span class="mp-date">${esc(st.relLabel)}</span>
         </div>
-        <div class="mp-num">${st.over ? '通关' : `${esc(st.num)}<small>${esc(st.unit)}</small>`}</div>
+        <div class="mp-num">${numHtml}</div>
         <div class="mp-foot">
-          <span>${esc(s.code || '')}</span>
+          <span>${esc(s.code || '')} · ${esc(s.en || '')}</span>
           <span>已复习 ${sg}/${sm.length}</span>
         </div>
       </button>`;
@@ -496,7 +501,7 @@
             <button class="comic-btn" type="button" data-pick-subj="${esc(boss.id)}">看 ${esc(boss.name)} 资料 ↓</button>
           </div>
         </article>
-        <div class="multi-grid">${othersHtml}</div>
+        <div class="multi-grid" data-count="${others.length}">${othersHtml}</div>
       </div>
     `;
 
