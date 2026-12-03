@@ -72,6 +72,73 @@ window.STUDY_CATALOG = [
     "searchText": "AP Physics C: Mechanics Review — Forces, Work & Energy Eason 整理的 AP Physics C 力学月考冲刺全解（KaTeX 高清公式 + 2 个交互实验台 + 每章配套 2 道「常规必拿分 + 进阶拉分题」AI 逐步骤拆解 + 原卷 Q1–Q5 全解）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs 与高频 FRQ 易错点。 Spring Force Drag ODE Work-Energy U(x) Graph FRQ AP Physics C: Mechanics Review — Forces, Work & Energy Eason 整理的 AP Physics C 力学月考冲刺全解（KaTeX 高清公式 + 2 个交互实验台 + 每章配套 2 道「常规必拿分 + 进阶拉分题」AI 逐步骤拆解 + 原卷 Q1–Q5 全解）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs 与高频 FRQ 易错点。 1. Spring force A spring pushes or pulls opposite to its displacement from equilibrium, with magnitude proportional to that displacement ( Hooke's law ). - k = spring constant ( N/m); larger k means a stiffer spring. - x is measured from the spring's natural (relaxed) length , not from where the object started. - The minus sign means 2. Resistive (drag) force A resistive force opposes velocity and grows with speed, so an object approaches a terminal velocity exponentially instead of accelerating forever. This is the topic where AP C expects you to set up and solve a separable differential equation . Terminal velocity. Terminal speed is reached when net force = 0 , so drag b 3. Work done Work is the energy a force transfers to an object as it moves; only the component of force along the displacement counts. In AP C, work by a variable force is always an integral . - Unit : joule (1 J = 1 N m). Work is a scalar and can be positive, negative or zero. - < 90^ : positive work (speeds up). 90^ : negative wo 4. Kinetic energy and the work–energy theorem The net work done on an object equals its change in kinetic energy. This holds for any forces, conservative or not. Derivation (know this for FRQs): - K is never negative and depends only on speed, not direction. - Doubling v quadruples K; doubling m doubles K. - If speed is constant, W net = 0 even though individual f 5. Potential energy, Conservation & U(x) graphs Potential energy exists only for conservative forces , and it is defined so that the force does work equal to minus the change in U. Force is the negative slope of U. Conservative vs non-conservative Conservative Non-conservative --- --- Work is path-independent Work depends on path Work around a closed loop = 0 Closed 6. Practice problems (Q1–Q5 MCQ & FRQ) Use g = 9.8 m/s^2. Try each problem before checking or revealing the solution! Q3 (short answer) A particle has U(x) = 2x^3 - 6x (J). (a) Find the equilibrium positions and classify them. (b) Find the force at x = 2 m. <details class=\"sol\" <summary Reveal Q3 Solution</summary <div class=\"sol-bd\" <p (a) dUdx = 6x^2 - 6 Spring force : F s = -k\\, x is not constant (never use constant-acceleration kinematics!); always measu"
   },
   {
+    "id": "eng/2026-12-03-between-the-lines-field-guide.html",
+    "type": "html",
+    "subject": "eng",
+    "title": "Between the Lines — 11 页月考实战手册 & 40 分钟全真模拟卷（含《麦田里的守望者》案例）",
+    "summary": "同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！",
+    "date": "2026-12-03",
+    "file": "materials/eng/2026-12-03-between-the-lines-field-guide.html",
+    "size": "36 KB",
+    "template": "class-sum",
+    "exams": [
+      "monthly",
+      "final"
+    ],
+    "essential": true,
+    "pinned": true,
+    "author": "同学分享",
+    "tags": [
+      "Catcher in the Rye",
+      "Thematic Statements",
+      "Symbolism",
+      "Anaphora",
+      "40-Min Mock"
+    ],
+    "sections": [
+      {
+        "id": "topic-to-claim",
+        "title": "p.02–03 Thematic Statements：From Topic to Claim & Make the Idea Travel"
+      },
+      {
+        "id": "symbolism-catcher",
+        "title": "p.04–05 Symbolism：Allie’s Mitt & Follow the Red Hunting Hat"
+      },
+      {
+        "id": "device-desk",
+        "title": "p.06 Device Desk：12 个高频修辞辨析（含 Anaphora）"
+      },
+      {
+        "id": "rehearsal-part1",
+        "title": "p.07 40-Min Rehearsal（Sec 1 Matching /10 & Sec 2 Theme /5）"
+      },
+      {
+        "id": "rehearsal-part2",
+        "title": "p.08 The Spare Key（Sec 3 Identify 5 Devices /10 & Sec 4 Symbol /4）"
+      },
+      {
+        "id": "rehearsal-part3",
+        "title": "p.09 The Doors Open（Sec 5 Writing /10 + Bonus +2 & Self-Score）"
+      }
+    ],
+    "heads": [
+      "p.02–03 Thematic Statements：From Topic to Claim & Make the Idea Travel",
+      "p.04–05 Symbolism：Allie’s Mitt & Follow the Red Hunting Hat",
+      "p.06 Device Desk：12 个高频修辞辨析（含 Anaphora）",
+      "p.07 40-Min Rehearsal（Sec 1 Matching /10 & Sec 2 Theme /5）",
+      "p.08 The Spare Key（Sec 3 Identify 5 Devices /10 & Sec 4 Symbol /4）",
+      "p.09 The Doors Open（Sec 5 Writing /10 + Bonus +2 & Self-Score）"
+    ],
+    "stats": {
+      "sections": 6,
+      "quizzes": 0,
+      "labs": 5,
+      "keyPoints": 5,
+      "interactive": true
+    },
+    "searchText": "Between the Lines — 11 页月考实战手册 & 40 分钟全真模拟卷（含《麦田里的守望者》案例） 同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！ Catcher in the Rye Thematic Statements Symbolism Anaphora 40-Min Mock Between the Lines — 11 页月考实战手册 & 40 分钟全真模拟卷（含《麦田里的守望者》案例） 同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！ p.02–03 Thematic Statements：From Topic to Claim & Make the Idea Travel A topic names an idea. A thematic statement says what the story suggests about that idea. THE SCENE / CHAPTER 25（旋转木马） ：At the carousel, Holden fears that Phoebe might fall as she reaches for the ring. Earlier he imagined catching children before they fell. Here he watches without stepping in. 3-Step Ladder（从词到满分主题句） S p.04–05 Symbolism：Allie’s Mitt & Follow the Red Hunting Hat A literary symbol is something concrete that carries a larger meaning through the way a story uses it. Read the Object Twice（p.04 · Allie's Baseball Mitt / Chapter 5） FIRST READING / WHAT IS PHYSICALLY THERE? Allie's baseball mitt has poems written on it in green ink. Holden explains that his younger brother wanted som p.06 Device Desk：12 个高频修辞辨析（含 Anaphora） Say each example aloud. Listen for the difference between what the words say and what they do . Device Definition Model Example --- --- --- Simile Compares using like or as . The puddle shone like foil. Metaphor Describes one thing as another. The puddle was a silver coin. Personification Gives a nonhuman thing human b p.07 40-Min Rehearsal（Sec 1 Matching /10 & Sec 2 Theme /5） Work through Sections 1–5 (recommended pacing: 6 / 5 / 7 / 5 / 14 min + 3 min for bonus & checking). Use the optional 40-minute rehearsal timer below if you want real exam pressure! p.08 The Spare Key（Sec 3 Identify 5 Devices /10 & Sec 4 Symbol /4） Section 3 (/10) : Spot five different examples of figurative language in the passage below (1 mark per accurate phrase + 1 mark per correct label). Section 4 (/4) : In 3–5 sentences, explain what the spare key comes to represent using one detail from the beginning and one from the end to show how the relationship betwe p.09 The Doors Open（Sec 5 Writing /10 + Bonus +2 & Self-Score） YOUR PROMPT (Sec 5, /10) : You are backstage before a performance. Describe the moment just before the doors open and the change in atmosphere when the audience comes in. Write one descriptive paragraph of 80–100 words using five different devices , and identify each device. BONUS (+2) : Choose one example you used. Na The Carousel (Chapter 25) 核心引"
+  },
+  {
     "id": "eng/2026-12-03-thematic-symbolism-written-guide.html",
     "type": "html",
     "subject": "eng",

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between the Lines — Grade 10 English Field Guide & 40-Min Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#b44c34; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --sage:#2d6a4f; --sage-soft:#eaf3ec; --sage-line:#c5decb;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --sage:#7fcf9c; --sage-soft:rgba(127,207,156,.10); --sage-line:rgba(127,207,156,.28);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --sage:#7fcf9c; --sage-soft:rgba(127,207,156,.10); --sage-line:rgba(127,207,156,.28);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--sage)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none}
+.side-list a:hover{background:var(--hover)}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:760px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:46px 0 14px;padding-top:4px;color:var(--ink)}
+.article h3{font:600 17.5px/1.4 var(--sans);margin:24px 0 8px}
+.article p{margin:0 0 15px;color:var(--ink-2)}
+.article li{color:var(--ink-2);margin:4px 0}
+.article strong{color:var(--ink);font-weight:600}
+.article table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;font-size:14.5px}
+.article th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+.article th,.article td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article tr:last-child td{border-bottom:0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border:1px solid var(--sage-line);background:var(--sage-soft);border-radius:12px;color:var(--ink-2)}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--sage-soft);border-color:var(--sage-line)} .callout.tip .ic{color:var(--sage)}
+.callout.note{background:var(--clay-soft);border-color:var(--clay-line)} .callout.note .ic{color:var(--clay)}
+.viz{margin:8px 0 22px;padding:16px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface)}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.hl-k{transition:background .2s,color .2s;border-radius:4px;padding:0 2px}
+.hl-k.on{background:var(--clay-soft);color:var(--clay);font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
+.fld-in{width:100%;padding:8px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--page);color:var(--ink);font:14px/1.55 var(--sans)}
+.key-box{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--sage-soft);border:1px solid var(--sage-line);font-size:14.5px;color:var(--ink)}
+.key-box.open{display:block}
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .icon-btn .txt{display:none}
+}
+</style>
+</head>
+<body>
+<script id="lesson-data" type="application/json">
+{
+  "subject": "Pre-AP English 2",
+  "title": "Between the Lines — 11 页月考实战手册 & 40 分钟全真模拟卷（含《麦田里的守望者》案例）",
+  "date": "2026-12-03",
+  "lang": "en",
+  "summary": "同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！",
+  "key_points": [
+    "**The Carousel (Chapter 25) 核心引子**：Holden watches Phoebe reach for the gold ring. He worries she might fall. He lets her reach anyway. — *What can someone do by choosing to stay still?*",
+    "**Topic → Simple Claim → Developed Claim（p.02–03）**：把人物名换成普适主语（general subject）+ 动词，再用 **Cause (Why?) / Consequence (With what result?) / Complication (What pulls in two directions?)** 升级成高分主题句。",
+    "**Read the Object Twice（p.04–05）**：看反常细节（Allie 手套上的绿墨水诗）+ 追踪物象流转（红猎帽：Ch.3 Holden 戴 → Ch.23 送给 Phoebe → Ch.25 Phoebe 反戴回 Holden 头上），用 **Meaning + Early detail + Later detail + Explanation** 稳拿 4 分。",
+    "**新增高频修辞注意（p.06）**：除常见 11 个修辞外，本讲义与模拟卷重点考了 **Anaphora（首语重复）**（*“We came to listen. We came to learn.”* / *“Bring your maps. Bring your boots. Bring your courage.”*）！",
+    "**40 分钟全真模拟（p.07–09，共 39 分 + 2 分加分）**：按 6 / 5 / 7 / 5 / 14 / 3 分钟配速，先自己作答再点开第 10–11 页评分参考！"
+  ],
+  "sections": [
+    {
+      "id": "topic-to-claim",
+      "title": "p.02–03 Thematic Statements：From Topic to Claim & Make the Idea Travel",
+      "body_md": "A **topic** names an idea. A **thematic statement** says what the story suggests about that idea.\n\n> **THE SCENE / CHAPTER 25（旋转木马）**：At the carousel, Holden fears that Phoebe might fall as she reaches for the ring. Earlier he imagined catching children before they fell. Here he watches without stepping in.\n\n### 3-Step Ladder（从词到满分主题句）\n\n| Step | Example | How to Build It |\n|---|---|---|\n| **01 Name the topic** | **Protection** | What connects his old fantasy and his new choice? A word or short phrase is enough. |\n| **02 Make a simple claim** | *People sometimes show care by stepping back.* | Trade the character's name for a general subject. Give that subject a verb. |\n| **03 Develop the claim** | *When protecting someone means removing every risk, stepping back can give that person room to grow.* | The opening clause adds a **condition**; the ending explains **what the other person gains**. |\n\n**Check your sentence against the scene**: Point to the action that supports each part. *“People should always take risks”* goes too far — Holden's decision concerns one child, one ride, and a risk she wants to take.\n\n---\n\n### Make the Idea Travel（p.03 · At the Museum / Chapter 16）\n\n> Holden remembers visiting the museum with his class. The figures in the displays stayed in place. Each time he came back, he himself was different. Simple claim: *Familiar places can comfort people.*\n\nTry the same starting claim **three ways**, and pick the version the details best support:\n\n- **CAUSE (Why?)**: *Familiar places can comfort people because they offer something steady while the rest of life changes.*\n- **CONSEQUENCE (With what result?)**: *Returning to a place that looks exactly the same can make people notice how much they have changed.*\n- **COMPLICATION (What pulls in two directions?)**: *Although familiar places can preserve a memory, returning to them can make the distance from childhood feel sharper.*",
+      "viz_html": "<div id='p3-lab'><div style='font-weight:600;font-size:15px;margin-bottom:6px'>Your Turn (p.03) • The Empty Chair<\/div><p style='margin:0 0 10px;font-size:14.5px;color:var(--ink-2)'>After her best friend changes schools, Lin keeps the next chair empty at lunch. One day a new student asks to sit there. Lin moves her bag. Later, she sends her old friend a photo of their usual table with the message “Still saving Friday for our call.”<\/p><div style='display:grid;gap:8px'><input class='fld-in' id='p3-t' placeholder='1. TOPIC (one word or short phrase)'><input class='fld-in' id='p3-s' placeholder='2. SIMPLE CLAIM — What does moving the bag suggest about friendship or loss?'><textarea class='fld-in' id='p3-d' rows='2' placeholder='3. DEVELOPED CLAIM — Use the photo to add a complication...'></textarea><\/div><div style='margin-top:10px'><button type='button' id='p3-btn' class='btn ghost'>Reveal Page 10 Self-Check Reasoning<\/button><\/div><div id='p3-key' class='key-box'><b>Page 10 Model Reasoning:<\/b><br><b>Topic:<\/b> Friendship.<br><b>Simple claim:<\/b> People can make room for a new friend.<br><b>Developed claim:<\/b> Although welcoming someone new can feel like giving up an old friendship, people can keep a connection alive while opening themselves to another.<br><span style='font-size:13.5px;color:var(--muted)'><i>Why it fits:<\/i> moving the bag creates space for the new student; sending the photo keeps the old friendship active. A claim about “moving on forever” would struggle to explain the photo.<\/span><\/div><\/div><script>(function(){var b=document.getElementById('p3-btn'),k=document.getElementById('p3-key');b.onclick=function(){var on=k.classList.toggle('open');b.textContent=on?'Hide Page 10 Self-Check':'Reveal Page 10 Self-Check Reasoning';};})();<\/script>"
+    },
+    {
+      "id": "symbolism-catcher",
+      "title": "p.04–05 Symbolism：Allie’s Mitt & Follow the Red Hunting Hat",
+      "body_md": "A **literary symbol** is something concrete that carries a larger meaning through the way a story uses it.\n\n### Read the Object Twice（p.04 · Allie's Baseball Mitt / Chapter 5）\n\n> **FIRST READING / WHAT IS PHYSICALLY THERE?** Allie's baseball mitt has poems written on it in green ink. Holden explains that his younger brother wanted something to read when he was out in the field. Later, Holden chooses the mitt as the subject of a composition.\n\n1. **Notice the unusual detail**: A glove belongs on a baseball field. Poems on the leather tell us something particular about the child who wore it.\n2. **Watch what someone does with it**: Given a chance to write a description, Holden chooses an object that lets him talk about his dead brother.\n3. **Test the larger meaning**: The mitt can represent **the part of Allie that Holden can still share**. The poems preserve a habit of Allie's, and writing about them gives Holden a way to introduce him to someone else.\n4. **Why “the mitt stands for sport” fails**: It fits the object's ordinary use, but leaves the poems and Holden's choice unexplained. A stronger interpretation makes sense of **both** details.\n\n> **When you read a new passage**: Look for an object that **returns, gets unusual attention, changes hands, or is used differently**. Then ask which feeling or relationship its use helps you understand.\n\n---\n\n### Follow the Red Hat（p.05 · Chapters 3, 23 & 25）\n\nTrack **who has the hunting hat, who wears it, and what changes when it passes between people**:\n- **Holden wears it (Ch. 3)**: Back in his room at Pencey, Holden puts on the red hunting hat he bought in New York. He likes wearing it with the peak turned to the back.\n- **Holden gives it away (Ch. 23)**: Before leaving the apartment, Holden gives the hat to Phoebe.\n- **Phoebe puts it on him (Ch. 25)**: At the carousel, Phoebe takes the hat from his pocket and puts it on his head.\n\n*Bonus thought*: Another reading? Try **individuality**. Which moment best supports it (Ch. 3), and which moment would you need to explain more carefully (Ch. 23–25)?",
+      "viz_html": "<div id='p5-lab'><div style='font-weight:600;font-size:15px;margin-bottom:6px'>Build a Four-Mark Answer (p.05) • The Red Hunting Hat<\/div><p style='margin:0 0 10px;font-size:14px;color:var(--ink-2)'>What might the hat suggest about care between Holden and Phoebe? Use the last two moments above. Write 3–5 sentences.<\/p><div style='display:grid;gap:8px'><input class='fld-in' placeholder='Meaning • In these scenes, the hat comes to represent ...'><input class='fld-in' placeholder='Early detail • What does Holden do before he leaves?'><input class='fld-in' placeholder='Later detail • Who takes action at the carousel?'><input class='fld-in' placeholder='Explanation • What does that reversal show about who can give care?'><\/div><div style='margin-top:10px'><button type='button' id='p5-btn' class='btn ghost'>Reveal Page 10 Four-Mark Model Answer<\/button><\/div><div id='p5-key' class='key-box'><b>Page 10 • One Four-Mark Response:<\/b><br>The hat comes to represent the care Holden and Phoebe can offer each other. Before he leaves, Holden gives Phoebe something he usually wears himself. At the carousel, she puts the hat back on his head. Her gesture reverses their roles for a moment, allowing the older brother to be looked after.<\/div><\/div><script>(function(){var b=document.getElementById('p5-btn'),k=document.getElementById('p5-key');b.onclick=function(){var on=k.classList.toggle('open');b.textContent=on?'Hide Four-Mark Model Answer':'Reveal Page 10 Four-Mark Model Answer';};})();<\/script>"
+    },
+    {
+      "id": "device-desk",
+      "title": "p.06 Device Desk：12 个高频修辞辨析（含 Anaphora）",
+      "body_md": "Say each example aloud. Listen for the difference between **what the words say** and **what they do**.\n\n| Device | Definition | Model Example |\n|---|---|---|\n| **Simile** | Compares using *like* or *as*. | *The puddle shone like foil.* |\n| **Metaphor** | Describes one thing as another. | *The puddle was a silver coin.* |\n| **Personification** | Gives a nonhuman thing human behaviour. | *The door sulked on its hinges.* |\n| **Hyperbole** | Exaggerates for effect. | *I have untied this knot a thousand times.* |\n| **Understatement** | Makes something seem smaller than it is. | Knee-deep in floodwater: *“A bit damp.”* |\n| **Verbal irony** | Says one thing while meaning its opposite. | After missing the bus: *“Perfect timing.”* |\n| **Oxymoron** | Pairs seemingly contradictory terms. | *An original copy.* |\n| **Allusion** | Refers to a recognisable story, person or event. | *Facing the champions, we felt like David facing Goliath.* |\n| **Alliteration** | Repeats initial consonant sounds. | *Pencils poked through paper pockets.* |\n| **Onomatopoeia** | Uses a word that imitates a sound. | *Clack! The latch fell.* |\n| **Anaphora** | Repeats an opening across phrases or clauses. | *We came to listen. We came to learn.* |\n| **Idiom** | A familiar expression with a figurative meaning. | *Keeping the surprise under wraps meant keeping it secret.* |\n\n> **Quick test (Understatement vs. Verbal irony)**: *“A bit damp”* admits the truth and **shrinks** it (Understatement). *“Perfect timing”* **flips** the speaker's real judgment (Verbal irony)."
+    },
+    {
+      "id": "rehearsal-part1",
+      "title": "p.07 40-Min Rehearsal（Sec 1 Matching /10 & Sec 2 Theme /5）",
+      "body_md": "Work through Sections 1–5 (recommended pacing: **6 / 5 / 7 / 5 / 14 min** + **3 min** for bonus & checking). Use the optional 40-minute rehearsal timer below if you want real exam pressure!",
+      "viz_html": "<div id='r1-lab'><div style='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;border-radius:10px;background:var(--sage-soft);border:1px solid var(--sage-line);margin-bottom:14px'><div><b>⏱️ 40-Minute Rehearsal Timer<\/b> <span id='r-tm' style='font-family:var(--mono);font-size:17px;font-weight:700;margin-left:8px'>40:00<\/span><\/div><div style='display:flex;gap:6px'><button type='button' id='r-go' class='btn' style='height:28px;font-size:12px'>Start<\/button><button type='button' id='r-rst' class='btn ghost' style='height:28px;font-size:12px'>Reset<\/button><\/div><\/div><div style='font-weight:600;margin-bottom:6px'>Section 1 · Match Each Bold Expression (/10) — Use each letter once at most (two left over)<\/div><div style='padding:9px 12px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:13px;line-height:1.65;margin-bottom:10px'><b>WORD BANK:<\/b> A Idiom • B Verbal irony • C Anaphora • D Simile • E Oxymoron • F Hyperbole • G Understatement • H Allusion • I Alliteration • J Personification • K Onomatopoeia • L Metaphor<\/div><div id='r1-rows' style='display:grid;gap:7px'><\/div><div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 20px'><button type='button' id='r1-chk' class='btn'>Check Section 1 (/10)<\/button><button type='button' id='r1-key' class='btn ghost'>Reveal Answer Key<\/button><button type='button' id='r1-clr' class='btn ghost'>Clear<\/button><span id='r1-sc' style='font-weight:600;font-size:13.5px'><\/span><\/div><hr style='border:0;border-top:1px solid var(--line);margin:16px 0'><div style='font-weight:600;margin-bottom:6px'>Section 2 · Develop a Thematic Statement (/5)<\/div><p style='margin:0 0 10px;font-size:14.5px;color:var(--ink-2)'>Ravi erases a shaky line from his sketchbook before anyone can see it. His little sister finds the mark left on the page and turns it into a bird. The next time he draws a crooked line, he leaves it there.<\/p><div style='display:grid;gap:8px'><input class='fld-in' placeholder='Topic (/1)'><input class='fld-in' placeholder='Simple statement (/2)'><textarea class='fld-in' rows='2' placeholder='Developed statement (/2)'></textarea><\/div><div style='margin-top:10px'><button type='button' id='r2-btn' class='btn ghost'>Reveal Page 10 Section 2 Key (/5)<\/button><\/div><div id='r2-key' class='key-box'><b>Topic (1):<\/b> Mistakes.<br><b>Simple claim (2):<\/b> Mistakes can lead to unexpected ideas.<br><b>Developed claim (2):<\/b> When people resist the urge to hide a mistake, they give themselves a chance to discover something they could never have planned.<br><span style='font-size:13px;color:var(--muted)'>Rubric: Simple = complete general statement + insight that fits; Developed = defensible idea + cause, consequence, or complication.<\/span><\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};var sec=2400,tid=null;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}g('r-go').onclick=function(){if(tid){clearInterval(tid);tid=null;g('r-go').textContent='Resume';return;}g('r-go').textContent='Pause';tid=setInterval(function(){if(sec>0){sec--;g('r-tm').textContent=fmt(sec);}else{clearInterval(tid);tid=null;g('r-go').textContent='Time up!';}},1000);};g('r-rst').onclick=function(){clearInterval(tid);tid=null;sec=2400;g('r-tm').textContent=fmt(sec);g('r-go').textContent='Start';};var B={A:'A. Idiom',B:'B. Verbal irony',C:'C. Anaphora',D:'D. Simile',E:'E. Oxymoron',F:'F. Hyperbole',G:'G. Understatement',H:'H. Allusion',I:'I. Alliteration',J:'J. Personification',K:'K. Onomatopoeia',L:'L. Metaphor'};var Q=[['01','K','The lift doors closed. <b>Clang!</b>'],['02','C','<b>Bring your maps. Bring your boots. Bring your courage.</b>'],['03','G','Dad called his map-reading error <b>a tiny detour</b>. It had added 180 km.'],['04','D','The loose receipt floated <b>like a feather</b>.'],['05','I','<b>Cold crumbs clung</b> to my coat.'],['06','F','The airport queue <b>stretched halfway to the moon</b>.'],['07','B','<b>“Lovely weather,”</b> she said as hail dented the car.'],['08','L','By dinner the kitchen <b>was a battlefield</b>.'],['09','J','The clock <b>scolded me</b> for waking late.'],['10','E','From the crowded deck came a <b>deafening silence</b>.']];var opts='<option value=\"\">-- Pick --<\/option>'+Object.keys(B).map(function(k){return '<option value=\"'+k+'\">'+B[k]+'<\/option>'}).join('');g('r1-rows').innerHTML=Q.map(function(q,i){return '<div id=\"r1-r'+i+'\" style=\"display:grid;grid-template-columns:165px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--page)\"><select id=\"r1-s'+i+'\" style=\"font:13px var(--sans);padding:5px 7px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)\">'+opts+'<\/select><div style=\"font-size:14.5px\"><b>'+q[0]+'.<\/b> '+q[2]+'<div id=\"r1-f'+i+'\" style=\"font-size:12.5px;margin-top:3px\"><\/div><\/div><\/div>'}).join('');g('r1-chk').onclick=function(){var ok=0;Q.forEach(function(q,i){var v=g('r1-s'+i).value,r=g('r1-r'+i),f=g('r1-f'+i);if(v===q[1]){ok++;r.style.background='var(--ok-soft)';f.style.color='var(--ok)';f.textContent='✓ Correct ('+B[q[1]]+')';}else{r.style.background='var(--bad-soft)';f.style.color='var(--bad)';f.textContent='✗ Key: '+B[q[1]];}});g('r1-sc').textContent='Score: '+ok+' / 10 (Unused: A & H)';};g('r1-key').onclick=function(){Q.forEach(function(q,i){g('r1-s'+i).value=q[1];g('r1-r'+i).style.background='var(--note-soft)';g('r1-f'+i).style.color='var(--link)';g('r1-f'+i).textContent='Key: '+B[q[1]];});g('r1-sc').textContent='Key revealed (Unused: A Idiom, H Allusion)';};g('r1-clr').onclick=function(){Q.forEach(function(q,i){g('r1-s'+i).value='';g('r1-r'+i).style.background='var(--page)';g('r1-f'+i).textContent='';});g('r1-sc').textContent='';};g('r2-btn').onclick=function(){var on=g('r2-key').classList.toggle('open');g('r2-btn').textContent=on?'Hide Section 2 Key':'Reveal Page 10 Section 2 Key (/5)';};})();<\/script>"
+    },
+    {
+      "id": "rehearsal-part2",
+      "title": "p.08 The Spare Key（Sec 3 Identify 5 Devices /10 & Sec 4 Symbol /4）",
+      "body_md": "**Section 3 (/10)**: Spot five different examples of figurative language in the passage below (1 mark per accurate phrase + 1 mark per correct label).\n\n**Section 4 (/4)**: In 3–5 sentences, explain what the spare key comes to represent using **one detail from the beginning** and **one from the end** to show how the relationship between the narrator and Mum changes.",
+      "viz_html": "<div id='r3-lab'><div style='padding:16px 18px;border-radius:10px;background:var(--page);border:1px solid var(--line);font:15.5px/1.8 var(--serif);color:var(--ink)'><p style='margin:0 0 12px'>When Mum started the night shift, I waited up for her. Only she carried a key. Each night <span class='hl-k' id='sk-1'>the radiator grumbled<\/span> beside me. I kept the kitchen light on so she could see someone was awake.<\/p><p style='margin:0 0 12px'>On Friday she had a second key cut. <span class='hl-k' id='sk-2'>Click!<\/span> She set it on the table. <span class='hl-k' id='sk-3'>The new key was a silver tooth.<\/span> I rolled it between my fingers while she showed me how to lift the handle. I must have tried the lock <span class='hl-k' id='sk-4'>a million times<\/span>.<\/p><p style='margin:0'>On Monday I came home on my own. My schoolbag slid off my shoulder <span class='hl-k' id='sk-5'>like a wet towel<\/span>. I let myself in, hung the key on my own hook and set two bowls out for breakfast. This time I turned off the light and went to bed.<\/p><\/div><div style='margin:12px 0'><button type='button' id='sk-btn' class='btn'>Highlight &amp; Reveal All 5 Devices (/10)<\/button><\/div><div id='sk-ans' class='key-box'><b>Page 11 • Section 3 Annotations (1 mark phrase + 1 mark label):<\/b><ol style='margin:6px 0 0;padding-left:20px'><li>“the radiator grumbled” — <b>personification<\/b><\/li><li>“Click!” — <b>onomatopoeia<\/b><\/li><li>“The new key was a silver tooth” — <b>metaphor<\/b><\/li><li>“a million times” — <b>hyperbole<\/b><\/li><li>“like a wet towel” — <b>simile<\/b><\/li><\/ol><\/div><hr style='border:0;border-top:1px solid var(--line);margin:18px 0'><div style='font-weight:600;margin-bottom:6px'>Section 4 · Explain the Symbol (/4)<\/div><textarea class='fld-in' rows='4' placeholder='Write 3–5 sentences explaining what the spare key represents (include Meaning + Beginning detail + End detail + Change)...'></textarea><div style='margin-top:10px'><button type='button' id='s4-btn' class='btn ghost'>Reveal Page 11 Section 4 Mark Scheme (/4)<\/button><\/div><div id='s4-key' class='key-box'><b>Page 11 • Section 4 Symbolism (One mark for each part):<\/b><br><b>Meaning:<\/b> The spare key represents growing trust.<br><b>Beginning:<\/b> Only Mum has a key, and the narrator waits up for her.<br><b>End:<\/b> The narrator unlocks the door alone and sets out breakfast for both of them.<br><b>Change:<\/b> Being trusted with a key lets the narrator share some of the work of looking after the family.<\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};var on=false;g('sk-btn').onclick=function(){on=!on;for(var i=1;i<=5;i++)g('sk-'+i).classList.toggle('on',on);g('sk-ans').classList.toggle('open',on);g('sk-btn').textContent=on?'Hide Highlights & Labels':'Highlight & Reveal All 5 Devices (/10)';};g('s4-btn').onclick=function(){var o=g('s4-key').classList.toggle('open');g('s4-btn').textContent=o?'Hide Section 4 Mark Scheme':'Reveal Page 11 Section 4 Mark Scheme (/4)';};})();<\/script>"
+    },
+    {
+      "id": "rehearsal-part3",
+      "title": "p.09 The Doors Open（Sec 5 Writing /10 + Bonus +2 & Self-Score）",
+      "body_md": "> **YOUR PROMPT (Sec 5, /10)**: You are backstage before a performance. Describe the moment just before the doors open and the change in atmosphere when the audience comes in. Write **one descriptive paragraph of 80–100 words** using **five different devices**, and identify each device.\n\n**BONUS (+2)**: Choose one example you used. Name a **feeling** it creates and explain **how a particular word or comparison** produces that feeling.",
+      "viz_html": "<div id='r5-lab'><div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13.5px'><b>Section 5 · Your 80–100 Word Paragraph<\/b><span id='wc' style='font-family:var(--mono);font-weight:600;color:var(--muted)'>0 words (target: 80–100)<\/span><\/div><textarea class='fld-in' id='r5-txt' rows='5' placeholder='Draft your backstage paragraph here (watch the live word counter)...'></textarea><input class='fld-in' style='margin-top:8px' placeholder='List your 5 different devices (e.g. 1. personification, 2. metaphor, 3. onomatopoeia, 4. simile, 5. hyperbole)'><div style='font-weight:600;font-size:13.5px;margin:12px 0 6px'>Bonus (+2) · Explain One Device's Effect<\/div><textarea class='fld-in' rows='2' placeholder='Quote your device, name the feeling it creates, and explain how a specific word/comparison produces it...'></textarea><div style='margin-top:10px'><button type='button' id='r5-btn' class='btn ghost'>Reveal Page 11 Writing Rubric &amp; Sample Bonus<\/button><\/div><div id='r5-key' class='key-box'><b>Page 11 • Section 5 Self-Check (/10):<\/b> Count five different devices. For each, give 1 mark if the words work as that device and 1 for the correct label. Check the 80–100 word count and make sure the reader can feel the shift when the audience arrives.<br><br><b>Bonus • Sample Two-Mark Explanation:<\/b><br>“The curtain held its breath.” I wanted the moment to feel tense <b>(1)<\/b>. The word “held” makes the pause feel deliberate, as though even the curtain is waiting for permission to breathe again <b>(1)<\/b>.<br><br><i>Final step: Total your score out of 39 (+2 bonus), then pick one answer and rewrite it with one more precise word or detail!<\/i><\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};g('r5-txt').addEventListener('input',function(){var n=(g('r5-txt').value.trim().match(/\\S+/g)||[]).length;var el=g('wc');el.textContent=n+' words (target: 80–100)';el.style.color=(n>=80&&n<=100)?'var(--ok)':(n>100?'var(--bad)':'var(--muted)');});g('r5-btn').onclick=function(){var o=g('r5-key').classList.toggle('open');g('r5-btn').textContent=o?'Hide Rubric & Sample':'Reveal Page 11 Writing Rubric & Sample Bonus';};})();<\/script>"
+    }
+  ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Contents">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    note:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>'
+  };
+  function md(src){ return window.marked ? marked.parse(String(src||'')) : String(src||'').replace(/\n/g,'<br>'); }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+  function render(){
+    document.getElementById('brand-name').textContent = 'Field Guide';
+    document.getElementById('brand-subj').textContent = D.subject;
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date, '同学分享 · 11 Pages'].map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', D.title));
+    if(D.summary) art.appendChild(el('p','lede', D.summary));
+    if(D.key_points?.length) art.appendChild(callout('tip', 'Start With What You Need (p.01–11)', '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    const nav = [];
+    D.sections.forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      const body = el('div', 'body', md(sec.body_md));
+      body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
+      art.appendChild(body);
+      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
+      nav.push([id, sec.title]);
+    });
+    const sb = document.getElementById('sidebar');
+    sb.innerHTML = '<div class="side-group"><div class="side-label">Field Guide Pages</div><ul class="side-list">' + nav.map(([id,t]) => '<li><a href="#' + id + '">' + t + '</a></li>').join('') + '</ul></div>';
+    runScripts(art);
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){ let cur = heads[0]?.id; for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; } links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur)); }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    links.forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>
