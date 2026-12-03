@@ -125,6 +125,18 @@ h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;co
 .chk label input{margin-top:4px;accent-color:var(--clay);flex:none}
 .chk label.done{background:var(--ok-soft);color:var(--muted)}
 .chk label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+.sec-block{margin-top:44px}
+.sec-block>h2{margin-top:0}
+@media (min-width: 1140px){
+  .shell{grid-template-columns:244px minmax(0,1fr);max-width:1680px}
+  main{padding:32px clamp(24px,3vw,48px) 100px}
+  .article{max-width:none}
+  .lede{max-width:88ch}
+  .callout.tip ul,.callout.warn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:28px;align-items:start}
+  .sec-grid.has-side .sec-main,.sec-grid.has-side .sec-side{min-width:0;position:sticky;top:72px}
+  .sec-grid.has-side .sec-side .viz,.sec-grid.has-side .sec-side .quiz{margin-top:0}
+}
 @media (max-width: 860px){
   .shell{grid-template-columns:1fr}
   .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
@@ -354,13 +366,24 @@ h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;co
     const lessonNav = [], reviewNav = [];
     D.sections.forEach((sec, si) => {
       const id = sec.id || ('s' + (si+1));
-      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      const wrap = el('section', 'sec-block');
+      const h = el('h2', null, sec.title); h.id = id; wrap.appendChild(h);
       const body = el('div', 'body', md(sec.body_md));
       body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
-      art.appendChild(body);
-      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
-      if(sec.checklist?.length) art.appendChild(buildChecklist(sec, si));
-      if(sec.quiz?.length) art.appendChild(buildQuiz(sec, si));
+      const hasSide = !!(sec.viz_html || sec.checklist?.length || sec.quiz?.length);
+      const grid = el('div', 'sec-grid' + (hasSide ? ' has-side' : ''));
+      const left = el('div', 'sec-main');
+      left.appendChild(body);
+      grid.appendChild(left);
+      if(hasSide){
+        const right = el('div', 'sec-side');
+        if(sec.viz_html) right.appendChild(el('div','viz', sec.viz_html));
+        if(sec.checklist?.length) right.appendChild(buildChecklist(sec, si));
+        if(sec.quiz?.length) right.appendChild(buildQuiz(sec, si));
+        grid.appendChild(right);
+      }
+      wrap.appendChild(grid);
+      art.appendChild(wrap);
       lessonNav.push([id, sec.title]);
     });
     if(D.pitfalls?.length){

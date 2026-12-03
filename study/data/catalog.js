@@ -8,7 +8,7 @@ window.STUDY_CATALOG = [
     "summary": "Eason 整理的 AP Physics C 力学月考冲刺全解（KaTeX 高清公式 + 2 个交互实验台 + 每章配套 2 道「常规必拿分 + 进阶拉分题」AI 逐步骤拆解 + 原卷 Q1–Q5 全解）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs 与高频 FRQ 易错点。",
     "date": "2026-12-03",
     "file": "materials/phys/2026-12-03-forces-work-energy-review.html",
-    "size": "70 KB",
+    "size": "72 KB",
     "template": "class-sum",
     "exams": [
       "monthly",
@@ -79,7 +79,7 @@ window.STUDY_CATALOG = [
     "summary": "同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-between-the-lines-field-guide.html",
-    "size": "36 KB",
+    "size": "38 KB",
     "template": "class-sum",
     "exams": [
       "monthly",
@@ -146,7 +146,7 @@ window.STUDY_CATALOG = [
     "summary": "Monthly Test Sprint: Thematic Sentences, Symbolism & Written Analysis / ◐",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-thematic-symbolism-written-guide.html",
-    "size": "36 KB",
+    "size": "37 KB",
     "template": "class-sum",
     "exams": [
       "monthly",
@@ -201,7 +201,7 @@ window.STUDY_CATALOG = [
     "summary": "Pre-AP English 2 考前必背 4 页完整速查表（26 个修辞与相关文学手法）：涵盖 Comparisons & Exaggeration、Contradiction & Wordplay、Imagery/Symbolism & Irony、Sound & Contrast，附互动翻卡自测、原句仿写框与 Analysis Starter 分析模板。",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-figurative-language-cheatsheet.html",
-    "size": "38 KB",
+    "size": "39 KB",
     "template": "class-sum",
     "exams": [
       "monthly",
@@ -266,7 +266,7 @@ window.STUDY_CATALOG = [
     "summary": "完整整合第四章（电离、Table 4.1–4.3、溶解性、净离子方程式、盐类水解与 Quiz 全解）及第 3 次月考复习卷（Q1–Q39）与 Ch03/Ch05 考前冲刺（燃烧分析、强制三行表与有效数字、Molarity 与中和滴定、热容单位、Hess 跟踪法、C/S/P 标准态与 1 mol reaction）。",
     "date": "2026-12-01",
     "file": "materials/chem/2026-12-01-ch04-monthly-review.html",
-    "size": "100 KB",
+    "size": "102 KB",
     "template": "class-sum",
     "exams": [
       "monthly",

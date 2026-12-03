@@ -158,6 +158,28 @@ details.sol .sol-bd{padding:12px 16px;font-size:15px}
 .ai-step .katex-display{margin:8px 0;padding:7px 10px}
 .ai-trap{padding:9px 12px;border-radius:8px;background:var(--warn-soft);border:1px solid var(--warn-line);font-size:13.5px;color:var(--ink-2)}
 .ai-trap b{color:var(--warn)}
+.sec-block{margin-top:44px}
+.sec-block>h2{margin-top:0}
+
+/* Widescreen Desktop Split Layout (>=1140px): Notes/Questions Left | Labs/AI Walkthrough Right */
+@media (min-width: 1140px){
+  .shell{grid-template-columns:244px minmax(0,1fr);max-width:1680px}
+  main{padding:32px clamp(24px,3vw,48px) 100px}
+  .article{max-width:none}
+  .lede{max-width:86ch}
+  .callout.tip ul,.callout.warn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);gap:28px;align-items:start}
+  .sec-grid.has-side .sec-main{min-width:0;position:sticky;top:72px}
+  .sec-grid.has-side .sec-side{min-width:0;position:sticky;top:72px}
+  .sec-grid.has-side .sec-side .viz{margin-top:0}
+  .sec-grid.has-side .sec-side .ex-pack{margin-top:0}
+  .sec-grid:not(.has-side) .sec-main{max-width:980px}
+  .ex-pack.is-full .ex-card{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);align-items:stretch}
+  .ex-pack.is-full .ex-top{padding:16px 20px}
+  .ex-pack.is-full .ex-walk{border-top:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+  .ex-pack.is-full .ex-walk summary{height:100%;min-height:52px}
+  .ex-pack.is-full .ex-walk[open] summary{height:auto}
+}
 
 @media (max-width: 860px){
   .shell{grid-template-columns:1fr}
@@ -618,13 +640,39 @@ details.sol .sol-bd{padding:12px 16px;font-size:15px}
     const lessonNav = [], reviewNav = [];
     D.sections.forEach((sec, si) => {
       const id = sec.id || ('s' + (si+1));
-      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      const wrap = el('section', 'sec-block');
+      const h = el('h2', null, sec.title); h.id = id; wrap.appendChild(h);
       const body = el('div', 'body', md(sec.body_md));
       body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
-      art.appendChild(body);
-      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
-      if(sec.examples?.length) art.appendChild(buildExamples(sec));
-      if(sec.quiz?.length) art.appendChild(buildQuiz(sec, si));
+
+      const hasVizOrQuiz = !!(sec.viz_html || sec.quiz?.length);
+      const hasExamples = !!sec.examples?.length;
+      const grid = el('div', 'sec-grid' + (hasVizOrQuiz || hasExamples ? ' has-side' : ''));
+      const left = el('div', 'sec-main');
+      left.appendChild(body);
+      grid.appendChild(left);
+
+      if(hasVizOrQuiz){
+        const right = el('div', 'sec-side');
+        if(sec.viz_html) right.appendChild(el('div','viz', sec.viz_html));
+        if(sec.quiz?.length) right.appendChild(buildQuiz(sec, si));
+        grid.appendChild(right);
+        wrap.appendChild(grid);
+        if(hasExamples){
+          const pack = buildExamples(sec);
+          pack.classList.add('is-full');
+          wrap.appendChild(pack);
+        }
+      } else if(hasExamples){
+        const right = el('div', 'sec-side');
+        right.appendChild(buildExamples(sec));
+        grid.appendChild(right);
+        wrap.appendChild(grid);
+      } else {
+        wrap.appendChild(grid);
+      }
+
+      art.appendChild(wrap);
       lessonNav.push([id, sec.title]);
     });
     if(D.pitfalls?.length){
