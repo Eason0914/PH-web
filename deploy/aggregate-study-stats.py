@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Aggregate Caddy JSON access logs for classflow.asia into a privacy-safe public stats.json.
 
-Zero external dependencies (Python 3.7+ stdlib only).
-Never writes IP addresses, user agents, or visitor hashes into the output JSON.
+Features:
+- Zero external dependencies (Python 3.7+ stdlib only).
+- Never writes IP addresses, user agents, or device IDs into the output JSON.
+- Accurate unique user/device counting via frontend anonymous device ID (GET /_ping?u=<uid>),
+  immune to Wi-Fi/5G/VPN IP switches and distinguishes identical devices behind school Wi-Fi NAT.
+- Backwards-compatible with pre-/_ping logs: filters out non-JS scanners/crawlers by requiring
+  that historical (ip, ua) visitors also fetched at least one real frontend resource
+  (/assets/app.js, /assets/app.css, /data/catalog.js, /stats.json, /_ping, or /materials/*).
 """
 
 from __future__ import annotations
@@ -17,7 +23,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 CST = timezone(timedelta(hours=8))
 
@@ -32,9 +38,19 @@ BOT_RE = re.compile(
     re.IGNORECASE,
 )
 
+UID_RE = re.compile(r"^[a-zA-Z0-9_-]{8,36}$")
 MOBILE_RE = re.compile(r"(iphone|android.*mobile|mobile|micromessenger|qq/|harmonyos)", re.IGNORECASE)
 DESKTOP_WECHAT_RE = re.compile(r"(windowswechat|macwechat|windows nt|macintosh|x11; linux)", re.IGNORECASE)
 TABLET_RE = re.compile(r"(ipad|tablet|android(?!.*mobile))", re.IGNORECASE)
+
+VERIFY_ASSET_PATHS = {
+    "/assets/app.js",
+    "/assets/app.css",
+    "/data/catalog.js",
+    "/data/config.js",
+    "/stats.json",
+    "/_ping",
+}
 
 
 def parse_ts(raw) -> float | None:
@@ -77,7 +93,6 @@ def get_client_ip(req: dict) -> str:
 def classify_device(ua: str) -> str:
     if TABLET_RE.search(ua):
         return "tablet"
-    # Desktop WeChat / Mac / Windows should be classified as desktop even if MicroMessenger is present
     if DESKTOP_WECHAT_RE.search(ua) and not re.search(r"(iphone|android|harmonyos|mobile)", ua, re.IGNORECASE):
         return "desktop"
     if MOBILE_RE.search(ua):
@@ -85,10 +100,10 @@ def classify_device(ua: str) -> str:
     return "desktop"
 
 
-def normalize_material_id(path: str) -> str | None:
-    if not path.startswith("/materials/"):
-        return None
-    rel = unquote(path[len("/materials/") :]).strip("/")
+def normalize_material_id(raw_id: str) -> str | None:
+    rel = unquote(raw_id).strip("/")
+    if rel.startswith("materials/"):
+        rel = rel[len("materials/") :]
     if not rel or ".." in rel or "\\" in rel:
         return None
     low = rel.lower()
@@ -120,9 +135,15 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
     cutoff_15m = now_epoch - 15 * 60
     cutoff_24h = now_epoch - 24 * 3600
 
-    # Collect valid events first so we can sort chronologically for accurate short-window dedup
-    events: list[tuple[float, str, str, str, str]] = []
-    # (ts, visitor_hash, kind ('home'|'material'), target_id, device)
+    # Pass 1: parse all valid GET records, track verified JS-capable browsers and /_ping uids
+    verified_ip_ua: set[tuple[str, str]] = set()
+    ip_ua_uids: dict[tuple[str, str], set[str]] = defaultdict(set)
+    ping_times_by_key: dict[tuple[str, str, str], list[float]] = defaultdict(list)
+
+    ping_events: list[tuple[float, str, str, str, str, str, str]] = []
+    # (ts, uid, kind, target, device, ip, ua)
+    raw_events: list[tuple[float, str, str, str, str, str]] = []
+    # (ts, ip, ua, kind, target, device)
 
     for line in iter_log_lines(log_glob):
         try:
@@ -135,8 +156,6 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
         if req.get("method") != "GET":
             continue
         status = rec.get("status")
-        if status not in (200, 304):
-            continue
         ts = parse_ts(rec.get("ts"))
         if ts is None:
             continue
@@ -145,34 +164,104 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
         if not ua or BOT_RE.search(ua):
             continue
 
-        uri = str(req.get("uri") or "")
-        path = urlsplit(uri).path or "/"
-
-        if path in ("/", "/index.html"):
-            kind = "home"
-            target = "/"
-        else:
-            mat_id = normalize_material_id(path)
-            if not mat_id:
-                continue
-            kind = "material"
-            target = mat_id
-
         ip = get_client_ip(req)
         if not ip:
             continue
 
-        # In-memory visitor key: IP + UA distinguishes classmates behind shared school Wi-Fi NAT
-        vhash = hashlib.sha256(f"{ip}|{ua}".encode("utf-8", errors="ignore")).hexdigest()[:16]
-        device = classify_device(ua)
-        events.append((ts, vhash, kind, target, device))
+        uri = str(req.get("uri") or "")
+        parts = urlsplit(uri)
+        path = parts.path or "/"
+        ip_ua = (ip, ua)
 
-    events.sort(key=lambda x: x[0])
+        # Handle /_ping?u=<uid>&t=home|mat&m=<id>
+        if path == "/_ping" and status in (200, 204):
+            qs = parse_qs(parts.query, keep_blank_values=False)
+            uid = (qs.get("u") or [""])[0].strip()
+            if not UID_RE.match(uid):
+                continue
+            verified_ip_ua.add(ip_ua)
+            ip_ua_uids[ip_ua].add(uid)
+            ptype = (qs.get("t") or ["home"])[0].strip()
+            if ptype == "mat":
+                mat_id = normalize_material_id((qs.get("m") or [""])[0])
+                if not mat_id:
+                    continue
+                kind = "material"
+                target = mat_id
+            else:
+                kind = "home"
+                target = "/"
+            device = classify_device(ua)
+            ping_events.append((ts, uid, kind, target, device, ip, ua))
+            ping_times_by_key[(ip, ua, target)].append(ts)
+            continue
+
+        if status not in (200, 304):
+            continue
+
+        # Mark real browsers that actually fetched JS/CSS/data/stats/materials
+        if path in VERIFY_ASSET_PATHS or path.startswith("/assets/fonts/"):
+            verified_ip_ua.add(ip_ua)
+            continue
+
+        if path in ("/", "/index.html"):
+            raw_events.append((ts, ip, ua, "home", "/", classify_device(ua)))
+            continue
+
+        if path.startswith("/materials/"):
+            mat_id = normalize_material_id(path[len("/materials/") :])
+            if mat_id:
+                verified_ip_ua.add(ip_ua)
+                raw_events.append((ts, ip, ua, "material", mat_id, classify_device(ua)))
+
+    # Pre-sort ping timestamps for fast +/-10s suppression of paired raw GETs
+    for k in ping_times_by_key:
+        ping_times_by_key[k].sort()
+
+    def has_nearby_ping(ip: str, ua: str, target: str, ts: float) -> bool:
+        pts = ping_times_by_key.get((ip, ua, target))
+        if not pts:
+            return False
+        for pt in pts:
+            if abs(pt - ts) <= 10.0:
+                return True
+            if pt - ts > 10.0:
+                break
+        return False
+
+    # Pass 2: unify into canonical chronological events
+    canonical: list[tuple[float, str, str, str, str]] = []
+    # (ts, visitor_key, kind, target, device)
+
+    for ts, uid, kind, target, device, _ip, _ua in ping_events:
+        canonical.append((ts, f"u:{uid}", kind, target, device))
+
+    scanners_filtered = 0
+    for ts, ip, ua, kind, target, device in raw_events:
+        ip_ua = (ip, ua)
+        # Drop raw GET / that never fetched any JS/CSS/data/stats/material asset (fake-UA scanners!)
+        if ip_ua not in verified_ip_ua:
+            scanners_filtered += 1
+            continue
+        # If an upgraded client already sent a /_ping for this exact page load, don't double-count
+        if has_nearby_ping(ip, ua, target, ts):
+            continue
+        uids = ip_ua_uids.get(ip_ua)
+        if uids and len(uids) == 1:
+            # Unify historical pre-/_ping visits from this same browser with its new uid
+            vkey = "u:" + next(iter(uids))
+        else:
+            vkey = "h:" + hashlib.sha256(f"{ip}|{ua}".encode("utf-8", errors="ignore")).hexdigest()[:16]
+        canonical.append((ts, vkey, kind, target, device))
+
+    canonical.sort(key=lambda x: x[0])
 
     all_visitors: set[str] = set()
     today_visitors: set[str] = set()
     recent_24h_visitors: set[str] = set()
     active_15m_visitors: set[str] = set()
+    all_readers: set[str] = set()
+    today_readers: set[str] = set()
     visitor_device: dict[str, str] = {}
 
     home_views_total = 0
@@ -192,9 +281,8 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
     last_seen: dict[tuple[str, str], float] = {}
     earliest_ts: float | None = None
 
-    for ts, vhash, kind, target, device in events:
-        # Deduplicate accidental double-hits on the exact same page within 5 seconds
-        dedup_key = (vhash, target)
+    for ts, vkey, kind, target, device in canonical:
+        dedup_key = (vkey, target)
         prev_ts = last_seen.get(dedup_key)
         if prev_ts is not None and (ts - prev_ts) < 5.0:
             continue
@@ -206,18 +294,18 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
         dt = datetime.fromtimestamp(ts, tz=CST)
         day = dt.strftime("%Y-%m-%d")
 
-        all_visitors.add(vhash)
-        visitor_device.setdefault(vhash, device)
-        daily_visitors[day].add(vhash)
+        all_visitors.add(vkey)
+        visitor_device.setdefault(vkey, device)
+        daily_visitors[day].add(vkey)
         daily_views[day] += 1
 
         if day == today_str:
-            today_visitors.add(vhash)
+            today_visitors.add(vkey)
             hourly_today[dt.hour] += 1
         if ts >= cutoff_24h:
-            recent_24h_visitors.add(vhash)
+            recent_24h_visitors.add(vkey)
         if ts >= cutoff_15m:
-            active_15m_visitors.add(vhash)
+            active_15m_visitors.add(vkey)
 
         if kind == "home":
             home_views_total += 1
@@ -227,12 +315,13 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
             mat_views_total += 1
             daily_mat_views[day] += 1
             mat_views[target] += 1
-            mat_readers[target].add(vhash)
+            mat_readers[target].add(vkey)
+            all_readers.add(vkey)
             if day == today_str:
                 mat_views_today += 1
                 mat_today_views[target] += 1
+                today_readers.add(vkey)
 
-    # Build last 14 days trend (always include today even if 0)
     daily_list = []
     for i in range(13, -1, -1):
         d = (now_dt - timedelta(days=i)).strftime("%Y-%m-%d")
@@ -265,12 +354,14 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
     )
 
     return {
-        "schema": 1,
+        "schema": 2,
         "updated_at": now_dt.isoformat(timespec="seconds"),
         "since": since_str,
         "visitors_total": len(all_visitors),
         "visitors_today": len(today_visitors),
         "visitors_24h": len(recent_24h_visitors),
+        "readers_total": len(all_readers),
+        "readers_today": len(today_readers),
         "active_15m": len(active_15m_visitors),
         "views_total": home_views_total + mat_views_total,
         "views_today": home_views_today + mat_views_today,
@@ -278,6 +369,7 @@ def aggregate(log_glob: str, now_ts: float | None = None) -> dict:
         "home_views_today": home_views_today,
         "material_views_total": mat_views_total,
         "material_views_today": mat_views_today,
+        "scanners_filtered": scanners_filtered,
         "devices": dev_counts,
         "hourly_today": hourly_today,
         "daily": daily_list,
@@ -297,10 +389,16 @@ def write_atomic(out_path: str, data: dict) -> None:
 
 
 def print_report(stats: dict) -> None:
-    print(f"=== classflow.asia 访问统计 ({stats['updated_at']}) ===")
+    print(f"=== classflow.asia 真实访问统计 ({stats['updated_at']}) ===")
     print(f"统计起点:   {stats['since']}")
-    print(f"累计访客:   {stats['visitors_total']} 人 (今日 {stats['visitors_today']} 人 / 近24h {stats['visitors_24h']} 人 / 近15m活跃 {stats['active_15m']} 人)")
-    print(f"累计浏览:   {stats['views_total']} 次 (主页 {stats['home_views_total']} + 讲义 {stats['material_views_total']}; 今日 {stats['views_today']} 次)")
+    print(
+        f"真实设备:   {stats['visitors_total']} 人 (其中读过讲义 {stats['readers_total']} 人 | "
+        f"今日 {stats['visitors_today']} 人 | 近24h {stats['visitors_24h']} 人 | 近15m活跃 {stats['active_15m']} 人)"
+    )
+    print(
+        f"有效浏览:   {stats['views_total']} 次 (主页 {stats['home_views_total']} + 讲义 {stats['material_views_total']}; "
+        f"今日 {stats['views_today']} 次 | 已过滤伪装扫描 {stats['scanners_filtered']} 次)"
+    )
     dev = stats["devices"]
     print(f"设备分布:   手机 {dev['mobile']} / 电脑 {dev['desktop']} / 平板 {dev['tablet']}")
     if stats["materials"]:

@@ -934,6 +934,7 @@
       activeReaderId = m.id;
       pendingAnchor = parsed.anchor || '';
       $('rFrame').src = m.type === 'pdf' ? `${url}#view=FitH` : url;
+      sendPing('mat', m.id);
     } else if (parsed.anchor) {
       scrollIframeToAnchor(parsed.anchor);
     }
@@ -1032,7 +1033,41 @@
     $('searchInput').focus();
   });
 
-  // ---------- Live Site Stats (Caddy Log Aggregated stats.json) ----------
+  // ---------- Anonymous Device ID + Live Site Stats ----------
+  let memUid = '';
+  function getDeviceUid() {
+    if (memUid) return memUid;
+    let uid = loadStr('study:uid');
+    if (!/^[a-zA-Z0-9_-]{8,36}$/.test(uid)) {
+      try {
+        const bytes = new Uint8Array(10);
+        crypto.getRandomValues(bytes);
+        uid = Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 16);
+      } catch {
+        uid = (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 16);
+      }
+      saveStr('study:uid', uid);
+    }
+    memUid = uid;
+    return uid;
+  }
+
+  function sendPing(type, materialId) {
+    if (location.protocol === 'file:') return;
+    try {
+      const uid = getDeviceUid();
+      const params = new URLSearchParams({ u: uid, t: type || 'home' });
+      if (materialId) params.set('m', materialId);
+      fetch(`./_ping?${params.toString()}`, {
+        method: 'GET',
+        keepalive: true,
+        cache: 'no-store',
+      }).catch(() => {});
+    } catch {
+      /* ignore */
+    }
+  }
+
   function renderStatsBadge() {
     const btn = $('statsBtn');
     if (!btn) return;
@@ -1066,6 +1101,8 @@
     const s = siteStats;
     const uvTotal = Number(s.visitors_total || 0);
     const uvToday = Number(s.visitors_today || 0);
+    const readersTotal = Number(s.readers_total || 0);
+    const readersToday = Number(s.readers_today || 0);
     const pvTotal = Number(s.views_total || 0);
     const matPvTotal = Number(s.material_views_total || 0);
     const matPvToday = Number(s.material_views_today || 0);
@@ -1073,14 +1110,14 @@
 
     const kpiHtml = `<div class="stats-kpis">
       <div class="s-kpi k-mag">
-        <div class="s-kpi-lbl">累计冲刺战友</div>
+        <div class="s-kpi-lbl">累计独立设备</div>
         <div class="s-kpi-num">${uvTotal}</div>
-        <div class="s-kpi-sub">近 24h：${Number(s.visitors_24h || 0)} 人</div>
+        <div class="s-kpi-sub">读过讲义 ${readersTotal} 人 · 近24h ${Number(s.visitors_24h || 0)}</div>
       </div>
       <div class="s-kpi k-cya">
-        <div class="s-kpi-lbl">今日已来复习</div>
+        <div class="s-kpi-lbl">今日来过设备</div>
         <div class="s-kpi-num">${uvToday}</div>
-        <div class="s-kpi-sub">今日总浏览 ${Number(s.views_today || 0)} 次</div>
+        <div class="s-kpi-sub">今日读讲义 ${readersToday} 人 · ${Number(s.views_today || 0)} 次浏览</div>
       </div>
       <div class="s-kpi k-lim">
         <div class="s-kpi-lbl">讲义累计打开</div>
@@ -1251,6 +1288,7 @@
   }
 
   renderAll();
+  sendPing('home');
   syncRoute();
   fetchStats();
   setInterval(() => {

@@ -49,6 +49,12 @@ classflow.asia {
 	@dynamic path / /index.html /data/* /assets/app.js /assets/app.css /materials/*
 	header @dynamic Cache-Control "no-cache"
 
+	# 匿名设备心跳统计接口（零后端，直接返回 204 并记入访问日志）
+	handle /_ping {
+		header Cache-Control "no-store"
+		respond 204
+	}
+
 	# 公开脱敏访问统计 JSON（由定时汇总脚本写入 /var/lib/study-stats/stats.json）
 	handle /stats.json {
 		root * /var/lib/study-stats
