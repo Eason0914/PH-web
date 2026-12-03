@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>考前大作战！· 多巴胺漫画复习特刊</title>
 <meta name="description" content="高能多巴胺漫画风月考与期末复习平台：双考期紧迫度雷达、必背精华标记、交互式 HTML 笔记沉浸阅读。">
-<link rel="stylesheet" href="./assets/app.css?v=20261203d">
+<link rel="stylesheet" href="./assets/app.css?v=20261203e">
 </head>
 <body>
   <!-- 顶部漫画周刊眉条 -->
@@ -17,6 +17,7 @@
       </div>
       <div class="ticker-right">
         <span class="ticker-alert" id="nextAlert" hidden></span>
+        <button class="ticker-stat" id="statsBtn" type="button" hidden title="查看全站冲刺人数与讲义热度榜"></button>
         <button class="ticker-btn" id="mySubjectsBtn" type="button" hidden>🎯 我的课表</button>
       </div>
     </div>
@@ -110,6 +111,27 @@
     </div>
   </div>
 
+  <!-- 全站冲刺热度榜弹窗 -->
+  <div class="modal" id="statsModal" hidden role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="modal-backdrop" data-close-stats></div>
+    <div class="modal-box is-wide">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge">LIVE PULSE</span>
+          <h2 id="statsModalTitle">🔥 考前冲刺热度榜</h2>
+        </div>
+        <button class="m-close" type="button" data-close-stats aria-label="关闭">×</button>
+      </div>
+      <p class="modal-desc" id="statsModalDesc">全站脱敏访问统计（不采集个人隐私，每 2 分钟自动汇总更新）</p>
+      <div id="statsModalBody"></div>
+      <div class="modal-foot">
+        <span class="stats-meta-note" id="statsUpdatedNote"></span>
+        <button class="comic-btn ghost" id="statsRefreshBtn" type="button">↻ 刷新数据</button>
+        <button class="comic-btn primary" type="button" data-close-stats>继续冲刺！</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 护眼纯净沉浸阅读器 -->
   <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <header class="reader-bar" id="readerBar">
@@ -144,8 +166,8 @@
     </div>
   </div>
 
-  <script src="./data/config.js?v=20261203d"></script>
-  <script src="./data/catalog.js?v=20261203d"></script>
-  <script src="./assets/app.js?v=20261203d"></script>
+  <script src="./data/config.js?v=20261203e"></script>
+  <script src="./data/catalog.js?v=20261203e"></script>
+  <script src="./assets/app.js?v=20261203e"></script>
 </body>
 </html>

@@ -150,6 +150,40 @@ a { color: inherit; }
   background: var(--yellow);
   color: var(--ink);
 }
+.ticker-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 11px;
+  border: 2px solid rgba(255, 255, 255, .42);
+  background: rgba(255, 255, 255, .11);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.ticker-stat:hover {
+  background: var(--lime, #a8ff35);
+  border-color: var(--lime, #a8ff35);
+  color: var(--ink);
+}
+.ticker-stat .live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3bff8c;
+  box-shadow: 0 0 0 0 rgba(59, 255, 140, .7);
+  animation: pulseDot 2s infinite;
+  flex: none;
+}
+.ticker-stat:hover .live-dot { background: var(--ink); box-shadow: none; }
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(59, 255, 140, .7); }
+  70% { box-shadow: 0 0 0 6px rgba(59, 255, 140, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 255, 140, 0); }
+}
 
 /* ========== Shonen Magazine Masthead ========== */
 .mast {
@@ -948,6 +982,11 @@ a { color: inherit; }
   border-radius: 8px;
 }
 .stat-pill.is-plain { background: #f4f3ee; }
+.stat-pill.is-heat {
+  background: #fff1cc;
+  color: #8a2c0f;
+  border-color: var(--ink);
+}
 .c-tag {
   font-size: 12px;
   font-weight: 700;
@@ -1171,6 +1210,7 @@ mark {
   border: var(--line-thick) solid var(--ink);
   box-shadow: var(--pop-lg);
 }
+.modal-box.is-wide { width: min(760px, 100%); }
 .modal-head {
   display: flex;
   align-items: flex-start;
@@ -1229,8 +1269,188 @@ mark {
   margin-top: 18px;
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+.stats-meta-note {
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.s-kpi {
+  padding: 12px 12px 10px;
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 10px;
+}
+.s-kpi.k-mag { background: #ffe4f1; }
+.s-kpi.k-cya { background: #dff8ff; }
+.s-kpi.k-lim { background: #ecffd4; }
+.s-kpi.k-yel { background: #fff5cc; }
+.s-kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.s-kpi-num {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.s-kpi-sub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.stats-sec-title {
+  margin: 16px 0 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stats-rank {
+  display: grid;
+  gap: 8px;
+}
+.s-rank-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  transition: transform .1s, box-shadow .1s;
+}
+.s-rank-item:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.s-rank-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.s-rank-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.s-rank-no {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+  background: var(--paper-2);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.s-rank-no.top1 { background: var(--yellow); }
+.s-rank-no.top2 { background: #dff8ff; }
+.s-rank-no.top3 { background: #ffe4f1; }
+.s-rank-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.s-rank-nums {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: #8a2c0f;
+  white-space: nowrap;
+}
+.s-rank-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+}
+.s-rank-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sub, #ff2e88);
+}
+.stats-hours-wrap {
+  padding: 12px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.stats-hours {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  height: 62px;
+}
+.s-hr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.s-hr-bar {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #7ad7ff;
+  border: 1px solid var(--ink);
+}
+.s-hr.is-now .s-hr-bar { background: var(--magenta, #ff2e88); }
+.s-hr.is-zero .s-hr-bar { background: #e8e6de; border-color: rgba(18, 18, 26, .2); }
+.stats-hours-axis {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.stats-dev-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+@media (max-width: 640px) {
+  .stats-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-rank-title { white-space: normal; }
+  .ticker-stat .t-stat-extra { display: none; }
 }
 
 /* ========== Calm, Eye-Friendly Immersive Reader ========== */

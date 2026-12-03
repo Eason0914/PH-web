@@ -6,6 +6,8 @@ on:
     paths:
       - 'study/**'
       - 'deploy/study.caddy'
+      - 'deploy/aggregate-study-stats.py'
+      - '.github/workflows/deploy-study.yml'
   workflow_dispatch:
 
 concurrency:
@@ -39,6 +41,44 @@ jobs:
             echo "==> Stopped classflow.service to free RAM"
           fi
 
+          # Ensure Caddy access log dir and stats output dir exist with right ownership
+          CADDY_USER=$(ps -eo user=,comm= | awk '$2=="caddy"{print $1; exit}')
+          CADDY_USER=${CADDY_USER:-caddy}
+          mkdir -p /var/log/caddy /var/lib/study-stats
+          if id "$CADDY_USER" >/dev/null 2>&1; then
+            chown "$CADDY_USER:$(id -gn "$CADDY_USER")" /var/log/caddy
+          fi
+          chmod 755 /var/log/caddy /var/lib/study-stats
+
+          # Ensure 2-minute systemd timer for privacy-safe access stats aggregation
+          cat >/etc/systemd/system/study-stats.service <<'UNIT'
+          [Unit]
+          Description=Aggregate study site Caddy access logs into public stats.json
+          After=caddy.service
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/bin/python3 /opt/openph/deploy/aggregate-study-stats.py
+          UNIT
+
+          cat >/etc/systemd/system/study-stats.timer <<'UNIT'
+          [Unit]
+          Description=Run study site stats aggregation every 2 minutes
+
+          [Timer]
+          OnBootSec=30s
+          OnUnitActiveSec=2min
+          AccuracySec=15s
+          Unit=study-stats.service
+
+          [Install]
+          WantedBy=timers.target
+          UNIT
+
+          systemctl daemon-reload
+          systemctl enable --now study-stats.timer
+          /usr/bin/python3 /opt/openph/deploy/aggregate-study-stats.py --report
+
           # Sync Caddy site config only when changed
           if ! cmp -s /opt/openph/deploy/study.caddy /etc/caddy/conf.d/study.caddy 2>/dev/null; then
             echo "==> Updating /etc/caddy/conf.d/study.caddy"
@@ -57,6 +97,7 @@ jobs:
             echo "==> Caddy config unchanged, no reload needed"
           fi
 
-          echo "==> Verifying https://classflow.asia/"
+          echo "==> Verifying https://classflow.asia/ and /stats.json"
           curl -sfI https://classflow.asia/ | head -n 5
+          curl -sf https://classflow.asia/stats.json | head -c 300 && echo ""
           REMOTE

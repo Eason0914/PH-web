@@ -68,6 +68,7 @@
   let fav = loadSet('study:fav');
   let done = loadSet('study:done');
   let mySubjects = loadSet('study:my-subjects'); // empty means show all
+  let siteStats = null;
 
   // Drop stale subject IDs no longer in config
   for (const id of [...mySubjects]) {
@@ -663,6 +664,11 @@
 
         // Build stats pills
         const pills = [];
+        const ms = siteStats?.materials?.[m.id];
+        if (ms && ms.views > 0) {
+          const tip = `共 ${ms.readers} 位同学读过，累计打开 ${ms.views} 次${ms.today_views ? `（今日 ${ms.today_views} 次）` : ''}`;
+          pills.push(`<span class="stat-pill is-heat" title="${esc(tip)}">🔥 ${ms.readers} 人读过 · ${ms.views} 次</span>`);
+        }
         if (m.stats?.sections) pills.push(`<span class="stat-pill">📚 ${m.stats.sections} 个专题</span>`);
         if (m.stats?.quizzes) pills.push(`<span class="stat-pill">✍️ ${m.stats.quizzes} 道自测</span>`);
         if (m.stats?.labs) pills.push(`<span class="stat-pill">🧪 ${m.stats.labs} 个交互实验</span>`);
@@ -891,6 +897,7 @@
         pendingAnchor = '';
         document.body.style.overflow = '';
         renderAll();
+        fetchStats();
       }
       return;
     }
@@ -1025,14 +1032,202 @@
     $('searchInput').focus();
   });
 
+  // ---------- Live Site Stats (Caddy Log Aggregated stats.json) ----------
+  function renderStatsBadge() {
+    const btn = $('statsBtn');
+    if (!btn) return;
+    if (!siteStats) {
+      btn.hidden = true;
+      return;
+    }
+    const uv = Number(siteStats.visitors_total || 0);
+    const pv = Number(siteStats.views_total || 0);
+    const active = Number(siteStats.active_15m || 0);
+    btn.hidden = false;
+    if (uv > 0) {
+      const dot = active > 0 ? '<span class="live-dot" aria-hidden="true"></span>' : '<span>🔥</span>';
+      const extra = active > 0 ? `<span class="t-stat-extra">· 近15分 ${active} 人</span>` : '';
+      btn.innerHTML = `${dot}<span>${uv} 人冲刺 · ${pv} 次阅读</span>${extra}`;
+    } else {
+      btn.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span>冲刺热度统计已开启</span>';
+    }
+  }
+
+  function renderStatsModal() {
+    const body = $('statsModalBody');
+    const note = $('statsUpdatedNote');
+    if (!body) return;
+    if (!siteStats) {
+      body.innerHTML = '<div class="empty-box"><p>正在拉取统计数据…</p></div>';
+      if (note) note.textContent = '';
+      return;
+    }
+
+    const s = siteStats;
+    const uvTotal = Number(s.visitors_total || 0);
+    const uvToday = Number(s.visitors_today || 0);
+    const pvTotal = Number(s.views_total || 0);
+    const matPvTotal = Number(s.material_views_total || 0);
+    const matPvToday = Number(s.material_views_today || 0);
+    const active15m = Number(s.active_15m || 0);
+
+    const kpiHtml = `<div class="stats-kpis">
+      <div class="s-kpi k-mag">
+        <div class="s-kpi-lbl">累计冲刺战友</div>
+        <div class="s-kpi-num">${uvTotal}</div>
+        <div class="s-kpi-sub">近 24h：${Number(s.visitors_24h || 0)} 人</div>
+      </div>
+      <div class="s-kpi k-cya">
+        <div class="s-kpi-lbl">今日已来复习</div>
+        <div class="s-kpi-num">${uvToday}</div>
+        <div class="s-kpi-sub">今日总浏览 ${Number(s.views_today || 0)} 次</div>
+      </div>
+      <div class="s-kpi k-lim">
+        <div class="s-kpi-lbl">讲义累计打开</div>
+        <div class="s-kpi-num">${matPvTotal}</div>
+        <div class="s-kpi-sub">今日 ${matPvToday} 次 · 全站 ${pvTotal} 次</div>
+      </div>
+      <div class="s-kpi k-yel">
+        <div class="s-kpi-lbl">近 15 分钟活跃</div>
+        <div class="s-kpi-num">${active15m}</div>
+        <div class="s-kpi-sub">${active15m > 0 ? '正有人同步冲刺!' : '等你抢占榜首'}</div>
+      </div>
+    </div>`;
+
+    const matMap = s.materials || {};
+    const rankList = ALL_ITEMS
+      .filter((m) => m.type !== 'link')
+      .map((m) => {
+        const st = matMap[m.id] || { views: 0, readers: 0, today_views: 0 };
+        return { m, views: Number(st.views || 0), readers: Number(st.readers || 0), today: Number(st.today_views || 0) };
+      })
+      .sort((a, b) => b.views - a.views || b.readers - a.readers);
+
+    const maxViews = Math.max(1, ...rankList.map((x) => x.views));
+    const rankHtml = `<div class="stats-sec-title">
+        <span>📚 讲义阅读热度榜</span>
+        <span style="font-size:12px;color:var(--ink-soft)">点击任意讲义直接开刷</span>
+      </div>
+      <div class="stats-rank">
+        ${rankList
+          .map((item, idx) => {
+            const subj = SUBJ_MAP[item.m.subject] || { code: item.m.subject, color: 'magenta' };
+            const pct = item.views > 0 ? Math.max(6, Math.round((item.views / maxViews) * 100)) : 0;
+            const topCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+            const numText = item.views > 0
+              ? `${item.readers} 人 · ${item.views} 次${item.today > 0 ? ` (今+${item.today})` : ''}`
+              : '等待首刷';
+            return `<button class="s-rank-item" type="button" data-open-id="${esc(item.m.id)}" data-color="${esc(subj.color || 'magenta')}">
+              <div class="s-rank-top">
+                <div class="s-rank-left">
+                  <span class="s-rank-no ${topCls}">${idx + 1}</span>
+                  <span class="s-rank-title">${esc(item.m.title)}</span>
+                </div>
+                <span class="s-rank-nums">${esc(numText)}</span>
+              </div>
+              <div class="s-rank-bar"><span style="width:${pct}%"></span></div>
+            </button>`;
+          })
+          .join('')}
+      </div>`;
+
+    const hours = Array.isArray(s.hourly_today) && s.hourly_today.length === 24 ? s.hourly_today : new Array(24).fill(0);
+    const maxHr = Math.max(1, ...hours);
+    const nowCstHour = new Date(Date.now() + 8 * 3600e3).getUTCHours();
+    const dev = s.devices || { mobile: 0, desktop: 0, tablet: 0 };
+    const devTotal = (dev.mobile || 0) + (dev.desktop || 0) + (dev.tablet || 0);
+    const pctStr = (n) => (devTotal > 0 ? `${Math.round((n / devTotal) * 100)}%` : '0%');
+
+    const hoursHtml = `<div class="stats-sec-title">
+        <span>⏱️ 今日 24 小时冲刺节奏（北京时间）</span>
+      </div>
+      <div class="stats-hours-wrap">
+        <div class="stats-hours">
+          ${hours
+            .map((v, h) => {
+              const ht = v > 0 ? Math.max(10, Math.round((v / maxHr) * 100)) : 5;
+              const cls = (h === nowCstHour ? ' is-now' : '') + (v === 0 ? ' is-zero' : '');
+              return `<div class="s-hr${cls}" title="${String(h).padStart(2, '0')}:00–${String(h).padStart(2, '0')}:59 · ${v} 次浏览"><span class="s-hr-bar" style="height:${ht}%"></span></div>`;
+            })
+            .join('')}
+        </div>
+        <div class="stats-hours-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+        <div class="stats-dev-row">
+          <span>📱 手机 ${dev.mobile || 0} (${pctStr(dev.mobile || 0)}) · 💻 电脑 ${dev.desktop || 0} (${pctStr(dev.desktop || 0)})${dev.tablet ? ` · 📟 平板 ${dev.tablet} (${pctStr(dev.tablet)})` : ''}</span>
+          <span style="color:var(--ink-soft)">统计起点：${esc(s.since || '刚刚')}</span>
+        </div>
+      </div>`;
+
+    body.innerHTML = kpiHtml + rankHtml + hoursHtml;
+    body.querySelectorAll('[data-open-id]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.openId;
+        closeStatsModal();
+        openMaterialById(id);
+      });
+    });
+
+    if (note) {
+      const upd = s.updated_at ? String(s.updated_at).replace('T', ' ').slice(5, 16) : '';
+      note.textContent = upd ? `最近汇总：${upd}（每 2 分钟自动更新）` : '每 2 分钟自动更新';
+    }
+  }
+
+  function openStatsModal() {
+    renderStatsModal();
+    $('statsModal').hidden = false;
+  }
+
+  function closeStatsModal() {
+    $('statsModal').hidden = true;
+  }
+
+  async function fetchStats(isManual) {
+    if (location.protocol === 'file:') return;
+    const btn = $('statsRefreshBtn');
+    if (isManual && btn) {
+      btn.disabled = true;
+      btn.textContent = '刷新中…';
+    }
+    try {
+      const res = await fetch(`./stats.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data === 'object' && 'visitors_total' in data) {
+        siteStats = data;
+        renderStatsBadge();
+        renderMaterials();
+        if (!$('statsModal').hidden) renderStatsModal();
+      }
+    } catch {
+      /* ignore offline / local dev without stats.json */
+    } finally {
+      if (isManual && btn) {
+        btn.disabled = false;
+        btn.textContent = '↻ 刷新数据';
+      }
+    }
+  }
+
+  $('statsBtn')?.addEventListener('click', openStatsModal);
+  $('statsModal')?.querySelectorAll('[data-close-stats]').forEach((el) => el.addEventListener('click', closeStatsModal));
+  $('statsRefreshBtn')?.addEventListener('click', () => fetchStats(true));
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!$('rTocMenu').hidden) return closeTocMenu();
+      if ($('statsModal') && !$('statsModal').hidden) return closeStatsModal();
       if (!$('subjectModal').hidden) return closeSubjectModal();
       if (!$('reader').hidden) location.hash = '';
       return;
     }
-    if (e.key === '/' && $('reader').hidden && $('subjectModal').hidden && document.activeElement?.tagName !== 'INPUT') {
+    if (
+      e.key === '/' &&
+      $('reader').hidden &&
+      $('subjectModal').hidden &&
+      (!$('statsModal') || $('statsModal').hidden) &&
+      document.activeElement?.tagName !== 'INPUT'
+    ) {
       e.preventDefault();
       $('searchInput').focus();
     }
@@ -1052,12 +1247,15 @@
     renderHero();
     renderFilters();
     renderMaterials();
+    renderStatsBadge();
   }
 
   renderAll();
   syncRoute();
+  fetchStats();
   setInterval(() => {
     renderMasthead();
     renderHero();
   }, 60e3);
+  setInterval(() => fetchStats(), 120e3);
 })();
