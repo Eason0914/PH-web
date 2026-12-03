@@ -33,7 +33,7 @@ window.STUDY_CONFIG = {
       "glyph": "F=ma",
       "color": "tangerine",
       "exams": {
-        "monthly": "2026-12-04T08:30",
+        "monthly": "2026-12-04T11:55",
         "final": ""
       }
     },
@@ -45,7 +45,7 @@ window.STUDY_CONFIG = {
       "glyph": "Aa",
       "color": "cobalt",
       "exams": {
-        "monthly": "2026-12-04T10:30",
+        "monthly": "2026-12-04T08:45",
         "final": ""
       }
     },
