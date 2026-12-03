@@ -46,7 +46,7 @@ jobs:
           CADDY_USER=${CADDY_USER:-caddy}
           mkdir -p /var/log/caddy /var/lib/study-stats
           if id "$CADDY_USER" >/dev/null 2>&1; then
-            chown "$CADDY_USER:$(id -gn "$CADDY_USER")" /var/log/caddy
+            chown -R "$CADDY_USER:$(id -gn "$CADDY_USER")" /var/log/caddy
           fi
           chmod 755 /var/log/caddy /var/lib/study-stats
 
@@ -92,7 +92,7 @@ jobs:
           fi
 
           if [ "$NEED_RELOAD" -eq 1 ]; then
-            if caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy; then
+            if runuser -u "$CADDY_USER" -- caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy; then
               rm -f /etc/caddy/conf.d/study.caddy.bak
               echo "==> Caddy reloaded"
             else
