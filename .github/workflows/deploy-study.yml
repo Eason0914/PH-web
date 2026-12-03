@@ -79,22 +79,35 @@ jobs:
           systemctl enable --now study-stats.timer
           /usr/bin/python3 /opt/openph/deploy/aggregate-study-stats.py --report
 
-          # Sync Caddy site config only when changed
+          # Sync Caddy site config when changed OR when /stats.json is not yet served
+          NEED_RELOAD=0
           if ! cmp -s /opt/openph/deploy/study.caddy /etc/caddy/conf.d/study.caddy 2>/dev/null; then
             echo "==> Updating /etc/caddy/conf.d/study.caddy"
             cp /etc/caddy/conf.d/study.caddy /etc/caddy/conf.d/study.caddy.bak 2>/dev/null || true
             cp /opt/openph/deploy/study.caddy /etc/caddy/conf.d/study.caddy
-            if caddy validate --config /etc/caddy/Caddyfile; then
-              systemctl reload caddy
+            NEED_RELOAD=1
+          elif ! curl -sfI https://classflow.asia/stats.json >/dev/null 2>&1; then
+            echo "==> /stats.json not live yet; reloading Caddy"
+            NEED_RELOAD=1
+          fi
+
+          if [ "$NEED_RELOAD" -eq 1 ]; then
+            if caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy; then
               rm -f /etc/caddy/conf.d/study.caddy.bak
               echo "==> Caddy reloaded"
             else
-              echo "Caddy validation failed, rolling back!" >&2
-              [ -f /etc/caddy/conf.d/study.caddy.bak ] && mv /etc/caddy/conf.d/study.caddy.bak /etc/caddy/conf.d/study.caddy
+              echo "==> Caddy validate/reload failed! Diagnostics:" >&2
+              ls -ld /var/log/caddy /var/lib/study-stats /var/lib/caddy 2>&1 || true
+              systemctl cat caddy.service 2>&1 | head -n 45 || true
+              journalctl -u caddy -n 30 --no-pager 2>&1 || true
+              if [ -f /etc/caddy/conf.d/study.caddy.bak ]; then
+                mv /etc/caddy/conf.d/study.caddy.bak /etc/caddy/conf.d/study.caddy
+                systemctl reload caddy || true
+              fi
               exit 1
             fi
           else
-            echo "==> Caddy config unchanged, no reload needed"
+            echo "==> Caddy config unchanged and /stats.json live, no reload needed"
           fi
 
           echo "==> Verifying https://classflow.asia/ and /stats.json"
