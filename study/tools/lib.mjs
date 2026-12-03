@@ -310,6 +310,7 @@ export function syncDiskMaterials({ defaultExams } = {}) {
       const prev = byId.get(id);
       const isPdf = /\.pdf$/i.test(file);
       const mtimeDate = stat.mtime.toISOString().slice(0, 10);
+      const versionTag = Math.floor(stat.mtimeMs / 1000).toString(36) + '-' + stat.size.toString(36);
 
       if (isPdf) {
         const parsed = parseDateAndTitleFromFilename(file);
@@ -321,6 +322,7 @@ export function syncDiskMaterials({ defaultExams } = {}) {
           summary: prev?.summary || 'PDF 复习讲义，支持页内预览与原件下载。',
           date: prev?.date || parsed.date || mtimeDate,
           file: relPath,
+          v: versionTag,
           size: formatBytes(stat.size),
           exams: Array.isArray(prev?.exams) && prev.exams.length ? prev.exams : examIds,
           essential: prev?.essential ?? false,
@@ -343,6 +345,7 @@ export function syncDiskMaterials({ defaultExams } = {}) {
           summary: prev?.summary || meta.summary || '',
           date: prev?.date || meta.date || mtimeDate,
           file: relPath,
+          v: versionTag,
           size: formatBytes(stat.size),
           template: meta.template,
           exams: Array.isArray(prev?.exams) && prev.exams.length ? prev.exams : examIds,

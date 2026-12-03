@@ -901,7 +901,8 @@
     $('rTitle').textContent = m.title;
     $('rEss').hidden = !m.essential;
 
-    const url = fileUrl(m.file);
+    const baseUrl = fileUrl(m.file);
+    const url = m.v ? `${baseUrl}?v=${encodeURIComponent(m.v)}` : baseUrl;
     $('rOpen').href = url;
     $('rPdfBar').hidden = m.type !== 'pdf';
     if (m.type === 'pdf') $('rPdfLink').href = url;

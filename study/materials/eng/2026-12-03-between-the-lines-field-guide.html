@@ -108,19 +108,22 @@ h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;co
 .key-box.open{display:block}
 .sec-block{margin-top:44px}
 .sec-block>h2{margin-top:0}
-@media (min-width: 1140px){
-  .shell{grid-template-columns:244px minmax(0,1fr);max-width:1680px}
-  main{padding:32px clamp(24px,3vw,48px) 100px}
+@media (min-width: 960px){
+  .shell{grid-template-columns:224px minmax(0,1fr);max-width:none;width:100%}
+  main{padding:28px clamp(20px,2.8vw,44px) 100px}
   .article{max-width:none}
-  .lede{max-width:88ch}
+  .lede{max-width:96ch}
   .callout.tip ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
-  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:28px;align-items:start}
+  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(350px,.98fr);gap:24px;align-items:start}
   .sec-grid.has-side .sec-main,.sec-grid.has-side .sec-side{min-width:0;position:sticky;top:72px}
   .sec-grid.has-side .sec-side .viz{margin-top:0}
   .sec-grid.is-wide-lab{display:block}
-  .sec-grid.is-wide-lab .sec-main{max-width:960px}
-  .sec-grid:not(.has-side) .sec-main{max-width:1040px}
+  .sec-grid.is-wide-lab .sec-main{max-width:1080px}
+  .sec-grid:not(.has-side) .sec-main{max-width:1120px}
   #r1-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width: 1360px){
+  .shell{grid-template-columns:248px minmax(0,1fr)}
 }
 @media (max-width: 860px){
   .shell{grid-template-columns:1fr}

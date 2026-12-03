@@ -101,9 +101,9 @@ a { color: inherit; }
   border-bottom: var(--line) solid var(--ink);
 }
 .ticker-in {
-  max-width: 1480px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 7px clamp(14px, 2.5vw, 32px);
+  padding: 7px clamp(16px, 2.4vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -153,9 +153,9 @@ a { color: inherit; }
 
 /* ========== Shonen Magazine Masthead ========== */
 .mast {
-  max-width: 1480px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 26px clamp(14px, 2.5vw, 32px) 10px;
+  padding: 26px clamp(16px, 2.4vw, 40px) 10px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -265,9 +265,9 @@ a { color: inherit; }
 
 /* ========== Main Layout ========== */
 .wrap {
-  max-width: 1480px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 14px clamp(14px, 2.5vw, 32px) 72px;
+  padding: 14px clamp(16px, 2.4vw, 40px) 72px;
 }
 
 /* ========== Manga Spread Hero ========== */
@@ -813,7 +813,7 @@ a { color: inherit; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-@media (min-width: 1360px) {
+@media (min-width: 1180px) {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1125,9 +1125,9 @@ mark {
   background: var(--white);
 }
 .foot-in {
-  max-width: 1480px;
+  max-width: 1760px;
   margin: 0 auto;
-  padding: 16px clamp(14px, 2.5vw, 32px);
+  padding: 16px clamp(16px, 2.4vw, 40px);
   display: flex;
   justify-content: space-between;
   align-items: center;
