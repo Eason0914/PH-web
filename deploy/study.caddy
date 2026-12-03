@@ -30,12 +30,15 @@ classflow.asia {
 	@materials path /materials/*
 	header @materials Content-Security-Policy "default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'"
 
-	@assets path /assets/*
-	header @assets Cache-Control "public, max-age=604800"
+	# 字体长期缓存；页面与脚本走 ETag 协商缓存，确保更新立刻生效
+	@fonts path /assets/fonts/*
+	header @fonts Cache-Control "public, max-age=2592000, immutable"
 
-	# data/catalog.js 和 data/config.js 更新频繁，避免浏览器强缓存
-	@data path /data/*
-	header @data Cache-Control "no-cache"
+	@sw path /sw.js
+	header @sw Cache-Control "no-store"
+
+	@dynamic path / /index.html /data/* /assets/app.js /assets/app.css
+	header @dynamic Cache-Control "no-cache"
 
 	file_server
 }

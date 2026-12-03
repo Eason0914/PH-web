@@ -1,4 +1,20 @@
 (() => {
+  // 自动清理旧版 ClassFlow 残留在浏览器里的离线 Service Worker 和缓存，避免拦截 iframe / 页面
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      if (!regs.length) return;
+      const hadController = !!navigator.serviceWorker.controller;
+      Promise.all(regs.map((r) => r.unregister()))
+        .then(() => ('caches' in window ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : null))
+        .then(() => {
+          if (hadController && !sessionStorage.getItem('study:sw-purged')) {
+            sessionStorage.setItem('study:sw-purged', '1');
+            location.reload();
+          }
+        });
+    }).catch(() => {});
+  }
+
   const CFG = window.STUDY_CONFIG || { site: {}, exams: [], subjects: [] };
   const ALL_ITEMS = Array.isArray(window.STUDY_CATALOG) ? window.STUDY_CATALOG : [];
   const EXAMS = Array.isArray(CFG.exams) ? CFG.exams : [];
