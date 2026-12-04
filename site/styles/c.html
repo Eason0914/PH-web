@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>风格 C：柔和圆角 | OpenPH 风格预览</title>
-<link rel="stylesheet" href="base.css">
+<meta name="description" content="OpenPH 风格 C 预览：系统字体、大标题、可以直接试用的工具界面。">
 <link rel="stylesheet" href="c.css">
 </head>
 <body class="style-c">
@@ -14,68 +14,146 @@
 </div>
 
 <header class="nav">
-<div class="nav-in">
-<a class="brand" href="index.html"><span class="mark">PH</span><span class="word">OpenPH</span></a>
-<nav class="links" aria-label="主导航"><a href="#" class="on">工具</a><a href="#">学习资源</a><a href="#">许愿池</a><a href="#">影响力</a></nav>
-<span class="search">搜索工具或资料</span>
+<div class="wide nav-in">
+<a class="brand" href="index.html"><span class="mark">PH</span>OpenPH</a>
+<nav class="links" id="main-links" aria-label="主导航"><a href="#" class="on" aria-current="page">工具</a><a href="#">学习资源</a><a href="#">许愿池</a><a href="#">影响力</a></nav>
+<div class="nav-r">
+<a class="search-btn" href="#" aria-label="搜索工具或资料"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M11 11l3.6 3.6" stroke-linecap="round"/></svg></a>
 <a class="login" href="#">登录</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-links" aria-label="打开菜单"><i></i></button>
+</div>
 </div>
 </header>
 
+<a class="ribbon" href="#">12 月 1 日起，许愿池不用登录也能投票。<span class="more">去投票</span></a>
+
+<main>
 <section class="hero">
-<div class="hero-in">
-<div class="hero-text">
-<span class="badge"><span class="dot"></span>12/1　许愿池现在不用登录也能投票</span>
-<h1>PH 同学自己做的<br>校园工具和复习资料</h1>
-<p class="lead">选课、算分、找自习室……都是同学们遇到过的麻烦，也都是同学们自己做出来的解决办法。打开就能用，不用登录。</p>
-<div class="ctas"><a class="btn primary" href="#">探索工具</a><a class="btn secondary" href="#">提一个痛点</a></div>
-<p class="proof"><b>612</b> 位同学用过　<b>31</b> 位同学参与制作</p>
+<div class="wide">
+<p class="product">OpenPH</p>
+<h1>同学做的工具，<br>解决同学的麻烦。</h1>
+<p class="sub">算分、排课、找复习资料。打开就能用，不用登录。</p>
+<div class="ctas"><a class="btn" href="#">探索全部工具</a><a class="more" href="#">提一个你的麻烦</a></div>
+<p class="proof">612 位同学用过，31 位同学参与制作</p>
 </div>
-<div class="hero-art" aria-hidden="true">
-<div class="mini m1"><div class="mini-t">选课冲突检查器</div>
-<div class="tt"><i class="c1"></i><i></i><i class="c1"></i><i></i><i class="x"></i><i></i><i class="c2"></i><i></i><i class="c2"></i><i></i><i class="c3"></i><i></i><i class="c3"></i><i></i><i></i></div>
-<div class="warn">周五第 2 节冲突：Calc + Chin</div></div>
-<div class="mini m2"><div class="mini-t">IB 预估分</div><div class="rows">Math AA HL　6<br>Physics HL　6<br>Chinese A SL　7<br>TOK / EE　+2</div><div class="score">39<small> / 45</small></div></div>
-<div class="mini m3"><div class="mini-t">AP Calc 可视化</div><svg viewBox="0 0 176 78" class="plot"><line x1="4" y1="70" x2="172" y2="70" class="axis"/><line x1="10" y1="4" x2="10" y2="74" class="axis"/><path d="M10 64 C 55 62, 78 10, 112 15 S 156 44, 172 33" class="curve"/><line x1="66" y1="58" x2="134" y2="4" class="tangent"/><circle cx="98" cy="22" r="4" class="pt"/></svg></div>
-<div class="mini m4"><div class="mini-t">社团招新地图</div><div class="map"><i style="left:18px;top:14px"></i><i class="hot" style="left:64px;top:36px"></i><i style="left:104px;top:12px"></i><i style="left:40px;top:50px"></i></div></div>
+</section>
+
+<div class="stage">
+<div class="stage-in">
+<div class="app" data-calc data-target="40">
+<div class="app-bar">
+<span class="app-ico" aria-hidden="true">IB</span>
+<span class="app-name">IB 预估分计算器</span>
+<span class="seg" aria-hidden="true"><span class="on">IB</span><span>AP</span><span>A-Level</span></span>
+</div>
+<div class="app-body">
+<ul class="subj">
+<li data-subj="Math AA" data-max="7"><span>Math AA<span class="lvl">HL</span></span><span class="step"><button type="button" data-d="-1" aria-label="Math AA 减 1 分">−</button><output>6</output><button type="button" data-d="1" aria-label="Math AA 加 1 分">+</button></span></li>
+<li data-subj="Physics" data-max="7"><span>Physics<span class="lvl">HL</span></span><span class="step"><button type="button" data-d="-1" aria-label="Physics 减 1 分">−</button><output>6</output><button type="button" data-d="1" aria-label="Physics 加 1 分">+</button></span></li>
+<li data-subj="Economics" data-max="7"><span>Economics<span class="lvl">HL</span></span><span class="step"><button type="button" data-d="-1" aria-label="Economics 减 1 分">−</button><output>6</output><button type="button" data-d="1" aria-label="Economics 加 1 分">+</button></span></li>
+<li data-subj="Chinese A" data-max="7"><span>Chinese A<span class="lvl">SL</span></span><span class="step"><button type="button" data-d="-1" aria-label="Chinese A 减 1 分">−</button><output>7</output><button type="button" data-d="1" aria-label="Chinese A 加 1 分">+</button></span></li>
+<li data-subj="English B" data-max="7"><span>English B<span class="lvl">SL</span></span><span class="step"><button type="button" data-d="-1" aria-label="English B 减 1 分">−</button><output>6</output><button type="button" data-d="1" aria-label="English B 加 1 分">+</button></span></li>
+<li data-subj="Chemistry" data-max="7"><span>Chemistry<span class="lvl">SL</span></span><span class="step"><button type="button" data-d="-1" aria-label="Chemistry 减 1 分">−</button><output>6</output><button type="button" data-d="1" aria-label="Chemistry 加 1 分">+</button></span></li>
+<li data-subj="TOK 和 EE" data-max="3"><span class="bonus">TOK 和 EE 加分</span><span class="step"><button type="button" data-d="-1" aria-label="TOK 和 EE 减 1 分">−</button><output>2</output><button type="button" data-d="1" aria-label="TOK 和 EE 加 1 分">+</button></span></li>
+</ul>
+<div class="total">
+<span class="total-l">预估总分</span>
+<div class="num" aria-live="polite"><span data-total>39</span><small>/ 45</small></div>
+<div class="meter" aria-hidden="true"><i data-meter style="width:86.7%"></i><b style="left:88.9%"></b></div>
+<p class="advice" data-advice>目标 40 分，还差 1 分。把 Math AA 提到 7 就够了。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section class="sec">
+<div class="wide">
+<div class="sec-h"><h2>大家最近在用。</h2><a class="more" href="#">全部 24 个工具</a></div>
+<div class="apps">
+<a class="row" href="#"><span class="ico k2" aria-hidden="true">IB</span><span class="row-t"><b>IB 预估分计算器</b><span>142 人用过</span></span><span class="get">打开</span></a>
+<a class="row" href="#"><span class="ico k1" aria-hidden="true">选</span><span class="row-t"><b>选课冲突检查器</b><span>318 人用过</span></span><span class="get">打开</span></a>
+<a class="row" href="#"><span class="ico k1" aria-hidden="true">社</span><span class="row-t"><b>社团招新地图</b><span>204 人用过</span></span><span class="get">打开</span></a>
+<a class="row" href="#"><span class="ico k3" aria-hidden="true">∫</span><span class="row-t"><b>AP Calc 可视化</b><span>96 人用过</span></span><span class="get">打开</span></a>
+<a class="row" href="#"><span class="ico k2" aria-hidden="true">EE</span><span class="row-t"><b>EE 进度追踪</b><span>58 人用过</span></span><span class="get">打开</span></a>
+<a class="row" href="#"><span class="ico k3" aria-hidden="true">式</span><span class="row-t"><b>A-Level 公式速查</b><span>77 人用过</span></span><span class="get">打开</span></a>
 </div>
 </div>
 </section>
 
-<main class="main">
-<section class="block">
-<div class="head"><h2>大家最近在用</h2><a href="#">全部 24 个工具</a></div>
-<div class="tiles">
-<a class="tile" href="#"><span class="ico k1">选</span><b>选课冲突检查器</b><span class="meta"><em>318</em> 人用过</span></a>
-<a class="tile" href="#"><span class="ico k2">IB</span><b>IB 预估分计算器</b><span class="meta"><em>142</em> 人用过</span></a>
-<a class="tile" href="#"><span class="ico k1">社</span><b>社团招新地图</b><span class="meta"><em>204</em> 人用过</span></a>
-<a class="tile" href="#"><span class="ico k3">∫</span><b>AP Calc 可视化</b><span class="meta"><em>96</em> 人用过</span></a>
-<a class="tile" href="#"><span class="ico k2">EE</span><b>EE 进度追踪</b><span class="meta"><em>58</em> 人用过</span></a>
-<a class="tile" href="#"><span class="ico k3">式</span><b>A-Level 公式速查</b><span class="meta"><em>77</em> 人用过</span></a>
+<section class="band">
+<div class="wide">
+<div class="sec-h"><h2>本周许愿池。</h2><a class="more" href="#">查看全部 46 个</a></div>
+<p class="band-lead">写下你遇到的麻烦。票数高的，会变成社团下一期要做的工具。</p>
+<div class="group">
+<article class="pain"><div class="pain-body"><b class="pain-title">食堂当天的菜单只有到现场才知道</b><span class="pain-meta">G10 同学，3 天前　<span class="status s-open">待认领</span></span></div><button class="vote" type="button" aria-pressed="false" data-v="87" aria-label="我也是，当前 87 票"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 9H1z" fill="currentColor"/></svg><span>87</span></button></article>
+<article class="pain"><div class="pain-body"><b class="pain-title">IA 和 EE 的截止日期散落在不同老师的邮件里</b><span class="pain-meta">G11 同学，1 周前　<span class="status s-adopted">社团已立项</span></span></div><button class="vote" type="button" aria-pressed="false" data-v="64" aria-label="我也是，当前 64 票"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 9H1z" fill="currentColor"/></svg><span>64</span></button></article>
+<article class="pain"><div class="pain-body"><b class="pain-title">选课时手动排查上课时间冲突</b><span class="pain-meta">G9 同学，上学期　<span class="status s-solved">已解决：选课冲突检查器</span></span></div><button class="vote" type="button" aria-pressed="false" data-v="87" aria-label="我也是，当前 87 票"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 9H1z" fill="currentColor"/></svg><span>87</span></button></article>
+</div>
 </div>
 </section>
 
-<section class="block">
-<div class="head"><h2>本周许愿池</h2><a href="#">查看全部 46 个</a></div>
-<div class="pains">
-<article class="pain"><span class="vote"><span class="arr">▲</span><b>87</b><small>我也是</small></span><div class="pain-body"><span class="pain-meta">#027　G10 同学　3 天前</span><b class="pain-title">食堂当天的菜单只有到现场才知道</b><span class="status s-open">待认领</span></div></article>
-<article class="pain"><span class="vote"><span class="arr">▲</span><b>64</b><small>我也是</small></span><div class="pain-body"><span class="pain-meta">#021　G11 同学　1 周前</span><b class="pain-title">IA / EE 截止日期散落在不同老师的邮件里</b><span class="status s-adopted">社团已立项</span></div></article>
-<article class="pain"><span class="vote"><span class="arr">▲</span><b>87</b><small>我也是</small></span><div class="pain-body"><span class="pain-meta">#012　G9 同学　上学期</span><b class="pain-title">选课时手动排查上课时间冲突</b><span class="status s-solved">已解决：选课冲突检查器</span></div></article>
-</div>
-</section>
-
-<section class="story">
+<div class="wide">
+<section class="story" aria-labelledby="story-h">
 <div class="photo">真实照片：做选课冲突检查器的三位同学在第 1 期工作坊</div>
 <div class="story-text">
 <span class="kicker">刚刚解决的问题</span>
-<h2>“每次选课都要把课表抄到纸上，一格一格对，对完还是会漏。”</h2>
-<p>G9 同学在许愿池写下的痛点 #012，得到 87 票。三位同学用 14 天做出了选课冲突检查器，选课周有 318 位同学用过。</p>
+<h2 id="story-h">“每次选课都要把课表抄到纸上，一格一格对，对完还是会漏。”</h2>
+<p>G9 同学在许愿池写下这条，得到 87 票。三位同学用 14 天做出了选课冲突检查器，选课周有 318 位同学用过。</p>
+<a class="more" href="#">看看它是怎么做出来的</a>
 </div>
 </section>
+</div>
 </main>
 
 <footer class="foot">
-<div class="foot-in"><span class="brand"><span class="mark">PH</span><span class="word">OpenPH</span></span><span>由 PH AI 社团的学生志愿者制作和维护。本页为风格预览，内容都是示例。</span></div>
+<div class="wide foot-in"><span class="brand"><span class="mark">PH</span>OpenPH</span><span>由 PH AI 社团的学生志愿者制作和维护。本页为风格预览，内容都是示例。</span></div>
 </footer>
+
+<script>
+(function(){
+  var app=document.querySelector('[data-calc]');
+  if(app){
+    var target=+app.dataset.target, total=app.querySelector('[data-total]'), meter=app.querySelector('[data-meter]'), advice=app.querySelector('[data-advice]');
+    var rows=[].slice.call(app.querySelectorAll('[data-subj]'));
+    function val(li){return +li.querySelector('output').textContent}
+    function update(){
+      var sum=0;
+      rows.forEach(function(li){
+        var v=val(li), max=+li.dataset.max, b=li.querySelectorAll('button');
+        sum+=v; b[0].disabled=v<=1&&max===7||v<=0; b[1].disabled=v>=max;
+      });
+      total.textContent=sum;
+      meter.style.width=(sum/45*100).toFixed(1)+'%';
+      var gap=target-sum;
+      advice.classList.toggle('ok',gap<=0);
+      if(gap<=0){advice.textContent='已经达到目标 '+target+' 分。';return}
+      if(gap===1){
+        var pick=rows.filter(function(li){return li.dataset.max==='7'&&val(li)<7})[0];
+        advice.textContent='目标 '+target+' 分，还差 1 分。'+(pick?'把 '+pick.dataset.subj+' 提到 7 就够了。':'');
+      }else{
+        advice.textContent='目标 '+target+' 分，还差 '+gap+' 分。先从 HL 科目补起。';
+      }
+    }
+    app.addEventListener('click',function(e){
+      var btn=e.target.closest('button[data-d]'); if(!btn||btn.disabled)return;
+      var out=btn.parentNode.querySelector('output'); out.textContent=val(btn.closest('li'))+(+btn.dataset.d); update();
+    });
+    update();
+  }
+  var nav=document.querySelector('.nav'), mb=document.querySelector('.menu-btn');
+  mb.addEventListener('click',function(){
+    var open=!nav.classList.contains('open'); nav.classList.toggle('open',open);
+    mb.setAttribute('aria-expanded',open); mb.setAttribute('aria-label',open?'关闭菜单':'打开菜单');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){mb.click();mb.focus()}});
+  document.addEventListener('click',function(e){
+    var v=e.target.closest('.vote'); if(!v)return;
+    var on=v.getAttribute('aria-pressed')!=='true', n=+v.dataset.v+(on?1:0);
+    v.setAttribute('aria-pressed',on); v.querySelector('span').textContent=n;
+    v.setAttribute('aria-label',(on?'已投票，':'我也是，')+'当前 '+n+' 票');
+  });
+})();
+</script>
 </body>
 </html>
