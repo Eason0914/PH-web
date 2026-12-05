@@ -102,7 +102,7 @@
       const nudged = window.OpenPH.state.nudges.includes(tool.id);
       const nudgeCount = tool.nudges + (nudged ? 1 : 0);
       const sub = tool.live
-        ? t(`${tool.verifiedUsers} 人用过`, `${tool.verifiedUsers} users`)
+        ? (tool.verifiedUsers > 0 ? t(`${tool.verifiedUsers} 人用过`, `${tool.verifiedUsers} users`) : copy.desc)
         : copy.badge;
 
       const rightPill = tool.live
@@ -495,7 +495,7 @@
               <span style="font-size:10px;line-height:1">▲</span>
               <span class="vote-num">${counts.verified}</span>
             </button>
-            <span class="vote-split">+${counts.anon}</span>
+            ${counts.anon > 0 ? `<span class="vote-split">+${counts.anon}</span>` : ""}
           </div>
           <div class="wish-body">
             <div class="wish-title">${w[lang].title}</div>

@@ -57,10 +57,7 @@
                 <span>${r.curriculum} · ${r.subject}</span>
                 <span>·</span>
                 <span>${copy.curator}</span>
-                <span>·</span>
-                <span>${t("大陆直连", "CN Direct")}</span>
-                <span>·</span>
-                <span>${bmCount} ${t("收藏", "saved")}</span>
+                ${bmCount > 0 ? `<span>·</span><span>${bmCount} ${t("收藏", "saved")}</span>` : ""}
               </div>
             </div>
           </div>

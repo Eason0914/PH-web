@@ -13,7 +13,7 @@ window.OPENPH_DATA = {
       featured: true,
       workbenchTab: "ib",
       tags: ["IB", "AP", "GPA", "算分"],
-      verifiedUsers: 318,
+      verifiedUsers: 0,
       nudges: 0,
       zh: {
         name: "IB / AP / GPA 算分器",
@@ -36,7 +36,7 @@ window.OPENPH_DATA = {
       featured: false,
       workbenchTab: "schedule",
       tags: ["选课", "IB", "AP", "校园生活"],
-      verifiedUsers: 246,
+      verifiedUsers: 0,
       nudges: 0,
       zh: {
         name: "选课冲突检查器",
@@ -58,18 +58,18 @@ window.OPENPH_DATA = {
       live: true,
       href: "study.html",
       tags: ["复习", "IB", "AP", "A-Level"],
-      verifiedUsers: 412,
+      verifiedUsers: 0,
       nudges: 0,
       zh: {
         name: "考前资料直达库",
         desc: "按课程体系与学科筛选学长精编讲义与国内直连优质外链",
-        badge: "18 份精选",
+        badge: "8 份资料",
         cta: "打开资料库"
       },
       en: {
         name: "Exam Study Hub",
         desc: "Curated study guides & CN-accessible external resources by subject",
-        badge: "18 Curated",
+        badge: "8 Curated",
         cta: "Browse Hub"
       }
     },
@@ -80,7 +80,7 @@ window.OPENPH_DATA = {
       live: false,
       tags: ["IB", "复习", "校园生活"],
       verifiedUsers: 0,
-      nudges: 64,
+      nudges: 0,
       zh: {
         name: "IA / EE 节点倒计时",
         desc: "把各科老师邮件里的开题、初稿、终稿 DDL 汇总到一条时间线",
@@ -101,7 +101,7 @@ window.OPENPH_DATA = {
       live: false,
       tags: ["校园生活"],
       verifiedUsers: 0,
-      nudges: 51,
+      nudges: 0,
       zh: {
         name: "百团招新交互地图",
         desc: "按兴趣筛选社团摊位编号、面试时间与招新群入口",
@@ -122,7 +122,7 @@ window.OPENPH_DATA = {
       live: false,
       tags: ["AP", "A-Level", "复习"],
       verifiedUsers: 0,
-      nudges: 79,
+      nudges: 0,
       zh: {
         name: "AP / A-Level 错题速查卡",
         desc: "考前 15 分钟高频公式、易错推导与交互式自测闪卡",
@@ -149,7 +149,7 @@ window.OPENPH_DATA = {
       sourceLabel: { zh: "站内精编", en: "In-Site Guide" },
       cnDirect: true,
       updated: "2026-12",
-      bookmarks: 94,
+      bookmarks: 0,
       zh: {
         title: "AP Chemistry 动力学与化学平衡考前精华手册",
         note: "学长推荐：覆盖 Rate Law、Le Chatelier 与滴定曲线 6 类必考实验题，附高频失分避坑清单。",
@@ -183,7 +183,7 @@ window.OPENPH_DATA = {
       sourceLabel: { zh: "站内精编", en: "In-Site Guide" },
       cnDirect: true,
       updated: "2026-11",
-      bookmarks: 118,
+      bookmarks: 0,
       zh: {
         title: "IB Math AA HL Paper 3 探究题解题骨架与高频定理",
         note: "学长推荐：把历年常见证明思路归纳成 5 种起手式，配 GDC 计算器提速按键速查。",
@@ -218,7 +218,7 @@ window.OPENPH_DATA = {
       url: "https://tutorial.math.lamar.edu/Classes/CalcII/CalcII.aspx",
       cnDirect: true,
       updated: "2026-11",
-      bookmarks: 86,
+      bookmarks: 0,
       zh: {
         title: "Paul's Online Notes — AP Calc BC 级数与参数方程专题",
         note: "学长推荐：国内直连极快，Taylor/Maclaurin 级数收敛判别讲得比教材透彻，例题全带步骤。",
@@ -240,7 +240,7 @@ window.OPENPH_DATA = {
       sourceLabel: { zh: "站内精编", en: "In-Site Guide" },
       cnDirect: true,
       updated: "2026-12",
-      bookmarks: 73,
+      bookmarks: 0,
       zh: {
         title: "AP Physics C: Mechanics 转动动力学与微积分推导一页通",
         note: "学长推荐：平动与转动公式逐行对照，整理了纯滚动摩擦方向判定的 3 秒口诀。",
@@ -274,7 +274,7 @@ window.OPENPH_DATA = {
       sourceLabel: { zh: "站内精编", en: "In-Site Guide" },
       cnDirect: true,
       updated: "2026-10",
-      bookmarks: 67,
+      bookmarks: 0,
       zh: {
         title: "IB TOK Exhibition & Essay 论点拆解与真实案例结构表",
         note: "学长推荐：不给套话范文，而是拆解高分卷如何把具体物件与知识框架（AOK）扣紧。",
@@ -309,7 +309,7 @@ window.OPENPH_DATA = {
       url: "https://www.physicsandmathstutor.com/economics-revision/",
       cnDirect: true,
       updated: "2026-11",
-      bookmarks: 54,
+      bookmarks: 0,
       zh: {
         title: "A-Level Economics 宏观政策评价链（Evaluation）图谱",
         note: "学长推荐：整理了财政/货币/供给侧政策的标准画图与反论点链条，Essay 提分最快。",
@@ -332,7 +332,7 @@ window.OPENPH_DATA = {
       url: "https://visualgo.net/zh",
       cnDirect: true,
       updated: "2026-11",
-      bookmarks: 81,
+      bookmarks: 0,
       zh: {
         title: "VisuAlgo — 排序、递归与数据结构动态可视化",
         note: "学长推荐：支持中文界面、国内秒开，备考 AP CSA 排序复杂度与递归追踪的神器。",
@@ -354,7 +354,7 @@ window.OPENPH_DATA = {
       sourceLabel: { zh: "站内精编", en: "In-Site Guide" },
       cnDirect: true,
       updated: "2026-11",
-      bookmarks: 49,
+      bookmarks: 0,
       zh: {
         title: "A-Level Further Maths 复数与矩阵几何变换速查",
         note: "学长推荐：把 Argand 图轨迹方程和 3×3 变换矩阵放进两页对照表，考前扫一遍就行。",
@@ -387,8 +387,8 @@ window.OPENPH_DATA = {
       category: "campus",
       grade: "G10",
       time: { zh: "3 天前", en: "3 days ago" },
-      verifiedVotes: 74,
-      anonVotes: 29,
+      verifiedVotes: 0,
+      anonVotes: 0,
       zh: {
         title: "希望提前看到食堂每周菜单和热门窗口排队情况",
         desc: "现在每次下课冲去食堂才知道当天有没有想吃的菜，如果能提前一晚看菜单并给菜品打分就太爽了。",
@@ -406,8 +406,8 @@ window.OPENPH_DATA = {
       category: "study",
       grade: "G11",
       time: { zh: "1 周前", en: "1 week ago" },
-      verifiedVotes: 68,
-      anonVotes: 21,
+      verifiedVotes: 0,
+      anonVotes: 0,
       zh: {
         title: "IA / EE / 各类作业截止日期散落在不同老师的邮件和平台里",
         desc: "ManageBac、微信群、邮件到处都是 DDL，特别容易漏掉初稿提交时间，想要一个自动按紧急度排队的看板。",
@@ -425,8 +425,8 @@ window.OPENPH_DATA = {
       category: "study",
       grade: "G11",
       time: { zh: "2 周前", en: "2 weeks ago" },
-      verifiedVotes: 59,
-      anonVotes: 18,
+      verifiedVotes: 0,
+      anonVotes: 0,
       zh: {
         title: "考前刷错题总要在相册里翻半天，缺少按章节分类的公式速查",
         desc: "希望有一个手机上单手就能翻的理科公式与易错点卡片库，考前 15 分钟在走廊直接过一遍。",
@@ -444,8 +444,8 @@ window.OPENPH_DATA = {
       category: "campus",
       grade: "G9",
       time: { zh: "上学期", en: "Last semester" },
-      verifiedVotes: 87,
-      anonVotes: 34,
+      verifiedVotes: 0,
+      anonVotes: 0,
       linkedTool: "index.html#workbench",
       linkedToolTab: "schedule",
       zh: {
@@ -465,8 +465,8 @@ window.OPENPH_DATA = {
       category: "study",
       grade: "G11",
       time: { zh: "上学期", en: "Last semester" },
-      verifiedVotes: 92,
-      anonVotes: 41,
+      verifiedVotes: 0,
+      anonVotes: 0,
       linkedTool: "index.html#workbench",
       linkedToolTab: "ib",
       zh: {
@@ -486,8 +486,8 @@ window.OPENPH_DATA = {
       category: "campus",
       grade: "G10",
       time: { zh: "昨天", en: "Yesterday" },
-      verifiedVotes: 41,
-      anonVotes: 15,
+      verifiedVotes: 0,
+      anonVotes: 0,
       zh: {
         title: "想查下午自习课哪几间教室空着，不用一层楼一层楼敲门看",
         desc: "如果能结合公开课表标出当前时段大概率空闲的教室，晚自习和小组讨论会省事很多。",
