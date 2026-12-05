@@ -51,7 +51,7 @@
               <span style="font-size:10px;line-height:1">▲</span>
               <span class="vote-num">${counts.verified}</span>
             </button>
-            <span class="vote-split">+${counts.anon}</span>
+            ${counts.anon > 0 ? `<span class="vote-split">+${counts.anon}</span>` : ""}
           </div>
 
           <div class="wish-body">
