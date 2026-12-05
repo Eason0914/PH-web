@@ -606,6 +606,265 @@
     });
   }
 
+  const pageRegistry = {};
+  const loadedScripts = new Set();
+  const pageCache = new Map();
+  let activePageRender = null;
+  let isNavigating = false;
+
+  const PAGE_SCRIPTS = {
+    home: "assets/home.js",
+    study: "assets/study.js",
+    board: "assets/board.js"
+  };
+
+  /* ---------- Sliding Indicators (Nav Underline + Segmented Pills) ---------- */
+  function updateNavIndicator(instant) {
+    const nav = document.querySelector(".nav-links");
+    if (!nav) return;
+    let bar = nav.querySelector(".nav-indicator");
+    if (!bar) {
+      bar = document.createElement("span");
+      bar.className = "nav-indicator";
+      bar.setAttribute("aria-hidden", "true");
+      nav.appendChild(bar);
+    }
+    const active = nav.querySelector("a.active");
+    if (!active || active.offsetWidth === 0) {
+      bar.style.opacity = "0";
+      return;
+    }
+    if (instant) bar.style.transition = "none";
+    bar.style.width = active.offsetWidth + "px";
+    bar.style.transform = `translateX(${active.offsetLeft}px)`;
+    bar.style.opacity = "1";
+    if (instant) {
+      bar.getBoundingClientRect();
+      bar.style.transition = "";
+    }
+  }
+
+  function syncSegmented(seg, instant) {
+    if (!seg) return;
+    let thumb = seg.querySelector(".seg-thumb");
+    if (!thumb) {
+      thumb = document.createElement("span");
+      thumb.className = "seg-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      seg.prepend(thumb);
+      seg.classList.add("has-thumb");
+    }
+    const active = seg.querySelector("button.active");
+    if (!active || active.offsetWidth === 0) {
+      thumb.style.opacity = "0";
+      return;
+    }
+    if (instant) thumb.style.transition = "none";
+    thumb.style.opacity = "1";
+    thumb.style.width = active.offsetWidth + "px";
+    thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+    if (instant) {
+      thumb.getBoundingClientRect();
+      thumb.style.transition = "";
+    }
+  }
+
+  function initAllSegmented(instant) {
+    document.querySelectorAll(".segmented").forEach((seg) => syncSegmented(seg, instant));
+  }
+
+  /* ---------- PJAX Zero-Flash Smooth Page Router ---------- */
+  function loadScriptOnce(src) {
+    if (!src || loadedScripts.has(src)) return Promise.resolve();
+    if (document.querySelector(`script[src="${src}"]`)) {
+      loadedScripts.add(src);
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = () => { loadedScripts.add(src); resolve(); };
+      s.onerror = () => resolve();
+      document.body.appendChild(s);
+    });
+  }
+
+  function fetchPageHTML(url) {
+    const cleanKey = new URL(url, window.location.href).pathname;
+    if (pageCache.has(cleanKey)) return Promise.resolve(pageCache.get(cleanKey));
+    return fetch(url, { credentials: "same-origin" })
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then((html) => {
+        pageCache.set(cleanKey, html);
+        return html;
+      });
+  }
+
+  function prefetchSiblings() {
+    const pages = ["index.html", "study.html", "board.html", "impact.html"];
+    pages.forEach((p) => {
+      const u = new URL(p, window.location.href);
+      if (u.pathname !== window.location.pathname && !pageCache.has(u.pathname)) {
+        fetchPageHTML(u.href).catch(() => {});
+      }
+    });
+  }
+
+  function syncActiveNav(pathname) {
+    const file = pathname.split("/").pop() || "index.html";
+    const match = (href) => {
+      const target = (href || "").split("/").pop().split("?")[0].split("#")[0] || "index.html";
+      return target === file || (file === "" && target === "index.html");
+    };
+    document.querySelectorAll(".nav-links a, .mobile-dock a").forEach((a) => {
+      const on = match(a.getAttribute("href"));
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    requestAnimationFrame(() => updateNavIndicator(false));
+  }
+
+  async function navigateTo(rawUrl, push = true) {
+    if (isNavigating) return;
+    const targetUrl = new URL(rawUrl, window.location.href);
+
+    // Same page hash scroll only
+    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
+      if (targetUrl.hash) {
+        const el = document.querySelector(targetUrl.hash);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    isNavigating = true;
+    closeModal("cmd-modal");
+    closeModal("auth-modal");
+
+    const mainEl = document.querySelector("main");
+    if (mainEl) {
+      mainEl.classList.remove("page-entering");
+      mainEl.classList.add("page-leaving");
+    }
+
+    try {
+      const [html] = await Promise.all([
+        fetchPageHTML(targetUrl.href),
+        new Promise((r) => setTimeout(r, 135))
+      ]);
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const nextMain = doc.querySelector("main");
+      if (!nextMain || !mainEl) {
+        window.location.href = targetUrl.href;
+        return;
+      }
+
+      // Remove old page-specific overlays before mounting new ones
+      ["study-drawer", "submit-res-modal", "submit-wish-modal"].forEach((id) => {
+        const old = document.getElementById(id);
+        if (old) old.remove();
+      });
+
+      document.title = doc.title;
+      document.body.dataset.page = doc.body.dataset.page || "";
+      document.body.dataset.defaultLang = doc.body.dataset.defaultLang || "zh";
+
+      mainEl.innerHTML = nextMain.innerHTML;
+
+      // Mount page-specific modals/drawers from target doc
+      ["study-drawer", "submit-res-modal", "submit-wish-modal"].forEach((id) => {
+        const overlay = doc.getElementById(id);
+        if (overlay) document.body.appendChild(document.importNode(overlay, true));
+      });
+
+      // Swap footer cleanly too
+      const curFooter = document.querySelector(".site-footer");
+      const nextFooter = doc.querySelector(".site-footer");
+      if (curFooter && nextFooter) curFooter.innerHTML = nextFooter.innerHTML;
+
+      if (push) history.pushState({}, "", targetUrl.href);
+
+      syncActiveNav(targetUrl.pathname);
+
+      // Show/hide header Cmd+K trigger on subpages vs home
+      const kbdBtn = document.querySelector(".icon-btn.kbd-trigger");
+      const pageName = document.body.dataset.page;
+      if (kbdBtn) kbdBtn.style.display = pageName === "home" ? "none" : "";
+
+      // Respect Impact default English unless user explicitly switched
+      const savedLang = localStorage.getItem(STORAGE.lang);
+      const urlLang = targetUrl.searchParams.get("lang");
+      if (urlLang === "en" || urlLang === "zh") state.lang = urlLang;
+      else if (pageName === "impact" && !savedLang) state.lang = "en";
+      else if (savedLang) state.lang = savedLang;
+      else state.lang = document.body.dataset.defaultLang || "zh";
+
+      activePageRender = null;
+      await loadScriptOnce(PAGE_SCRIPTS[pageName]);
+      if (pageRegistry[pageName]) pageRegistry[pageName]();
+
+      applyLanguage(state.lang, false);
+
+      // Animate in
+      mainEl.classList.remove("page-leaving");
+      void mainEl.offsetWidth;
+      mainEl.classList.add("page-entering");
+
+      if (targetUrl.hash) {
+        const anchor = document.querySelector(targetUrl.hash);
+        if (anchor) anchor.scrollIntoView({ behavior: "auto", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      requestAnimationFrame(() => initAllSegmented(true));
+    } catch {
+      window.location.href = targetUrl.href;
+    } finally {
+      isNavigating = false;
+    }
+  }
+
+  function bindPjaxLinks() {
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (!url.pathname.endsWith(".html") && !url.pathname.endsWith("/")) return;
+      e.preventDefault();
+      navigateTo(url.href, true);
+    });
+
+    window.addEventListener("popstate", () => {
+      navigateTo(window.location.href, false);
+    });
+
+    // Keep sliding indicators aligned on resize
+    window.addEventListener("resize", () => {
+      updateNavIndicator(true);
+      initAllSegmented(true);
+    });
+
+    // Watch clicks inside any .segmented to smoothly slide its pill
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".segmented button");
+      if (!btn) return;
+      const seg = btn.closest(".segmented");
+      requestAnimationFrame(() => syncSegmented(seg, false));
+    });
+  }
+
   /* ---------- Public API ---------- */
   window.OpenPH = {
     state,
@@ -621,10 +880,17 @@
     getWishCounts,
     queryAll,
     renderSearchMarkup,
+    navigateTo,
+    syncSegmented,
+    registerPage(name, initFn) {
+      pageRegistry[name] = initFn;
+    },
+    setActiveRender(fn) {
+      activePageRender = fn;
+    },
     saveCustomWish(wish) {
       state.customWishes.unshift(wish);
       writeJSON(STORAGE.customWishes, state.customWishes);
-      // Author automatically casts a verified vote
       state.votes[wish.id] = "verified";
       writeJSON(STORAGE.votes, state.votes);
       document.dispatchEvent(new CustomEvent("openph:update"));
@@ -639,6 +905,31 @@
   initState();
   document.addEventListener("DOMContentLoaded", () => {
     bindGlobalEvents();
+    bindPjaxLinks();
+    document.addEventListener("openph:update", () => {
+      if (typeof activePageRender === "function") activePageRender();
+      requestAnimationFrame(() => {
+        updateNavIndicator(false);
+        initAllSegmented(false);
+      });
+    });
+
+    // Register already-present page script as loaded
+    const curPage = document.body.dataset.page;
+    if (PAGE_SCRIPTS[curPage]) loadedScripts.add(PAGE_SCRIPTS[curPage]);
+    if (pageRegistry[curPage]) pageRegistry[curPage]();
+
     applyLanguage(state.lang, false);
+    requestAnimationFrame(() => {
+      updateNavIndicator(true);
+      initAllSegmented(true);
+    });
+
+    // Silently prefetch sibling pages on idle for 0ms instant switching
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(prefetchSiblings, { timeout: 1500 });
+    } else {
+      setTimeout(prefetchSiblings, 700);
+    }
   });
 })();

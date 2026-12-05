@@ -98,7 +98,11 @@
     document.getElementById("wish-title-in").focus();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initBoard() {
+    if (!document.getElementById("board-wish-list")) return;
+    statusFilter = "all";
+    sortBy = "verified";
+
     document.getElementById("wish-status-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest("button");
       if (!btn) return;
@@ -150,7 +154,9 @@
       window.OpenPH.showToast(window.OpenPH.t("已发布", "Posted"));
     });
 
-    document.addEventListener("openph:update", renderBoard);
+    window.OpenPH.setActiveRender(renderBoard);
     renderBoard();
-  });
+  }
+
+  window.OpenPH.registerPage("board", initBoard);
 })();
