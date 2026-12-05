@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>校园痛点许愿池 — OpenPH</title>
+  <meta name="description" content="OpenPH 校园痛点许愿池：免登录即可投票支持，高票校内认证问题将直接成为社团下期立项课题。">
+  <script>
+    (function(){
+      var t = localStorage.getItem("openph_v2_theme");
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="board" data-default-lang="zh">
+
+  <div class="preview-ribbon">
+    <div class="wrap preview-ribbon-in">
+      <span class="preview-pill">
+        <span class="preview-dot" aria-hidden="true"></span>
+        <span data-zh="独立预览版 v2 · 可真实体验「免登录投票 → 登录升级认证票 → 提交新痛点」完整流程" data-en="Preview v2 · Try the full flow: vote without login → verify email to upgrade votes → submit a pain point">独立预览版 v2 · 可真实体验「免登录投票 → 登录升级认证票 → 提交新痛点」完整流程</span>
+      </span>
+      <a class="preview-link" href="impact.html" data-zh="查看英文 Impact 报告 →" data-en="Impact Report →">查看英文 Impact 报告 →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>OpenPH</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" data-zh="工具" data-en="Tools">工具</a>
+        <a href="study.html" data-zh="资料" data-en="Study">资料</a>
+        <a href="board.html" class="active" aria-current="page" data-zh="许愿池" data-en="Wishes">许愿池</a>
+        <a href="impact.html"><span>Impact</span><span class="nav-en-tag">EN</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn kbd-trigger" type="button" data-open-cmd aria-label="Quick search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn" type="button" data-lang-toggle>EN</button>
+        <button class="auth-btn" type="button" data-auth-btn data-zh="登录" data-en="Sign in">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="page-head">
+        <div>
+          <h1 data-zh="校园痛点许愿池" data-en="Campus Pain-Point Board">校园痛点许愿池</h1>
+          <p data-zh="把你在校园生活或学习里遇到的真实麻烦写出来。每学期认证票数最高的问题，将直接成为社团下一期立项课题。" data-en="Surface real friction in campus life or academics. The highest verified-vote issues become our club's next build sprint.">把你在校园生活或学习里遇到的真实麻烦写出来。每学期认证票数最高的问题，将直接成为社团下一期立项课题。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-submit-wish" data-zh="+ 提一个校园痛点" data-en="+ Submit pain point">+ 提一个校园痛点</button>
+      </section>
+
+      <!-- Dual-Track Voting Integrity Bar -->
+      <div class="integrity-bar">
+        <span data-zh="严谨计数原则：免登录即可顺畅投票（内置设备防重与限频保护）；提交痛点需登录 PH 学校邮箱。社团选题决策与英文 Impact 页仅统计「校内认证票」，匿名支持单独展示、绝不混加。" data-en="Zero-Inflation Rule: Vote freely without logging in (protected by rate limits & device dedup). Submitting wishes requires PH email verification. Club selection and Impact metrics count Verified Votes exclusively.">严谨计数原则：免登录即可顺畅投票（内置设备防重与限频保护）；提交痛点需登录 PH 学校邮箱。社团选题决策与英文 Impact 页仅统计「校内认证票」，匿名支持单独展示、绝不混加。</span>
+        <span class="tag tag-brand" id="board-auth-pill"></span>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="filter-bar">
+        <div class="segmented" id="wish-status-tabs" role="tablist" aria-label="Status filter">
+          <button type="button" class="active" data-status="all" data-zh="全部" data-en="All">全部</button>
+          <button type="button" data-status="open" data-zh="待认领" data-en="Open">待认领</button>
+          <button type="button" data-status="adopted" data-zh="社团已立项" data-en="Adopted">社团已立项</button>
+          <button type="button" data-status="building" data-zh="开发中" data-en="Building">开发中</button>
+          <button type="button" data-status="shipped" data-zh="已解决" data-en="Shipped">已解决</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label for="wish-sort" style="font-size:12.5px;color:var(--ink-2)" data-zh="排序" data-en="Sort">排序</label>
+          <select class="select-clean" id="wish-sort" style="height:34px;width:auto;font-size:13px">
+            <option value="verified" data-zh="按校内认证票（立项口径）" data-en="Verified votes (official)">按校内认证票（立项口径）</option>
+            <option value="total" data-zh="按总关注度" data-en="Total engagement">按总关注度</option>
+            <option value="newest" data-zh="最新发布" data-en="Newest first">最新发布</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Wishes List -->
+      <div class="wish-group" id="board-wish-list"></div>
+    </div>
+  </main>
+
+  <!-- Submit Pain Point Modal (Login Gated) -->
+  <div class="modal-backdrop" id="submit-wish-modal" aria-hidden="true">
+    <div class="modal-card wide-modal" role="dialog" aria-modal="true" aria-labelledby="wish-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="wish-modal-title" data-zh="提出一个校园痛点" data-en="Submit a Campus Pain Point">提出一个校园痛点</h2>
+          <p class="form-hint" data-zh="公开页默认只展示你的年级段，不显示姓名或邮箱；发布后自动为你计 1 张认证票。" data-en="Only your grade is shown publicly (never your email). Submitting automatically casts your verified vote.">公开页默认只展示你的年级段，不显示姓名或邮箱；发布后自动为你计 1 张认证票。</p>
+        </div>
+        <button type="button" class="modal-close" data-close-wish aria-label="Close">×</button>
+      </div>
+      <form id="submit-wish-form">
+        <div class="form-group">
+          <label for="wish-title-in" data-zh="一句话说清麻烦是什么" data-en="One-sentence summary of the friction">一句话说清麻烦是什么</label>
+          <input class="input-field" id="wish-title-in" required maxlength="90" data-ph-zh="例如：体育馆羽毛球场预约总要跑到一楼手写登记" data-ph-en="e.g. Booking gym badminton courts still requires a paper sheet" placeholder="例如：体育馆羽毛球场预约总要跑到一楼手写登记">
+        </div>
+        <div class="form-group">
+          <label for="wish-cat-in" data-zh="所属场景" data-en="Category">所属场景</label>
+          <select class="select-clean" id="wish-cat-in">
+            <option value="campus" data-zh="校园生活" data-en="Campus Life">校园生活</option>
+            <option value="study" data-zh="学习与考试" data-en="Study & Exams">学习与考试</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="wish-desc-in" data-zh="具体场景与现状（越具体越容易被立项）" data-en="Concrete context (the more specific, the faster we can build)">具体场景与现状（越具体越容易被立项）</label>
+          <textarea class="textarea-field" id="wish-desc-in" required data-ph-zh="描述一下什么时候会遇到、现在大家怎么硬扛、理想的小工具长什么样…" data-ph-en="When does this happen, how do students work around it today, and what would solve it?" placeholder="描述一下什么时候会遇到、现在大家怎么硬扛、理想的小工具长什么样…"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-wish data-zh="取消" data-en="Cancel">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-zh="发布痛点" data-en="Post pain point">发布痛点</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>© OpenPH · <span data-zh="由 PH 学生自主运营 · 独立预览版 v2" data-en="Student-operated at PH · Preview v2">由 PH 学生自主运营 · 独立预览版 v2</span></span>
+      <div class="footer-links">
+        <a href="index.html" data-zh="工具启动台" data-en="Tools">工具启动台</a>
+        <a href="study.html" data-zh="学习资料库" data-en="Study Hub">学习资料库</a>
+        <a href="board.html" data-zh="痛点许愿池" data-en="Wish Board">痛点许愿池</a>
+        <a href="impact.html">Impact Report (EN)</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span data-zh="工具" data-en="Tools">工具</span>
+    </a>
+    <a href="study.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-zh="资料" data-en="Study">资料</span>
+    </a>
+    <a href="board.html" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span data-zh="许愿池" data-en="Wishes">许愿池</span>
+    </a>
+    <a href="impact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Impact</span>
+    </a>
+  </nav>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/board.js"></script>
+</body>
+</html>

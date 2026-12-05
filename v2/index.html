@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenPH — PH 校园效率启动台与学生工具实验室</title>
+  <meta name="description" content="PH 学生自主运营的校园工具启动台、学习资料库与痛点许愿池。打开即用，零阻力。">
+  <script>
+    (function(){
+      var t = localStorage.getItem("openph_v2_theme");
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="home" data-default-lang="zh">
+
+  <!-- Preview Honesty Ribbon -->
+  <div class="preview-ribbon">
+    <div class="wrap preview-ribbon-in">
+      <span class="preview-pill">
+        <span class="preview-dot" aria-hidden="true"></span>
+        <span data-zh="独立预览版 v2 · 当前为 GitHub Pages 演示环境，工具可真实使用，统计数字为示例数据" data-en="Independent Preview v2 · Static GitHub Pages build — tools are live; metrics are sample placeholders">独立预览版 v2 · 当前为 GitHub Pages 演示环境，工具可真实使用，统计数字为示例数据</span>
+      </span>
+      <a class="preview-link" href="impact.html" data-zh="查看英文 Impact 报告 →" data-en="Admissions Impact Report →">查看英文 Impact 报告 →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Header -->
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="OpenPH Home">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>OpenPH</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page" data-zh="工具" data-en="Tools">工具</a>
+        <a href="study.html" data-zh="资料" data-en="Study">资料</a>
+        <a href="board.html" data-zh="许愿池" data-en="Wishes">许愿池</a>
+        <a href="impact.html"><span>Impact</span><span class="nav-en-tag">EN</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        <button class="icon-btn" type="button" data-lang-toggle>EN</button>
+        <button class="auth-btn" type="button" data-auth-btn data-zh="登录" data-en="Sign in">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         FIRST VIEWPORT: EFFICIENCY LAUNCHER (SEARCH + FREQUENT TOOLS)
+         ================================================================ -->
+    <section class="launcher" id="tools">
+      <div class="wrap">
+        <div class="launcher-top">
+          <div class="launcher-id">
+            <h1 data-zh="打开即用，省下每天的校园琐事。" data-en="Open and go. Built by PH students.">打开即用，省下每天的校园琐事。</h1>
+            <span data-zh="工具与资料全部免登录" data-en="Zero login required to browse or use">工具与资料全部免登录</span>
+          </div>
+          <a class="pulse-chip" href="board.html">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-zh="春季痛点征集中 · 免登录投票 →" data-en="Spring wish cycle open · Vote now →">春季痛点征集中 · 免登录投票 →</span>
+          </a>
+        </div>
+
+        <!-- Spotlight Command Bar -->
+        <div class="search-shell" id="home-search-shell">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              class="search-input"
+              id="home-search-input"
+              type="search"
+              autocomplete="off"
+              data-ph-zh="搜索工具、AP/IB 资料或校园痛点…（如：算分、选课、Chemistry、食堂）"
+              data-ph-en="Search tools, AP/IB study guides, or campus wishes... (e.g. IB, schedule, Chem)"
+              placeholder="搜索工具、AP/IB 资料或校园痛点…（如：算分、选课、Chemistry、食堂）"
+              aria-label="Search tools, study guides, and wishes">
+            <button class="search-clear" id="home-search-clear" type="button" aria-label="Clear search">×</button>
+            <span class="kbd" aria-hidden="true">⌘K</span>
+          </div>
+          <div class="search-results" id="home-search-results" role="region" aria-label="Instant search results"></div>
+        </div>
+
+        <!-- Quick Filter Chips -->
+        <div class="chip-row" id="tool-filter-chips" role="tablist" aria-label="Filter tools">
+          <button class="chip active" type="button" data-filter="all" data-zh="全部" data-en="All">全部</button>
+          <button class="chip" type="button" data-filter="IB">IB</button>
+          <button class="chip" type="button" data-filter="AP">AP</button>
+          <button class="chip" type="button" data-filter="A-Level">A-Level</button>
+          <button class="chip" type="button" data-filter="算分" data-zh="算分" data-en="Grades">算分</button>
+          <button class="chip" type="button" data-filter="选课" data-zh="选课" data-en="Schedule">选课</button>
+          <button class="chip" type="button" data-filter="复习" data-zh="考试复习" data-en="Revision">考试复习</button>
+          <button class="chip" type="button" data-filter="校园生活" data-zh="校园生活" data-en="Campus Life">校园生活</button>
+        </div>
+
+        <!-- Frequently Used Tools Dock (Visible Above the Fold) -->
+        <div class="dock-head">
+          <h2 data-zh="常用校园工具" data-en="Frequently Used Tools">常用校园工具</h2>
+          <span class="dock-count" id="tool-dock-count"></span>
+        </div>
+        <div class="tool-grid" id="tool-dock-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FLAGSHIP LIVE WORKBENCH (100% REAL INTERACTIVE TOOL #1 + DEMO #2)
+         ================================================================ -->
+    <section class="section-tight" id="workbench">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title" data-zh="旗舰工具工作台" data-en="Live Flagship Workbench">旗舰工具工作台</h2>
+            <p class="sec-sub" data-zh="纯前端本地实时运算，无需登录、零广告，修改会自动保存在本机浏览器。" data-en="100% client-side, instant calculation with auto-save. Zero login, zero ads.">纯前端本地实时运算，无需登录、零广告，修改会自动保存在本机浏览器。</p>
+          </div>
+          <span class="tag tag-brand" data-zh="第一批优先落地 · 真实可用" data-en="First Shipped Tool · Fully Interactive">第一批优先落地 · 真实可用</span>
+        </div>
+
+        <div class="workbench">
+          <div class="wb-bar">
+            <div class="wb-bar-l">
+              <span class="tool-ico ico-green" style="width:32px;height:32px;border-radius:10px;font-size:12px" aria-hidden="true">PH</span>
+              <span class="wb-title" id="wb-active-title" data-zh="IB / AP / GPA 算分与目标反推" data-en="IB / AP / GPA Score Planner">IB / AP / GPA 算分与目标反推</span>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Workbench mode">
+              <button type="button" class="active" data-wb-tab="ib">IB (45)</button>
+              <button type="button" data-wb-tab="ap">AP 换算</button>
+              <button type="button" data-wb-tab="gpa">GPA</button>
+              <button type="button" data-wb-tab="schedule" data-zh="选课冲突" data-en="Schedule">选课冲突</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: IB 45 Calculator -->
+          <div class="wb-panel active" id="panel-ib">
+            <div class="wb-left">
+              <ul class="calc-list" id="ib-subject-list"></ul>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="IB 预估总分" data-en="Predicted IB Total">IB 预估总分</span>
+                  <label class="target-pick">
+                    <span data-zh="目标" data-en="Target">目标</span>
+                    <select id="ib-target-select" aria-label="Target IB score">
+                      <option value="36">36</option>
+                      <option value="38">38</option>
+                      <option value="40" selected>40</option>
+                      <option value="42">42</option>
+                      <option value="44">44</option>
+                      <option value="45">45</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="ib-total-num">39</span>
+                  <span class="score-denom">/ 45</span>
+                </div>
+                <div class="meter" aria-hidden="true">
+                  <div class="meter-fill" id="ib-meter-fill" style="width:86.7%"></div>
+                  <div class="meter-target" id="ib-meter-target" style="left:88.9%"></div>
+                </div>
+                <div class="advice-box" id="ib-advice"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="ib-copy-btn" data-zh="复制成绩摘要" data-en="Copy summary">复制成绩摘要</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ib-reset-btn" data-zh="重置默认" data-en="Reset">重置默认</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: AP Curve Estimator -->
+          <div class="wb-panel" id="panel-ap">
+            <div class="ap-controls">
+              <div>
+                <div class="field-label">
+                  <label for="ap-subject-select" data-zh="选择 AP 科目（参考近年容错曲线）" data-en="AP Subject (Recent Curve)">选择 AP 科目（参考近年容错曲线）</label>
+                </div>
+                <select class="select-clean" id="ap-subject-select"></select>
+              </div>
+              <div>
+                <div class="field-label">
+                  <label for="ap-mcq-slider" data-zh="选择题 MCQ 正确题数" data-en="Multiple Choice (MCQ)">选择题 MCQ 正确题数</label>
+                  <span id="ap-mcq-readout"></span>
+                </div>
+                <input class="slider" id="ap-mcq-slider" type="range" min="0" max="45" value="31">
+              </div>
+              <div>
+                <div class="field-label">
+                  <label for="ap-frq-slider" data-zh="简答题 FRQ 预估得分" data-en="Free Response (FRQ)">简答题 FRQ 预估得分</label>
+                  <span id="ap-frq-readout"></span>
+                </div>
+                <input class="slider" id="ap-frq-slider" type="range" min="0" max="54" value="36">
+              </div>
+              <div>
+                <div class="field-label" style="margin-bottom:4px">
+                  <span data-zh="各分数段参考线（综合百分比）" data-en="Estimated Composite Cutoffs">各分数段参考线（综合百分比）</span>
+                </div>
+                <div class="ap-curve-bars" id="ap-curve-bars"></div>
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="AP 预估分数" data-en="Estimated AP Score">AP 预估分数</span>
+                  <span id="ap-pct-badge" class="tag tag-brand"></span>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="ap-score-num">5</span>
+                  <span class="score-denom">/ 5</span>
+                </div>
+                <div class="meter" aria-hidden="true">
+                  <div class="meter-fill" id="ap-meter-fill" style="width:70%"></div>
+                  <div class="meter-target" id="ap-meter-target" style="left:62%"></div>
+                </div>
+                <div class="advice-box" id="ap-advice"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="ap-copy-btn" data-zh="复制估算结果" data-en="Copy estimate">复制估算结果</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Weighted & Unweighted GPA -->
+          <div class="wb-panel" id="panel-gpa">
+            <div class="gpa-list">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <span style="font-size:13px;font-weight:600;color:var(--ink-2)" data-zh="本学期课程列表" data-en="Semester Courses">本学期课程列表</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="gpa-add-btn" data-zh="+ 添加课程" data-en="+ Add course">+ 添加课程</button>
+              </div>
+              <div id="gpa-rows"></div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="PH 学期 GPA 实时换算" data-en="Live GPA Calculation">PH 学期 GPA 实时换算</span>
+                  <span class="tag tag-neutral">4.0 / 5.0</span>
+                </div>
+                <div class="gpa-dual">
+                  <div class="gpa-stat">
+                    <small data-zh="加权 GPA (Weighted)" data-en="Weighted GPA">加权 GPA (Weighted)</small>
+                    <strong id="gpa-weighted" style="color:var(--brand)">4.38</strong>
+                  </div>
+                  <div class="gpa-stat">
+                    <small data-zh="未加权 (Unweighted)" data-en="Unweighted GPA">未加权 (Unweighted)</small>
+                    <strong id="gpa-unweighted">3.88</strong>
+                  </div>
+                </div>
+                <div class="advice-box" id="gpa-advice" style="margin-top:14px"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="gpa-copy-btn" data-zh="复制 GPA 摘要" data-en="Copy GPA summary">复制 GPA 摘要</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="gpa-reset-btn" data-zh="恢复示例" data-en="Reset">恢复示例</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Interactive Schedule Conflict Checker -->
+          <div class="wb-panel" id="panel-schedule">
+            <div class="sched-panel">
+              <div class="field-label">
+                <span data-zh="点击勾选你要选的课程（支持多选，实时查撞课）" data-en="Toggle candidate courses to check period overlaps">点击勾选你要选的课程（支持多选，实时查撞课）</span>
+              </div>
+              <div class="sched-picks" id="sched-picks"></div>
+              <div class="sched-grid" id="sched-grid"></div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <div class="score-kicker">
+                  <span data-zh="冲突检测结果" data-en="Conflict Diagnostics">冲突检测结果</span>
+                  <span id="sched-count-tag" class="tag tag-brand"></span>
+                </div>
+                <div class="score-hero">
+                  <span class="score-num" id="sched-conflict-num">1</span>
+                  <span class="score-denom" data-zh="处冲突" data-en="conflict(s)">处冲突</span>
+                </div>
+                <div class="advice-box" id="sched-advice" style="margin-top:14px"></div>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="sched-fix-btn" data-zh="一键保留无冲突课表" data-en="Auto-resolve conflict">一键保留无冲突课表</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: STUDY HUB SNAPSHOT
+         ================================================================ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title" data-zh="精选学习资料" data-en="Curated Study Hub">精选学习资料</h2>
+            <p class="sec-sub" data-zh="聚焦国内直连的优质外链与管理员精编讲义，每份均附学长推荐理由。" data-en="Vetted external links and admin-curated study guides, all verified for mainland CN access.">聚焦国内直连的优质外链与管理员精编讲义，每份均附学长推荐理由。</p>
+          </div>
+          <a class="more-link" href="study.html" data-zh="进入完整资料库 →" data-en="Explore all resources →">进入完整资料库 →</a>
+        </div>
+        <div class="shelf-grid" id="home-study-shelves"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: CAMPUS PAIN-POINT WISH BOARD SNAPSHOT
+         ================================================================ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title" data-zh="校园痛点许愿池" data-en="Campus Pain-Point Board">校园痛点许愿池</h2>
+            <p class="sec-sub" data-zh="免登录即可投票支持；社团下期立项与 Impact 数据只统计「校内认证票」，绝不注水。" data-en="Vote freely without logging in. Club sprint selection and Impact reporting count verified student votes exclusively.">免登录即可投票支持；社团下期立项与 Impact 数据只统计「校内认证票」，绝不注水。</p>
+          </div>
+          <a class="more-link" href="board.html" data-zh="查看全部痛点与投稿 →" data-en="All wishes & submit →">查看全部痛点与投稿 →</a>
+        </div>
+        <div class="wish-group" id="home-wish-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: CONTRAST LOOP BENTO -> ADMISSIONS IMPACT PAGE
+         ================================================================ -->
+    <section class="section">
+      <div class="wrap">
+        <div class="loop-card">
+          <div>
+            <div class="loop-kicker" data-zh="从同学痛点，到全校工具" data-en="FROM CAMPUS PAIN POINT TO SHIPPED INFRASTRUCTURE">从同学痛点，到全校工具</div>
+            <h2 data-zh="每一个工具都始于一次真实吐槽，并用经身份验证的数据衡量成效。" data-en="Every tool begins as a real student pain point — measured strictly by verified adoption.">每一个工具都始于一次真实吐槽，并用经身份验证的数据衡量成效。</h2>
+            <p data-zh="OpenPH 不是一次性展示站，而是 PH 学生驱动的校园问题解决实验室：高票认证痛点直接进入社团冲刺立项，上线后持续追踪真实解决效果。" data-en="OpenPH is a student-run civic-tech lab at PH. Top verified pain points feed directly into club workshops, turning everyday campus friction into lasting software.">OpenPH 不是一次性展示站，而是 PH 学生驱动的校园问题解决实验室：高票认证痛点直接进入社团冲刺立项，上线后持续追踪真实解决效果。</p>
+            <a class="loop-link" href="impact.html" data-zh="阅读英文 Impact 影响力报告 →" data-en="Read the full Impact Report →">阅读英文 Impact 影响力报告 →</a>
+          </div>
+          <div class="loop-stats">
+            <div class="loop-stat">
+              <strong>612</strong>
+              <span data-zh="认证学生使用过*" data-en="Verified student users*">认证学生使用过*</span>
+            </div>
+            <div class="loop-stat">
+              <strong>14</strong>
+              <span data-zh="已上线学生工具*" data-en="Student-built tools*">已上线学生工具*</span>
+            </div>
+            <div class="loop-stat">
+              <strong>73%</strong>
+              <span data-zh="高票痛点解决率*" data-en="Top-wish resolution*">高票痛点解决率*</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>© OpenPH · <span data-zh="由 PH 学生自主运营 · 纯静态预览版（示例数据）" data-en="Student-operated at PH · Static Preview (Sample Data)">由 PH 学生自主运营 · 纯静态预览版（示例数据）</span></span>
+      <div class="footer-links">
+        <a href="index.html" data-zh="工具启动台" data-en="Tools">工具启动台</a>
+        <a href="study.html" data-zh="学习资料库" data-en="Study Hub">学习资料库</a>
+        <a href="board.html" data-zh="痛点许愿池" data-en="Wish Board">痛点许愿池</a>
+        <a href="impact.html">Impact Report (EN)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Thumb-First Floating Bottom Tab Dock -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="index.html" class="active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span data-zh="工具" data-en="Tools">工具</span>
+    </a>
+    <a href="study.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-zh="资料" data-en="Study">资料</span>
+    </a>
+    <a href="board.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span data-zh="许愿池" data-en="Wishes">许愿池</span>
+    </a>
+    <a href="impact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Impact</span>
+    </a>
+  </nav>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
