@@ -525,13 +525,18 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initHome() {
+    if (!document.getElementById("tool-dock-grid")) return;
     initSearch();
     initFilterChips();
     initAP();
 
     document.querySelectorAll("[data-wb-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => switchWorkbenchTab(btn.dataset.wbTab));
+      btn.addEventListener("click", () => {
+        switchWorkbenchTab(btn.dataset.wbTab);
+        const seg = btn.closest(".segmented");
+        if (seg && window.OpenPH.syncSegmented) window.OpenPH.syncSegmented(seg, false);
+      });
     });
 
     const urlTool = new URLSearchParams(window.location.search).get("tool");
@@ -573,9 +578,11 @@
     function renderAll() {
       renderToolDock(); renderIB(); renderAP(); renderGPA(); renderSchedule(); renderStudyShelves(); renderHomeWishes();
     }
-    document.addEventListener("openph:update", renderAll);
+    window.OpenPH.setActiveRender(renderAll);
     renderAll();
-  });
+  }
+
+  window.OpenPH.registerPage("home", initHome);
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {

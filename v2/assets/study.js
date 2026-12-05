@@ -135,7 +135,13 @@
     document.getElementById("res-title-in").focus();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initStudy() {
+    if (!document.getElementById("study-list")) return;
+    currFilter = "all";
+    typeFilter = "all";
+    query = "";
+    activeDrawerId = null;
+
     document.getElementById("study-curr-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest("button");
       if (!btn) return;
@@ -203,27 +209,26 @@
         url,
         cnDirect: true,
         updated: "2026-12",
-        bookmarks: 1,
-        zh: { title, note, curator: `${u.name} (${u.grade}) 推荐 · 预览直显` },
-        en: { title, note, curator: `Submitted by ${u.name} (${u.grade})` }
+        bookmarks: 0,
+        zh: { title, note, curator: `${u.name} (${u.grade})` },
+        en: { title, note, curator: `${u.name} (${u.grade})` }
       });
 
       e.target.reset();
       window.OpenPH.closeModal("submit-res-modal");
-      window.OpenPH.showToast(window.OpenPH.t("资料推荐已发布到当前预览列表！", "Resource added to preview Study Hub!"));
+      window.OpenPH.showToast(window.OpenPH.t("已提交", "Submitted"));
     });
 
-    document.addEventListener("openph:update", () => {
+    window.OpenPH.setActiveRender(() => {
       renderList();
-      if (activeDrawerId && drawer.classList.contains("open")) {
-        openDrawer(activeDrawerId);
-      }
+      if (activeDrawerId && drawer.classList.contains("open")) openDrawer(activeDrawerId);
     });
 
     renderList();
 
-    // Handle deep link ?open=res-xxx
     const openId = new URLSearchParams(window.location.search).get("open");
     if (openId) openDrawer(openId);
-  });
+  }
+
+  window.OpenPH.registerPage("study", initStudy);
 })();
