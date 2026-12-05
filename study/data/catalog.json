@@ -1,5 +1,58 @@
 [
   {
+    "id": "chem/2026-12-05-3rd-mt-mock-exam.html",
+    "type": "html",
+    "subject": "chem",
+    "title": "G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ）",
+    "summary": "G10 AP Chemistry 第 3 次月考（Ch03–05）全真模拟复习卷：20 道全英文 MCQ（40 分）+ 5 道月考级 FRQ（60 分，含强制三行表、滴定、热化学、弹式量热计），支持 60 分钟计时、中文提示开关、一键批改与 6 大模块薄弱点诊断包导出。",
+    "date": "2026-12-05",
+    "file": "materials/chem/2026-12-05-3rd-mt-mock-exam.html",
+    "v": "tpknvr-1l1s",
+    "size": "72 KB",
+    "template": "html",
+    "exams": [
+      "monthly",
+      "final"
+    ],
+    "essential": true,
+    "pinned": true,
+    "author": "",
+    "tags": [
+      "3rd MT 模拟卷",
+      "20 MCQ + 5 FRQ",
+      "强制三行表",
+      "限时 60min",
+      "AI 诊断包"
+    ],
+    "sections": [
+      {
+        "id": "part1-mcq",
+        "title": "Part I · Multiple Choice Questions（20 × 2 = 40 分）"
+      },
+      {
+        "id": "part2-frq",
+        "title": "Part II · Free Response Questions（60 分）"
+      },
+      {
+        "id": "report-heading",
+        "title": "📊 模拟考成绩与 6 大模块薄弱点诊断"
+      }
+    ],
+    "heads": [
+      "Part I · Multiple Choice Questions（20 × 2 = 40 分）",
+      "Part II · Free Response Questions（60 分）",
+      "📊 模拟考成绩与 6 大模块薄弱点诊断"
+    ],
+    "stats": {
+      "sections": 3,
+      "quizzes": 0,
+      "labs": 0,
+      "keyPoints": 0,
+      "interactive": true
+    },
+    "searchText": "G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ） G10 AP Chemistry 第 3 次月考（Ch03–05）全真模拟复习卷：20 道全英文 MCQ（40 分）+ 5 道月考级 FRQ（60 分，含强制三行表、滴定、热化学、弹式量热计），支持 60 分钟计时、中文提示开关、一键批改与 6 大模块薄弱点诊断包导出。 3rd MT 模拟卷 20 MCQ + 5 FRQ 强制三行表 限时 60min AI 诊断包 G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ） G10 AP Chemistry 第 3 次月考（Ch03–05）全真模拟复习卷：20 道全英文 MCQ（40 分）+ 5 道月考级 FRQ（60 分，含强制三行表、滴定、热化学、弹式量热计），支持 60 分钟计时、中文提示开关、一键批改与 6 大模块薄弱点诊断包导出。 Part I · Multiple Choice Questions（20 × 2 = 40 分） Part II · Free Response Questions（60 分） 📊 模拟考成绩与 6 大模块薄弱点诊断 G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ） AP Chemistry · 3rd MT 模拟复习卷 Ch03 · Ch04 · Ch05 00:00 开始计时 中文提示：关 🌙 深色 ☀️ 浅色 重置试卷 交卷批改 & 生成诊断 Part I · 选择题 (20 题) 0/20 Part II · FRQ (5 大题) 待批改 交卷后给 AI 分析 做完后点击下方「交卷批改」，核对 FRQ 评分点后，一键复制诊断数据包发回聊天框，AI 会为你定位薄弱环节并生成周二（12/8）考前急救计划。 交卷批改 & 看薄弱点 G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ） 严格对标教学计划（Ch03 3.2–3.7 · Ch04 4.1–4.3, 4.5–4.6 · Ch05 5.3–5.8）与老师考前明示重点编写，重点狙击高频失分陷阱与 4 块考前补遗。建议限时 60 分钟 独立完成（可备草稿纸与计算器，不含公式表）。 Part I：20 道全英文 MCQ（40 分） Part II：5 道月考级 FRQ（60 分） 自动本地保存进度 交卷自动生成 AI 诊断包 Part I · Multiple Choice Questions（20 × 2 = 40 分） 全英文题干还原月考语境；卡词可点顶部「中文提示」 Part II · Free Response Questions（60 分） 先独立作答，交卷后对照官方评分细则勾选得分点（过程、单位、有效数字、三行表） ✅ 交卷批改并生成 AI 薄弱点诊断包 📊 模拟考成绩与 6 大模块薄弱点诊断 提示：请先在上方每道 FRQ 展开的「评分细则」中如实勾选自己做到的得分点，下方的总分、模块掌握度与 AI 诊断数据包会实时同步更新！ 各知识模块掌握度 发给 AI 的诊断数据包（直接复制粘贴回对话即可） 📋 一键复制诊断包发给 AI 💾 导出为 TXT"
+  },
+  {
     "id": "phys/2026-12-03-forces-work-energy-review.html",
     "type": "html",
     "subject": "phys",
@@ -194,6 +247,87 @@
       "interactive": true
     },
     "searchText": "Monthly Test Sprint: Thematic Sentences, Symbolism & Written Analysis Monthly Test Sprint: Thematic Sentences, Symbolism & Written Analysis / ◐ Thematic Sentences Symbolism Written Section 12/4 月考 12/4 月考冲刺：Thematic Sentences、Symbolism 与 Written Section 写作攻略 针对 12 月 4 日 Pre-AP English 2 月考题型（MCQs + Written Section）定制的三大考点合集：如何写出满分 Thematic Sentence（主题句）、如何结合上下文精准论证 Symbolism（象征）、以及如何套用 Analysis Starter 把修辞/象征串成高分 Written Response！ 1. Thematic Sentences（主题句写作法则与避坑） A thematic sentence (theme statement) states the author's insight about human nature, relationships, power, or society revealed through the text. The 5 Non-Negotiable Rules 1. Complete sentence, not a topic : “Ambition” or “freedom vs. control” is only a topic , not a theme. 2. Universal, not plot-specific : Never name 2. Symbolism（如何精准识别并论证象征） Remember the Cheat Sheet definition: Symbolism uses an object, person, place, or action to represent a larger idea beyond its literal role — and context must support this reading . The 3-Step Symbolism Check (Don't Over-Reach!) 1. Literal Role First : What is the object/place literally doing in the scene? (e.g., a lock 3. Written Section Blueprint & Interactive Paragraph Builder On the Written Section , you will likely be asked to write a thematic sentence and/or a short analytical paragraph explaining how figurative language or symbolism develops meaning, tone, or theme. 4-Sentence High-Score Paragraph Structure 1. Claim / Thematic Focus : State the specific insight or theme the author develo Exam Format (Dec 4) : Mix of MCQs + Written Section , covering Thematic Sentences , Symbolism , and Figurative Language . Thematic Sentence ≠ Topic / Moral / Plot : Must be a complete, universal, debatable statement about human nature or society — NO single-word topics, NO character names, NO clichés, NO “you / should / must”. Symbolism Golden Rule : A symbol must do two things at once: play a literal role in the story AND represent a larger abstract idea supported by context (repetition, turning points, tone, contrast). Written Section Winning Formula : Claim (Thematic Idea) → Short Embedded Quote → Analysis Starter ( The writer uses [device/symbol] in “[quote]” to suggest [idea], creating a [tone/mood] and emphasising [larger meaning] ) → Link to Universal Theme . Confusing Topic with Theme : “Identity” or “Growing up” gets 0–1 point; turn it into a full universal insight about what the text reveals about identity or growing up. Writing Plot Summary in a Thematic Sentence : Never include character names ( Maya , Ben , Noor ) in a thematic statement — save character names for your evidence & analysis sentences! Name-Dropping Devices Without Analysis : Simply writing “The author uses a metaphor in ‘wet clay’” is only Step 1. Always explain the association ,"
+  },
+  {
+    "id": "chem/2026-12-05-calorimetry-bond-enthalpy.html",
+    "type": "html",
+    "subject": "chem",
+    "title": "5.5 量热法 + 5.8 键焓法补充（Calorimetry & Bond Enthalpy）",
+    "summary": "AP 化学第 3 次月考 Ch05 5.5 量热法 + 5.8 键焓法专项补充：键焓左减右 vs 生成焓右减左、ΔH = q p 环境温度计、三大算 q 公式单位反推互动计算器、弹式/咖啡杯量热计与中和热例题 + 13 道随堂自测。",
+    "date": "2026-11-24",
+    "file": "materials/chem/2026-12-05-calorimetry-bond-enthalpy.html",
+    "v": "tpknuy-11c9",
+    "size": "47 KB",
+    "template": "class-sum",
+    "exams": [
+      "monthly",
+      "final"
+    ],
+    "essential": true,
+    "pinned": true,
+    "author": "",
+    "tags": [
+      "5.5 量热法",
+      "5.8 键焓法",
+      "q=cmΔT",
+      "弹式量热计",
+      "咖啡杯量热计"
+    ],
+    "sections": [
+      {
+        "id": "review",
+        "title": "复习：键焓 vs 生成焓"
+      },
+      {
+        "id": "qp",
+        "title": "ΔH = q p：温度计测的是谁？"
+      },
+      {
+        "id": "formulas",
+        "title": "三个算 q 的公式：看单位反推"
+      },
+      {
+        "id": "q26",
+        "title": "例题：醌在弹式量热计中燃烧（课本 26 题）"
+      },
+      {
+        "id": "q25",
+        "title": "例题：KOH 溶于水（课本 25 题）"
+      },
+      {
+        "id": "neutralization",
+        "title": "例题：强酸强碱中和热（PPT）"
+      },
+      {
+        "id": "common-sense",
+        "title": "两种量热计 + 两条常识"
+      },
+      {
+        "id": "pitfalls",
+        "title": "易错点与存疑"
+      },
+      {
+        "id": "homework",
+        "title": "作业与考前清单"
+      }
+    ],
+    "heads": [
+      "复习：键焓 vs 生成焓",
+      "ΔH = q p：温度计测的是谁？",
+      "三个算 q 的公式：看单位反推",
+      "例题：醌在弹式量热计中燃烧（课本 26 题）",
+      "例题：KOH 溶于水（课本 25 题）",
+      "例题：强酸强碱中和热（PPT）",
+      "两种量热计 + 两条常识"
+    ],
+    "stats": {
+      "sections": 7,
+      "quizzes": 13,
+      "labs": 1,
+      "keyPoints": 5,
+      "interactive": true
+    },
+    "searchText": "5.5 量热法 + 5.8 键焓法补充（Calorimetry & Bond Enthalpy） AP 化学第 3 次月考 Ch05 5.5 量热法 + 5.8 键焓法专项补充：键焓左减右 vs 生成焓右减左、ΔH = q p 环境温度计、三大算 q 公式单位反推互动计算器、弹式/咖啡杯量热计与中和热例题 + 13 道随堂自测。 5.5 量热法 5.8 键焓法 q=cmΔT 弹式量热计 咖啡杯量热计 5.5 量热法 + 5.8 键焓法补充（Calorimetry & Bond Enthalpy） AP 化学第 3 次月考 Ch05 5.5 量热法 + 5.8 键焓法专项补充：键焓左减右 vs 生成焓右减左、ΔH = q p 环境温度计、三大算 q 公式单位反推互动计算器、弹式/咖啡杯量热计与中和热例题 + 13 道随堂自测。 复习：键焓 vs 生成焓 到这一章为止，求反应焓变 ΔH 一共有三种方法，前两种都是 查表 + 求和 。 ① 键焓 bond enthalpy（左减右） 表里的键焓定义为 断键吸收的能量 （正值）。反应物一侧在断键，所以直接加；生成物一侧在成键、放能，所以要加负号。只适用于能画结构式的纯分子（共价）反应，你只数那些单键、双键、三键。 ② 标准生成焓 ΔHf°（右减左） 为什么是右减左？formation 的定义是“由单质生成 1 mol 该物质”。生成物的生成反应方向本来就对；反应物 A、B 的生成反应要 倒过来 才能用 Hess's law（赫斯定律）相加，倒过来 ΔH 变号，所以左边整体带负号。别忘了乘配平系数。 把这两个公式分清楚，哪个是左减右，哪个是 ΔH = q p：温度计测的是谁？ 第三种方法是 做实验 。焓变的本质没有什么高端的：它就是 恒压条件下 吸收或放出的热量， H = q p。实验室里压强本来就不变，这个条件自然满足。 热量用八年级物理的公式算： 实验只需要读温度计：初温、末温。 课堂讨论：温度上升，为什么反而是放热反应？ 直觉：温度升高 → 能量升高 → 不就是吸热吗？问题出在 主语 。温度计伸不进 A、B、C、D 分子里，它只能测周围的水溶液，也就是 环境 surroundings 。 - 环境（水）温度升高 → 环境 吸热 - 环境吸的热从哪来？→ 反应（ 系统 system ） 放出 的 所以： 环境吸热反推系统放热，所以这个公式严谨一些，需要添一个负号。 水的比热容 ：c s = 4.18\\ 三个算 q 的公式：看单位反推 物理量 符号 单位 公式 --- --- --- --- 比热容 specific heat capacity c s J/(g·°C) q = c s m T 热容 heat capacity C（大写，无下标） J/°C 或 kJ/°C q = C T 摩尔热容 molar heat capacity C m J/(mol·°C) q = C m n T 关系：C = c s m——热容就是“整个物体”升高 1 °C 要的热，已经把质量算进去了。 这个公式我到现在自己都没有背过，因为具体做题的时候，我都是根据单位反推的。 单位反推法 ：目标永远是乘出焦耳。 - 参数单位是 J/(g·°C) → 还缺“g”和“°C”→ 乘 m、乘 例题：醌在弹式量热计中燃烧（课本 26 题） 已知 ：1.50 g 醌 quinone C 6H 4O 2 在 bomb calorimeter（弹式量热计） 中燃烧；量热计热容 C = 8.500\\ kJ/°C；温度 25.00 °C → 29.49 °C。 (a) 写方程式 （默认标况：O₂、CO₂ 为气体，H₂O 为液体） 配平思路：C 配 6 → H 配 2 → 右边 O 共 12 + 2 = 14，醌自带 2 个 → 还要 12 个 O → O₂ 配 6。 顺手标记一下，ΔH 现在不知道是多少，但是它一定小于零……燃烧一定是一个放热反应。 (b) 求反应热 第 1 步——“初二物理”：单位 kJ/°C → 热容，用 q = C T， 不乘质量 。 正值：量热计 吸收 例题：KOH 溶于水（课本 25 题） 已知 ：18.6 g KOH 溶于 200 g 水，在 coffee-cup calorimeter（咖啡杯量热计） 中；温度 23.7 °C → 44.5 °C。 先判断：KOH 溶于水只是 溶解 ，是物理过程，不是化学反应。强碱溶解 天然放热 。 (a) 算 heat（普通的 q） ——三个量的主语必须统一，全都是“水（溶液）”： 量 取值 为什么 --- --- --- c s 4.18 J/(g·°C) 水溶液一律近似为水，不查 KOH 的比热容 m 18.6 + 200 = 218.6 g 溶液 总质量 T 44.5 − 23.7 = 20.8 °C 减法对齐小数点后一位 → 三位有效数字 以后我们的 cmΔT 的格式都是 例题：强酸强碱中和热（PPT） 已知 ：50 mL 1.0 mol/L HCl + 50 mL 1.0 mol/L NaOH，等体积等浓度 → 恰好完全反应（不用考虑 limiting / excess）；温度 21.0 °C → 27.5 °C。 预判：温度上升 → 环境吸热 → 反应放热 。 (a) 本次实验的热量 - c s = 4.18 J/(g·°C)（混合后是一杯很稀的 NaCl 溶液，近似为水） - 总体积 100 mL，水的密度 1 g/mL → m = 100 g - T = 27.5 - 21.0 = 6.5 °C → 两位有效数字 ，后面全部保留两位 (b) 中和热 heat of neutralization ——“每摩尔”指每摩尔 HCl 两种量热计 + 两条常识 两种量热计 - Bomb calorimeter（弹式量热计） ：测燃烧反应，密封的“燃烧弹”，材料更精细、更贵。通常给的是整台仪器的 热容 C （kJ/°C）。 - Coffee-cup calorimeter（咖啡杯量热计） ：泡沫塑料外壳保温，像保温杯，适合 水溶液 中的反应。通常用水的 c s 和溶液质量。 今天积累的常识 （用来预判 ΔH 的符号） 1. 强碱 strong base（NaOH、KOH） 溶解放热 ——溶解 NaOH 时摸烧杯外壁会微微发暖。 2. 强酸强碱中和放热 。 3. 燃烧反应一定放热。 4. 反过来，有些盐溶解 吸热 ，可以做成“冰宝宝”（冷敷袋），甚至能让周围的水结冰。 不要以这个 q 是大于零 求 ΔH 三种方法：键焓 左减右 ，生成焓 右减左 ，量热实验 calorimetry H = q p；温度计测的是 环境 ，所以 q"
   },
   {
     "id": "eng/2026-12-03-figurative-language-cheatsheet.html",

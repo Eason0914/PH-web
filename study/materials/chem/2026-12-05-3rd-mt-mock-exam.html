@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="G10 AP Chemistry 第 3 次月考（Ch03–05）全真模拟复习卷：20 道全英文 MCQ（40 分）+ 5 道月考级 FRQ（60 分，含强制三行表、滴定、热化学、弹式量热计），支持 60 分钟计时、中文提示开关、一键批改与 6 大模块薄弱点诊断包导出。">
+<script>
+try {
+  var savedScheme = localStorage.getItem('apchem-3mt:color-scheme');
+  if (savedScheme === 'light' || savedScheme === 'dark') {
+    document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+  }
+} catch (e) {}
+</script>
+<title>G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#faf9f5, #181817);
+  --surface: light-dark(#ffffff, #212120);
+  --sidebar: light-dark(#f4f3ec, #1b1b1a);
+  --ink: light-dark(#141413, rgba(255,255,255,.93));
+  --ink-2: light-dark(#3b3b37, rgba(255,255,255,.80));
+  --muted: light-dark(#6d6c66, rgba(255,255,255,.58));
+  --faint: light-dark(#9f9e96, rgba(255,255,255,.38));
+  --line: light-dark(#e6e4da, rgba(255,255,255,.11));
+  --line-2: light-dark(#d8d5c8, rgba(255,255,255,.18));
+  --hover: light-dark(rgba(20,20,19,.045), rgba(255,255,255,.06));
+  --brand: light-dark(#b84c28, #e59275);
+  --brand-soft: light-dark(#f8ebe5, rgba(229,146,117,.14));
+  --brand-line: light-dark(#e9c7b9, rgba(229,146,117,.34));
+  --link: light-dark(#245cb8, #70b0f5);
+  --note-soft: light-dark(#edf3fc, rgba(112,176,245,.12));
+  --note-line: light-dark(#cadbf4, rgba(112,176,245,.30));
+  --ok: light-dark(#246e43, #7ad19a);
+  --ok-soft: light-dark(#e9f5ed, rgba(122,209,154,.12));
+  --ok-line: light-dark(#bfe0cb, rgba(122,209,154,.32));
+  --warn: light-dark(#965406, #e8b55d);
+  --warn-soft: light-dark(#fcf3e3, rgba(232,181,93,.12));
+  --warn-line: light-dark(#efd8ae, rgba(232,181,93,.32));
+  --bad: light-dark(#b03125, #f29188);
+  --bad-soft: light-dark(#fcebe9, rgba(242,145,136,.12));
+  --bad-line: light-dark(#f0c7c3, rgba(242,145,136,.32));
+  --code-bg: light-dark(#f1efe7, #292927);
+  --serif: "Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans: Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15.5px/1.65 var(--sans);
+  accent-color: var(--brand);
+  -webkit-font-smoothing: antialiased;
+}
+code {
+  font: 0.88em var(--mono);
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+
+/* Dark mode toggle icon visibility without JS class dependency */
+.scheme-icon-light { display: none; }
+.scheme-icon-dark { display: inline-flex; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-icon-light { display: inline-flex; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-icon-dark { display: none; }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-icon-light { display: inline-flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-icon-dark { display: none; }
+
+.sr-only {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Fallback for browsers without accent-color */
+@supports not (accent-color: #b84c28) {
+  .opt-label input[type="radio"],
+  .rubric-item input[type="checkbox"] {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+  }
+  .opt-label span::before,
+  .rubric-item span::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 8px;
+    border: 2px solid var(--line-2);
+    vertical-align: -2px;
+    background: var(--surface);
+  }
+  .opt-label span::before { border-radius: 50%; }
+  .rubric-item span::before { border-radius: 4px; }
+  .opt-label input:checked + span::before,
+  .rubric-item input:checked + span::before {
+    border-color: var(--brand);
+    background: var(--brand);
+  }
+  .opt-label input:focus-visible + span::before,
+  .rubric-item input:focus-visible + span::before {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 58px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 20px;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 15px var(--sans);
+  color: var(--ink);
+}
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+.brand .sub { font-weight: 500; color: var(--muted); font-size: 13.5px; }
+.spacer { flex: 1; }
+.timer-pill {
+  font: 600 13px var(--mono);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.btn:hover { background: var(--hover); }
+.btn.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+.btn.primary:hover { opacity: .9; background: var(--brand); }
+.btn.ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+  font-weight: 600;
+}
+.btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+
+/* Layout */
+.shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.sidebar {
+  position: sticky;
+  top: 58px;
+  height: calc(100vh - 58px);
+  overflow: auto;
+  padding: 18px 14px 28px;
+  border-right: 1px solid var(--line);
+  background: var(--sidebar);
+}
+.side-card {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 14px;
+}
+.side-hd {
+  font: 600 12.5px var(--sans);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.nav-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--page);
+  color: var(--ink-2);
+  font: 600 12.5px var(--mono);
+  text-decoration: none;
+  transition: transform .1s, background .15s;
+}
+.nav-dot:hover { background: var(--hover); transform: translateY(-1px); }
+.nav-dot.done { background: var(--note-soft); border-color: var(--note-line); color: var(--link); }
+.nav-dot.right { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
+.nav-dot.wrong { background: var(--bad-soft); border-color: var(--bad-line); color: var(--bad); }
+.frq-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.frq-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-decoration: none;
+}
+.frq-link:hover { background: var(--hover); }
+.frq-link .pts { font: 600 12px var(--mono); color: var(--muted); }
+
+main { min-width: 0; padding: 30px 42px 110px; }
+.wrap { max-width: 820px; margin: 0 auto; }
+
+.hero {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.hero h1 {
+  font: 600 30px/1.25 var(--serif);
+  margin: 0 0 8px;
+}
+.hero p { margin: 0 0 14px; color: var(--muted); }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  font: 500 12.5px var(--sans);
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pill.brand { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand); }
+
+.sec-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+.sec-hd h2 { font: 600 22px var(--serif); margin: 0; }
+.sec-hd .sub { font-size: 13.5px; color: var(--muted); }
+
+/* Question Card */
+.qcard {
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color .2s;
+}
+.qcard.graded-right { border-color: var(--ok-line); }
+.qcard.graded-wrong { border-color: var(--bad-line); }
+.qtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.qnum {
+  font: 700 13px var(--mono);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--ink);
+}
+.dtag {
+  font: 500 12px var(--sans);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--note-soft);
+  color: var(--link);
+  border: 1px solid var(--note-line);
+}
+.qstem {
+  font-size: 15.5px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.qstem .eq-block {
+  display: block;
+  margin: 8px 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+.hint-box {
+  display: none;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.hint-box.open { display: block; }
+
+fieldset.opts {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.opt-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  cursor: pointer;
+  color: var(--ink-2);
+  transition: background .15s, border-color .15s;
+}
+.opt-label:hover { background: var(--hover); }
+.opt-label input { margin-top: 4px; flex: none; }
+.opt-label.opt-correct { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ink); font-weight: 500; }
+.opt-label.opt-wrong { background: var(--bad-soft); border-color: var(--bad-line); color: var(--ink); }
+
+.explain-box {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.explain-box.open { display: block; }
+.verdict-line { font-weight: 700; margin-bottom: 6px; }
+.verdict-line.ok { color: var(--ok); }
+.verdict-line.bad { color: var(--bad); }
+
+/* FRQ inputs */
+.frq-part { margin: 14px 0; }
+.frq-part label.flab {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.frq-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line-2);
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.55 var(--mono);
+  resize: vertical;
+}
+.frq-textarea:focus, .bca-input:focus {
+  outline: 2px solid var(--brand-line);
+  border-color: var(--brand);
+}
+.bca-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0 12px;
+  font-size: 13.5px;
+}
+.bca-table th, .bca-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.bca-table th:last-child, .bca-table td:last-child { border-right: 0; }
+.bca-table tr:last-child td { border-bottom: 0; }
+.bca-table th { background: var(--code-bg); font-weight: 600; }
+.bca-input {
+  width: 100%;
+  min-width: 72px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  font: 13.5px var(--mono);
+  text-align: center;
+}
+
+.rubric-box {
+  display: none;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--page);
+  border: 1px solid var(--brand-line);
+}
+.rubric-box.open { display: block; }
+.rubric-hd {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+.model-ans {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+.rubric-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 9px;
+  margin: 4px 0;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.rubric-item:hover { background: var(--hover); }
+.rubric-item input { margin-top: 3px; flex: none; }
+
+/* Report Dashboard */
+#report-panel {
+  display: none;
+  margin-top: 32px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 2px solid var(--brand-line);
+  background: var(--surface);
+}
+#report-panel.open { display: block; }
+.score-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.stat-box {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  text-align: center;
+}
+.stat-box .big { font: 700 28px var(--mono); color: var(--brand); }
+.stat-box .lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.domain-bars { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 20px; }
+.dbar-row { display: grid; grid-template-columns: 220px 1fr 76px; gap: 10px; align-items: center; font-size: 13.5px; }
+.dbar-track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.dbar-fill { height: 100%; border-radius: 99px; transition: width .35s ease; }
+.export-area {
+  width: 100%;
+  min-height: 210px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--code-bg);
+  color: var(--ink);
+  font: 12.5px/1.55 var(--mono);
+}
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+.toast {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* 桌面宽屏全宽适配（>=960px）：取消外层大留白，大屏 MCQ 双列、FRQ 交卷后左右对照评分 */
+@media (min-width: 960px) {
+  .shell { grid-template-columns: 256px minmax(0, 1fr); max-width: none; width: 100%; }
+  main { padding: 28px clamp(24px, 3vw, 48px) 110px; }
+  .wrap { max-width: none; }
+  #mcq-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  #mcq-container .qcard { margin-bottom: 0; }
+  .frq-split.is-graded { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 22px; align-items: start; }
+  .frq-split.is-graded .rubric-box { margin-top: 0; }
+}
+@media (min-width: 1360px) {
+  .shell { grid-template-columns: 276px minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 22px 16px 80px; }
+  .dbar-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>AP Chemistry · 3rd MT 模拟复习卷</span>
+    <span class="sub">Ch03 · Ch04 · Ch05</span>
+  </div>
+  <div class="spacer"></div>
+  <span class="timer-pill" id="timer-display" aria-label="考试用时">00:00</span>
+  <button type="button" class="btn sm" id="timer-btn">开始计时</button>
+  <button type="button" class="btn sm" id="hint-all-btn">中文提示：关</button>
+  <button type="button" class="btn sm" id="theme-btn" aria-label="切换深浅色模式">
+    <span class="scheme-icon-dark">🌙 深色</span>
+    <span class="scheme-icon-light">☀️ 浅色</span>
+  </button>
+  <button type="button" class="btn sm" id="reset-btn">重置试卷</button>
+  <button type="button" class="btn primary" id="grade-top-btn">交卷批改 &amp; 生成诊断</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-card">
+      <div class="side-hd">
+        <span>Part I · 选择题 (20 题)</span>
+        <span id="mcq-prog">0/20</span>
+      </div>
+      <div class="nav-grid" id="mcq-nav"></div>
+    </div>
+    <div class="side-card">
+      <div class="side-hd">
+        <span>Part II · FRQ (5 大题)</span>
+        <span id="frq-prog">待批改</span>
+      </div>
+      <div class="frq-nav" id="frq-nav"></div>
+    </div>
+    <div class="side-card">
+      <div class="side-hd"><span>交卷后给 AI 分析</span></div>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.5">
+        做完后点击下方「交卷批改」，核对 FRQ 评分点后，一键复制诊断数据包发回聊天框，AI 会为你定位薄弱环节并生成周二（12/8）考前急救计划。
+      </p>
+      <button type="button" class="btn primary" style="width:100%;justify-content:center" id="grade-side-btn">交卷批改 &amp; 看薄弱点</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <h1>G10 AP Chemistry · 3rd MT 考前模拟复习卷（20 MCQ + 5 FRQ）</h1>
+        <p>严格对标教学计划（Ch03 3.2–3.7 · Ch04 4.1–4.3, 4.5–4.6 · Ch05 5.3–5.8）与老师考前明示重点编写，重点狙击高频失分陷阱与 4 块考前补遗。建议限时 <strong>60 分钟</strong> 独立完成（可备草稿纸与计算器，不含公式表）。</p>
+        <div class="meta-row">
+          <span class="pill brand">Part I：20 道全英文 MCQ（40 分）</span>
+          <span class="pill brand">Part II：5 道月考级 FRQ（60 分）</span>
+          <span class="pill">自动本地保存进度</span>
+          <span class="pill">交卷自动生成 AI 诊断包</span>
+        </div>
+      </section>
+
+      <div class="sec-hd">
+        <h2 id="part1-mcq">Part I · Multiple Choice Questions（20 × 2 = 40 分）</h2>
+        <span class="sub">全英文题干还原月考语境；卡词可点顶部「中文提示」</span>
+      </div>
+      <div id="mcq-container"></div>
+
+      <div class="sec-hd">
+        <h2 id="part2-frq">Part II · Free Response Questions（60 分）</h2>
+        <span class="sub">先独立作答，交卷后对照官方评分细则勾选得分点（过程、单位、有效数字、三行表）</span>
+      </div>
+      <div id="frq-container"></div>
+
+      <div style="text-align:center;margin:28px 0">
+        <button type="button" class="btn primary" style="height:44px;padding:0 28px;font-size:15px" id="grade-bottom-btn">✅ 交卷批改并生成 AI 薄弱点诊断包</button>
+      </div>
+
+      <section id="report-panel" aria-live="polite">
+        <h2 id="report-heading" style="font:600 24px var(--serif);margin:0 0 6px">📊 模拟考成绩与 6 大模块薄弱点诊断</h2>
+        <p style="margin:0;font-size:14px;color:var(--muted)">提示：请先在上方每道 FRQ 展开的「评分细则」中如实勾选自己做到的得分点，下方的总分、模块掌握度与 AI 诊断数据包会实时同步更新！</p>
+        <div class="score-banner" id="score-banner"></div>
+        <div style="font:600 16px var(--sans);margin:16px 0 8px">各知识模块掌握度</div>
+        <div class="domain-bars" id="domain-bars"></div>
+        <div style="font:600 16px var(--sans);margin:18px 0 8px">发给 AI 的诊断数据包（直接复制粘贴回对话即可）</div>
+        <textarea id="ai-export" class="export-area" readonly></textarea>
+        <div class="action-bar">
+          <button type="button" class="btn ok" id="copy-ai-btn">📋 一键复制诊断包发给 AI</button>
+          <button type="button" class="btn" id="download-ai-btn">💾 导出为 TXT</button>
+          <span class="toast" id="copy-toast" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'apchem-3mt-mock:v1';
+
+  const DOMAINS = {
+    D1: 'Ch03 计量、燃烧分析与三行表',
+    D2: 'Ch04 电解质、电离、沉淀与水解',
+    D3: 'Ch04 浓度、离子浓度与中和滴定',
+    D4: 'Ch05 标准态、生成反应与相变',
+    D5: 'Ch05 Hess 定律、生成焓与热化学规范',
+    D6: 'Ch05 量热计与键焓法'
+  };
+
+  const MCQS = [
+    {
+      id: 'M01', domain: 'D1', tag: '燃烧反应最小整数比配平',
+      stem: 'When the equation for the complete combustion of liquid propanol, $C_3H_7OH(l)$, is balanced using the <strong>smallest whole-number coefficients</strong>, what is the coefficient of $O_2(g)$?',
+      hint: '中文提示：液态丙醇 $C_3H_7OH$ 完全燃烧生成 $CO_2$ 和 $H_2O$，要求用“最小整数比”配平（不能留分数 $9/2$），求 $O_2$ 系数。注意丙醇分子本身自带 1 个 O！',
+      options: ['$4$', '$5$', '$9/2$', '$9$', '$10$'],
+      ans: 3,
+      explain: '先配 1 mol $C_3H_7OH$：$C_3H_7OH + \\frac{9}{2}O_2 \\to 3CO_2 + 4H_2O$（右边 10 个 O，丙醇自带 1 个，需 9 个 O 即 $\\frac{9}{2}O_2$）。题目要求<strong>最小整数比</strong>，全式乘 2：$2C_3H_7OH + 9O_2 \\to 6CO_2 + 8H_2O$，选 D。'
+    },
+    {
+      id: 'M02', domain: 'D1', tag: '质量百分比求分子式 (MW in amu)',
+      stem: 'An organic compound contains $54.53\\%$ C, $9.15\\%$ H, and $36.32\\%$ O by mass. Its molecular weight is $88.11\\text{ amu}$. What is the <strong>molecular formula</strong> of this compound?',
+      hint: '中文提示：设 100 g 求摩尔比得经验式，再对比分子量 88.11 amu（不要停在经验式！）。',
+      options: ['$C_2H_4O$', '$C_4H_8O_2$', '$C_3H_6O_3$', '$C_4H_6O_2$', '$C_3H_4O_3$'],
+      ans: 1,
+      explain: '设 100 g：$n(C)=54.53/12.011=4.540$，$n(H)=9.15/1.008=9.077$，$n(O)=36.32/15.999=2.270$；同除以 2.270 得 $2:4:1$（经验式 $C_2H_4O$，式量 44.05 amu）。$88.11 / 44.05 = 2$，故分子式为 $C_4H_8O_2$，选 B。'
+    },
+    {
+      id: 'M03', domain: 'D1', tag: '燃烧分析减法倒推 O（同 C:H 比陷阱）',
+      stem: 'Complete combustion of a $1.482\\text{-g}$ sample of a compound containing only C, H, and O produced $2.641\\text{ g}$ of $CO_2$ and $1.081\\text{ g}$ of $H_2O$. What is the <strong>empirical formula</strong> of the compound?',
+      hint: '中文提示：五个选项的 C:H 比几乎都是 1:2！必须用老师强调的“倒推法”：$m(O)=m_{\\text{sample}}-m(C)-m(H)$ 算出氧的摩尔数（严禁用 $m(CO_2)+m(H_2O)-m_{\\text{sample}}$）。',
+      options: ['$C_3H_6O$', '$C_3H_6O_2$', '$C_3H_6O_3$', '$C_6H_{12}O$', '$CH_2O$'],
+      ans: 1,
+      explain: '$n(C)=2.641/44.01=0.06001\\text{ mol} \\Rightarrow m(C)=0.7208\\text{ g}$；$n(H)=2\\times(1.081/18.015)=0.1200\\text{ mol} \\Rightarrow m(H)=0.1210\\text{ g}$；做减法：$m(O)=1.482-0.7208-0.1210=0.6402\\text{ g} \\Rightarrow n(O)=0.6402/16.00=0.04001\\text{ mol}$。摩尔比 $C:H:O = 0.0600 : 0.1200 : 0.0400 = 1.5 : 3 : 1 = 3 : 6 : 2$，即 $C_3H_6O_2$，选 B。'
+    },
+    {
+      id: 'M04', domain: 'D1', tag: '结晶水合物求 x (Ch03 补遗)',
+      stem: 'When a $4.99\\text{-g}$ sample of hydrated copper(II) sulfate, $CuSO_4 \\cdot xH_2O$, is heated until all water of hydration is driven off, $3.19\\text{ g}$ of anhydrous $CuSO_4$ ($M = 159.6\\text{ g/mol}$) remains. What is the value of $x$?',
+      hint: '中文提示：加热后减少的质量全部是结晶水 $H_2O$ 的质量；分别求出 $n(CuSO_4)$ 与 $n(H_2O)$ 的摩尔比即得 $x$。',
+      options: ['$2$', '$3$', '$4$', '$5$', '$7$'],
+      ans: 3,
+      explain: '$n(CuSO_4)=3.19/159.6=0.0200\\text{ mol}$；失水质量 $m(H_2O)=4.99-3.19=1.80\\text{ g}$，$n(H_2O)=1.80/18.02=0.0999\\text{ mol}$。$x = 0.0999 / 0.0200 = 5$（五水硫酸铜），选 D。'
+    },
+    {
+      id: 'M05', domain: 'D2', tag: '弱电解质识别 (狙击 H₂S / Mg(OH)₂ / HClO₃)',
+      stem: 'According to Table 4.3 (electrolyte classification), which list contains <strong>ONLY weak electrolytes (WE)</strong>?',
+      hint: '中文提示：回想 Quiz Q3 规则——所有离子化合物（哪怕是沉淀 $Mg(OH)_2$）和强酸是 SE；弱酸（含 $HF, H_2S, HClO$）+ 氨水是 WE；水与有机物是 NE。',
+      options: [
+        '$HF$, $HClO_3$, $NH_3$',
+        '$HF$, $H_2S$, $HClO$, $NH_3$',
+        '$H_2S$, $Mg(OH)_2$, $CH_3COOH$',
+        '$H_2O$, $HF$, $CH_3COOH$',
+        '$HCl$, $HBr$, $HI$'
+      ],
+      ans: 1,
+      explain: 'A 含强酸 $HClO_3$；C 含离子化合物 $Mg(OH)_2$（在 Table 4.3 分类中归 SE）；D 含非电解质 $H_2O$；E 全为强酸 SE。只有 B 中 $HF, H_2S, HClO$（均为弱酸）和 $NH_3$（唯一无机弱碱）全为 WE！'
+    },
+    {
+      id: 'M06', domain: 'D2', tag: '电离方程式格式、电荷与箭头规范',
+      stem: 'Which of the following dissociation equations is written with the <strong>correct ions, stoichiometric coefficients, and arrow type</strong>?',
+      hint: '中文提示：检查三要素——酸每次只能拆 1 mol $H^+$；$H_2SO_4$ 第二步和沉淀固体必须用双半箭头 $\\rightleftharpoons$；酸根电荷由对应酸反推。',
+      options: [
+        '$H_2SO_4(aq) \\to 2H^+(aq) + SO_4^{2-}(aq)$',
+        '$HSO_4^-(aq) \\to H^+(aq) + SO_4^{2-}(aq)$',
+        '$Fe(OH)_3(s) \\to Fe^{3+}(aq) + 3OH^-(aq)$',
+        '$Cu(OH)_2(s) \\rightleftharpoons Cu^{2+}(aq) + 2OH^-(aq)$',
+        '$(NH_4)_3PO_4(aq) \\to 3NH_4^+(aq) + PO_4^-(aq)$'
+      ],
+      ans: 3,
+      explain: 'A 错在硫酸第一步只能拆 1 mol $H^+$ 生成 $HSO_4^-$；B 错在 $HSO_4^-$ 不在强酸白名单必须用 $\\rightleftharpoons$；C 错在沉淀固体必须用 $\\rightleftharpoons$；E 错在磷酸根应为 $PO_4^{3-}$。D 完全正确！'
+    },
+    {
+      id: 'M07', domain: 'D2', tag: 'Table 4.1 溶解性规则与沉淀颜色',
+      stem: 'Which of the following statements about solubility rules (Table 4.1) and precipitates is <strong>INCORRECT</strong>?',
+      hint: '中文提示：选出“错误”的一项！重点核对第 2 主族氢氧化物哪些可溶、哪些沉淀，以及亚汞 $Hg_2^{2+}$ 和绝对可溶四件套。',
+      options: [
+        'Lead(II) acetate, $(CH_3COO)_2Pb$, is soluble in water (<code>aq</code>).',
+        'Mercury(I) chloride has the formula $Hg_2Cl_2$ and is a white precipitate.',
+        'Silver halide precipitates darken down Group 7A: $AgCl$ (white), $AgBr$ (light yellow), $AgI$ (dark yellow).',
+        'Magnesium hydroxide, $Mg(OH)_2$, is a soluble strong base in Group 2A.',
+        'All salts containing $NH_4^+$ or $NO_3^-$ are soluble without exception.'
+      ],
+      ans: 3,
+      explain: '第 2 主族中只有 $Ca(OH)_2, Sr(OH)_2, Ba(OH)_2$ 可溶为强碱，$Be(OH)_2$ 与 $Mg(OH)_2$ 均是白色沉淀（不可溶，不是强碱）！故 D 错误。'
+    },
+    {
+      id: 'M08', domain: 'D2', tag: '中和净离子方程式陷阱（弱酸 + 强碱）',
+      stem: 'What is the balanced <strong>net ionic equation</strong> for the neutralization reaction between aqueous acetic acid, $CH_3COOH(aq)$, and aqueous barium hydroxide, $Ba(OH)_2(aq)$?',
+      hint: '中文提示：按“可溶 (<code>aq</code>) 且强 (<code>strong</code>)”双条件判断拆写——醋酸是弱酸不可拆！最后系数要化简为最小整数比。',
+      options: [
+        '$H^+(aq) + OH^-(aq) \\to H_2O(l)$',
+        '$CH_3COOH(aq) + OH^-(aq) \\to CH_3COO^-(aq) + H_2O(l)$',
+        '$2CH_3COOH(aq) + Ba^{2+}(aq) + 2OH^-(aq) \\to Ba(CH_3COO)_2(s) + 2H_2O(l)$',
+        '$2CH_3COOH(aq) + 2OH^-(aq) \\to 2CH_3COO^-(aq) + 2H_2O(l)$',
+        '$CH_3COO^-(aq) + H^+(aq) + OH^-(aq) \\to CH_3COO^-(aq) + H_2O(l)$'
+      ],
+      ans: 1,
+      explain: '分子式：$2CH_3COOH(aq)+Ba(OH)_2(aq) \\to Ba(CH_3COO)_2(aq)+2H_2O(l)$。$CH_3COOH$ 为弱酸不拆；$Ba(OH)_2$ 和 $Ba(CH_3COO)_2$（含醋酸根必可溶）拆开；消去 $Ba^{2+}$ 并把系数同除以 2 化简得 B！'
+    },
+    {
+      id: 'M09', domain: 'D2', tag: '盐类水解与溶液 pH 判定',
+      stem: 'Which of the following $0.10\\text{ M}$ aqueous salt solutions will have a <strong>$\\text{pH} > 7$</strong>?',
+      hint: '中文提示：分开检查阳离子和阴离子谁水解——阳离子水解生成沉淀/氨水 + $H^+$（pH < 7）；阴离子水解生成弱酸 + $OH^-$（pH > 7）；强酸强碱盐 pH = 7。',
+      options: ['$Al(NO_3)_3$', '$NH_4Br$', '$KClO_4$', '$K_2S$', '$FeSO_4$'],
+      ans: 3,
+      explain: '$Al(NO_3)_3$、$NH_4Br$、$FeSO_4$ 均为阳离子水解显酸性（pH < 7）；$KClO_4$ 是强碱 $KOH$ + 强酸 $HClO_4$ 盐（pH = 7）；$K_2S$ 中 $S^{2-} + H_2O \\to HS^- + OH^-$ 显碱性（pH > 7），选 D。'
+    },
+    {
+      id: 'M10', domain: 'D3', tag: '溶液中单个离子浓度 (Ch04 4.84 补遗)',
+      stem: 'Which of the following aqueous solutions has the <strong>highest molar concentration of chloride ions, $[Cl^-]$</strong>?',
+      hint: '中文提示：注意每个化学式电离出几个 $Cl^-$！溶液浓度是强度量，与取多少 mL 体积无关。',
+      options: [
+        '$0.25\\text{ M } NaCl$',
+        '$0.15\\text{ M } MgCl_2$',
+        '$0.12\\text{ M } AlCl_3$',
+        '$500\\text{ mL}$ of $0.32\\text{ M } HCl$',
+        '$0.20\\text{ M } CaCl_2$ diluted with an equal volume of water'
+      ],
+      ans: 2,
+      explain: '分别算 $[Cl^-]$：A 为 $0.25\\text{ M}$；B 为 $2\\times 0.15 = 0.30\\text{ M}$；C 为 $3\\times 0.12 = 0.36\\text{ M}$；D 为 $0.32\\text{ M}$（500 mL 是干扰项）；E 稀释一倍后 $CaCl_2$ 为 $0.10\\text{ M}$，故 $[Cl^-] = 0.20\\text{ M}$。最高为 C！'
+    },
+    {
+      id: 'M11', domain: 'D3', tag: '溶液稀释计算 $M_1V_1 = M_2V_2$',
+      stem: 'How many milliliters of a $6.00\\text{ M } HNO_3$ stock solution are required to prepare $250.0\\text{ mL}$ of $0.450\\text{ M } HNO_3$?',
+      hint: '中文提示：稀释前后溶质摩尔数不变，$M_1 V_1 = M_2 V_2$，注意 3 位有效数字。',
+      options: ['$12.0\\text{ mL}$', '$18.8\\text{ mL}$', '$26.7\\text{ mL}$', '$37.5\\text{ mL}$', '$188\\text{ mL}$'],
+      ans: 1,
+      explain: '$V_1 = \\frac{0.450 \\times 250.0}{6.00} = 18.75 \\approx 18.8\\text{ mL}$（保留 3 位有效数字），选 B。'
+    },
+    {
+      id: 'M12', domain: 'D3', tag: '二元酸滴定 $n(H^+) = n(OH^-)$ 陷阱',
+      stem: 'A $20.0\\text{-mL}$ aliquot of $H_2SO_4(aq)$ of unknown concentration required $36.4\\text{ mL}$ of $0.150\\text{ M } NaOH(aq)$ to reach the endpoint of a titration. What is the molarity of the $H_2SO_4$ solution?',
+      hint: '中文提示：老师反复强调——中和滴定永远是 $n(H^+) = n(OH^-)$，不是“酸 = 碱”！$H_2SO_4$ 是二元酸，系数 2 别忘乘、别乘错边！',
+      options: ['$0.0683\\text{ M}$', '$0.137\\text{ M}$', '$0.273\\text{ M}$', '$0.546\\text{ M}$', '$0.165\\text{ M}$'],
+      ans: 1,
+      explain: '$n(H^+) = n(OH^-) \\Rightarrow 2 \\cdot M_a \\cdot 20.0 = 1 \\cdot 0.150 \\cdot 36.4 \\Rightarrow M_a = \\frac{5.46}{40.0} = 0.1365 \\approx 0.137\\text{ M}$。选 C ($0.273$) 是漏乘 2 的经典陷阱！'
+    },
+    {
+      id: 'M13', domain: 'D4', tag: '元素标准态与 $\\Delta H^\\circ_f = 0$ (狙击 Q25/Q26)',
+      stem: 'At $298\\text{ K}$ and $1\\text{ atm}$, for which of the following species is the standard enthalpy of formation, $\\Delta H^\\circ_f$, <strong>NOT equal to zero</strong>?',
+      hint: '中文提示：牢记卤素常温 气→液→固（$Br_2(l), At_2(s)$），金属仅 $Hg(l)$ 为液态，白磷为 $P_4(s)$。找出物理状态标错的那个！',
+      options: ['$Br_2(l)$', '$Hg(l)$', '$P_4(s, \\text{white})$', '$At_2(s)$', '$Ca(g)$'],
+      ans: 4,
+      explain: '$Br_2(l)$ 是常温唯一液态非金属、$Hg(l)$ 是唯一液态金属、$P_4(s,\\text{white})$ 和按族推论的 $At_2(s)$ 均处于标准态（$\\Delta H^\\circ_f = 0$）。金属 $Ca$ 常温应为固体 $Ca(s)$，故 $Ca(g)$ 的 $\\Delta H^\\circ_f \\ne 0$，选 E。'
+    },
+    {
+      id: 'M14', domain: 'D4', tag: '双重否定识别标准生成反应 (狙击 Q27)',
+      stem: 'For the following reactions, $\\Delta H^\\circ_{\\text{rxn}}$ is <strong>NOT</strong> equal to $\\Delta H^\\circ_f$ for the product <strong>EXCEPT</strong> for ____.',
+      hint: '中文提示：双重否定 “NOT ... EXCEPT” = 选“是”标准生成反应的一项！两硬条件：① 反应物全为标准态单质；② 生成恰好 1 mol 目标产物。',
+      options: [
+        '$4Al(s) + 3O_2(g) \\to 2Al_2O_3(s)$',
+        '$CO(g) + \\frac{1}{2}O_2(g) \\to CO_2(g)$',
+        '$C(s, \\text{diamond}) + 2H_2(g) \\to CH_4(g)$',
+        '$\\frac{1}{2}H_2(g) + \\frac{1}{2}Br_2(l) \\to HBr(g)$',
+        '$H_2(g) + Br_2(g) \\to 2HBr(g)$'
+      ],
+      ans: 3,
+      explain: 'A、E 生成了 2 mol（且 E 的 $Br_2$ 标错态）；B 的 $CO$ 是化合物非单质；C 的碳应为 graphite 非 diamond。只有 D 全部是标准态单质且生成 1 mol 产物！'
+    },
+    {
+      id: 'M15', domain: 'D4', tag: '6 大相变英文名 + $H_2O(l)$ vs $H_2O(g)$ (补遗)',
+      stem: 'Which equation represents the <strong>standard enthalpy change of sublimation</strong> of $CO_2$, and how does the magnitude $|\\Delta H|$ for burning $CH_4(g)$ change if $H_2O(l)$ is formed instead of $H_2O(g)$?',
+      hint: '中文提示：sublimation 是哪种相变？另外产物是液态水还是水蒸气放出的总热量更多（多出冷凝热）？',
+      options: [
+        '$CO_2(l) \\to CO_2(g)$; $|\\Delta H|$ is smaller',
+        '$CO_2(s) \\to CO_2(g)$; $|\\Delta H|$ is larger',
+        '$CO_2(g) \\to CO_2(s)$; $|\\Delta H|$ is larger',
+        '$CO_2(s) \\to CO_2(g)$; $|\\Delta H|$ stays the same',
+        '$CO_2(s) \\to CO_2(l)$; $|\\Delta H|$ is smaller'
+      ],
+      ans: 1,
+      explain: 'sublimation（升华）是 $s \\to g$，即 $CO_2(s) \\to CO_2(g)$；生成液态水 $H_2O(l)$ 比生成水蒸气 $H_2O(g)$ 多释放冷凝热，因此放热更多、$|\\Delta H|$ 更大（见 <code>Ch05.pdf</code> 5.20d），选 B。'
+    },
+    {
+      id: 'M16', domain: 'D4', tag: '摩尔热容与热容单位反推',
+      stem: 'Copper has a specific heat capacity of $0.385\\text{ J/(g}\\cdot\\text{K)}$ and a molar mass of $63.55\\text{ g/mol}$. What is its <strong>molar heat capacity</strong>, and what are the units of <strong>heat capacity ($C$)</strong>?',
+      hint: '中文提示：用单位把 g 约掉换成 mol；热容 heat capacity 没有质量（no per gram）。',
+      options: [
+        '$24.5\\text{ J/(mol}\\cdot\\text{K)}$; units of $C$ are $\\text{J/K}$ or $\\text{J/}^\\circ\\text{C}$',
+        '$0.00606\\text{ J/(mol}\\cdot\\text{K)}$; units of $C$ are $\\text{J/(g}\\cdot\\text{K)}$',
+        '$24.5\\text{ J/(mol}\\cdot\\text{K)}$; units of $C$ are $\\text{J/(g}\\cdot\\text{K)}$',
+        '$165\\text{ J/(mol}\\cdot\\text{K)}$; units of $C$ are $\\text{J/K}$ or $\\text{J/}^\\circ\\text{C}$',
+        '$24.5\\text{ J/K}$; units of $C$ are $\\text{J/mol}$'
+      ],
+      ans: 0,
+      explain: '$C_m = 0.385\\text{ J/(g}\\cdot\\text{K)} \\times 63.55\\text{ g/mol} = 24.5\\text{ J/(mol}\\cdot\\text{K)}$；热容 $C$ 不含质量，单位为 $\\text{J/K}$ 或 $\\text{J/}^\\circ\\text{C}$，选 A。'
+    },
+    {
+      id: 'M17', domain: 'D5', tag: 'Hess 定律三步跟踪法',
+      stem: 'Use Hess\'s law to calculate $\\Delta H^\\circ$ for: <span class="eq-block">$C_2H_4(g) + 6F_2(g) \\to 2CF_4(g) + 4HF(g)$</span> Given:<br>(1) $H_2(g) + F_2(g) \\to 2HF(g) \\quad \\Delta H = -537\\text{ kJ}$<br>(2) $C(s) + 2F_2(g) \\to CF_4(g) \\quad \\Delta H = -680\\text{ kJ}$<br>(3) $2C(s) + 2H_2(g) \\to C_2H_4(g) \\quad \\Delta H = +52.3\\text{ kJ}$',
+      hint: '中文提示：用老师教的“跟踪法”盯住总反应式逐项配系数：$C_2H_4$ 只在 (3)、$CF_4$ 只在 (2)、$HF$ 只在 (1)。',
+      options: ['$-1165\\text{ kJ}$', '$-2382\\text{ kJ}$', '$-2486\\text{ kJ}$', '$+2486\\text{ kJ}$', '$-1270\\text{ kJ}$'],
+      ans: 2,
+      explain: '跟踪法：① $C_2H_4$ 在左 1 mol → 逆转 (3) 得 $-52.3$；② $2CF_4$ 在右 → $2\\times(2)$ 得 $-1360$；③ $4HF$ 在右 → $2\\times(1)$ 得 $-1074$。求和：$-52.3 - 1360 - 1074 = -2486.3 \\approx -2486\\text{ kJ}$，选 C。'
+    },
+    {
+      id: 'M18', domain: 'D5', tag: '“右边减左边”反求未知 $\\Delta H^\\circ_f$（防负号错）',
+      stem: 'For $C_2H_5OH(l) + 3O_2(g) \\to 2CO_2(g) + 3H_2O(l)$, $\\Delta H^\\circ_{\\text{rxn}} = -1367\\text{ kJ}$. Given $\\Delta H^\\circ_f[CO_2(g)] = -393.5\\text{ kJ/mol}$ and $\\Delta H^\\circ_f[H_2O(l)] = -285.8\\text{ kJ/mol}$, what is $\\Delta H^\\circ_f[C_2H_5OH(l)]$?',
+      hint: '中文提示：公式永远是“右边减左边”！把数值标在各物质底下，未知项设 $x$，别搞错负号（$O_2(g)$ 为 0）。',
+      options: ['$+277.4\\text{ kJ/mol}$', '$-277.4\\text{ kJ/mol}$', '$-3011\\text{ kJ/mol}$', '$-687.7\\text{ kJ/mol}$', '$+687.7\\text{ kJ/mol}$'],
+      ans: 1,
+      explain: '$-1367 = [2(-393.5) + 3(-285.8)] - (x + 0) = -1644.4 - x \\Rightarrow x = -1644.4 + 1367 = -277.4\\text{ kJ/mol}$，选 B。'
+    },
+    {
+      id: 'M19', domain: 'D6', tag: '咖啡杯量热计（总质量 + 负号，量热笔记补遗）',
+      stem: 'When $10.0\\text{ g}$ of $NaOH(s)$ ($M = 40.0\\text{ g/mol}$) dissolves in $190.0\\text{ g}$ of water in a coffee-cup calorimeter, the temperature rises from $22.0^\\circ\\text{C}$ to $35.3^\\circ\\text{C}$. Assuming $c_s = 4.18\\text{ J/(g}\\cdot^\\circ\\text{C)}$ for the solution, what is $\\Delta H_{\\text{soln}}$ in $\\text{kJ/mol } NaOH$?',
+      hint: '中文提示：复习量热法笔记——$m$ 必须取溶液<strong>总质量</strong>（溶质 + 水）！温度升高说明系统放热（强碱溶解放热），$\\Delta H$ 为负！',
+      options: ['$+44.5\\text{ kJ/mol}$', '$-44.5\\text{ kJ/mol}$', '$-42.3\\text{ kJ/mol}$', '$-11.1\\text{ kJ/mol}$', '$-178\\text{ kJ/mol}$'],
+      ans: 1,
+      explain: '总质量 $m = 10.0 + 190.0 = 200.0\\text{ g}$；$\\Delta T = 35.3 - 22.0 = 13.3^\\circ\\text{C}$；$q_{\\text{surr}} = 4.18 \\times 200.0 \\times 13.3 = 11.12\\text{ kJ}$；$n(NaOH)=10.0/40.0=0.250\\text{ mol}$；放热添负号：$\\Delta H = -11.12 / 0.250 = -44.5\\text{ kJ/mol}$。选 C ($-42.3$) 是漏加 10 g 溶质质量的坑！'
+    },
+    {
+      id: 'M20', domain: 'D6', tag: '键焓法(左减右) vs 生成焓法(右减左) + 热力学第一定律',
+      stem: 'Which statement correctly compares calculating $\\Delta H_{\\text{rxn}}$ from <strong>bond enthalpies</strong> versus <strong>standard enthalpies of formation ($\\Delta H^\\circ_f$)</strong>?',
+      hint: '中文提示：回顾量热法笔记开头老师总结的口诀——“哪个是左减右，哪个是右减左”？',
+      options: [
+        'Bond enthalpy uses products minus reactants; $\\Delta H^\\circ_f$ uses reactants minus products.',
+        'Both bond enthalpy and $\\Delta H^\\circ_f$ use products minus reactants.',
+        'Bond enthalpy uses reactants (broken) minus products (formed) for covalent molecules; $\\Delta H^\\circ_f$ uses products minus reactants.',
+        'Bond enthalpy applies only to ionic precipitates, while $\\Delta H^\\circ_f$ applies only to gases.',
+        'When a system absorbs $500\\text{ J}$ of heat and has $200\\text{ J}$ of work done on it, $\\Delta E = +300\\text{ J}$.'
+      ],
+      ans: 2,
+      explain: '键焓法是<strong>左减右</strong>（断键吸热 − 成键放热，限共价分子反应）；生成焓法是<strong>右减左</strong>（$\\sum \\Delta H^\\circ_f(\\text{右}) - \\sum \\Delta H^\\circ_f(\\text{左})$）。E 中吸热 $q=+500$、外界对系统做功 $w=+200$，应得 $\\Delta E = +700\\text{ J}$。选 C。'
+    }
+  ];
+
+  const FRQS = [
+    {
+      id: 'F1', domain: 'D2', pts: 12, title: 'FRQ 1 · Ch04 全英文写方程式、箭头与盐类水解证明（12 分）',
+      prompt: 'Answer each part completely with balanced chemical equations and physical states where required. Do NOT rely on text explanations in place of equations.',
+      parts: [
+        { key: 'a', label: '(a) Solid iron(III) hydroxide reacts with aqueous nitric acid. Write BOTH the balanced molecular equation and the net ionic equation. (4 pts)', placeholder: 'Molecular: ...\nNet ionic: ...' },
+        { key: 'b', label: '(b) Write the TWO stepwise dissociation equations of aqueous sulfuric acid, paying strict attention to the arrow types. (4 pts)', placeholder: 'Step 1: ...\nStep 2: ...' },
+        { key: 'c', label: '(c) Is an aqueous solution of ammonium nitrate, NH4NO3(aq), acidic, basic, or neutral? PROVE your answer with a net ionic equation. (4 pts)', placeholder: 'pH (<7 / =7 / >7) & Net ionic equation: ...' }
+      ],
+      modelHtml: '<p><strong>(a) 沉淀碱 + 强酸中和：</strong><br>Molecular: $Fe(OH)_3(s) + 3HNO_3(aq) \\to Fe(NO_3)_3(aq) + 3H_2O(l)$<br>Net ionic: $Fe(OH)_3(s) + 3H^+(aq) \\to Fe^{3+}(aq) + 3H_2O(l)$（$Fe(OH)_3$ 是沉淀<strong>不可拆</strong>，约去 $3NO_3^-$）</p><p><strong>(b) 硫酸分步电离：</strong><br>Step 1（强电离，单向箭头）：$H_2SO_4(aq) \\to H^+(aq) + HSO_4^-(aq)$<br>Step 2（$HSO_4^-$ 不在白名单，双半箭头）：$HSO_4^-(aq) \\rightleftharpoons H^+(aq) + SO_4^{2-}(aq)$</p><p><strong>(c) 硝酸铵水解证明（pH < 7，酸性）：</strong><br>$NH_4^+(aq) + H_2O(l) \\to NH_3\\cdot H_2O(aq) + H^+(aq)$　或　$NH_4^+(aq) \\rightleftharpoons NH_3(aq) + H^+(aq)$<br>（⚠️ 写 $NH_4OH$ 直接判错！$NO_3^-$ 对应强酸不水解）</p>',
+      rubric: [
+        { id: 'F1_1', pts: 2, tag: 'Ch04 英文翻译写化学式与配平', text: '(a) 正确写出分子式 $Fe(OH)_3(s) + 3HNO_3(aq) \\to Fe(NO_3)_3(aq) + 3H_2O(l)$ 且配平、物理状态齐全（2 分）' },
+        { id: 'F1_2', pts: 2, tag: 'Ch04 沉淀碱不可拆净离子', text: '(a) 净离子式保留沉淀 $Fe(OH)_3(s)$ 不拆，正确写为 $Fe(OH)_3(s) + 3H^+(aq) \\to Fe^{3+}(aq) + 3H_2O(l)$（2 分）' },
+        { id: 'F1_3', pts: 2, tag: 'Ch04 酸分步电离只拆 1 mol H⁺', text: '(b) Step 1 只拆 1 mol $H^+$ 生成 $HSO_4^-$ 且用单向箭头 $\\to$（2 分）' },
+        { id: 'F1_4', pts: 2, tag: 'Ch04 HSO₄⁻ 第二步可逆箭头', text: '(b) Step 2 为 $HSO_4^- \\rightleftharpoons H^+ + SO_4^{2-}$ 且明确画双半箭头 $\\rightleftharpoons$（非 $\\to$ 或 $\\leftrightarrow$）（2 分）' },
+        { id: 'F1_5', pts: 2, tag: 'Ch04 盐类水解 pH 判定', text: '(c) 正确判定酸性（pH < 7）且仅写 $NH_4^+$ 参与反应（排除 $NO_3^-$）（2 分）' },
+        { id: 'F1_6', pts: 2, tag: 'Ch04 氨水写法严禁 NH₄OH', text: '(c) 正确写出 $NH_3\\cdot H_2O + H^+$ 或 $NH_3 + H^+$，<strong>未错写成 $NH_4OH$</strong>（2 分）' }
+      ]
+    },
+    {
+      id: 'F2', domain: 'D1', pts: 12, title: 'FRQ 2 · Ch03 强制三行表、限量反应物、产率与有效数字（12 分）',
+      prompt: 'Solid aluminum reacts with chlorine gas to form solid aluminum chloride: $$2Al(s) + 3Cl_2(g) \\to 2AlCl_3(s)$$ In an experiment, $5.40\\text{ g}$ of $Al$ ($26.98\\text{ g/mol}$) is reacted with $17.7\\text{ g}$ of $Cl_2$ ($70.90\\text{ g/mol}$), and $18.5\\text{ g}$ of $AlCl_3$ ($133.3\\text{ g/mol}$) is actually isolated. <strong>You MUST use a 3-row mole table (BCA table)</strong> and show proper significant figures and units.',
+      hasBca: true,
+      parts: [
+        { key: 'calc', label: 'Write your molar conversions, theoretical yield of AlCl3 (in g), remaining mass/moles of excess reactant, and percent yield (watch sig figs & units!):', placeholder: 'n(Al) = ...\nn(Cl2) = ...\nLimiting reactant: ...\nTheoretical yield of AlCl3 = ...\nPercent yield = ...' }
+      ],
+      modelHtml: '<p><strong>① 质量换算摩尔（3 位有效数字，绝不能把质量直接填进表！）：</strong><br>$n(Al) = \\frac{5.40\\text{ g}}{26.98\\text{ g/mol}} = 0.200\\text{ mol}$；　$n(Cl_2) = \\frac{17.7\\text{ g}}{70.90\\text{ g/mol}} = 0.250\\text{ mol}$</p><p><strong>② 强制三行表（单位：mol，只有第 2 行按 $2:3:2$ 比例）：</strong><br>Initial：$Al = 0.200$，$Cl_2 = 0.250$，$AlCl_3 = 0$<br>Change：$Al = -0.167$（$0.250\\times\\frac{2}{3}$），$Cl_2 = -0.250$（limiting），$AlCl_3 = +0.167$<br>Final：$Al = 0.200 - 0.167 = 0.033\\text{ mol}$（<strong>减法对齐小数点后 3 位</strong>），$Cl_2 = 0$，$AlCl_3 = 0.167\\text{ mol}$</p><p><strong>③ 理论产量与产率：</strong><br>Theoretical yield $= (0.1664\\text{ mol})(133.3\\text{ g/mol}) = 22.2\\text{ g } AlCl_3$（用 0.167 算得 $22.3\\text{ g}$ 亦可）<br>Percent yield $= \\frac{18.5\\text{ g}}{22.2\\text{ g}} \\times 100\\% = 83.3\\%$（$83.0\\%$–$83.5\\%$ 均给分）</p>',
+      rubric: [
+        { id: 'F2_1', pts: 3, tag: 'Ch03 质量先换算为 mol 不填质量进表', text: '先将质量换算为摩尔（$0.200\\text{ mol } Al$，$0.250\\text{ mol } Cl_2$），保留末尾零未删成 <code>0.2</code> 或 <code>0.25</code>（3 分）' },
+        { id: 'F2_2', pts: 3, tag: 'Ch03 强制三行表与 Limiting 判定', text: '规范列出三行表（仅 Change 行按 $2:3:2$），正确判定 $Cl_2$ 为 limiting reactant（不用三行表此题 0 分！）（3 分）' },
+        { id: 'F2_3', pts: 3, tag: 'Ch03 有效数字对齐小数点与过程单位', text: '计算剩余 $Al$ 时减法对齐小数点（$0.200 - 0.167 = 0.033\\text{ mol}$），且过程每步带数字和单位（3 分）' },
+        { id: 'F2_4', pts: 3, tag: 'Ch03 理论产量与产率计算', text: '正确算出理论产量 $22.2\\text{ g}$（或 $22.3\\text{ g}$）及产率 $83.3\\%$（3 位有效数字）（3 分）' }
+      ]
+    },
+    {
+      id: 'F3', domain: 'D3', pts: 10, title: 'FRQ 3 · Ch04 未知第 2 主族氢氧化物滴定鉴定（10 分，对标 4.92）',
+      prompt: 'A $5.14\\text{-g}$ sample of an unknown Group 2A metal hydroxide, $M(OH)_2$, is dissolved in water and titrated with $1.25\\text{ M } HCl(aq)$. The indicator changes color (endpoint) after $48.0\\text{ mL}$ of $HCl(aq)$ has been added.<br>(a) Write the balanced molecular equation for the neutralization.<br>(b) Calculate the molar mass of $M(OH)_2$ (with units and 3 sig figs).<br>(c) Identify the metal cation $M^{2+}$ ($Ca^{2+}: 40.08$, $Sr^{2+}: 87.62$, $Ba^{2+}: 137.33$; $O: 16.00$, $H: 1.008$).',
+      parts: [
+        { key: 'all', label: 'Show parts (a), (b), and (c) clearly with units:', placeholder: '(a) ...\n(b) n(HCl) = ... ; n(M(OH)2) = ... ; Molar mass = ...\n(c) Metal cation: ...' }
+      ],
+      modelHtml: '<p><strong>(a)</strong> $M(OH)_2(aq) + 2HCl(aq) \\to MCl_2(aq) + 2H_2O(l)$</p><p><strong>(b)</strong> 由 $n(H^+) = n(OH^-)$：<br>$n(HCl) = (1.25\\text{ mol/L})(0.0480\\text{ L}) = 0.0600\\text{ mol}$<br>$n[M(OH)_2] = \\frac{1}{2} n(HCl) = 0.0300\\text{ mol}$<br>$M = \\frac{5.14\\text{ g}}{0.0300\\text{ mol}} = 171\\text{ g/mol}$（精确 $171.3\\text{ g/mol}$）</p><p><strong>(c)</strong> 减去两个 $OH^-$（$2\\times 17.01 = 34.02$）：$171.3 - 34.0 = 137.3\\text{ g/mol} \\Rightarrow$ 金属阳离子为 <strong>$Ba^{2+}$</strong>（$Ba(OH)_2$）！</p>',
+      rubric: [
+        { id: 'F3_1', pts: 2, tag: 'Ch04 中和方程式配平 1:2', text: '(a) 正确配平 $M(OH)_2 + 2HCl \\to MCl_2 + 2H_2O$（2 分）' },
+        { id: 'F3_2', pts: 3, tag: 'Ch04 滴定 n(H⁺)=n(OH⁻) 除以 2', text: '(b) 正确将 $48.0\\text{ mL}$ 换为 $0.0480\\text{ L}$ 算出 $n(HCl)=0.0600\\text{ mol}$，并除以 2 得 $n[M(OH)_2]=0.0300\\text{ mol}$（3 分）' },
+        { id: 'F3_3', pts: 3, tag: 'Ch04 摩尔质量计算与有效数字单位', text: '(b) 正确算出摩尔质量 $171\\text{ g/mol}$（3 位有效数字、带单位 $\\text{g/mol}$）（3 分）' },
+        { id: 'F3_4', pts: 2, tag: 'Ch04 减 OH⁻ 鉴定未知金属', text: '(c) 减去两个 $OH^-$ 正确鉴定为 $Ba^{2+}$（2 分）' }
+      ]
+    },
+    {
+      id: 'F4', domain: 'D4', pts: 14, title: 'FRQ 4 · Ch05 热化学综合（1 mol rxn · 焓变图 · 逆反应 · 英文命名 · C/S/P 标准态，14 分）',
+      prompt: 'The complete combustion of $1\\text{ mol}$ of gaseous ethane, $C_2H_6(g)$, releases $1560\\text{ kJ}$ of heat at constant pressure (forming $CO_2(g)$ and $H_2O(l)$).<br>(a) Write the balanced <strong>thermochemical equation</strong> using the <strong>smallest whole-number coefficients</strong> (representing $1\\text{ mol reaction}$).<br>(b) Describe the 1D enthalpy diagram for this reaction: state the EXACT chemical formulas (with coefficients and states) on the higher line and lower line, and arrow direction.<br>(c) Explain why the reverse reaction is unlikely to be spontaneous.<br>(d) Write the exact chemical equations corresponding to: (i) the <em>standard enthalpy change of vaporization</em> of $Br_2$; (ii) the <em>standard enthalpy change of formation</em> of $H_2SO_4(l)$; (iii) the <em>standard enthalpy change of formation</em> of $PCl_3(l)$.',
+      parts: [
+        { key: 'ab', label: '(a) Thermochemical equation (smallest whole-number ratio!) & (b) Enthalpy diagram labels:', placeholder: '(a) ...\n(b) Higher line: ... ; Lower line: ... ; Arrow: ...' },
+        { key: 'cd', label: '(c) Reverse reaction spontaneity & (d) Equations for ΔH°vap(Br2), ΔH°f(H2SO4), ΔH°f(PCl3):', placeholder: '(c) ...\n(d-i) ...\n(d-ii) ...\n(d-iii) ...' }
+      ],
+      modelHtml: '<p><strong>(a) 1 mol reaction 最小整数比热化学式（必须乘 2 且必须标 $\\Delta H$！）：</strong><br>$2C_2H_6(g) + 7O_2(g) \\to 4CO_2(g) + 6H_2O(l) \\quad \\Delta H^\\circ_{\\text{rxn}} = -3120\\text{ kJ/mol rxn}$（写 $-3120\\text{ kJ}$ 亦可）</p><p><strong>(b) 一维焓变图（严禁写泛称 <code>reactants</code>/<code>products</code>！）：</strong><br>上方横线：$2C_2H_6(g) + 7O_2(g)$；下方横线：$4CO_2(g) + 6H_2O(l)$；箭头向下指，旁标 $\\Delta H = -3120\\text{ kJ} < 0$（纵轴标 Enthalpy $H$）。</p><p><strong>(c) 逆反应为何不自发：</strong><br>① 遵循热力学第二定律，正反应高度放热自发，逆反应大概率不自发；② 逆反应 $\\Delta H = +3120\\text{ kJ} > 0$ 为强吸热反应，需外界持续提供能量/条件才能发生。</p><p><strong>(d) 全英文命名写方程式（狙击 C/S/P 标准态！）：</strong><br>(i) $Br_2(l) \\to Br_2(g)$<br>(ii) $H_2(g) + S(s) + 2O_2(g) \\to H_2SO_4(l)$（⚠️ 硫写 $S(s)$ <strong>绝不写 $S_8$！</strong>）<br>(iii) $\\frac{1}{4}P_4(s, \\text{white}) + \\frac{3}{2}Cl_2(g) \\to PCl_3(l)$（⚠️ 磷必须写 <strong>$P_4(s, \\text{white})$</strong>！）</p>',
+      rubric: [
+        { id: 'F4_1', pts: 3, tag: 'Ch05 1 mol reaction 最小整数比与 ΔH 标注', text: '(a) 配成最小整数比 $2:7:4:6$，带物理状态，且后面明确标出 $\\Delta H = -3120\\text{ kJ}$（未忘乘 2，未漏负号）（3 分）' },
+        { id: 'F4_2', pts: 3, tag: 'Ch05 焓变图抄写具体反应物/生成物', text: '(b) 明确写出具体化学式（带加号与系数），反应物在上、生成物在下、箭头向下（写 <code>reactants</code>/<code>products</code> 不得分！）（3 分）' },
+        { id: 'F4_3', pts: 2, tag: 'Ch05 放热自发逆反应解释', text: '(c) 从逆反应变为吸热（$\\Delta H > 0$ 需外界供能）或热力学第二定律说明不自发（2 分）' },
+        { id: 'F4_4', pts: 2, tag: 'Ch05 英文命名 ΔH°vap 相变方程式', text: '(d-i) 正确写出 $Br_2(l) \\to Br_2(g)$（2 分）' },
+        { id: 'F4_5', pts: 4, tag: 'Ch05 Q91 硫 S(s) 与白磷 P₄(s) 标准态', text: '(d-ii, iii) 生成 1 mol 产物，硫写 $S(s)$（未写 $S_8$），磷写 $\\frac{1}{4}P_4(s,\\text{white})$（未漏下标 4），物理状态齐全（4 分）' }
+      ]
+    },
+    {
+      id: 'F5', domain: 'D6', pts: 12, title: 'FRQ 5 · Ch05 弹式量热计计算 & 生成焓/键焓辨析（12 分，量热法补遗）',
+      prompt: 'A $1.20\\text{-g}$ sample of glucose, $C_6H_{12}O_6(s)$ ($M = 180.2\\text{ g/mol}$), is burned in a bomb calorimeter whose total heat capacity is $C = 6.20\\text{ kJ/}^\\circ\\text{C}$. The temperature of the calorimeter increases from $24.10^\\circ\\text{C}$ to $27.12^\\circ\\text{C}$.<br>(a) Calculate the heat absorbed by the calorimeter, $q_{\\text{cal}}$ (in kJ).<br>(b) Calculate the molar enthalpy of combustion of glucose, $\\Delta H_{\\text{comb}}$ (in kJ/mol glucose), with proper sign, units, and significant figures.<br>(c) Explain why the temperature of the thermometer rises even though the reaction is exothermic ($\\Delta H < 0$).',
+      parts: [
+        { key: 'all', label: 'Show all steps, units, and sig figs for (a), (b), and (c):', placeholder: '(a) ΔT = ... ; q_cal = ...\n(b) n(glucose) = ... ; ΔH_comb = ...\n(c) ...' }
+      ],
+      modelHtml: '<p><strong>(a) 给的是热容 $C$（$\\text{kJ/}^\\circ\\text{C}$），绝不可再乘质量 $1.20\\text{ g}$！</strong><br>$\\Delta T = (27.12 - 24.10)^\\circ\\text{C} = 3.02^\\circ\\text{C}$（3 位有效数字）<br>$q_{\\text{cal}} = C \\cdot \\Delta T = (6.20\\text{ kJ/}^\\circ\\text{C})(3.02^\\circ\\text{C}) = 18.7\\text{ kJ}$（不舍入中间值 $18.724\\text{ kJ}$）</p><p><strong>(b) 换算每摩尔并提前定负号（燃烧放热）：</strong><br>$n(C_6H_{12}O_6) = \\frac{1.20\\text{ g}}{180.2\\text{ g/mol}} = 6.66 \\times 10^{-3}\\text{ mol}$<br>$\\Delta H_{\\text{comb}} = \\frac{-q_{\\text{cal}}}{n} = \\frac{-18.724\\text{ kJ}}{0.006659\\text{ mol}} = -2.81 \\times 10^3\\text{ kJ/mol}$（$-2810\\text{ kJ/mol}$，3 位有效数字）</p><p><strong>(c) 温度计主语解释：</strong><br>温度计测的是<strong>环境（surroundings / calorimeter）</strong>的温度，不是反应系统本身；反应系统放热被量热计吸收（$q_{\\text{rxn}} = -q_{\\text{surr}}$），所以环境温度升高。</p>',
+      rubric: [
+        { id: 'F5_1', pts: 4, tag: 'Ch05 弹式量热计用 q=CΔT 不乘质量', text: '(a) 正确算 $\\Delta T = 3.02^\\circ\\text{C}$ 并用 $q = C\\Delta T = 18.7\\text{ kJ}$（<strong>未错误多乘 $1.20\\text{ g}$</strong>）（4 分）' },
+        { id: 'F5_2', pts: 4, tag: 'Ch05 摩尔燃烧焓计算与负号', text: '(b) 正确算出 $n = 6.66\\times 10^{-3}\\text{ mol}$ 与 $\\Delta H = -2.81\\times 10^3\\text{ kJ/mol}$（负号正确，3 位有效数字，带单位）（4 分）' },
+        { id: 'F5_3', pts: 4, tag: 'Ch05 系统与环境 q_rxn = -q_surr', text: '(c) 明确指出温度计测的是环境（surroundings / calorimeter），系统放热使环境吸热升温（$q_{\\text{rxn}} = -q_{\\text{surr}}$）（4 分）' }
+      ]
+    }
+  ];
+
+  let state = {
+    mcq: {},
+    frq: {},
+    bca: {},
+    rubric: {},
+    graded: false,
+    hintsAll: false,
+    elapsed: 0
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === 'object') state = Object.assign(state, saved);
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function renderMath(node) {
+    if (window.renderMathInElement) {
+      renderMathInElement(node, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  function buildUI() {
+    const mcqWrap = document.getElementById('mcq-container');
+    const mcqNav = document.getElementById('mcq-nav');
+    mcqWrap.innerHTML = '';
+    mcqNav.innerHTML = '';
+
+    MCQS.forEach((q, idx) => {
+      const num = idx + 1;
+      const dot = document.createElement('a');
+      dot.className = 'nav-dot';
+      dot.id = 'nav-' + q.id;
+      dot.href = '#card-' + q.id;
+      dot.textContent = num;
+      mcqNav.appendChild(dot);
+
+      const card = document.createElement('article');
+      card.className = 'qcard';
+      card.id = 'card-' + q.id;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const optsHtml = q.options.map((opt, oi) => `
+        <label class="opt-label" id="opt-${q.id}-${oi}">
+          <input type="radio" name="${q.id}" value="${oi}" ${state.mcq[q.id] === oi ? 'checked' : ''}>
+          <span><strong>${letters[oi]}.</strong> ${opt}</span>
+        </label>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="qtop">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="qnum">Q${num}</span>
+            <span class="dtag">${DOMAINS[q.domain]}</span>
+          </div>
+          <button type="button" class="btn sm hint-toggle" data-q="${q.id}">中文提示</button>
+        </div>
+        <div class="qstem">${q.stem}</div>
+        <div class="hint-box ${state.hintsAll ? 'open' : ''}" id="hint-${q.id}">${q.hint}</div>
+        <fieldset class="opts"><legend class="sr-only">Question ${num} options</legend>${optsHtml}</fieldset>
+        <div class="explain-box" id="exp-${q.id}"></div>
+      `;
+      mcqWrap.appendChild(card);
+
+      card.querySelectorAll(`input[name="${q.id}"]`).forEach(inp => {
+        inp.addEventListener('change', () => {
+          state.mcq[q.id] = +inp.value;
+          save();
+          updateNav();
+          if (state.graded) gradeAll(false);
+        });
+      });
+      card.querySelector('.hint-toggle').addEventListener('click', () => {
+        document.getElementById('hint-' + q.id).classList.toggle('open');
+      });
+    });
+
+    const frqWrap = document.getElementById('frq-container');
+    const frqNav = document.getElementById('frq-nav');
+    frqWrap.innerHTML = '';
+    frqNav.innerHTML = '';
+
+    FRQS.forEach((f, idx) => {
+      const link = document.createElement('a');
+      link.className = 'frq-link';
+      link.id = 'nav-' + f.id;
+      link.href = '#card-' + f.id;
+      link.innerHTML = `<span>FRQ ${idx + 1} · ${f.domain}</span><span class="pts" id="fpts-${f.id}">${f.pts} 分</span>`;
+      frqNav.appendChild(link);
+
+      const card = document.createElement('article');
+      card.className = 'qcard';
+      card.id = 'card-' + f.id;
+
+      let bcaHtml = '';
+      if (f.hasBca) {
+        const rows = ['1. Initial (mol)', '2. Change (mol)', '3. Final (mol)'];
+        const cols = ['2 Al(s)', '3 Cl₂(g)', '2 AlCl₃(s)'];
+        bcaHtml = `
+          <div style="overflow-x:auto">
+            <table class="bca-table">
+              <thead><tr><th>强制三行表 (mol)</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${rows.map((r, ri) => `<tr><th>${r}</th>${cols.map((_, ci) => {
+                  const k = `r${ri}c${ci}`;
+                  const v = (state.bca[k] || '').replace(/"/g, '&quot;');
+                  return `<td><input class="bca-input" type="text" data-bca="${k}" value="${v}" placeholder="mol"></td>`;
+                }).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      const partsHtml = f.parts.map(p => {
+        const k = f.id + '_' + p.key;
+        const val = (state.frq[k] || '').replace(/</g, '&lt;');
+        return `
+          <div class="frq-part">
+            <label class="flab" for="ta-${k}">${p.label}</label>
+            <textarea class="frq-textarea" id="ta-${k}" data-frq="${k}" placeholder="${p.placeholder}">${val}</textarea>
+          </div>`;
+      }).join('');
+
+      const rubricHtml = f.rubric.map(r => `
+        <label class="rubric-item">
+          <input type="checkbox" data-rubric="${r.id}" ${state.rubric[r.id] ? 'checked' : ''}>
+          <span>${r.text}</span>
+        </label>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="qtop">
+          <span class="qnum">${f.title}</span>
+          <span class="dtag">${DOMAINS[f.domain]}</span>
+        </div>
+        <div class="frq-split" id="fsplit-${f.id}">
+          <div class="frq-work">
+            <div class="qstem">${f.prompt}</div>
+            ${bcaHtml}
+            ${partsHtml}
+          </div>
+          <div class="rubric-box" id="rub-${f.id}">
+            <div class="rubric-hd">✅ 官方参考答案与评分细则（请如实勾选你做到的得分点，系统将实时更新诊断报告）</div>
+            <div class="model-ans">${f.modelHtml}</div>
+            ${rubricHtml}
+          </div>
+        </div>
+      `;
+      frqWrap.appendChild(card);
+
+      card.querySelectorAll('[data-frq]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          state.frq[ta.dataset.frq] = ta.value;
+          save();
+          if (state.graded) buildReport();
+        });
+      });
+      card.querySelectorAll('[data-bca]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.bca[inp.dataset.bca] = inp.value;
+          save();
+          if (state.graded) buildReport();
+        });
+      });
+      card.querySelectorAll('[data-rubric]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.rubric[cb.dataset.rubric] = cb.checked;
+          save();
+          buildReport();
+        });
+      });
+    });
+
+    updateNav();
+    if (state.graded) gradeAll(false);
+    renderMath(document.body);
+  }
+
+  function updateNav() {
+    let answered = 0;
+    MCQS.forEach(q => {
+      const dot = document.getElementById('nav-' + q.id);
+      const v = state.mcq[q.id];
+      dot.classList.remove('done', 'right', 'wrong');
+      if (v !== undefined) answered++;
+      if (state.graded) {
+        dot.classList.add(v === q.ans ? 'right' : 'wrong');
+      } else if (v !== undefined) {
+        dot.classList.add('done');
+      }
+    });
+    document.getElementById('mcq-prog').textContent = `${answered}/${MCQS.length}`;
+  }
+
+  function gradeAll(scrollToReport) {
+    state.graded = true;
+    save();
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+
+    MCQS.forEach(q => {
+      const card = document.getElementById('card-' + q.id);
+      const chosen = state.mcq[q.id];
+      const ok = chosen === q.ans;
+      card.classList.remove('graded-right', 'graded-wrong');
+      card.classList.add(ok ? 'graded-right' : 'graded-wrong');
+
+      q.options.forEach((_, oi) => {
+        const lab = document.getElementById(`opt-${q.id}-${oi}`);
+        lab.classList.remove('opt-correct', 'opt-wrong');
+        if (oi === q.ans) lab.classList.add('opt-correct');
+        else if (oi === chosen && !ok) lab.classList.add('opt-wrong');
+      });
+
+      const exp = document.getElementById('exp-' + q.id);
+      const chosenStr = chosen === undefined ? '未作答' : letters[chosen];
+      exp.innerHTML = `
+        <div class="verdict-line ${ok ? 'ok' : 'bad'}">${ok ? '✓ 回答正确 (+2 分)' : `✗ 回答有误（你选了 ${chosenStr}，正确答案 ${letters[q.ans]}）`} · 考点：${q.tag}</div>
+        <div>${q.explain}</div>
+      `;
+      exp.classList.add('open');
+      renderMath(exp);
+    });
+
+    FRQS.forEach(f => {
+      const rub = document.getElementById('rub-' + f.id);
+      const sp = document.getElementById('fsplit-' + f.id);
+      if (sp) sp.classList.add('is-graded');
+      rub.classList.add('open');
+      renderMath(rub);
+    });
+
+    updateNav();
+    buildReport();
+    const panel = document.getElementById('report-panel');
+    panel.classList.add('open');
+    if (scrollToReport) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildReport() {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    let mcqRight = 0;
+    const domainStats = {};
+    Object.keys(DOMAINS).forEach(k => domainStats[k] = { earned: 0, total: 0 });
+
+    const wrongMcqs = [];
+    MCQS.forEach((q, idx) => {
+      domainStats[q.domain].total += 2;
+      const chosen = state.mcq[q.id];
+      if (chosen === q.ans) {
+        mcqRight++;
+        domainStats[q.domain].earned += 2;
+      } else {
+        wrongMcqs.push({
+          num: idx + 1,
+          id: q.id,
+          domain: q.domain,
+          tag: q.tag,
+          chosen: chosen === undefined ? '未作答' : letters[chosen],
+          correct: letters[q.ans]
+        });
+      }
+    });
+
+    let frqEarned = 0, frqTotal = 0, checkedItems = 0, totalItems = 0;
+    const missedRubric = [];
+    FRQS.forEach(f => {
+      let fe = 0;
+      f.rubric.forEach(r => {
+        totalItems++;
+        frqTotal += r.pts;
+        domainStats[f.domain].total += r.pts;
+        if (state.rubric[r.id]) {
+          checkedItems++;
+          fe += r.pts;
+          frqEarned += r.pts;
+          domainStats[f.domain].earned += r.pts;
+        } else {
+          missedRubric.push({ frq: f.id, domain: f.domain, pts: r.pts, tag: r.tag });
+        }
+      });
+      const ptSpan = document.getElementById('fpts-' + f.id);
+      if (ptSpan) ptSpan.textContent = `${fe}/${f.pts} 分`;
+    });
+
+    document.getElementById('frq-prog').textContent = `${checkedItems}/${totalItems} 点`;
+    const mcqScore = mcqRight * 2;
+    const totalScore = mcqScore + frqEarned;
+
+    document.getElementById('score-banner').innerHTML = `
+      <div class="stat-box"><div class="big">${totalScore}/100</div><div class="lbl">模拟考总分（含 FRQ 自评）</div></div>
+      <div class="stat-box"><div class="big">${mcqScore}/40</div><div class="lbl">Part I 选择题（对 ${mcqRight}/20 题）</div></div>
+      <div class="stat-box"><div class="big">${frqEarned}/${frqTotal}</div><div class="lbl">Part II FRQ 自评得分</div></div>
+      <div class="stat-box"><div class="big">${formatTime(state.elapsed)}</div><div class="lbl">参考用时</div></div>
+    `;
+
+    const bars = document.getElementById('domain-bars');
+    bars.innerHTML = Object.keys(DOMAINS).map(k => {
+      const s = domainStats[k];
+      const pct = s.total ? Math.round((s.earned / s.total) * 100) : 0;
+      const col = pct >= 80 ? 'var(--ok)' : (pct >= 60 ? 'var(--warn)' : 'var(--bad)');
+      return `
+        <div class="dbar-row">
+          <div><strong>${k}</strong> ${DOMAINS[k]}</div>
+          <div class="dbar-track"><div class="dbar-fill" style="width:${pct}%;background:${col}"></div></div>
+          <div style="font:600 13px var(--mono);text-align:right;color:${col}">${s.earned}/${s.total} (${pct}%)</div>
+        </div>`;
+    }).join('');
+
+    // Build structured text packet for AI weakness summary
+    const lines = [];
+    lines.push('【AP Chemistry 3rd MT 模拟复习卷作答诊断包】');
+    lines.push(`总分：${totalScore}/100（MCQ ${mcqScore}/40，对 ${mcqRight}/20 题；FRQ 自评 ${frqEarned}/${frqTotal}；用时 ${formatTime(state.elapsed)}）`);
+    lines.push('');
+    lines.push('一、六大知识模块得分率：');
+    Object.keys(DOMAINS).forEach(k => {
+      const s = domainStats[k];
+      const pct = s.total ? Math.round((s.earned / s.total) * 100) : 0;
+      lines.push(`- ${k} ${DOMAINS[k]}：${s.earned}/${s.total} (${pct}%)`);
+    });
+    lines.push('');
+    lines.push(`二、选择题错题明细（共 ${wrongMcqs.length} 题）：`);
+    if (wrongMcqs.length === 0) {
+      lines.push('- 全对！');
+    } else {
+      wrongMcqs.forEach(w => {
+        lines.push(`- Q${w.num} [${w.domain} | ${w.tag}]：我选 ${w.chosen}，正确 ${w.correct}`);
+      });
+    }
+    lines.push('');
+    lines.push(`三、FRQ 未勾选（失分/待核实）评分点（共 ${missedRubric.length} 项）：`);
+    if (missedRubric.length === 0) {
+      lines.push('- 全部得分点均已勾选！');
+    } else {
+      missedRubric.forEach(m => {
+        lines.push(`- ${m.frq} [${m.domain} | -${m.pts}分]：${m.tag}`);
+      });
+    }
+    lines.push('');
+    lines.push('四、我的 FRQ 手写作答摘录（供 AI 检查方程式/有效数字/单位细节）：');
+    FRQS.forEach(f => {
+      const entries = [];
+      if (f.hasBca) {
+        const b = [0,1,2].map(r => [0,1,2].map(c => state.bca[`r${r}c${c}`] || '_').join(' | ')).join(' / ');
+        if (b.replace(/[|_ /]/g, '')) entries.push(`BCA表: ${b}`);
+      }
+      f.parts.forEach(p => {
+        const v = (state.frq[f.id + '_' + p.key] || '').trim();
+        if (v) entries.push(`(${p.key}) ${v.replace(/\n+/g, ' ; ')}`);
+      });
+      if (entries.length) lines.push(`- ${f.id}：${entries.join(' || ')}`);
+    });
+    lines.push('');
+    lines.push('请根据以上作答数据总结我的薄弱点、具体错误根因，并给我一份针对周二（12/8）月考的定向急救复习清单。');
+    document.getElementById('ai-export').value = lines.join('\n');
+  }
+
+  // Timer
+  let timerId = null;
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+  const timerDisp = document.getElementById('timer-display');
+  const timerBtn = document.getElementById('timer-btn');
+  timerDisp.textContent = formatTime(state.elapsed);
+  timerBtn.addEventListener('click', () => {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+      timerBtn.textContent = '继续计时';
+    } else {
+      timerBtn.textContent = '暂停计时';
+      timerId = setInterval(() => {
+        state.elapsed++;
+        timerDisp.textContent = formatTime(state.elapsed);
+        if (state.elapsed % 10 === 0) save();
+      }, 1000);
+    }
+  });
+
+  // Two-state dark mode toggle following modern-web-guidance (dark-mode-toggle)
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  function getSystemScheme() {
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function getRenderedScheme() {
+    const stored = metaScheme.content;
+    return (stored === 'light' || stored === 'dark') ? stored : getSystemScheme();
+  }
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+    const sys = getSystemScheme();
+    if (target === sys) {
+      try { localStorage.removeItem('apchem-3mt:color-scheme'); } catch (e) {}
+      metaScheme.content = 'light dark';
+    } else {
+      try { localStorage.setItem('apchem-3mt:color-scheme', target); } catch (e) {}
+      metaScheme.content = target;
+    }
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'apchem-3mt:color-scheme') {
+      metaScheme.content = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light dark';
+    }
+  });
+
+  // Global hint toggle
+  const hintAllBtn = document.getElementById('hint-all-btn');
+  function syncHintBtn() {
+    hintAllBtn.textContent = state.hintsAll ? '中文提示：开' : '中文提示：关';
+  }
+  syncHintBtn();
+  hintAllBtn.addEventListener('click', () => {
+    state.hintsAll = !state.hintsAll;
+    save();
+    syncHintBtn();
+    document.querySelectorAll('.hint-box').forEach(b => b.classList.toggle('open', state.hintsAll));
+  });
+
+  // Grade buttons
+  ['grade-top-btn', 'grade-side-btn', 'grade-bottom-btn'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => gradeAll(true));
+  });
+
+  // Reset
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (!confirm('确定清空当前所有作答与计时，重新开始模拟考吗？')) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    location.reload();
+  });
+
+  // Copy & download AI export
+  document.getElementById('copy-ai-btn').addEventListener('click', async () => {
+    const txt = document.getElementById('ai-export').value;
+    const toast = document.getElementById('copy-toast');
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast.textContent = '✓ 已复制！直接回到对话粘贴发给 AI 即可总结薄弱点';
+    } catch (e) {
+      document.getElementById('ai-export').select();
+      document.execCommand('copy');
+      toast.textContent = '✓ 已复制！直接粘贴发给 AI 即可';
+    }
+    setTimeout(() => { toast.textContent = ''; }, 4500);
+  });
+  document.getElementById('download-ai-btn').addEventListener('click', () => {
+    const txt = document.getElementById('ai-export').value;
+    const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'APChem_3rdMT_诊断数据包.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  window.addEventListener('DOMContentLoaded', buildUI);
+})();
+</script>
+</body>
+</html>
