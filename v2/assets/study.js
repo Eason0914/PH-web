@@ -109,10 +109,9 @@
       <h3>${t("核心章节与考前重点", "Key Exam Highlights")}</h3>
       <ul>${outlineHtml}</ul>
       ${copy.formula ? `
-        <h3>${t("高频核心公式 / 骨架速记", "High-Frequency Formulas & Structure")}</h3>
+        <h3>${t("核心公式", "Formulas")}</h3>
         <div class="formula-card">${copy.formula}</div>
       ` : ""}
-      <p style="margin-top:18px;font-size:12.5px;color:var(--ink-3)">${t("正式版支持在此直接嵌入完整 PDF / 交互式复习讲义，无需跳转第三方网盘。", "Production supports full embedded PDF and interactive review notes directly in this reader.")}</p>
     `;
 
     const bmBtn = document.getElementById("drawer-bookmark-btn");

@@ -1,6 +1,5 @@
 /* ==========================================================================
-   OpenPH v2 — Pain-Point Wish Board Controller
-   Dual-Track Voting · Verified Upgrade Nudge · Login-Gated Submission
+   OpenPH v2.1 — Wish Board Controller (Clean & Restraint)
    ========================================================================== */
 
 (function () {
@@ -10,26 +9,18 @@
   let sortBy = "verified";
 
   const STATUS_META = {
-    open: { cls: "tag-neutral", zh: "待认领", en: "Open" },
-    adopted: { cls: "tag-brand", zh: "社团已立项", en: "Adopted" },
-    building: { cls: "tag-signal", zh: "开发中", en: "Building" },
-    shipped: { cls: "tag-signal", zh: "已解决 ✓", en: "Shipped ✓" }
+    open: { cls: "s-open", zh: "待认领", en: "Open" },
+    adopted: { cls: "s-adopted", zh: "已立项", en: "Adopted" },
+    building: { cls: "s-building", zh: "开发中", en: "Building" },
+    shipped: { cls: "s-shipped", zh: "已解决", en: "Shipped" }
   };
 
   function renderBoard() {
     const listEl = document.getElementById("board-wish-list");
-    const pillEl = document.getElementById("board-auth-pill");
     if (!listEl) return;
 
     const lang = window.OpenPH.state.lang;
     const t = window.OpenPH.t;
-    const user = window.OpenPH.state.user;
-
-    if (pillEl) {
-      pillEl.textContent = user
-        ? t(`当前身份：${user.grade} 已认证（投票计为认证票）`, `Signed in (${user.grade}) · Verified votes`)
-        : t("当前身份：访客（可免登录投票）", "Guest mode · Free voting open");
-    }
 
     let items = window.OpenPH.getAllWishes().filter((w) => {
       return statusFilter === "all" || w.status === statusFilter;
@@ -42,7 +33,7 @@
     }
 
     if (!items.length) {
-      listEl.innerHTML = `<div class="sr-empty" style="padding:40px 20px">${t("该状态下暂时没有痛点记录。", "No wishes in this stage yet.")}</div>`;
+      listEl.innerHTML = `<div class="sr-empty">${t("暂无记录", "No items")}</div>`;
       return;
     }
 
@@ -56,34 +47,30 @@
       return `
         <article class="wish-item" id="${w.id}">
           <div class="vote-col">
-            <button type="button" class="vote-btn ${btnCls}" data-vote="${w.id}" aria-pressed="${Boolean(counts.userVote)}">
-              <span style="font-size:11px;line-height:1">▲</span>
+            <button type="button" class="vote-btn ${btnCls}" data-vote="${w.id}" aria-pressed="${Boolean(counts.userVote)}" title="${t("认证票数", "Verified votes")}">
+              <span style="font-size:10px;line-height:1">▲</span>
               <span class="vote-num">${counts.verified}</span>
-              <span class="vote-lbl">${t("认证票", "verified")}</span>
             </button>
-            <span class="vote-split">+${counts.anon} ${t("匿名支持", "public")}</span>
+            <span class="vote-split">+${counts.anon}</span>
           </div>
 
           <div class="wish-body">
-            <div class="wish-top">
-              <span class="wish-id">${w.id}</span>
-              <span class="tag ${st.cls}">${st[lang]}</span>
-              <span class="tag tag-neutral">${w.category === "study" ? t("学习考试", "Study") : t("校园生活", "Campus")}</span>
-              ${toolHref ? `<a class="btn btn-primary btn-xs" href="${toolHref}" style="margin-left:auto">${t("打开对应工具 →", "Open tool →")}</a>` : ""}
+            <div class="wish-head-row">
+              <div class="wish-title">${copy.title}</div>
+              ${toolHref ? `<a class="btn btn-primary btn-xs" href="${toolHref}">${t("打开 →", "Open →")}</a>` : ""}
             </div>
-            <div class="wish-title">${copy.title}</div>
             <div class="wish-desc">${copy.desc}</div>
             <div class="wish-meta">
-              <span>${w.grade} ${t("同学提出", "student")}</span>
+              <span class="status-dot ${st.cls}">${st[lang]}</span>
+              <span>·</span>
+              <span>${w.grade}</span>
               <span>·</span>
               <span>${w.time[lang]}</span>
-              <span>·</span>
-              <span>${copy.statusNote}</span>
             </div>
             ${counts.userVote === "anon" ? `
               <div class="upgrade-nudge">
-                <span>${t("已记录你的匿名支持 · 登录 PH 邮箱可将此票升级为「认证票」，直接计入社团下期立项。", "Public support recorded · Verify with your PH email to convert this into an official Verified Vote.")}</span>
-                <button type="button" data-upgrade-auth>${t("立即认证", "Verify now")}</button>
+                <span>${t("已支持 ·", "Supported ·")}</span>
+                <button type="button" data-upgrade-auth>${t("登录升级为认证票", "Verify vote")}</button>
               </div>
             ` : ""}
           </div>
@@ -101,7 +88,7 @@
 
   function openSubmitWishModal() {
     if (!window.OpenPH.state.user) {
-      window.OpenPH.showToast(window.OpenPH.t("提交校园痛点需先验证 PH 学校邮箱", "Sign in with your PH school email to submit a pain point."));
+      window.OpenPH.showToast(window.OpenPH.t("提交需先登录 PH 学校邮箱", "Sign in with PH email to submit"));
       window.OpenPH.openAuthModal(openSubmitWishModal);
       return;
     }
@@ -150,17 +137,17 @@
         category,
         grade: u.grade,
         time: { zh: "刚刚", en: "Just now" },
-        verifiedVotes: 0, // saveCustomWish auto-casts author's verified vote -> shows 1
+        verifiedVotes: 0,
         anonVotes: 0,
-        zh: { title, desc, statusNote: "新提交 · 待社团评审与同学投票" },
-        en: { title, desc, statusNote: "Newly submitted · Open for verified votes" }
+        zh: { title, desc, statusNote: "待认领" },
+        en: { title, desc, statusNote: "Open" }
       });
 
       e.target.reset();
       window.OpenPH.closeModal("submit-wish-modal");
       statusFilter = "all";
       document.querySelectorAll("#wish-status-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.status === "all"));
-      window.OpenPH.showToast(window.OpenPH.t(`已发布 ${id}，并为你计入第 1 张校内认证票！`, `Posted ${id} with your first Verified Vote!`));
+      window.OpenPH.showToast(window.OpenPH.t("已发布", "Posted"));
     });
 
     document.addEventListener("openph:update", renderBoard);

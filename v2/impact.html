@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Impact Report — OpenPH</title>
-  <meta name="description" content="OpenPH Campus Impact Report: verified student adoption, shipped campus utilities, and closed-loop civic-tech governance at PH.">
+  <title>Impact — OpenPH</title>
   <script>
     (function(){
       var t = localStorage.getItem("openph_v2_theme");
@@ -15,16 +14,6 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="impact" data-default-lang="en">
-
-  <div class="preview-ribbon">
-    <div class="wrap preview-ribbon-in">
-      <span class="preview-pill">
-        <span class="preview-dot" aria-hidden="true"></span>
-        <span data-en="Preview Dataset · Placeholder metrics shown for layout review — live verified telemetry replaces all sample figures at launch." data-zh="预览数据集 · 当前为排版演示占位指标，正式上线后将全部替换为实时校内认证统计。">Preview Dataset · Placeholder metrics shown for layout review — live verified telemetry replaces all sample figures at launch.</span>
-      </span>
-      <a class="preview-link" href="index.html" data-en="← Back to Launcher" data-zh="← 返回工具启动台">← Back to Launcher</a>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="wrap header-in">
@@ -37,11 +26,11 @@
         <a href="index.html" data-zh="工具" data-en="Tools">Tools</a>
         <a href="study.html" data-zh="资料" data-en="Study">Study</a>
         <a href="board.html" data-zh="许愿池" data-en="Wishes">Wishes</a>
-        <a href="impact.html" class="active" aria-current="page"><span>Impact</span><span class="nav-en-tag">EN</span></a>
+        <a href="impact.html" class="active" aria-current="page">Impact</a>
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn kbd-trigger" type="button" data-open-cmd aria-label="Quick search">
+        <button class="icon-btn kbd-trigger" type="button" data-open-cmd aria-label="Search">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
           <span class="kbd">⌘K</span>
         </button>
@@ -54,157 +43,130 @@
 
   <main>
     <div class="wrap">
-      <!-- Editorial Executive Header -->
       <section class="impact-hero">
         <div class="impact-kicker">
-          <span>OPENPH · STUDENT CIVIC-TECH LAB</span>
-          <span>·</span>
-          <span>AY 2025–2026 BRIEF</span>
+          <span>OPENPH · AY 2025–2026</span>
+          <span class="tag tag-neutral" style="text-transform:none;letter-spacing:0" data-en="Preview · Sample Data" data-zh="预览 · 示例数据">Preview · Sample Data</span>
         </div>
-        <h1 data-en="Student-built campus infrastructure, measured honestly." data-zh="由学生构建的校园基础设施，以经核验的真实数据衡量成效。">Student-built campus infrastructure, measured honestly.</h1>
-        <p class="impact-lead" data-en="OpenPH is a student-operated digital utility hub and problem-solving lab at PH. Rather than building speculative side projects, students vote on everyday campus bottlenecks and ship lightweight, peer-reviewed software that solves them." data-zh="OpenPH 是 PH 学生自主运营的校园工具平台与问题解决实验室。我们不做自嗨式展示作品，而是由全校同学通过认证投票选出真实痛点，经社团冲刺落地为长期运转的校园软件。">OpenPH is a student-operated digital utility hub and problem-solving lab at PH. Rather than building speculative side projects, students vote on everyday campus bottlenecks and ship lightweight, peer-reviewed software that solves them.</p>
+        <h1 data-en="Student-built campus infrastructure, measured honestly." data-zh="由学生共建的校园基础设施，以认证数据衡量成效。">Student-built campus infrastructure, measured honestly.</h1>
+        <p class="impact-lead" data-en="Students vote on real campus bottlenecks; club workshops ship lightweight, peer-reviewed tools to solve them." data-zh="同学投票提出校园真实痛点，社团工作坊将其落地为长期运转的轻量化工具。">Students vote on real campus bottlenecks; club workshops ship lightweight, peer-reviewed tools to solve them.</p>
       </section>
 
-      <!-- 4 Audited Headline Metrics -->
-      <section aria-labelledby="metrics-heading">
-        <h2 id="metrics-heading" class="sr-only">Verified Headline Metrics</h2>
+      <section>
         <div class="metric-grid">
           <div class="metric-card">
             <div class="metric-val">612<span>*</span></div>
             <div class="metric-label" data-en="Verified Student Users" data-zh="校内认证使用人数">Verified Student Users</div>
-            <p class="metric-foot" data-en="Deduplicated school-email accounts (~51% of upper-school student body)." data-zh="按唯一学校邮箱账号去重统计（约占高中部 51%）。">Deduplicated school-email accounts (~51% of upper-school student body).</p>
+            <p class="metric-foot" data-en="~51% of upper school · unique school emails" data-zh="约占高中部 51% · 唯一学校邮箱去重">~51% of upper school · unique school emails</p>
           </div>
           <div class="metric-card">
             <div class="metric-val">14<span>*</span></div>
-            <div class="metric-label" data-en="Student Tools Shipped" data-zh="已上线学生自制工具">Student Tools Shipped</div>
-            <p class="metric-foot" data-en="Peer-reviewed utilities running in isolated sandboxes with zero ad trackers." data-zh="经社团审核上架、独立运行且零广告追踪的校园小工具。">Peer-reviewed utilities running in isolated sandboxes with zero ad trackers.</p>
+            <div class="metric-label" data-en="Tools Shipped" data-zh="上线工具">Tools Shipped</div>
+            <p class="metric-foot" data-en="Peer-reviewed & isolated, zero ads" data-zh="社团审核 · 隔离运行 · 零广告">Peer-reviewed & isolated, zero ads</p>
           </div>
           <div class="metric-card">
             <div class="metric-val">73<span>%</span></div>
-            <div class="metric-label" data-en="Top-Wish Resolution Rate" data-zh="高票痛点解决率">Top-Wish Resolution Rate</div>
-            <p class="metric-foot" data-en="8 of 11 top-voted semester pain points built and deployed within 3 weeks." data-zh="学期前 11 项高票认证痛点中，已有 8 项在 3 周内交付上线。">8 of 11 top-voted semester pain points built and deployed within 3 weeks.</p>
+            <div class="metric-label" data-en="Top Wishes Resolved" data-zh="高票痛点解决率">Top Wishes Resolved</div>
+            <p class="metric-foot" data-en="8 of 11 top-voted semester issues shipped" data-zh="前 11 项高票痛点已落地 8 项">8 of 11 top-voted semester issues shipped</p>
           </div>
           <div class="metric-card">
             <div class="metric-val">19<span>*</span></div>
-            <div class="metric-label" data-en="First-Time Builders" data-zh="零基础首创开发者">First-Time Builders</div>
-            <p class="metric-foot" data-en="Non-CS students who shipped their first live tool via 45-minute club workshops." data-zh="通过社团 45 分钟工作坊完成人生首个线上工具的非 CS 同学。">Non-CS students who shipped their first live tool via 45-minute club workshops.</p>
+            <div class="metric-label" data-en="First-Time Builders" data-zh="零基础首创者">First-Time Builders</div>
+            <p class="metric-foot" data-en="Non-CS students shipping their first tool" data-zh="通过工作坊完成首个工具的非 CS 同学">Non-CS students shipping their first tool</p>
           </div>
         </div>
 
-        <!-- Audit Integrity & Exclusion Box -->
         <div class="audit-note">
-          <div>
-            <h3 data-en="Verification Standard & Zero-Inflation Accounting" data-zh="数据审计口径与防注水原则">Verification Standard & Zero-Inflation Accounting</h3>
-            <p data-en="Anyone may browse tools or signal public support without logging in. However, every headline adoption figure, club sprint priority, and semester report counts identity-verified PH school accounts exclusively. Anonymous pageviews are logged separately and never merged into student counts." data-zh="任何访客均可免登录使用工具或投出支持票；但所有对外展示的渗透率指标、社团立项决策与学期报告，仅统计经 PH 学校邮箱认证的真实学生账号。匿名访问量单独记录，绝不混入学生统计。">Anyone may browse tools or signal public support without logging in. However, every headline adoption figure, club sprint priority, and semester report counts identity-verified PH school accounts exclusively. Anonymous pageviews are logged separately and never merged into student counts.</p>
-          </div>
-          <div class="audit-excluded">
-            <div data-en="Excluded from headline counts (Preview):" data-zh="未计入主指标的匿名数据（示例）：">Excluded from headline counts (Preview):</div>
-            <div style="margin-top:4px"><strong>4,820</strong> <span data-en="anonymous web sessions" data-zh="次匿名访问">anonymous web sessions</span></div>
-            <div><strong>184</strong> <span data-en="unverified public votes" data-zh="张未认证支持票">unverified public votes</span></div>
-          </div>
+          <span data-en="Headline counts include identity-verified PH school accounts only." data-zh="所有主指标仅统计经 PH 学校邮箱认证的真实学生账号。">Headline counts include identity-verified PH school accounts only.</span>
+          <span><strong data-en="Excluded:" data-zh="已排除：">Excluded:</strong> 4,820 anonymous sessions · 184 unverified votes</span>
         </div>
       </section>
 
-      <!-- Operating Model: Closed Loop -->
       <section class="section">
         <div class="sec-head">
-          <div>
-            <h2 class="sec-title" data-en="The Closed-Loop Lab Model" data-zh="校园问题解决闭环机制">The Closed-Loop Lab Model</h2>
-            <p class="sec-sub" data-en="How student frustration turns into audited, durable campus software each semester." data-zh="每个学期如何将同学的真实痛点转化为可长期运转的校园软件。">How student frustration turns into audited, durable campus software each semester.</p>
-          </div>
+          <h2 class="sec-title" data-en="Operating Loop" data-zh="闭环机制">Operating Loop</h2>
         </div>
         <div class="pipeline-grid">
           <div class="pipe-step">
-            <div class="pipe-num">01 / LISTEN</div>
-            <h3 data-en="Verified Pain-Point Board" data-zh="认证痛点征集">Verified Pain-Point Board</h3>
-            <p data-en="Students log real campus friction. Public voting lowers entry barriers; verified votes select the semester's official Top 5." data-zh="同学提交真实校园麻烦。免登录投票鼓励发声，认证票严格选出本学期 Top 5 立项课题。">Students log real campus friction. Public voting lowers entry barriers; verified votes select the semester's official Top 5.</p>
+            <div class="pipe-num">01</div>
+            <h3 data-en="Wish Board" data-zh="痛点征集">Wish Board</h3>
+            <p data-en="Verified student votes rank each semester's top bottlenecks." data-zh="校内认证投票选出本学期最高频痛点。">Verified student votes rank each semester's top bottlenecks.</p>
           </div>
           <div class="pipe-step">
-            <div class="pipe-num">02 / BUILD</div>
-            <h3 data-en="Inclusive AI Club Sprints" data-zh="零基础友好社团冲刺">Inclusive AI Club Sprints</h3>
-            <p data-en="Cross-grade teams — including humanities and arts students — prototype clean static tools in 48-hour guided workshops." data-zh="跨年级小组（包含大量非 CS 背景同学）在工作坊中用 48 小时将高频痛点做成极简工具。">Cross-grade teams — including humanities and arts students — prototype clean static tools in 48-hour guided workshops.</p>
+            <div class="pipe-num">02</div>
+            <h3 data-en="Club Sprints" data-zh="社团冲刺">Club Sprints</h3>
+            <p data-en="Cross-grade teams prototype solutions in 48-hour workshops." data-zh="跨年级小组在 48 小时工作坊内完成原型。">Cross-grade teams prototype solutions in 48-hour workshops.</p>
           </div>
           <div class="pipe-step">
-            <div class="pipe-num">03 / REVIEW</div>
-            <h3 data-en="Peer Review & Sandboxing" data-zh="社团审核与沙箱隔离">Peer Review & Sandboxing</h3>
-            <p data-en="Student maintainers audit every submission for privacy, copyright compliance, and mobile usability before isolated deployment." data-zh="社团维护者逐一检查隐私边界、版权合规与手机端体验，通过后发布至隔离运行环境。">Student maintainers audit every submission for privacy, copyright compliance, and mobile usability before isolated deployment.</p>
+            <div class="pipe-num">03</div>
+            <h3 data-en="Peer Review" data-zh="审核隔离">Peer Review</h3>
+            <p data-en="Checked for privacy, copyright, and mobile speed before launch." data-zh="逐一核查隐私、版权与移动端体验后上架。">Checked for privacy, copyright, and mobile speed before launch.</p>
           </div>
           <div class="pipe-step">
-            <div class="pipe-num">04 / MEASURE</div>
-            <h3 data-en="Audited Campus Adoption" data-zh="可追溯真实成效">Audited Campus Adoption</h3>
-            <p data-en="Each shipped tool links back to its original wish ticket and tracks verified student usage and before/after time savings." data-zh="每个上线工具反向关联原痛点编号，持续记录认证使用人数与前后省时对比。">Each shipped tool links back to its original wish ticket and tracks verified student usage and before/after time savings.</p>
+            <div class="pipe-num">04</div>
+            <h3 data-en="Adoption" data-zh="真实追踪">Adoption</h3>
+            <p data-en="Tools link back to their wish ticket with verified usage counts." data-zh="工具反向关联原痛点，持续追踪认证使用量。">Tools link back to their wish ticket with verified usage counts.</p>
           </div>
         </div>
       </section>
 
-      <!-- Case Studies -->
       <section class="section">
         <div class="sec-head">
-          <div>
-            <h2 class="sec-title" data-en="Selected Case Studies" data-zh="代表性落地案例">Selected Case Studies</h2>
-            <p class="sec-sub" data-en="Concrete before-and-after outcomes linked directly to live interactive tools." data-zh="每一个案例都可追溯到原始痛点票数、开发团队与当前可试用的线上工具。">Concrete before-and-after outcomes linked directly to live interactive tools.</p>
-          </div>
-          <a class="more-link" href="index.html#workbench" data-en="Try live tools →" data-zh="亲自试用在线工具 →">Try live tools →</a>
+          <h2 class="sec-title" data-en="Case Studies" data-zh="落地案例">Case Studies</h2>
+          <a class="more-link" href="index.html#workbench" data-en="Try live tools →" data-zh="试用工具 →">Try live tools →</a>
         </div>
         <div class="case-grid">
           <article class="case-card">
-            <span class="tag tag-brand" style="align-self:flex-start">Case #01 · Wish W-008</span>
-            <h3>IB / AP / GPA Unified Score Planner</h3>
-            <blockquote class="case-quote" data-en="“Overseas calculators took 15 seconds to load on campus Wi-Fi and were full of pop-ups. Now I check my target gap in ten seconds on my phone.”" data-zh="“国外算分网站在学校网里半天打不开还全是弹窗广告，现在手机上 10 秒就能看出离目标还差哪一门。”">“Overseas calculators took 15 seconds to load on campus Wi-Fi and were full of pop-ups. Now I check my target gap in ten seconds on my phone.”</blockquote>
+            <h3>IB / AP / GPA Planner</h3>
+            <blockquote class="case-quote" data-en="“Checks my target score gap in ten seconds on campus Wi-Fi, with zero pop-ups.”" data-zh="“在学校网里 10 秒就能看出离目标还差哪一门，零广告。”">“Checks my target score gap in ten seconds on campus Wi-Fi, with zero pop-ups.”</blockquote>
             <div class="case-kv">
-              <div>Verified Demand<b>92 votes</b></div>
-              <div>Verified Adoption<b>318 students*</b></div>
-              <div>Build Cycle<b>9 days · 2 students</b></div>
-              <div>Network Load<b>&lt;250ms in CN</b></div>
+              <div>Demand<b>92 votes</b></div>
+              <div>Adoption<b>318 students*</b></div>
+              <div>Build<b>9 days · 2 students</b></div>
+              <div>Load<b>&lt;250ms in CN</b></div>
             </div>
           </article>
 
           <article class="case-card">
-            <span class="tag tag-brand" style="align-self:flex-start">Case #02 · Wish W-012</span>
-            <h3>Course Schedule Conflict Checker</h3>
-            <blockquote class="case-quote" data-en="“I used to copy elective periods onto grid paper every semester and still missed a Friday conflict. One click caught it immediately.”" data-zh="“以前每学期选课都要把课表抄到纸上一格格对，还是会漏掉周五撞课，现在点一下直接标红。”">“I used to copy elective periods onto grid paper every semester and still missed a Friday conflict. One click caught it immediately.”</blockquote>
+            <h3>Schedule Conflict Checker</h3>
+            <blockquote class="case-quote" data-en="“Caught a hidden Friday overlap in one click instead of copying grids onto paper.”" data-zh="“不用再把课表抄到纸上一格格对，点一下直接标出周五撞课。”">“Caught a hidden Friday overlap in one click instead of copying grids onto paper.”</blockquote>
             <div class="case-kv">
-              <div>Verified Demand<b>87 votes</b></div>
-              <div>Verified Adoption<b>246 students*</b></div>
-              <div>Build Cycle<b>14 days · 3 students</b></div>
-              <div>Time Saved<b>~25 min / student</b></div>
+              <div>Demand<b>87 votes</b></div>
+              <div>Adoption<b>246 students*</b></div>
+              <div>Build<b>14 days · 3 students</b></div>
+              <div>Saved<b>~25 min / student</b></div>
             </div>
           </article>
 
           <article class="case-card">
-            <span class="tag tag-brand" style="align-self:flex-start">Case #03 · Exam Week</span>
-            <h3>Curated CN-Direct Study Hub</h3>
-            <blockquote class="case-quote" data-en="“Instead of digging through 200-message group chats before finals, every vetted chemistry & math brief is indexed in one distraction-free list.”" data-zh="“考前不用再去翻几百条群聊天记录找文件，每一份经筛选的复习精华和直连外链都在同一张表里。”">“Instead of digging through 200-message group chats before finals, every vetted chemistry & math brief is indexed in one distraction-free list.”</blockquote>
+            <h3>CN-Direct Study Hub</h3>
+            <blockquote class="case-quote" data-en="“Every vetted chemistry and math brief in one clean list instead of buried group chats.”" data-zh="“考前不用翻几百条群消息，精选讲义和直连外链全在一张表里。”">“Every vetted chemistry and math brief in one clean list instead of buried group chats.”</blockquote>
             <div class="case-kv">
-              <div>Curated Guides<b>18 vetted packs*</b></div>
-              <div>Verified Reach<b>412 students*</b></div>
-              <div>CN Reliability<b>100% direct</b></div>
-              <div>Copyright Audits<b>Zero violations</b></div>
+              <div>Guides<b>18 packs*</b></div>
+              <div>Reach<b>412 students*</b></div>
+              <div>Access<b>100% CN-direct</b></div>
+              <div>Copyright<b>0 violations</b></div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- Governance, Privacy & Continuity -->
       <section class="section">
         <div class="sec-head">
-          <div>
-            <h2 class="sec-title" data-en="Governance, Privacy & Continuity" data-zh="治理规范、隐私保护与可持续交接">Governance, Privacy & Continuity</h2>
-            <p class="sec-sub" data-en="Designed to outlast any single graduating class." data-zh="按长期运转的校园公共基础设施标准建设，而非单一届别的一次性项目。">Designed to outlast any single graduating class.</p>
-          </div>
+          <h2 class="sec-title" data-en="Governance" data-zh="治理与延续">Governance</h2>
         </div>
         <div class="gov-grid">
           <div class="gov-card">
-            <h3 data-en="Moderation & Academic Integrity" data-zh="内容审核与学术合规">Moderation & Academic Integrity</h3>
-            <p data-en="All user submissions pass a written student moderation SOP before going live. Copyrighted exam papers and official mark schemes are strictly prohibited; takedown requests are resolved within 24 hours." data-zh="所有投稿均遵循书面社团审核 SOP 先审后发，严禁任何考试局受版权保护真题与评分标准，举报内容 24 小时内下架复核。">All user submissions pass a written student moderation SOP before going live. Copyrighted exam papers and official mark schemes are strictly prohibited; takedown requests are resolved within 24 hours.</p>
+            <h3 data-en="Moderation SOP" data-zh="审核规范">Moderation SOP</h3>
+            <p data-en="Written review checklist; copyrighted exam papers prohibited; 24h takedown SLA." data-zh="先审后发，严禁版权真题，举报 24 小时内下架。">Written review checklist; copyrighted exam papers prohibited; 24h takedown SLA.</p>
           </div>
           <div class="gov-card">
-            <h3 data-en="Minor Data Minimization" data-zh="未成年人数据最小化">Minor Data Minimization</h3>
-            <p data-en="Accounts store only a hashed school email, chosen handle, and grade level. Public wish boards display grade tags only — never real names or contact details — and all analytics are published in aggregate." data-zh="系统仅保存校内验证邮箱、自选昵称与年级段。公开页面默认不暴露真实姓名或联系方式，统计仅做聚合披露。">Accounts store only a hashed school email, chosen handle, and grade level. Public wish boards display grade tags only — never real names or contact details — and all analytics are published in aggregate.</p>
+            <h3 data-en="Minor Privacy" data-zh="最小化隐私">Minor Privacy</h3>
+            <p data-en="Stores only hashed email, handle, and grade. Public pages never expose real names." data-zh="仅存验证邮箱、昵称与年级，公开页绝不暴露实名。">Stores only hashed email, handle, and grade. Public pages never expose real names.</p>
           </div>
           <div class="gov-card">
-            <h3 data-en="Cross-Grade Ownership" data-zh="跨年级维护与交接">Cross-Grade Ownership</h3>
-            <p data-en="Infrastructure, repository access, and documentation are managed under shared club credentials across G10–G12 maintainers with semester-end handover drills to ensure uninterrupted operation." data-zh="代码仓库、运维文档与核心权限归属社团共有，由 G10–G12 跨年级维护者共同管理，每学期末执行交接演练。">Infrastructure, repository access, and documentation are managed under shared club credentials across G10–G12 maintainers with semester-end handover drills to ensure uninterrupted operation.</p>
+            <h3 data-en="Handover" data-zh="跨年级交接">Handover</h3>
+            <p data-en="Club-owned repos and credentials across G10–G12 maintainers with semester drills." data-zh="仓库与权限归属社团共有，G10–G12 跨年级维护交接。">Club-owned repos and credentials across G10–G12 maintainers with semester drills.</p>
           </div>
         </div>
       </section>
@@ -213,12 +175,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span>© OpenPH · Student-Operated Campus Civic-Tech Lab · Preview Build v2 (Sample Metrics Marked with *)</span>
+      <span>OpenPH · Preview (* sample figures)</span>
       <div class="footer-links">
         <a href="index.html">Tools</a>
-        <a href="study.html">Study Hub</a>
-        <a href="board.html">Wish Board</a>
-        <a href="impact.html">Impact Report</a>
+        <a href="study.html">Study</a>
+        <a href="board.html">Wishes</a>
+        <a href="impact.html">Impact</a>
       </div>
     </div>
   </footer>
@@ -230,7 +192,7 @@
     </a>
     <a href="study.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span data-zh="资料" data-en="Study">Study</span>
+      <span data-zh="资料" data-en="Study">资料</span>
     </a>
     <a href="board.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
