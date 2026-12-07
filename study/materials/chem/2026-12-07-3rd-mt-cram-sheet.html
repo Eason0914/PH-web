@@ -130,18 +130,11 @@ td.c,th.c{text-align:center}
 .check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);margin:0}
 .check-box{flex:none;width:16px;height:16px;margin-top:3px;border:2px solid var(--clay);border-radius:4px;display:inline-block}
 
-/* Desktop Widescreen (>=960px): Full-width multi-column cram layout; Mobile (<960px) stays single-column */
+/* 桌面端保留左侧目录导航，正文保持舒适单栏从上到下顺读 */
 @media (min-width: 960px){
-  .shell{grid-template-columns:236px minmax(0,1fr);max-width:none;width:100%}
-  main{padding:26px clamp(22px,2.8vw,44px) 90px}
-  .article{max-width:none}
-  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-  .two-col > .card{margin-bottom:0}
-  .two-col .span-2{grid-column:1 / -1}
-  .check-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-}
-@media (min-width: 1360px){
-  .shell{grid-template-columns:256px minmax(0,1fr)}
+  .shell{grid-template-columns:248px minmax(0,1fr);max-width:1240px}
+  main{padding:28px clamp(24px,3.2vw,52px) 96px}
+  .article{max-width:860px;margin:0 auto}
 }
 
 @media (max-width: 860px){
@@ -365,18 +358,6 @@ td.c,th.c{text-align:center}
             </li>
             <li><strong>月考提醒</strong>：大题给全英文描述（不再填空），自己翻化学式 + 配平 + 状态。</li>
           </ul>
-
-          <div class="sub-hd" role="heading" aria-level="3">2.6 浓度、稀释与中和滴定（4.5–4.6：<code>4.79, 4.84, 4.89, 4.92</code>）</div>
-          <ul>
-            <li><strong>基本公式</strong>：$M = \dfrac{n}{V(\text{L})}$；稀释 $M_1V_1 = M_2V_2$（两边体积单位统一即可）。</li>
-            <li><strong>单离子浓度（4.84）</strong>：$c(\text{ion}) = M_{\text{salt}} \times \text{下标}$，<strong>溶液体积是纯干扰项</strong>！</li>
-            <li><strong>滴定铁律</strong>：<strong>无论酸碱强弱，完全中和永远满足 $n(H^+) = n(OH^-)$</strong>！
-              <ul>
-                <li>二元酸（$H_2SO_4$）：$2 M_a V_a = M_b V_b$</li>
-                <li>二元碱未知金属鉴定（4.92，$M(OH)_2$）：$n_{M(OH)_2} = \dfrac{1}{2} n_{H^+} \implies M_r = \dfrac{m}{n}$，减去 $2\times 17.01$ 查周期表定元素。</li>
-              </ul>
-            </li>
-          </ul>
         </div>
 
         <div class="card span-2">
@@ -409,6 +390,20 @@ td.c,th.c{text-align:center}
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">2.6 浓度、稀释与中和滴定（4.5–4.6：<code>4.79, 4.84, 4.89, 4.92</code>）</div>
+          <ul>
+            <li><strong>基本公式</strong>：$M = \dfrac{n}{V(\text{L})}$；稀释 $M_1V_1 = M_2V_2$（两边体积单位统一即可）。</li>
+            <li><strong>单离子浓度（4.84）</strong>：$c(\text{ion}) = M_{\text{salt}} \times \text{下标}$，<strong>溶液体积是纯干扰项</strong>！</li>
+            <li><strong>滴定铁律</strong>：<strong>无论酸碱强弱，完全中和永远满足 $n(H^+) = n(OH^-)$</strong>！
+              <ul>
+                <li>二元酸（$H_2SO_4$）：$2 M_a V_a = M_b V_b$</li>
+                <li>二元碱未知金属鉴定（4.92，$M(OH)_2$）：$n_{M(OH)_2} = \dfrac{1}{2} n_{H^+} \implies M_r = \dfrac{m}{n}$，减去 $2\times 17.01$ 查周期表定元素。</li>
+              </ul>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -465,25 +460,6 @@ td.c,th.c{text-align:center}
               </ol>
             </li>
           </ul>
-
-          <div class="sub-hd" role="heading" aria-level="3">3.4 Hess 定律“跟踪法” &amp; Ch05 大题规范四件套</div>
-          <ul>
-            <li><strong>Hess 定律（5.28, 5.30, 5.31, 5.88–5.89）</strong>：<strong>严禁设未知数 $X$</strong>！用<strong>跟踪法</strong>三步走：
-              <ol>
-                <li>找目标方程里<strong>只在某一条已知方程出现</strong>的物种；</li>
-                <li>调方向（反方程 $\implies \Delta H$ 变号）＋ 调系数（方程 $\times k \implies \Delta H \times k$）；</li>
-                <li>逐条相加，核对多余中间体完全抵消。</li>
-              </ol>
-            </li>
-            <li><strong>Ch05 大题规范四件套（红笔高频扣分点）</strong>：
-              <ol>
-                <li><strong><code>1 mol rxn</code> 别漏乘系数（5.20, 5.96）</strong>：写热化学方程用最小整数系数，并<strong>必须标物理状态与 $\Delta H$</strong>；例 $2CH_3OH(l)+3O_2(g)\to 2CO_2(g)+4H_2O(g)$ 的 $\Delta H^\circ_{\text{rxn}}$ 是 $1\text{ mol }CH_3OH$ 燃烧焓的 <strong>2 倍</strong>（$-1277.1\text{ kJ/mol rxn}$）。</li>
-                <li><strong>焓变图（5.16, 5.76）</strong>：放热（反应物在上、箭向下）、吸热（反应物在下、箭向上），横线必须抄<strong>完整化学式 + 系数 + 状态</strong>。</li>
-                <li><strong>逆反应为何不能自发（5.20c, 5.79c）</strong>：正反应强放热（$\Delta H &lt; 0$）$\implies$ 逆反应强吸热（$\Delta H &gt; 0$，需要持续外界供能），且违背热力学第二定律（2nd law of thermodynamics）。</li>
-                <li><strong>$H_2O(l)$ vs $H_2O(g)$（5.20d）&amp; 定性比焓（5.77）</strong>：产物为 $H_2O(l)$ 比 $H_2O(g)$ 放热更多（$\lvert \Delta H \rvert$ 更大），因为多释放了冷凝热（$H_2O(g)\to H_2O(l), \Delta H &lt; 0$）。定性比焓：<strong>气 &gt; 液 &gt; 固</strong>；<strong>拆散原子 ($2I$) &gt; 成键分子 ($I_2$)</strong>；<strong>高温 &gt; 低温</strong>。</li>
-              </ol>
-            </li>
-          </ul>
         </div>
 
         <div class="card">
@@ -514,6 +490,27 @@ td.c,th.c{text-align:center}
               </li>
             </ul>
           </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">3.4 Hess 定律“跟踪法” &amp; Ch05 大题规范四件套</div>
+          <ul>
+            <li><strong>Hess 定律（5.28, 5.30, 5.31, 5.88–5.89）</strong>：<strong>严禁设未知数 $X$</strong>！用<strong>跟踪法</strong>三步走：
+              <ol>
+                <li>找目标方程里<strong>只在某一条已知方程出现</strong>的物种；</li>
+                <li>调方向（反方程 $\implies \Delta H$ 变号）＋ 调系数（方程 $\times k \implies \Delta H \times k$）；</li>
+                <li>逐条相加，核对多余中间体完全抵消。</li>
+              </ol>
+            </li>
+            <li><strong>Ch05 大题规范四件套（红笔高频扣分点）</strong>：
+              <ol>
+                <li><strong><code>1 mol rxn</code> 别漏乘系数（5.20, 5.96）</strong>：写热化学方程用最小整数系数，并<strong>必须标物理状态与 $\Delta H$</strong>；例 $2CH_3OH(l)+3O_2(g)\to 2CO_2(g)+4H_2O(g)$ 的 $\Delta H^\circ_{\text{rxn}}$ 是 $1\text{ mol }CH_3OH$ 燃烧焓的 <strong>2 倍</strong>（$-1277.1\text{ kJ/mol rxn}$）。</li>
+                <li><strong>焓变图（5.16, 5.76）</strong>：放热（反应物在上、箭向下）、吸热（反应物在下、箭向上），横线必须抄<strong>完整化学式 + 系数 + 状态</strong>。</li>
+                <li><strong>逆反应为何不能自发（5.20c, 5.79c）</strong>：正反应强放热（$\Delta H &lt; 0$）$\implies$ 逆反应强吸热（$\Delta H &gt; 0$，需要持续外界供能），且违背热力学第二定律（2nd law of thermodynamics）。</li>
+                <li><strong>$H_2O(l)$ vs $H_2O(g)$（5.20d）&amp; 定性比焓（5.77）</strong>：产物为 $H_2O(l)$ 比 $H_2O(g)$ 放热更多（$\lvert \Delta H \rvert$ 更大），因为多释放了冷凝热（$H_2O(g)\to H_2O(l), \Delta H &lt; 0$）。定性比焓：<strong>气 &gt; 液 &gt; 固</strong>；<strong>拆散原子 ($2I$) &gt; 成键分子 ($I_2$)</strong>；<strong>高温 &gt; 低温</strong>。</li>
+              </ol>
+            </li>
+          </ul>
         </div>
       </div>
 

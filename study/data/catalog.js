@@ -8,8 +8,8 @@ window.STUDY_CATALOG = [
     "summary": "50 分钟 / 72 分考前 10–20 分钟急救速览（无公式表）：3 条扣分红线、Ch03 燃烧分析与强制三行表、Ch04 电解质/强酸白名单/沉淀颜色/水解/滴定、Ch05 三种求 ΔH 对比/标准态/老师剧透原题与 30 秒草稿纸速抄卡。",
     "date": "2026-12-07",
     "file": "materials/chem/2026-12-07-3rd-mt-cram-sheet.html",
-    "v": "tpohtl-ve1",
-    "size": "40 KB",
+    "v": "tpohzu-v6u",
+    "size": "39 KB",
     "template": "html",
     "exams": [
       "monthly",
