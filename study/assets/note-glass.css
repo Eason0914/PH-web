@@ -1,0 +1,653 @@
+/* ==========================================================================
+   PH Study — Unified Apple Liquid Glass Theme for Study Notes
+   Harmonizes all 10 interactive study guides & mock exams with the outer shell
+   while preserving maximum long-form reading clarity, KaTeX, and interactive labs.
+   ========================================================================== */
+
+:root {
+  --note-accent: #0071e3;
+  --note-accent-soft: rgba(0, 113, 227, 0.10);
+  --note-accent-line: rgba(0, 113, 227, 0.24);
+  --note-accent-glow: rgba(0, 113, 227, 0.22);
+
+  /* Porcelain Daylight Tokens (1:1 with PH Study outer Gallery) */
+  --page: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --sidebar: rgba(255, 255, 255, 0.72);
+  --ink: #1d1d1f;
+  --ink-2: #3a3a3d;
+  --muted: #6e6e73;
+  --faint: #8e8e93;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-2: rgba(15, 23, 42, 0.14);
+  --hover: rgba(15, 23, 42, 0.045);
+  --active: rgba(0, 113, 227, 0.11);
+
+  --link: #0071e3;
+  --clay: var(--note-accent);
+  --clay-soft: var(--note-accent-soft);
+  --clay-line: var(--note-accent-line);
+  --brand: var(--note-accent);
+  --brand-soft: var(--note-accent-soft);
+  --brand-line: var(--note-accent-line);
+
+  --note: #0071e3;
+  --note-soft: rgba(0, 113, 227, 0.075);
+  --note-line: rgba(0, 113, 227, 0.20);
+  --warn: #b86e00;
+  --warn-soft: rgba(230, 138, 0, 0.09);
+  --warn-line: rgba(230, 138, 0, 0.24);
+  --ok: #1f9d4c;
+  --ok-soft: rgba(31, 157, 76, 0.09);
+  --ok-line: rgba(31, 157, 76, 0.24);
+  --bad: #d9382e;
+  --bad-soft: rgba(217, 56, 46, 0.085);
+  --bad-line: rgba(217, 56, 46, 0.24);
+  --imp: #8944ab;
+  --imp-soft: rgba(137, 68, 171, 0.085);
+  --imp-line: rgba(137, 68, 171, 0.24);
+  --code-bg: rgba(15, 23, 42, 0.048);
+
+  /* Liquid Glass Surface Optics (Light) */
+  --ng-glass-bg: rgba(255, 255, 255, 0.76);
+  --ng-glass-top: rgba(255, 255, 255, 0.96);
+  --ng-glass-bot: rgba(15, 23, 42, 0.04);
+  --ng-glass-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  --ng-topbar-bg: rgba(245, 245, 247, 0.78);
+  --ng-orb-1: rgba(120, 180, 255, 0.22);
+  --ng-orb-2: rgba(208, 175, 255, 0.18);
+
+  /* Unified Apple Typography */
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* Subject Optical Accent Alignment */
+:root[data-subject-color="magenta"] {
+  --note-accent: #d62853;
+  --note-accent-soft: rgba(214, 40, 83, 0.10);
+  --note-accent-line: rgba(214, 40, 83, 0.24);
+  --note-accent-glow: rgba(214, 40, 83, 0.22);
+}
+:root[data-subject-color="cobalt"] {
+  --note-accent: #0071e3;
+  --note-accent-soft: rgba(0, 113, 227, 0.10);
+  --note-accent-line: rgba(0, 113, 227, 0.24);
+  --note-accent-glow: rgba(0, 113, 227, 0.22);
+}
+:root[data-subject-color="tangerine"] {
+  --note-accent: #d96b00;
+  --note-accent-soft: rgba(217, 107, 0, 0.10);
+  --note-accent-line: rgba(217, 107, 0, 0.24);
+  --note-accent-glow: rgba(217, 107, 0, 0.22);
+}
+
+/* Dark Obsidian Pro Mode (supports data-theme="dark", color-scheme meta, and prefers-color-scheme) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --page: #07080d;
+    --surface: rgba(255, 255, 255, 0.052);
+    --surface-solid: #11131d;
+    --sidebar: rgba(18, 21, 32, 0.72);
+    --ink: #f5f5f7;
+    --ink-2: rgba(245, 245, 247, 0.84);
+    --muted: rgba(245, 245, 247, 0.56);
+    --faint: rgba(245, 245, 247, 0.36);
+    --line: rgba(255, 255, 255, 0.10);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --hover: rgba(255, 255, 255, 0.07);
+    --active: rgba(41, 151, 255, 0.18);
+
+    --link: #2997ff;
+    --note: #2997ff;
+    --note-soft: rgba(41, 151, 255, 0.12);
+    --note-line: rgba(41, 151, 255, 0.28);
+    --warn: #ff9f0a;
+    --warn-soft: rgba(255, 159, 10, 0.12);
+    --warn-line: rgba(255, 159, 10, 0.28);
+    --ok: #30d158;
+    --ok-soft: rgba(48, 209, 88, 0.12);
+    --ok-line: rgba(48, 209, 88, 0.28);
+    --bad: #ff453a;
+    --bad-soft: rgba(255, 69, 58, 0.13);
+    --bad-line: rgba(255, 69, 58, 0.30);
+    --imp: #bf5af2;
+    --imp-soft: rgba(191, 90, 242, 0.13);
+    --imp-line: rgba(191, 90, 242, 0.30);
+    --code-bg: rgba(255, 255, 255, 0.065);
+
+    --ng-glass-bg: rgba(255, 255, 255, 0.055);
+    --ng-glass-top: rgba(255, 255, 255, 0.18);
+    --ng-glass-bot: rgba(255, 255, 255, 0.04);
+    --ng-glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.62), 0 4px 12px -2px rgba(0, 0, 0, 0.36);
+    --ng-topbar-bg: rgba(10, 12, 20, 0.72);
+    --ng-orb-1: rgba(41, 151, 255, 0.16);
+    --ng-orb-2: rgba(191, 90, 242, 0.12);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --page: #07080d;
+  --surface: rgba(255, 255, 255, 0.052);
+  --surface-solid: #11131d;
+  --sidebar: rgba(18, 21, 32, 0.72);
+  --ink: #f5f5f7;
+  --ink-2: rgba(245, 245, 247, 0.84);
+  --muted: rgba(245, 245, 247, 0.56);
+  --faint: rgba(245, 245, 247, 0.36);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --hover: rgba(255, 255, 255, 0.07);
+  --active: rgba(41, 151, 255, 0.18);
+
+  --link: #2997ff;
+  --note: #2997ff;
+  --note-soft: rgba(41, 151, 255, 0.12);
+  --note-line: rgba(41, 151, 255, 0.28);
+  --warn: #ff9f0a;
+  --warn-soft: rgba(255, 159, 10, 0.12);
+  --warn-line: rgba(255, 159, 10, 0.28);
+  --ok: #30d158;
+  --ok-soft: rgba(48, 209, 88, 0.12);
+  --ok-line: rgba(48, 209, 88, 0.28);
+  --bad: #ff453a;
+  --bad-soft: rgba(255, 69, 58, 0.13);
+  --bad-line: rgba(255, 69, 58, 0.30);
+  --imp: #bf5af2;
+  --imp-soft: rgba(191, 90, 242, 0.13);
+  --imp-line: rgba(191, 90, 242, 0.30);
+  --code-bg: rgba(255, 255, 255, 0.065);
+
+  --ng-glass-bg: rgba(255, 255, 255, 0.055);
+  --ng-glass-top: rgba(255, 255, 255, 0.18);
+  --ng-glass-bot: rgba(255, 255, 255, 0.04);
+  --ng-glass-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.62), 0 4px 12px -2px rgba(0, 0, 0, 0.36);
+  --ng-topbar-bg: rgba(10, 12, 20, 0.72);
+  --ng-orb-1: rgba(41, 151, 255, 0.16);
+  --ng-orb-2: rgba(191, 90, 242, 0.12);
+}
+
+:root[data-theme="dark"][data-subject-color="magenta"],
+:root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="magenta"] {
+  --note-accent: #ff375f;
+  --note-accent-soft: rgba(255, 55, 95, 0.16);
+  --note-accent-line: rgba(255, 55, 95, 0.34);
+  --note-accent-glow: rgba(255, 55, 95, 0.30);
+}
+:root[data-theme="dark"][data-subject-color="cobalt"],
+:root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="cobalt"] {
+  --note-accent: #2997ff;
+  --note-accent-soft: rgba(41, 151, 255, 0.16);
+  --note-accent-line: rgba(41, 151, 255, 0.34);
+  --note-accent-glow: rgba(41, 151, 255, 0.30);
+}
+:root[data-theme="dark"][data-subject-color="tangerine"],
+:root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="tangerine"] {
+  --note-accent: #ff9f0a;
+  --note-accent-soft: rgba(255, 159, 10, 0.16);
+  --note-accent-line: rgba(255, 159, 10, 0.34);
+  --note-accent-glow: rgba(255, 159, 10, 0.30);
+}
+
+/* ==========================================================================
+   Canvas, Calm Ambient Optical Backdrop & Overflow Safeguard
+   ========================================================================== */
+html {
+  background: var(--page);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  position: relative;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+/* Whisper-quiet peripheral optical light behind glass surfaces (zero text interference) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(620px circle at 8% -6%, var(--ng-orb-1), transparent 65%),
+    radial-gradient(560px circle at 94% 12%, var(--ng-orb-2), transparent 66%);
+}
+
+.topbar,
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Translucent Liquid Glass Topbar (Standalone & Mock Exam Utility Bar)
+   ========================================================================== */
+.topbar {
+  background: var(--ng-topbar-bg) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  backdrop-filter: blur(28px) saturate(210%);
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: inset 0 -1px 0 var(--ng-glass-bot);
+}
+
+/* Inside outer PH Study Reader: hide redundant brand-only topbar, keep Mock Exam utility topbar! */
+html.in-study-reader .topbar:not(:has(.timer-pill)) {
+  display: none !important;
+}
+html.in-study-reader {
+  scroll-padding-top: 24px;
+}
+
+.brand .dot {
+  background: var(--note-accent) !important;
+  box-shadow: 0 0 8px var(--note-accent-glow);
+}
+
+.badge-fast,
+.timer-pill,
+.pill {
+  border-radius: 999px !important;
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top);
+}
+.pill.brand {
+  background: var(--note-accent-soft) !important;
+  border-color: var(--note-accent-line) !important;
+  color: var(--note-accent) !important;
+}
+
+/* ==========================================================================
+   Floating Liquid Glass Sidebar TOC (Desktop) & Drawer (Mobile)
+   ========================================================================== */
+@media (min-width: 861px) {
+  .sidebar {
+    top: 72px !important;
+    height: calc(100vh - 88px) !important;
+    margin: 16px 0 16px 16px;
+    padding: 18px 12px 22px !important;
+    border-right: 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 22px;
+    background: var(--sidebar) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    backdrop-filter: blur(28px) saturate(200%);
+    box-shadow:
+      inset 0 1px 0.5px var(--ng-glass-top),
+      inset 0 -1px 0.5px var(--ng-glass-bot),
+      var(--ng-glass-shadow);
+  }
+  html.in-study-reader:not(:has(.timer-pill)) .sidebar {
+    top: 18px !important;
+    height: calc(100vh - 36px) !important;
+  }
+  html.in-study-reader:not(:has(.timer-pill)) .sec-grid.has-side .sec-main,
+  html.in-study-reader:not(:has(.timer-pill)) .sec-grid.has-side .sec-side {
+    top: 20px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    background: var(--sidebar) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(210%);
+    backdrop-filter: blur(34px) saturate(210%);
+    border-right: 1px solid var(--line) !important;
+  }
+}
+
+.side-label {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--faint) !important;
+  text-transform: uppercase;
+}
+.side-list a {
+  border-radius: 12px !important;
+  padding: 7px 11px !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.side-list a.active {
+  background: var(--note-accent-soft) !important;
+  color: var(--note-accent) !important;
+  font-weight: 600 !important;
+}
+.bar {
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: var(--line) !important;
+}
+.bar > span {
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--note-accent), #2997ff) !important;
+}
+
+.side-card,
+.side-meta {
+  border-radius: 16px !important;
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top);
+}
+
+/* ==========================================================================
+   Sculptural Apple Typography & High-Contrast Reading Hierarchy
+   ========================================================================== */
+.crumbs {
+  font-size: 13px !important;
+  color: var(--faint) !important;
+}
+h1.title,
+.hero h1 {
+  font-family: var(--serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.036em !important;
+  line-height: 1.16 !important;
+  color: var(--ink) !important;
+}
+.lede,
+.hero p {
+  color: var(--muted) !important;
+  line-height: 1.65 !important;
+}
+.article h2,
+h2.sec-hd,
+.sec-hd h2 {
+  font-family: var(--serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.026em !important;
+  color: var(--ink) !important;
+}
+.article h3,
+.sub-hd {
+  font-family: var(--sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ink) !important;
+}
+.article p,
+.article li,
+p,
+li {
+  color: var(--ink-2);
+}
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Crisp Sculpted Code & KaTeX Formula Containers */
+code {
+  border-radius: 7px !important;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink);
+}
+pre {
+  border-radius: 16px !important;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--line) !important;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top);
+}
+
+/* ==========================================================================
+   Liquid Glass Cards, Callouts, Tables, Quizzes & Interactive Labs
+   ========================================================================== */
+.card,
+.viz,
+.quiz,
+.chk,
+.ex-card,
+.qcard,
+.score-banner,
+details.sol,
+.key-box,
+.exam-meta {
+  border-radius: 20px !important;
+  background: var(--ng-glass-bg) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid var(--line) !important;
+  box-shadow:
+    inset 0 1px 0.5px var(--ng-glass-top),
+    inset 0 -1px 0.5px var(--ng-glass-bot),
+    var(--ng-glass-shadow) !important;
+}
+
+.exam-meta {
+  background: var(--note-soft) !important;
+  border-color: var(--note-line) !important;
+}
+
+/* Tinted Glass Callouts & Blockquotes */
+.callout,
+.article blockquote,
+.hint-box,
+.explain-box,
+.ai-strat,
+.ai-trap {
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--ng-glass-top);
+}
+.ai-step {
+  border-radius: 14px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--note-accent) !important;
+}
+
+/* Tables: Frosted Glass Container + Crisp Hairlines */
+.tbl-wrap {
+  border-radius: 18px !important;
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top), var(--ng-glass-shadow);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.article table {
+  border-radius: 18px !important;
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top), var(--ng-glass-shadow);
+}
+th {
+  background: var(--hover) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+th, td {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Interactive Buttons, Quiz Options & Form Inputs */
+.btn,
+.icon-btn {
+  border-radius: 999px !important;
+  font-family: var(--sans) !important;
+  font-weight: 500 !important;
+  transition: transform 220ms cubic-bezier(0.22, 1.16, 0.36, 1), background-color 180ms ease, opacity 180ms ease !important;
+}
+.btn:active,
+.icon-btn:active {
+  transform: scale(0.96);
+}
+.icon-btn {
+  background: var(--ng-glass-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 var(--ng-glass-top);
+}
+.icon-btn:hover {
+  background: var(--hover) !important;
+}
+.btn.primary {
+  background: linear-gradient(180deg, #1a88ff 0%, #0071e3 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -8px rgba(0, 113, 227, 0.5) !important;
+}
+
+.q label,
+.opt-label,
+.rubric-item,
+.check-list li,
+.frq-link {
+  border-radius: 13px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.q label:hover,
+.opt-label:hover,
+.rubric-item:hover,
+.frq-link:hover {
+  background: var(--hover) !important;
+  border-color: var(--line-2) !important;
+}
+.nav-dot {
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.q input[type="text"],
+.fld-in,
+.frq-textarea,
+.bca-input,
+.export-area,
+textarea,
+select {
+  border-radius: 12px !important;
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink) !important;
+}
+:root[data-theme="dark"] .q input[type="text"],
+:root[data-theme="dark"] .fld-in,
+:root[data-theme="dark"] .frq-textarea,
+:root[data-theme="dark"] .bca-input,
+:root[data-theme="dark"] .export-area,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .frq-textarea,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bca-input,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .export-area {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--ink) !important;
+}
+
+.q .explain,
+.model-ans {
+  border-radius: 14px !important;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.ex-walk summary,
+details.sol summary {
+  background: var(--hover) !important;
+  transition: background-color 160ms ease;
+}
+.ex-walk[open] summary,
+details.sol[open] summary {
+  background: var(--note-soft) !important;
+}
+
+/* Toast inside Mock Exam */
+.toast {
+  border-radius: 999px !important;
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  backdrop-filter: blur(26px) saturate(200%);
+}
+
+/* ==========================================================================
+   Mobile Polish & iOS 26 Reader Capsule Safe Bottom Clearance
+   ========================================================================== */
+@media (max-width: 768px) {
+  main {
+    padding: 20px 16px 104px !important;
+  }
+  html.in-study-reader main {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  }
+  .card,
+  .viz,
+  .quiz,
+  .chk,
+  .ex-card,
+  .qcard {
+    border-radius: 18px !important;
+  }
+  .katex-display {
+    padding: 10px 12px !important;
+    font-size: 0.94em;
+  }
+}
+
+.tbl-wrap,
+.katex-display,
+pre,
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.tbl-wrap::-webkit-scrollbar,
+.katex-display::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tbl-wrap::-webkit-scrollbar-track,
+.katex-display::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tbl-wrap::-webkit-scrollbar-thumb,
+.katex-display::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
+
+@media print {
+  body::before { display: none; }
+  .card, .viz, .quiz, .chk, .ex-card, .qcard, .sidebar {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #ffffff !important;
+  }
+}

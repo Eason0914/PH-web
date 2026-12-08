@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN" data-subject-color="magenta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Chemistry 3rd Monthly Test 考前速览（10–20 分钟冲刺版）</title>
+<meta name="description" content="50 分钟 / 72 分考前 10–20 分钟急救速览（无公式表）：3 条扣分红线、Ch03 燃烧分析与强制三行表、Ch04 电解质/强酸白名单/沉淀颜色/水解/滴定、Ch05 三种求 ΔH 对比/标准态/老师剧透原题与 30 秒草稿纸速抄卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --imp:#6d35b8; --imp-soft:#f3edfc; --imp-line:#d8c4f4;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.80); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.12); --bad-line:rgba(242,147,138,.32);
+    --imp:#b78bfa; --imp-soft:rgba(183,139,250,.12); --imp-line:rgba(183,139,250,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.80); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.12); --bad-line:rgba(242,147,138,.32);
+  --imp:#b78bfa; --imp-soft:rgba(183,139,250,.12); --imp-line:rgba(183,139,250,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--page);color:var(--ink);font:15.5px/1.68 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:20;height:54px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:600 14.5px var(--sans);color:var(--ink)}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.badge-fast{font:600 12px var(--sans);padding:3px 9px;border-radius:99px;background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad-line)}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-label{padding:0 10px 8px;font:600 12.5px var(--sans);color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink-2);font-size:13.5px;line-height:1.45;margin-bottom:2px}
+.side-list a:hover{background:var(--hover);text-decoration:none}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:600}
+.side-meta{margin:16px 10px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;color:var(--muted);line-height:1.55}
+.side-meta b{color:var(--ink)}
+
+main{min-width:0;padding:30px 44px 100px}
+.article{max-width:820px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 32px/1.22 var(--serif);letter-spacing:-.01em;margin:0 0 14px;color:var(--ink)}
+
+.exam-meta{padding:14px 16px;border-radius:12px;border:1px solid var(--note-line);background:var(--note-soft);color:var(--ink-2);margin:0 0 16px;font-size:14.5px;line-height:1.7}
+.exam-meta strong{color:var(--ink)}
+
+h2.sec-hd{font:600 23px/1.3 var(--serif);margin:38px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line);color:var(--ink)}
+.sub-hd{font:600 16.5px/1.4 var(--sans);margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 12px;color:var(--ink-2)}
+ul,ol{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0;color:var(--ink-2)}
+strong{color:var(--ink);font-weight:600}
+code{font:0.88em var(--mono);background:var(--code-bg);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line-2);border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.75 var(--mono);color:var(--ink);margin:8px 0 18px}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:10px 0}
+
+/* Callouts */
+.callout{padding:13px 16px;border-radius:12px;border:1px solid var(--line);margin:14px 0 18px}
+.callout .hd{font:700 13.5px var(--sans);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.callout ul{margin:0;padding-left:18px}
+.callout p:last-child{margin-bottom:0}
+.callout.caution{background:var(--bad-soft);border-color:var(--bad-line)} .callout.caution .hd{color:var(--bad)}
+.callout.important{background:var(--imp-soft);border-color:var(--imp-line)} .callout.important .hd{color:var(--imp)}
+.callout.tip{background:var(--ok-soft);border-color:var(--ok-line)} .callout.tip .hd{color:var(--ok)}
+.callout.note{background:var(--note-soft);border-color:var(--note-line)} .callout.note .hd{color:var(--note)}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:480px}
+th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+
+/* Cards & Grids */
+.card{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);margin-bottom:16px}
+.card > .sub-hd:first-child{margin-top:0}
+.check-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.check-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);margin:0}
+.check-box{flex:none;width:16px;height:16px;margin-top:3px;border:2px solid var(--clay);border-radius:4px;display:inline-block}
+
+/* 桌面端保留左侧目录导航，正文保持舒适单栏从上到下顺读 */
+@media (min-width: 960px){
+  .shell{grid-template-columns:248px minmax(0,1fr);max-width:1240px}
+  main{padding:28px clamp(24px,3.2vw,52px) 96px}
+  .article{max-width:860px;margin:0 auto}
+}
+
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:54px;left:0;bottom:0;width:min(290px,84vw);height:auto;z-index:25;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep,.badge-fast{display:none}
+  main{padding:20px 16px 84px}
+  h1.title{font-size:26px}
+  h2.sec-hd{font-size:20px;margin-top:32px}
+}
+
+@media print{
+  .topbar,.sidebar{display:none}
+  .shell{display:block}
+  main{padding:0}
+  .card,.callout,.tbl-wrap{break-inside:avoid}
+}
+</style>
+<link rel="stylesheet" href="../../assets/note-glass.css?v=20261208">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="目录">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <span class="brand"><span class="dot"></span><span>考前紧急速览</span><span class="sep">/</span><span class="subj">AP Chemistry · 3rd MT</span></span>
+  <span class="badge-fast">⚡ 10–20 分钟冲刺版 · 纯净阅读</span>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="切换深浅色">◐ 深浅色</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">速览导航</div>
+    <ul class="side-list" id="toc-list">
+      <li><a href="#sec-0">0. 50 分钟节奏 &amp; 三条扣分红线</a></li>
+      <li><a href="#sec-1">1. Chapter 3：计量、燃烧分析与三行表</a></li>
+      <li><a href="#sec-2">2. Chapter 4：电解质、沉淀、水解与滴定</a></li>
+      <li><a href="#sec-3">3. Chapter 5：热化学核心与原题预告</a></li>
+      <li><a href="#sec-4">4. 考前最后 2 分钟：错题复盘 &amp; 进场清单</a></li>
+    </ul>
+    <div class="side-meta">
+      <div><b>考试时间</b>：50 分钟</div>
+      <div><b>卷面总分</b>：72 分（含 Bonus）</div>
+      <div><b>无公式表</b>：必背 $c_s = 4.18$</div>
+      <div><b>严格范围</b>：Ch03 / Ch04 / Ch05</div>
+    </div>
+  </aside>
+
+  <main>
+    <article class="article">
+      <div class="crumbs"><span>AP Chemistry</span><span class="chev">›</span><span>2026-12-08 11:55</span><span class="chev">›</span><span>3rd Monthly Test 急救速览</span></div>
+      <h1 class="title">AP Chemistry 3rd Monthly Test 考前速览（10–20 分钟冲刺版）</h1>
+
+      <div class="exam-meta">
+        <div><strong>考试信息</strong>：50 分钟 ｜ 卷面总分 <strong>72 分（含 Bonus）</strong> ｜ <strong>不提供公式表与周期表常数</strong>（$c_{s,\text{water}}=4.18$ 必须背）</div>
+        <div><strong>严格范围</strong>：<strong>Ch03</strong>（3.2–3.7）＋ <strong>Ch04</strong>（4.1–4.3, 4.5–4.6）＋ <strong>Ch05</strong>（5.3–5.8）</div>
+      </div>
+
+      <div class="callout caution">
+        <div class="hd">⚠️ 今晚别看这 2 份 <code>class-sum</code> 笔记（不在本次月考范围内！）</div>
+        <ul>
+          <li>❌ <code>2026-11-24-Redox</code>（Ch20 原电池 / Ch4.4 氧化还原均不考）</li>
+          <li>❌ <code>2026-12-07-Ch15</code>（化学平衡 $K, Q$ 是期末内容）</li>
+        </ul>
+      </div>
+
+      <!-- Section 0 -->
+      <h2 class="sec-hd" id="sec-0">0. 50 分钟节奏 &amp; 三条扣分红线（1 分钟）</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">考场时间分配（50 min / 72 pts）</div>
+          <ul>
+            <li><strong>选择题</strong>：控制在 <strong>18–20 分钟</strong>（均速 $\le 1$ 分钟/题，卡壳先跳过）；</li>
+            <li><strong>大题</strong>：<strong>25–27 分钟</strong>；</li>
+            <li><strong>最后 3–5 分钟</strong>：做 5 项防冤枉分检查；</li>
+            <li><strong>策略</strong>：<strong>先稳拿核心 60+ 分，再冲 Bonus</strong>。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">三条绝对红线（老师反复强调）</div>
+          <ol>
+            <li><strong>非 1:1 过量计算题不画“三行表（BCA Table）”直接 0 分</strong>，即使最终答案算对也 0 分。</li>
+            <li><strong>大题缺过程 / 缺单位 / 错有效数字 = 答案对也扣一半分数</strong>。</li>
+            <li><strong>写规范</strong>：证明盐的酸碱性<strong>写方程式</strong>（不要写英文小作文）；严禁出现 $NH_4OH$；焓变图横线必须抄<strong>具体化学式+系数+状态</strong>（写 <code>reactants/products</code> 打叉）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <h2 class="sec-hd" id="sec-1">1. Chapter 3：化学计量、燃烧分析与三行表（4 分钟）</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">1.1 配平与三类反应（3.2）</div>
+          <ul>
+            <li>反应分类：<strong>Combination</strong>（化合 $A+B\to AB$）、<strong>Decomposition</strong>（分解 $AB\to A+B$）、<strong>Combustion</strong>（燃烧：有机物 $+ O_2 \to CO_2 + H_2O$）。</li>
+            <li>配平通式始终用<strong>最小整数系数</strong>（热化学中 $\Delta H_f^\circ$ 反应除外）。</li>
+          </ul>
+          <div class="sub-hd" role="heading" aria-level="3">1.2 经验式、分子式、燃烧分析与结晶水（3.5）</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>题型</th><th>核心套路</th><th>高危避坑（对应教材/习题）</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>质量百分数求式</strong>（Ex 3.14）</td>
+                  <td>设总量 $100\text{ g} \to$ 换 $\text{mol} \to$ 同除最小 $\text{mol} \to$ 化整得经验式 $\to$ 用 $M_{\text{mol}}/M_{\text{emp}}$ 求分子式</td>
+                  <td>题目问 Molecular formula 时<strong>别停在经验式</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>燃烧分析求 $C_xH_yO_z$</strong>（Ex 3.15）</td>
+                  <td>$m_C = n_{CO_2}\times 12.011$；$m_H = \mathbf{2}n_{H_2O}\times 1.008$；<strong>$m_O = m_{\text{sample}} - m_C - m_H$</strong></td>
+                  <td>严禁用 $m_{CO_2}+m_{H_2O}-m_{\text{sample}}$（外界 $O_2$ 参与了反应）；求 $H$ 别漏 $\times 2$</td>
+                </tr>
+                <tr>
+                  <td><strong>结晶水合物 $xH_2O$</strong>（3.93）</td>
+                  <td>加热失重 $= m_{H_2O}$，剩余质量 $= m_{\text{无水盐}}$，$x = n_{H_2O}/n_{\text{盐}}$</td>
+                  <td>例：$\text{MgSO}_4\cdot 7\text{H}_2\text{O}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">1.3 限制反应物：强制三行表（BCA Table）与产率（3.6–3.7）</div>
+          <ul>
+            <li><strong>铁律</strong>：表内<strong>只填 $\text{mol}$ / 粒子数 / 同温同压气体 $V$ 或 $P$</strong>，<strong>严禁填质量（g）</strong>；<strong>只有第二行（Change）按化学计量数比变化</strong>。</li>
+            <li><strong>颗粒图与大题示范（3.101）</strong>：$C_3H_8(g) + 5O_2(g) \to 3CO_2(g) + 4H_2O(g)$</li>
+          </ul>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Stage</th><th class="c">$C_3H_8$</th><th class="c">$5O_2$</th><th class="c">$3CO_2$</th><th class="c">$4H_2O$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Initial (Before)</strong></td><td class="c">$3$</td><td class="c">$10$</td><td class="c">$0$</td><td class="c">$0$</td></tr>
+                <tr><td><strong>Change</strong></td><td class="c">$-2$</td><td class="c">$-10$</td><td class="c">$+6$</td><td class="c">$+8$</td></tr>
+                <tr><td><strong>Final (After)</strong></td><td class="c"><strong>$1$ (excess)</strong></td><td class="c"><strong>$0$ (LR)</strong></td><td class="c"><strong>$6$</strong></td><td class="c"><strong>$8$</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>1:1 例外（3.105）</strong>：计量比 1:1 时可直接比较 $\text{mol}$ 大小；非 1:1（如 3.102）一律画三行表。</li>
+            <li><strong>产率（Percent Yield）</strong>：
+              $$\%\text{ yield} = \frac{\text{actual yield}}{\text{theoretical yield}} \times 100\%$$
+              若题干给出百分比产率（如复习卷 Q7），算出理论产量后<strong>必须乘产率</strong>才能得实际产量。
+            </li>
+            <li><strong>有效数字（Sig Figs）速查</strong>：
+              <ul>
+                <li><strong>乘除</strong>：保留<strong>最少有效数字位数</strong>；<strong>不可丢末尾 0</strong>（<code>0.500</code> 为 3 位，写成 <code>0.5</code> 直接扣分）。</li>
+                <li><strong>加减</strong>：<strong>对齐小数点后位数</strong>（如 <code>0.500 - 0.333 = 0.167</code>；<code>27.5 - 21.0 = 6.5</code> 仅 2 位有效数字）。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <h2 class="sec-hd" id="sec-2">2. Chapter 4：电解质、沉淀、水解与滴定（6 分钟）</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">2.1 强 / 弱 / 非电解质分类（Table 4.2 &amp; 4.3）</div>
+          <ul>
+            <li><strong>Strong Electrolyte (SE)</strong>：<strong>所有离子化合物</strong>（包含不溶沉淀如 $Mg(OH)_2$、$BaSO_4$！）＋ <strong>强酸</strong>。</li>
+            <li><strong>Weak Electrolyte (WE)</strong>：<strong>所有弱酸</strong>（$HF, H_2S, HClO, H_3PO_3, CH_3COOH$ 等）＋ <strong>氨水</strong>（$NH_3 / NH_3\cdot H_2O$）。</li>
+            <li><strong>Non-electrolyte (NE)</strong>：<strong>水 ($H_2O$)</strong>、非酸有机物（醇、糖类）、惰性气体（$Ar$）。</li>
+          </ul>
+          <div class="callout important">
+            <div class="hd">📌 $Mg(OH)_2$ 三重身份陷阱（Quiz Q3）</div>
+            <p>分类题选 <strong>SE</strong>（因为是离子化合物）｜ 写电离方程式用 <strong>$\rightleftharpoons$</strong>（微溶）｜ 写净离子方程式<strong>不拆</strong>（因为是固体 <code>(s)</code>）。</p>
+          </div>
+
+          <div class="sub-hd" role="heading" aria-level="3">2.2 强酸白名单、碱的电离与箭头规则（<code>A.B.S.</code> 大表）</div>
+          <ul>
+            <li><strong>酸电离铁律</strong>：<strong>每步只电离 $1\text{ mol } H^+$</strong>；离子碱一步全拆。</li>
+            <li><strong>强酸白名单（除此之外全是弱酸，用 $\rightleftharpoons$）</strong>：
+              <ul>
+                <li><strong>5A</strong>：$HNO_3$</li>
+                <li><strong>6A</strong>：$H_2SO_4$ —— <strong>仅第一步强电离</strong>：$H_2SO_4(aq) \to H^+(aq) + HSO_4^-(aq)$；<strong>第二步必须用半箭头</strong>：$HSO_4^-(aq) \rightleftharpoons H^+(aq) + SO_4^{2-}(aq)$</li>
+                <li><strong>7A 含氧酸（老大老二，4 O / 3 O）</strong>：$HClO_4, HClO_3, HBrO_4, HBrO_3, HIO_4, HIO_3$</li>
+                <li><strong>7A 无氧酸</strong>：$HCl, HBr, HI$（老师大表含 $HAt$）—— <strong>$HF$ 是弱酸！</strong></li>
+                <li><strong>亚磷酸特例</strong>：$H_3PO_3$ <strong>只有两步电离</strong>（均用 $\rightleftharpoons$，1 个 H 直连 P 不可电离）。</li>
+              </ul>
+            </li>
+            <li><strong>三类碱写法</strong>：
+              <ol>
+                <li><strong>强碱（可溶，单箭头 $\to$）</strong>：第 1A 族 ＋ <strong>$Ca(OH)_2, Sr(OH)_2, Ba(OH)_2$</strong>。</li>
+                <li><strong>沉淀碱（双半箭头 $\rightleftharpoons$，严禁画双头箭头 $\leftrightarrow$，左边标 <code>(s)</code>）</strong>：$Be(OH)_2, Mg(OH)_2, Al(OH)_3, Cu(OH)_2, Fe(OH)_2, Fe(OH)_3, Cr(OH)_3, Sc(OH)_3$。</li>
+                <li><strong>唯一无机弱碱（氨水）</strong>：$NH_3\cdot H_2O(aq) \rightleftharpoons NH_4^+(aq) + OH^-(aq)$ 或 $NH_3(aq)+H_2O(l) \rightleftharpoons NH_4^+(aq)+OH^-(aq)$。<strong>严禁写 $NH_4OH$！</strong></li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">2.3 溶解性速查（Table 4.1）与沉淀颜色</div>
+          <ul>
+            <li><strong>永溶四件套（无例外）</strong>：$NO_3^-$、$CH_3COO^-$（含 $(CH_3COO)_2Pb$）、$NH_4^+$、第 1A 族。</li>
+            <li><strong>高频沉淀与颜色</strong>：
+              <ul>
+                <li><strong>卤化物 ($Cl^-, Br^-, I^-$)</strong>：$Ag^+$（$AgCl$ 白、$AgBr$ 浅黄、$AgI$ 深黄）、$Hg_2^{2+}$（$Hg_2Cl_2$ 白；注意 <strong>$HgCl_2$ 可溶</strong>）、$Pb^{2+}$（<strong>按老师口径记 $PbCl_2$ 为 yellow</strong>）。</li>
+                <li><strong>硫酸盐 ($SO_4^{2-}$)</strong>：$BaSO_4, Hg_2SO_4, PbSO_4$（全白；$CaSO_4, SrSO_4$ 微溶）。</li>
+                <li><strong>硫化物 ($S^{2-}$)</strong>：除 1A、$NH_4^+$、$CaS/SrS/BaS$ 外多为<strong>黑色沉淀</strong>（如 $CuS, PbS, Ag_2S$）。</li>
+                <li><strong>氢氧化物</strong>：$Cu(OH)_2$ <strong>蓝</strong>、$Fe(OH)_2$ <strong>绿</strong>、$Fe(OH)_3$ <strong>黄 / 棕黄</strong>、$Be/Mg/Al(OH)_3$ <strong>白</strong>。</li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="sub-hd" role="heading" aria-level="3">2.4 净离子方程式（Net Ionic）与中和三大陷阱</div>
+          <ul>
+            <li><strong>拆离子双必要条件</strong>：<strong>同时满足 <code>(aq)</code> 且 <code>强电解质</code></strong> 才能拆！液体、气体、固体、弱酸、氨水一律<strong>不拆</strong>。</li>
+            <li><strong>中和反应别无脑写 $H^+ + OH^- \to H_2O$</strong>：
+              <ol>
+                <li>沉淀碱 + 强酸（Quiz Q4b）：$Cu(OH)_2(s) + 2H^+(aq) \to Cu^{2+}(aq) + 2H_2O(l)$</li>
+                <li>弱酸 + 强碱：$CH_3COOH(aq) + OH^-(aq) \to CH_3COO^-(aq) + H_2O(l)$</li>
+                <li>弱碱氨水 + 强酸（复习卷 Q12）：$NH_3(aq) + H^+(aq) \to NH_4^+(aq)$</li>
+              </ol>
+            </li>
+            <li><strong>月考提醒</strong>：大题给全英文描述（不再填空），自己翻化学式 + 配平 + 状态。</li>
+          </ul>
+        </div>
+
+        <div class="card span-2">
+          <div class="sub-hd" role="heading" aria-level="3">2.5 盐类水解与溶液酸碱性（Quiz Q2 &amp; <code>A.B.S.</code> 大表）</div>
+          <div class="callout note">
+            <div class="hd">📝 作答要求</div>
+            <p>判断 pH 后<strong>必须写离子水解方程式作证</strong>（可写 $\rightleftharpoons$；严禁只用英文解释不写方程）。</p>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>pH 范围</th><th>触发离子（谁弱谁水解）</th><th>典型盐 &amp; 示范方程式</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>$\text{pH} &lt; 7$</strong>（酸性）</td>
+                  <td>弱碱/沉淀碱阳离子：$Al^{3+}, Fe^{2+}, Fe^{3+}, Cu^{2+}, NH_4^+$，以及<strong>老师大表明确归为酸性的 $Mg^{2+}$</strong></td>
+                  <td>$MgCl_2, AlCl_3, NH_4Cl, FeCl_3$<br>$Al^{3+} + 3H_2O \rightleftharpoons Al(OH)_3(s) + 3H^+$<br>$NH_4^+ + H_2O \rightleftharpoons NH_3\cdot H_2O + H^+$</td>
+                </tr>
+                <tr>
+                  <td><strong>$\text{pH} = 7$</strong>（中性）</td>
+                  <td>强碱阳离子（1A, $Ca^{2+}, Sr^{2+}, Ba^{2+}$）＋ 强酸阴离子（$Cl^-, Br^-, I^-, NO_3^-, ClO_4^-, ClO_3^-$）</td>
+                  <td>$NaCl, BaCl_2, KClO_4$（无水解）</td>
+                </tr>
+                <tr>
+                  <td><strong>$\text{pH} &gt; 7$</strong>（碱性）</td>
+                  <td>弱酸阴离子：$S^{2-}, CO_3^{2-}, SO_3^{2-}, PO_4^{3-}, CH_3COO^-, F^-$ 以及酸式阴离子 <strong>$HCO_3^-, HS^-$</strong></td>
+                  <td>$Na_2S, Na_2CO_3, CH_3COONa, NaHCO_3$<br>$S^{2-} + H_2O \rightleftharpoons HS^- + OH^-$（多元分步）<br>$CH_3COO^- + H_2O \rightleftharpoons CH_3COOH + OH^-$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">2.6 浓度、稀释与中和滴定（4.5–4.6：<code>4.79, 4.84, 4.89, 4.92</code>）</div>
+          <ul>
+            <li><strong>基本公式</strong>：$M = \dfrac{n}{V(\text{L})}$；稀释 $M_1V_1 = M_2V_2$（两边体积单位统一即可）。</li>
+            <li><strong>单离子浓度（4.84）</strong>：$c(\text{ion}) = M_{\text{salt}} \times \text{下标}$，<strong>溶液体积是纯干扰项</strong>！</li>
+            <li><strong>滴定铁律</strong>：<strong>无论酸碱强弱，完全中和永远满足 $n(H^+) = n(OH^-)$</strong>！
+              <ul>
+                <li>二元酸（$H_2SO_4$）：$2 M_a V_a = M_b V_b$</li>
+                <li>二元碱未知金属鉴定（4.92，$M(OH)_2$）：$n_{M(OH)_2} = \dfrac{1}{2} n_{H^+} \implies M_r = \dfrac{m}{n}$，减去 $2\times 17.01$ 查周期表定元素。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <h2 class="sec-hd" id="sec-3">3. Chapter 5：热化学核心与原题预告（6 分钟）</h2>
+      <div class="two-col">
+        <div class="card span-2">
+          <div class="sub-hd" role="heading" aria-level="3">3.1 三种求 $\Delta H$ 方法终极对比（最容易反号！）</div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>方法</th><th>核心公式</th><th class="c">方向口诀</th><th>关键注意事项</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>生成焓法</strong>（5.7）</td>
+                  <td>$\Delta H^\circ_{\text{rxn}} = \sum n\Delta H_f^\circ(\text{产}) - \sum n\Delta H_f^\circ(\text{反})$</td>
+                  <td class="c"><strong>右减左</strong></td>
+                  <td>精确值；把查表值直接抄在化学式旁边防漏负号</td>
+                </tr>
+                <tr>
+                  <td><strong>键焓法</strong>（5.8，<code>5.98</code>）</td>
+                  <td>$\Delta H \approx \sum BE(\text{断键}) - \sum BE(\text{成键})$</td>
+                  <td class="c"><strong>左减右</strong></td>
+                  <td>估算值；<strong>仅限共价分子</strong>；画路易斯结构防漏双/三键</td>
+                </tr>
+                <tr>
+                  <td><strong>量热法</strong>（5.5）</td>
+                  <td>$q_{\text{rxn}} = -q_{\text{surr}}$，$\Delta H = \dfrac{q_{\text{rxn}}}{n_{\text{LR}}}$</td>
+                  <td class="c"><strong>反号除以 $n$</strong></td>
+                  <td>温度计测的是环境 $q_{\text{surr}}$；结果常需 $\text{J} \to \text{kJ}$（$\div 1000$）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">3.2 量热法：看单位反推公式 + 4 大避坑（<code>5.24–5.27, 5.84–5.85</code>）</div>
+          <ul>
+            <li><strong>记不住公式就看题目给的单位</strong>：
+              <ul>
+                <li><strong>Heat capacity $C$</strong>（$\text{J/}^\circ\text{C}$ 或 $\text{kJ/}^\circ\text{C}$）$\implies q = C\Delta T$（弹式量热计，<strong>绝不要乘样品质量</strong>！）</li>
+                <li><strong>Specific heat $c_s$</strong>（$\text{J/(g}\cdot^\circ\text{C)}$）$\implies q = c_s m \Delta T$（必背 <strong>$c_{s,\text{water}} = 4.18\text{ J/(g}\cdot^\circ\text{C)}$</strong>）</li>
+                <li><strong>Molar heat capacity $C_m$</strong>（$\text{J/(mol}\cdot^\circ\text{C)}$）$\implies q = C_m n \Delta T$，且 $C_m = c_s \cdot M$</li>
+              </ul>
+            </li>
+            <li><strong>4 大避坑</strong>：
+              <ol>
+                <li><strong>咖啡杯溶液质量取总质量</strong>：$m = m_{\text{溶质}} + m_{\text{水}}$（如 <code>5.25</code> $18.6+200.0=218.6\text{ g}$、<code>5.84</code> $8.50+120.0=128.5\text{ g}$），稀溶液默认密度 $1\text{ g/mL}$、$c_s = 4.18$。</li>
+                <li><strong>$\Delta T = T_{\text{final}} - T_{\text{initial}}$</strong>，算完先做<strong>直觉符号自检</strong>：燃烧、强碱溶解、强酸碱中和 $\to$ 放热（$T\uparrow, \Delta H &lt; 0$）；$NH_4NO_3$ 溶解 $\to$ 吸热（$T\downarrow, \Delta H &gt; 0$）。</li>
+                <li><strong>每摩尔焓变</strong>务必除以<strong>限制反应物的 $\text{mol}$</strong>（或按题目指定除以对应物质 $\text{mol}$）。</li>
+                <li><strong>单位换算</strong>：用 $c_s = 4.18\text{ J/(g}\cdot^\circ\text{C)}$ 算出的 $q$ 单位是 $\text{J}$，$\Delta H$ 常要求 $\text{kJ/mol}$，<strong>别忘 $\div 1000$</strong>。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">3.3 标准态、$\Delta H_f^\circ$ 与老师点名原题（<code>5.91, 5.93–5.96</code>）</div>
+          <ul>
+            <li><strong>标准态定义</strong>：<strong>$1\text{ atm}, 298\text{ K}$</strong>；处于标准态的单质 $\Delta H_f^\circ = 0$。</li>
+            <li><strong>单质标准态高危清单</strong>：
+              <ul>
+                <li><strong>卤素</strong>：$F_2(g), Cl_2(g), \mathbf{Br_2(l)}, I_2(s), At_2(s), Ts_2(s)$</li>
+                <li><strong>金属</strong>：全部 <code>(s)</code>，<strong>唯一例外 $\mathbf{Hg(l)}$</strong></li>
+                <li><strong>C / S / P 三巨头（5.91 必背）</strong>：<strong>$C(s,\text{graphite})$</strong>（不是 diamond）、<strong>$S(s)$</strong>（老师明令<strong>禁写 $S_8$</strong>）、<strong>$P_4(s,\text{white})$</strong>（<strong>必须带下标 4</strong>）</li>
+              </ul>
+            </li>
+            <li><strong>标准生成反应两硬条件</strong>：① 反应物<strong>全是标准态单质</strong>；② 生成物<strong>恰好 $1\text{ mol}$</strong>（左边允许分数系数）。留心选择题双重否定（<code>"NOT equal ... EXCEPT"</code>，见 Q27）。</li>
+          </ul>
+
+          <div class="callout tip">
+            <div class="hd">💡 老师课上直接剧透的英文术语 &amp; 必背相变（直接原题考！）</div>
+            <ul>
+              <li>$\Delta H_f^\circ$ = <strong>standard enthalpy change of formation</strong></li>
+              <li>$\Delta H_{\text{vap}}^\circ$ = <strong>standard enthalpy change of vaporization</strong>（剧透考点：写出 $CO_2(l) \to CO_2(g)$ 并用生成焓计算！）</li>
+              <li><strong>6 大相变英文全称</strong>：
+                <ul>
+                  <li>$s \to l$：<strong>melting / fusion</strong>（吸热） ｜ $l \to s$：<strong>freezing</strong>（放热）</li>
+                  <li>$l \to g$：<strong>vaporization</strong>（吸热） ｜ $g \to l$：<strong>condensation</strong>（放热）</li>
+                  <li>$s \to g$：<strong>sublimation</strong>（吸热） ｜ $g \to s$：<strong>deposition</strong>（放热）</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">3.4 Hess 定律“跟踪法” &amp; Ch05 大题规范四件套</div>
+          <ul>
+            <li><strong>Hess 定律（5.28, 5.30, 5.31, 5.88–5.89）</strong>：<strong>严禁设未知数 $X$</strong>！用<strong>跟踪法</strong>三步走：
+              <ol>
+                <li>找目标方程里<strong>只在某一条已知方程出现</strong>的物种；</li>
+                <li>调方向（反方程 $\implies \Delta H$ 变号）＋ 调系数（方程 $\times k \implies \Delta H \times k$）；</li>
+                <li>逐条相加，核对多余中间体完全抵消。</li>
+              </ol>
+            </li>
+            <li><strong>Ch05 大题规范四件套（红笔高频扣分点）</strong>：
+              <ol>
+                <li><strong><code>1 mol rxn</code> 别漏乘系数（5.20, 5.96）</strong>：写热化学方程用最小整数系数，并<strong>必须标物理状态与 $\Delta H$</strong>；例 $2CH_3OH(l)+3O_2(g)\to 2CO_2(g)+4H_2O(g)$ 的 $\Delta H^\circ_{\text{rxn}}$ 是 $1\text{ mol }CH_3OH$ 燃烧焓的 <strong>2 倍</strong>（$-1277.1\text{ kJ/mol rxn}$）。</li>
+                <li><strong>焓变图（5.16, 5.76）</strong>：放热（反应物在上、箭向下）、吸热（反应物在下、箭向上），横线必须抄<strong>完整化学式 + 系数 + 状态</strong>。</li>
+                <li><strong>逆反应为何不能自发（5.20c, 5.79c）</strong>：正反应强放热（$\Delta H &lt; 0$）$\implies$ 逆反应强吸热（$\Delta H &gt; 0$，需要持续外界供能），且违背热力学第二定律（2nd law of thermodynamics）。</li>
+                <li><strong>$H_2O(l)$ vs $H_2O(g)$（5.20d）&amp; 定性比焓（5.77）</strong>：产物为 $H_2O(l)$ 比 $H_2O(g)$ 放热更多（$\lvert \Delta H \rvert$ 更大），因为多释放了冷凝热（$H_2O(g)\to H_2O(l), \Delta H &lt; 0$）。定性比焓：<strong>气 &gt; 液 &gt; 固</strong>；<strong>拆散原子 ($2I$) &gt; 成键分子 ($I_2$)</strong>；<strong>高温 &gt; 低温</strong>。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <h2 class="sec-hd" id="sec-4">4. 考前最后 2 分钟：复习卷必纠错题 &amp; 进场清单</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">4.1 之前复习卷 3 道易错题复盘（已对 ZipGrade 答案）</div>
+          <ul>
+            <li><strong>Q21 选 D</strong>（非 E）：$H_2S$ 是<strong>弱酸</strong>（WE），不是强酸。</li>
+            <li><strong>Q26 选 A</strong>（非 D）：$Sc(g)$ 是气态金属（非标准态），$\Delta H_f^\circ \ne 0$；$Br_2(l)$ 是标准态（$\Delta H_f^\circ = 0$）。</li>
+            <li><strong>Q27 选 B</strong>（非 C）：$3Mg(s)+N_2(g)\to Mg_3N_2(s)$ 才是标准生成反应（C 项 $C_2H_2$ 是化合物不是单质）。</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:0"><em>注：复习卷 Q9 题干印刷 <code>Ca+</code> 已由老师勘误为 $Ca^{2+}$。</em></p>
+        </div>
+
+        <div class="card">
+          <div class="sub-hd" role="heading" aria-level="3">4.2 开考 30 秒草稿纸速抄（防考场脑雾）</div>
+          <pre><code>1. 拆离子 = (aq) + 强电解质；酸1步1H+；禁写 NH4OH；S(s)无8、P4(s,white)、C(s,graphite)
+2. 非1:1过量 → 强制三行表（只填mol，不填g！）
+3. 生成焓 = 右减左；键焓 = 左减右；cs(水) = 4.18 J/(g·°C)；q_rxn = -q_surr
+4. 滴定永远 n(H+) = n(OH-)；燃烧分析 m_O = m_sample - m_C - m_H</code></pre>
+        </div>
+
+        <div class="card span-2">
+          <div class="sub-hd" role="heading" aria-level="3">4.3 交卷前 3 分钟 5 项防冤枉分检查</div>
+          <ul class="check-list">
+            <li><span class="check-box" aria-hidden="true"></span><span><strong>三行表</strong>：非 1:1 限制反应物大题是否画了三行表、且表内没填质量 <code>g</code>？</span></li>
+            <li><span class="check-box" aria-hidden="true"></span><span><strong>箭头与状态</strong>：沉淀碱 / 弱酸 / $HSO_4^-$ 第二步是否用了 $\rightleftharpoons$？热化学式与焓变图是否写全了状态与具体化学式？</span></li>
+            <li><span class="check-box" aria-hidden="true"></span><span><strong>正负号与单位</strong>：$\Delta H$ 放热负/吸热正是否符合直觉？$\text{J}$ 转 $\text{kJ}$ 除 $1000$ 了吗？<code>1 mol rxn</code> 乘系数了吗？</span></li>
+            <li><span class="check-box" aria-hidden="true"></span><span><strong>有效数字</strong>：乘除看最少位、加减对齐小数位，末尾 <code>0</code> 没乱删吧？</span></li>
+            <li><span class="check-box" aria-hidden="true"></span><span><strong>基础单位与步骤</strong>：每道计算题的公式、代入步骤、最终单位都写全了吗？</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+(function(){
+  try{ var th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  document.getElementById('menu-btn').addEventListener('click', function(){
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+  document.getElementById('theme-btn').addEventListener('click', function(){
+    var cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  var links = Array.from(document.querySelectorAll('#toc-list a'));
+  var heads = Array.from(document.querySelectorAll('h2.sec-hd[id]'));
+  function spy(){
+    var cur = heads[0] && heads[0].id;
+    for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top < 120) cur = heads[i].id; }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  addEventListener('scroll', spy, {passive:true});
+  links.forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('sidebar').classList.remove('open'); }); });
+  window.addEventListener('DOMContentLoaded', function(){
+    spy();
+    if(window.renderMathInElement){
+      renderMathInElement(document.body, {
+        delimiters:[
+          {left:'$$',right:'$$',display:true},
+          {left:'$',right:'$',display:false}
+        ],
+        throwOnError:false
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

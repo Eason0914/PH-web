@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-subject-color="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurative Language Quiz（5 大题型互动刷题 + 完整解析）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,60&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none}
+.side-list a:hover{background:var(--hover)}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+.progress{margin:6px 10px 0;font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:760px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:44px 0 14px;padding-top:4px;color:var(--ink)}
+.article p{margin:0 0 16px;color:var(--ink-2)}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--clay-soft);border-color:var(--clay-line)} .callout.tip .ic{color:var(--clay)}
+.viz{margin:4px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.quiz{margin:8px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.quiz-hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.q{padding:16px;border-bottom:1px solid var(--line);transition:background .2s}
+.q:last-child{border-bottom:0}
+.q .stem{color:var(--ink);margin-bottom:10px}
+.q .stem p{margin:0;color:var(--ink)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.q label:hover{background:var(--hover)}
+.q label input{margin-top:5px;accent-color:var(--clay)}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.q.correct{background:var(--ok-soft)} .q.wrong{background:var(--bad-soft)}
+.q .verdict{display:none;font:600 13px var(--sans);margin-top:10px}
+.q.correct .verdict{display:block;color:var(--ok)} .q.wrong .verdict{display:block;color:var(--bad)}
+.q .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.q.revealed .explain{display:block}
+.hl-span{transition:background .2s,color .2s;border-radius:4px;padding:0 2px}
+.hl-span.on{background:var(--clay-soft);color:var(--clay);font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
+@media (min-width: 960px){
+  .shell{grid-template-columns:224px minmax(0,1fr);max-width:none;width:100%}
+  main{padding:28px clamp(20px,2.8vw,44px) 100px}
+  .article{max-width:none}
+  .lede{max-width:96ch}
+  .callout.tip ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+  .quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quiz-hd{grid-column:1 / -1}
+  .quiz .q{border-right:1px solid var(--line)}
+  .quiz .q:nth-of-type(2n+1){border-right:0}
+  #m2-rows,#m3-list,#m4-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #m5-lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px 24px;align-items:start}
+  #m5-lab>div:first-child{grid-row:span 2}
+}
+@media (min-width: 1360px){
+  .shell{grid-template-columns:248px minmax(0,1fr)}
+}
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .icon-btn .txt{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../assets/note-glass.css?v=20261208">
+</head>
+<body>
+<script id="lesson-data" type="application/json">
+{
+  "subject": "Pre-AP English 2",
+  "title": "Figurative Language Quiz（5 大题型完整互动刷题 + 答案解析）",
+  "date": "2026-12-03",
+  "lang": "en",
+  "summary": "Grade 10 / Pre-AP English 2 完整 5 页测验互动版（共 40 题）：Section 1 定义选择（Q1–Q10）、Section 2 例句配对（Q11–Q20）、Section 3 语境释义（Q21–Q25）、Section 4 仿写例句（Q26–Q35）、Section 5 短文找 5 处修辞（Maya 后台拉小提琴）。先自己刷题，再一键核对标准答案！",
+  "key_points": [
+    "**5 大题型全覆盖**：先遮住答案自己做一遍，比直接背红字答案有效 3 倍；每题都支持单独或一键展开标准答案。",
+    "**Section 2 配对关键**：每个选项 A–J 只用一次，注意分辨 **Dramatic irony**（读者知道 Ben 藏了奖牌但教练不知道）vs **Situational irony**（新装防打断警报反而每节课误报打断）。",
+    "**Section 3 释义高分法**：用 plain language 结合上下文说出说话人的真实态度或暗示（如 *wet clay* → can still reshape & make major structural changes）。",
+    "**Section 5 找修辞**：Maya 后台短文里精准藏了 5 种不同手法：**Metaphor**、**Personification**、**Hyperbole**、**Simile**、**Onomatopoeia**。"
+  ],
+  "sections": [
+    {
+      "id": "sec1",
+      "title": "Section 1 | Choose the definition (Q1–Q10)",
+      "body_md": "Circle (select) one answer for each question, then click **Check** to verify immediately.",
+      "quiz": [
+        {
+          "type": "choice",
+          "q": "**1.** Which definition best fits **simile**?",
+          "options": [
+            "Giving a human quality to something nonhuman",
+            "Comparing different things using like or as",
+            "Describing one thing as if it were another",
+            "Describing something through the senses"
+          ],
+          "answer": 1,
+          "explain": "**B.** Simile explicitly compares two different things using *like* or *as*."
+        },
+        {
+          "type": "choice",
+          "q": "**2.** Which definition best fits **hyperbole**?",
+          "options": [
+            "A familiar expression with a nonliteral meaning",
+            "A reference to a familiar person or story",
+            "A description that plays down the scale of an event",
+            "A deliberate exaggeration used for emphasis"
+          ],
+          "answer": 3,
+          "explain": "**D.** Hyperbole is deliberate exaggeration for emphasis, not meant literally."
+        },
+        {
+          "type": "choice",
+          "q": "**3.** Which definition best fits **personification**?",
+          "options": [
+            "Giving human qualities to something nonhuman",
+            "Using an object to represent a larger idea",
+            "Comparing two things using like or as",
+            "Using a word that imitates a sound"
+          ],
+          "answer": 0,
+          "explain": "**A.** Personification attributes human qualities or actions to something nonhuman."
+        },
+        {
+          "type": "choice",
+          "q": "**4.** Which definition best fits **oxymoron**?",
+          "options": [
+            "An unexpected outcome that reverses expectations",
+            "A comparison developed over several lines",
+            "A combination of words whose meanings seem to contradict each other",
+            "A statement whose intended meaning differs from what is said"
+          ],
+          "answer": 2,
+          "explain": "**C.** Oxymoron combines closely connected words with apparently contradictory meanings (e.g., *deafening silence*)."
+        },
+        {
+          "type": "choice",
+          "q": "**5.** Which definition best fits **verbal irony**?",
+          "options": [
+            "A gap between what a character knows and what the reader knows",
+            "A contrast between what a speaker says and what the speaker means",
+            "A contrast between an expected outcome and the actual outcome",
+            "A contrast between two ideas expressed in parallel phrases"
+          ],
+          "answer": 1,
+          "explain": "**B.** Verbal irony contrasts what is spoken with what is actually meant (A = dramatic irony, C = situational irony, D = antithesis)."
+        },
+        {
+          "type": "choice",
+          "q": "**6.** Which definition best fits **extended metaphor**?",
+          "options": [
+            "A description that draws on several different senses",
+            "A series of references to well-known people or events",
+            "A comparison developed through several connected details or lines",
+            "A familiar phrase whose meaning differs from its literal sense"
+          ],
+          "answer": 2,
+          "explain": "**C.** An extended metaphor carries the same comparison across several connected details or lines."
+        },
+        {
+          "type": "choice",
+          "q": "**7.** Which definition best fits **alliteration**?",
+          "options": [
+            "Repetition of vowel sounds in nearby words",
+            "Repetition of a phrase at the start of several lines",
+            "Use of words that imitate the sounds they describe",
+            "Repetition of initial consonant sounds in nearby words"
+          ],
+          "answer": 3,
+          "explain": "**D.** Alliteration repeats **initial consonant sounds** in nearby words (A = assonance, C = onomatopoeia)."
+        },
+        {
+          "type": "choice",
+          "q": "**8.** Which definition best fits **symbolism**?",
+          "options": [
+            "Using something in a text to represent an idea beyond its literal role",
+            "Placing two details side by side to draw attention to a contrast",
+            "Describing a scene through sensory details",
+            "Referring briefly to a familiar story or event"
+          ],
+          "answer": 0,
+          "explain": "**A.** Symbolism uses an object, person, place, or action to stand for a larger abstract idea."
+        },
+        {
+          "type": "choice",
+          "q": "**9.** Which definition best fits **understatement**?",
+          "options": [
+            "Making a situation seem more extreme than it is",
+            "Making a situation seem less significant than it is",
+            "Expressing opposing ideas in balanced phrases",
+            "Revealing information to the reader before a character learns it"
+          ],
+          "answer": 1,
+          "explain": "**B.** Understatement deliberately plays down the seriousness or scale of something."
+        },
+        {
+          "type": "choice",
+          "q": "**10.** Which definition best fits **paradox**?",
+          "options": [
+            "A reference to a well-known story",
+            "A word that imitates the sound it describes",
+            "Two nearby words that share an initial sound",
+            "A statement that seems to contradict itself but can reveal a truth"
+          ],
+          "answer": 3,
+          "explain": "**D.** A paradox is an apparently self-contradictory statement or situation that reveals a deeper truth."
+        }
+      ]
+    },
+    {
+      "id": "sec2",
+      "title": "Section 2 | Match the example (Q11–Q20)",
+      "body_md": "Choose the letter of the best match for each example. **Use each term A–J once.**",
+      "viz_html": "<div id='m2-lab'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:6px;padding:10px 12px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:13.5px;margin-bottom:12px'><div><b>A.</b> Allusion<\/div><div><b>F.</b> Juxtaposition<\/div><div><b>B.</b> Assonance<\/div><div><b>G.</b> Metaphor<\/div><div><b>C.</b> Dramatic irony<\/div><div><b>H.</b> Onomatopoeia<\/div><div><b>D.</b> Idiom<\/div><div><b>I.</b> Simile<\/div><div><b>E.</b> Imagery<\/div><div><b>J.</b> Situational irony<\/div><\/div><div id='m2-rows' style='display:grid;gap:8px'><\/div><div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px'><button type='button' id='m2-check' class='btn'>Check All 10<\/button><button type='button' id='m2-show' class='btn ghost'>Show Answer Key<\/button><button type='button' id='m2-clear' class='btn ghost'>Clear<\/button><span id='m2-score' style='font-weight:600;font-size:13.5px;margin-left:6px'><\/span><\/div><\/div><script>(function(){var L={A:'A. Allusion',B:'B. Assonance',C:'C. Dramatic irony',D:'D. Idiom',E:'E. Imagery',F:'F. Juxtaposition',G:'G. Metaphor',H:'H. Onomatopoeia',I:'I. Simile',J:'J. Situational irony'};var Q=[{n:11,a:'H',t:'The foil lid came off with a sharp rrrip.'},{n:12,a:'C',t:'The reader sees Ben hide the missing medal in his sock. His coach then asks him to help search the lockers.'},{n:13,a:'I',t:'Her fingers felt like icicles against my cheek.'},{n:14,a:'E',t:'Behind the café, the air smelled of burnt sugar and damp cardboard.'},{n:15,a:'D',t:'When the conversation turned to the surprise party, Max warned me, “Don’t spill the beans.”'},{n:16,a:'F',t:'The scene opens on a banquet table piled with untouched food. In the next frame, a child scrapes an empty bowl.'},{n:17,a:'G',t:'Her calendar was a patchwork quilt of lessons, rehearsals and shifts.'},{n:18,a:'B',t:'“slow boats float.”'},{n:19,a:'J',t:'The school installed a new alarm to prevent interruptions. Its repeated false alarms interrupted every lesson that week.'},{n:20,a:'A',t:'As Leo rolled his enormous suitcase toward the tiny overnight ferry, his sister asked, “Expecting another Titanic?”'}];var g=function(i){return document.getElementById(i)};var opts='<option value=\"\">-- Pick --<\/option>'+Object.keys(L).map(function(k){return '<option value=\"'+k+'\">'+L[k]+'<\/option>'}).join('');g('m2-rows').innerHTML=Q.map(function(q,i){return '<div id=\"m2-r'+i+'\" style=\"display:grid;grid-template-columns:165px 1fr;gap:10px;align-items:start;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--page)\"><select id=\"m2-s'+i+'\" style=\"font:13.5px var(--sans);padding:5px 8px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)\">'+opts+'<\/select><div style=\"font-size:14.5px;color:var(--ink)\"><b>'+q.n+'.<\/b> '+q.t+'<div id=\"m2-f'+i+'\" style=\"font-size:12.5px;margin-top:4px\"><\/div><\/div><\/div>'}).join('');g('m2-check').onclick=function(){var ok=0;Q.forEach(function(q,i){var v=g('m2-s'+i).value,r=g('m2-r'+i),f=g('m2-f'+i);if(v===q.a){ok++;r.style.background='var(--ok-soft)';f.style.color='var(--ok)';f.textContent='✓ Correct ('+L[q.a]+')';}else{r.style.background='var(--bad-soft)';f.style.color='var(--bad)';f.textContent='✗ Answer: '+L[q.a];}});g('m2-score').textContent='Score: '+ok+' / 10';};g('m2-show').onclick=function(){Q.forEach(function(q,i){g('m2-s'+i).value=q.a;g('m2-r'+i).style.background='var(--note-soft)';g('m2-f'+i).style.color='var(--link)';g('m2-f'+i).textContent='Key: '+L[q.a];});g('m2-score').textContent='All 10 answers revealed';};g('m2-clear').onclick=function(){Q.forEach(function(q,i){g('m2-s'+i).value='';g('m2-r'+i).style.background='var(--page)';g('m2-f'+i).textContent='';});g('m2-score').textContent='';};})();<\/script>"
+    },
+    {
+      "id": "sec3",
+      "title": "Section 3 | Explain the meaning (Q21–Q25)",
+      "body_md": "In one sentence, explain what each example means in plain language. Use the context to explain what the speaker or narrator suggests, then reveal the model answer.",
+      "viz_html": "<div id='m3-lab'><div style='margin-bottom:10px'><button type='button' id='m3-all' class='btn ghost'>Toggle All Model Answers<\/button><\/div><div id='m3-list' style='display:grid;gap:12px'><\/div><\/div><script>(function(){var Q=[{n:21,d:'Metaphor',q:'“My first draft is wet clay,” Noor said as she moved the ending to the first page.',a:'Noor can still reshape her draft, including making major changes to its structure.'},{n:22,d:'Hyperbole',q:'“By the time this queue moves, I’ll be old enough to retire,” the teenager said.',a:'The queue is moving so slowly that the teenager is impatient.'},{n:23,d:'Verbal irony',q:'The microphone stopped working just as Ravi began his speech. “Wonderful timing,” he muttered.',a:'Ravi means the timing was terrible because the failure interrupted his speech.'},{n:24,d:'Personification',q:'Every time I looked up from the half-finished test, the clock scolded me.',a:'Seeing the time makes the student feel pressured or guilty about working too slowly.'},{n:25,d:'Simile',q:'When her name was called for the solo, Mei’s smile faded like chalk in the rain.',a:'Mei’s smile gradually disappeared when she was called, suggesting her confidence or excitement faded.'}];var g=function(i){return document.getElementById(i)};var openAll=false;g('m3-list').innerHTML=Q.map(function(x,i){return '<div style=\"padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--page)\"><div style=\"font-weight:600;color:var(--ink)\">'+x.n+'. '+x.d+'<\/div><div style=\"margin:4px 0 8px;color:var(--ink-2)\">'+x.q+'<\/div><input type=\"text\" placeholder=\"Type your plain-language explanation first...\" style=\"width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:14px var(--sans)\"><div style=\"margin-top:8px\"><button type=\"button\" data-t3=\"'+i+'\" class=\"btn ghost\" style=\"height:28px;font-size:12px\">Show Model Answer<\/button><\/div><div id=\"m3-a'+i+'\" style=\"display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--clay-soft);border:1px solid var(--clay-line);color:var(--clay);font-size:14px\"><b>Model Answer:<\/b> '+x.a+'<\/div><\/div>'}).join('');g('m3-list').querySelectorAll('[data-t3]').forEach(function(b){b.onclick=function(){var box=g('m3-a'+b.dataset.t3);box.style.display=box.style.display==='none'?'block':'none';}});g('m3-all').onclick=function(){openAll=!openAll;Q.forEach(function(_,i){g('m3-a'+i).style.display=openAll?'block':'none';});};})();<\/script>"
+    },
+    {
+      "id": "sec4",
+      "title": "Section 4 | Write your own examples (Q26–Q35)",
+      "body_md": "Practice writing an original example for each of the 10 devices below, then compare with the quiz answer key's sample sentences.",
+      "viz_html": "<div id='m4-lab'><div style='margin-bottom:10px'><button type='button' id='m4-all' class='btn ghost'>Toggle All Sample Examples<\/button><\/div><div id='m4-list' style='display:grid;gap:9px'><\/div><\/div><script>(function(){var Q=[[26,'Simile','The kite jerked like a fish on a line.'],[27,'Metaphor','My little brother is my alarm clock every Saturday morning.'],[28,'Personification','The old gate grumbled every time we opened it.'],[29,'Hyperbole','My schoolbag weighs more than the bus.'],[30,'Understatement','Looking at the knee-deep water in his kitchen, Dad said, “The floor is a little damp.”'],[31,'Oxymoron','Maya gave the last day of school a cheerful sigh of sweet sorrow.'],[32,'Alliteration','Three tired teachers took the train.'],[33,'Onomatopoeia','The loose shutter hit the wall with a clack.'],[34,'Imagery','The orange peel left a sharp citrus smell on my sticky fingers.'],[35,'Allusion','Cleaning that room will be a Herculean task.']];var g=function(i){return document.getElementById(i)};var openAll=false;g('m4-list').innerHTML=Q.map(function(x,i){return '<div style=\"padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--page)\"><div style=\"display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px\"><b>'+x[0]+'. '+x[1]+'<\/b><button type=\"button\" data-t4=\"'+i+'\" class=\"btn ghost\" style=\"height:26px;padding:0 10px;font-size:12px\">Sample<\/button><\/div><input type=\"text\" placeholder=\"Write your own '+x[1].toLowerCase()+'...\" style=\"width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:14px var(--sans)\"><div id=\"m4-a'+i+'\" style=\"display:none;margin-top:6px;font-size:13.5px;color:var(--clay)\"><b>Key sample:<\/b> '+x[2]+'<\/div><\/div>'}).join('');g('m4-list').querySelectorAll('[data-t4]').forEach(function(b){b.onclick=function(){var box=g('m4-a'+b.dataset.t4);box.style.display=box.style.display==='none'?'block':'none';}});g('m4-all').onclick=function(){openAll=!openAll;Q.forEach(function(_,i){g('m4-a'+i).style.display=openAll?'block':'none';});};})();<\/script>"
+    },
+    {
+      "id": "sec5",
+      "title": "Section 5 | Identify 5 devices in a passage",
+      "body_md": "Read the passage carefully and try to spot **all 5 different types of figurative language** before clicking the reveal button!",
+      "viz_html": "<div id='m5-lab'><div style='padding:16px 18px;border-radius:10px;border:1px solid var(--line);background:var(--page);font:15.5px/1.85 var(--serif);color:var(--ink)'>Maya stood backstage with her violin while the music teacher adjusted the piano stool. Through a gap in the curtain, she could see the first three rows of seats. Her father had come straight from work and was still wearing his name badge. Beyond him, <span class='hl-span' id='h5-1'>the audience was a restless sea<\/span>. When the teacher called her name, Maya walked to the black mark where she had been told to stand. <span class='hl-span' id='h5-2'>The floorboards complained<\/span> beneath her shoes. She set her music on the stand and checked that the second page was turned the right way. The wait for the pianist’s nod <span class='hl-span' id='h5-3'>lasted a thousand years<\/span>. At last he looked up, and she drew her bow across the strings. The first note rose <span class='hl-span' id='h5-4'>like a soap bubble<\/span>. By the second line, she felt confident enough to glance at her father. <span class='hl-span' id='h5-5'>Plink!<\/span> A metal button dropped from her cuff into the open violin case. Her father noticed. Both of them managed to keep a straight face until the piece was over.<\/div><div style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0'><button type='button' id='m5-toggle' class='btn'>Highlight &amp; Reveal All 5 Answers<\/button><\/div><ol id='m5-ans' style='display:none;margin:0;padding-left:20px;line-height:1.8;color:var(--clay);font-size:15px'><li><b>Metaphor<\/b> — “the audience was a restless sea”<\/li><li><b>Personification<\/b> — “The floorboards complained”<\/li><li><b>Hyperbole<\/b> — “lasted a thousand years”<\/li><li><b>Simile<\/b> — “like a soap bubble”<\/li><li><b>Onomatopoeia<\/b> — “Plink!”<\/li><\/ol><\/div><script>(function(){var shown=false;var btn=document.getElementById('m5-toggle'),ans=document.getElementById('m5-ans');btn.onclick=function(){shown=!shown;for(var i=1;i<=5;i++){var sp=document.getElementById('h5-'+i);sp.classList.toggle('on',shown);}ans.style.display=shown?'block':'none';btn.textContent=shown?'Hide Highlights & Answers':'Highlight & Reveal All 5 Answers';};})();<\/script>"
+    }
+  ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Contents">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="reset-btn" type="button"><span class="txt" id="reset-txt"></span></button>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  const T = {brand:'Interactive Quiz', kp:'How to Use This Quiz', quiz:'Section 1 · Choose the Definition', check:'Check', show:'Show Answer', right:'✓ Correct', wrong:'✗ Not quite', ans:'Answer: ', score:(a,b)=>`Section 1 MCQ: ${a}/${b} correct`, reset:'Reset progress', g1:'Quiz Sections'};
+  const KEY = 'class-sum:' + (D.subject||'') + ':' + (D.date||'') + ':' + (D.title||'');
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.4"/></svg>'
+  };
+  function md(src){ return window.marked ? marked.parse(String(src||'')) : String(src||'').replace(/\n/g,'<br>'); }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+  function buildQuiz(sec, si){
+    const wrap = el('div','quiz');
+    wrap.appendChild(el('div','quiz-hd', ICON.check + T.quiz));
+    sec.quiz.forEach((q, qi) => {
+      const qid = si + '.' + qi, box = el('div','q');
+      box.appendChild(el('div','stem', md(q.q)));
+      const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+      q.options.forEach((o, oi) => {
+        const lab = el('label'); const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'q'+qid; inp.value = oi;
+        lab.appendChild(inp); lab.appendChild(el('span', null, '<strong>' + String.fromCharCode(65+oi) + '.</strong> ' + mdInline(o))); box.appendChild(lab);
+      });
+      const getVal = () => [...box.querySelectorAll('input:checked')].map(i => +i.value);
+      const checkVal = v => v.length === ans.length && ans.every(a => v.includes(+a));
+      const row = el('div','row');
+      const b1 = el('button', 'btn', T.check); b1.type = 'button';
+      const b2 = el('button', 'btn ghost', T.show); b2.type = 'button';
+      row.append(b1, b2); box.appendChild(row);
+      const verdict = el('div','verdict'); box.appendChild(verdict);
+      const ansText = ans.map(a => String.fromCharCode(65 + +a)).join(', ');
+      box.appendChild(el('div','explain', '<p><strong>' + T.ans + '</strong>' + ansText + '</p>' + (q.explain ? md(q.explain) : '')));
+      function apply(st){
+        box.classList.toggle('correct', st.ok === true);
+        box.classList.toggle('wrong', st.ok === false);
+        box.classList.toggle('revealed', !!st.revealed || st.ok !== undefined);
+        verdict.textContent = st.ok === true ? T.right : st.ok === false ? T.wrong : '';
+      }
+      b1.addEventListener('click', () => { const v = getVal(); const st = store.get(); st[qid] = {v, ok: checkVal(v), revealed:true}; store.set(st); apply(st[qid]); score(); });
+      b2.addEventListener('click', () => { const st = store.get(); st[qid] = Object.assign(st[qid]||{}, {revealed:true}); store.set(st); apply(st[qid]); });
+      const saved = store.get()[qid];
+      if(saved){ if(saved.v) box.querySelectorAll('input').forEach(i => i.checked = saved.v.includes(+i.value)); apply(saved); }
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function score(){
+    const qAll = document.querySelectorAll('.q').length;
+    const p = document.getElementById('progress'); if(!p || !qAll) return;
+    const st = store.get();
+    const qOk = Object.values(st).filter(v => v && v.ok).length;
+    p.querySelector('.txt').textContent = T.score(qOk, qAll);
+    p.querySelector('.bar>span').style.width = (100 * qOk / qAll) + '%';
+  }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+  function render(){
+    document.getElementById('brand-name').textContent = T.brand;
+    document.getElementById('brand-subj').textContent = D.subject;
+    document.getElementById('reset-txt').textContent = T.reset;
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date].map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', D.title));
+    if(D.summary) art.appendChild(el('p','lede', D.summary));
+    if(D.key_points?.length) art.appendChild(callout('tip', T.kp, '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    const nav = [];
+    D.sections.forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const h = el('h2', null, sec.title); h.id = id; art.appendChild(h);
+      art.appendChild(el('div', 'body', md(sec.body_md)));
+      if(sec.viz_html) art.appendChild(el('div','viz', sec.viz_html));
+      if(sec.quiz?.length) art.appendChild(buildQuiz(sec, si));
+      nav.push([id, sec.title]);
+    });
+    const sb = document.getElementById('sidebar');
+    sb.innerHTML = '<div class="side-group"><div class="side-label">' + T.g1 + '</div><ul class="side-list">' + nav.map(([id,t]) => '<li><a href="#' + id + '">' + t + '</a></li>').join('') + '</ul></div><div class="progress" id="progress"><span class="txt"></span><div class="bar"><span></span></div></div>';
+    runScripts(art); score();
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){ let cur = heads[0]?.id; for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; } links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur)); }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    links.forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => { store.set({}); location.reload(); });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

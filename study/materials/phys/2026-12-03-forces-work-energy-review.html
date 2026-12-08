@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en" data-subject-color="tangerine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Physics C: Mechanics Review — Forces, Work & Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,60&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45;text-decoration:none}
+.side-list a:hover{background:var(--hover)}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+.progress{margin:6px 10px 0;font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:760px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:44px 0 14px;padding-top:4px;color:var(--ink)}
+.article h3{font:600 18px/1.4 var(--sans);margin:26px 0 10px}
+.article p{margin:0 0 16px;color:var(--ink-2)}
+.article li{color:var(--ink-2);margin:4px 0}
+.article strong{color:var(--ink);font-weight:600}
+.article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.article table{width:max-content;max-width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;font-size:15px;display:block;overflow-x:auto}
+.article th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+.article th,.article td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article tr:last-child td{border-bottom:0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border:1px solid var(--note-line);background:var(--note-soft);border-radius:12px;color:var(--ink-2)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:10px 14px;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;margin:14px 0 18px}
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--clay-soft);border-color:var(--clay-line)} .callout.tip .ic{color:var(--clay)}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line)} .callout.warn .ic{color:var(--warn)}
+.callout.note{background:var(--note-soft);border-color:var(--note-line)} .callout.note .ic{color:var(--note)}
+.viz{margin:4px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.viz input[type=range]{accent-color:var(--clay)}
+.quiz{margin:8px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.quiz-hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.q{padding:16px;border-bottom:1px solid var(--line);transition:background .2s}
+.q:last-child{border-bottom:0}
+.q .stem{color:var(--ink);margin-bottom:10px}
+.q .stem p{margin:0;color:var(--ink)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.q label:hover{background:var(--hover)}
+.q label input{margin-top:5px;accent-color:var(--clay)}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.q.correct{background:var(--ok-soft)} .q.wrong{background:var(--bad-soft)}
+.q .verdict{display:none;font:600 13px var(--sans);margin-top:10px}
+.q.correct .verdict{display:block;color:var(--ok)} .q.wrong .verdict{display:block;color:var(--bad)}
+.q .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.q.revealed .explain{display:block}
+details.sol{margin:10px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+details.sol summary{padding:10px 14px;cursor:pointer;font-weight:600;color:var(--clay);list-style:none;user-select:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol[open] summary{border-bottom:1px solid var(--line);background:var(--clay-soft)}
+details.sol .sol-bd{padding:12px 16px;font-size:15px}
+
+/* Per-chapter AI Step-by-Step Worked Examples */
+.ex-pack{margin:16px 0 24px;display:grid;gap:14px}
+.ex-pack-hd{font:600 13px var(--sans);letter-spacing:.03em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.ex-card{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);overflow:hidden}
+.ex-top{padding:14px 16px 12px}
+.ex-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ex-lvl{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--sans);padding:2px 9px;border-radius:999px;border:1px solid transparent}
+.ex-lvl.basic{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+.ex-lvl.adv{background:var(--clay-soft);color:var(--clay);border-color:var(--clay-line)}
+.ex-title{font:600 15.5px/1.4 var(--sans);color:var(--ink)}
+.ex-prompt{font-size:15px;color:var(--ink-2);line-height:1.65}
+.ex-prompt p{margin:0 0 8px}
+.ex-prompt p:last-child{margin:0}
+.ex-walk{border-top:1px solid var(--line)}
+.ex-walk summary{padding:10px 16px;cursor:pointer;font:600 13.5px var(--sans);color:var(--link);background:var(--page);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.ex-walk summary::-webkit-details-marker{display:none}
+.ex-walk summary:hover{background:var(--note-soft)}
+.ex-walk[open] summary{border-bottom:1px solid var(--line);background:var(--note-soft)}
+.ex-walk-body{padding:14px 16px;display:grid;gap:10px;background:var(--surface)}
+.ai-strat{padding:9px 12px;border-radius:8px;background:var(--note-soft);border:1px solid var(--note-line);font-size:14px;color:var(--ink-2)}
+.ai-strat b{color:var(--note)}
+.ai-steps{display:grid;gap:8px}
+.ai-step{padding:10px 12px;border-radius:8px;background:var(--page);border:1px solid var(--line);border-left:3px solid var(--clay);font-size:14.5px;color:var(--ink-2)}
+.ai-step .st-hd{font:600 13.5px var(--sans);color:var(--ink);margin-bottom:4px}
+.ai-step p{margin:0 0 6px}
+.ai-step p:last-child{margin:0}
+.ai-step .katex-display{margin:8px 0;padding:7px 10px}
+.ai-trap{padding:9px 12px;border-radius:8px;background:var(--warn-soft);border:1px solid var(--warn-line);font-size:13.5px;color:var(--ink-2)}
+.ai-trap b{color:var(--warn)}
+.sec-block{margin-top:44px}
+.sec-block>h2{margin-top:0}
+
+/* Widescreen Desktop Split Layout (>=960px): Notes/Questions Left | Labs/AI Walkthrough Right */
+@media (min-width: 960px){
+  .shell{grid-template-columns:224px minmax(0,1fr);max-width:none;width:100%}
+  main{padding:28px clamp(20px,2.8vw,44px) 100px}
+  .article{max-width:none}
+  .lede{max-width:96ch}
+  .callout.tip ul,.callout.warn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,1fr);gap:24px;align-items:start}
+  .sec-grid.has-side .sec-main,.sec-grid.has-side .sec-side{min-width:0;position:sticky;top:72px}
+  .sec-grid.has-side .sec-side .viz{margin-top:0}
+  .sec-grid.has-side .sec-side .ex-pack{margin-top:0}
+  .sec-grid:not(.has-side) .sec-main{max-width:1080px}
+  .ex-pack.is-full .ex-card{display:grid;grid-template-columns:minmax(280px,.84fr) minmax(0,1.16fr);align-items:stretch}
+  .ex-pack.is-full .ex-top{padding:16px 20px}
+  .ex-pack.is-full .ex-walk{border-top:0;border-left:2px solid var(--line-2);display:flex;flex-direction:column}
+  .ex-pack.is-full .ex-walk summary{height:100%;min-height:54px}
+  .ex-pack.is-full .ex-walk[open] summary{height:auto}
+}
+@media (min-width: 1360px){
+  .shell{grid-template-columns:248px minmax(0,1fr)}
+}
+
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .icon-btn .txt{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../assets/note-glass.css?v=20261208">
+</head>
+<body>
+<script id="lesson-data" type="application/json">
+{
+  "subject": "AP Physics C: Mechanics",
+  "title": "AP Physics C: Mechanics Review — Forces, Work & Energy",
+  "date": "2026-12-03",
+  "lang": "en",
+  "summary": "Eason 整理的 AP Physics C 力学月考冲刺全解（KaTeX 高清公式 + 2 个交互实验台 + 每章配套 2 道「常规必拿分 + 进阶拉分题」AI 逐步骤拆解 + 原卷 Q1–Q5 全解）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs 与高频 FRQ 易错点。",
+  "key_points": [
+    "**Spring force**: $\\vec{F}_s = -k\\,\\Delta\\vec{x}$ is **not constant** (never use constant-acceleration kinematics!); always measure $\\Delta x$ from the spring's **natural (relaxed) length**.",
+    "**Resistive drag ODE (FRQ classic)**: For $F = -bv$ falling from rest, separate variables from $m\\frac{dv}{dt} = mg - bv$ to get $v(t) = v_T(1 - e^{-t/\\tau})$ where $v_T = \\frac{mg}{b}$ and $\\tau = \\frac{m}{b}$. Always state **“net force = 0 at terminal velocity”**!",
+    "**Work by a variable force**: Always integrate $W = \\int \\vec{F}\\cdot d\\vec{r}$ (or signed area under $F$–$x$). Power is $P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}$.",
+    "**Work–Energy Theorem**: $W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$ holds for **any** forces (conservative or non-conservative). Know the $\\int m\\frac{dv}{dt}dx = \\int mv\\,dv$ derivation for FRQs!",
+    "**Sign of Potential Energy & Force**: $\\Delta U = -W_{\\text{cons}}$ and $F(x) = -\\frac{dU}{dx}$ — **forgetting the minus sign is the #1 FRQ mistake**. Force always points downhill on a $U(x)$ graph!"
+  ],
+  "sections": [
+    {
+      "id": "spring-force",
+      "title": "1. Spring force",
+      "body_md": "A spring pushes or pulls opposite to its displacement from equilibrium, with magnitude proportional to that displacement (**Hooke's law**).\n\n$$\\vec{F}_s = -k\\,\\Delta\\vec{x}$$\n\n- $k$ = spring constant ($\\text{N/m}$); larger $k$ means a stiffer spring.\n- $\\Delta x$ is measured from the spring's **natural (relaxed) length**, not from where the object started.\n- The minus sign means the force is **restoring**: it always points back toward equilibrium.\n- The force is **not constant**, so you cannot use constant-acceleration kinematics with a spring.\n\n**Vertical spring.** Hanging mass $m$ stretches the spring to a new equilibrium where $k x_0 = mg$. Measured from that new equilibrium, gravity and the spring combine into a single restoring force $-k y$, so the net force behaves just like a horizontal spring.\n\n### Combining springs\n\n| Arrangement | Effective constant | Why |\n|---|---|---|\n| **Parallel (side by side)** | $k_{\\text{eff}} = k_1 + k_2$ | Same stretch, forces add |\n| **Series (end to end)** | $\\frac{1}{k_{\\text{eff}}} = \\frac{1}{k_1} + \\frac{1}{k_2}$ | Same force, stretches add |\n\nCutting a spring in half **doubles its $k$** (each half stretches half as much under the same force).",
+      "examples": [
+        {
+          "level": "basic",
+          "tag": "🟢 常规必拿分",
+          "title": "竖直弹簧的新平衡位置、弹力与瞬时加速度",
+          "prompt": "A massless vertical spring ($k = 120\\text{ N/m}$) hangs from a ceiling. A $0.60\\text{ kg}$ block is attached and lowered slowly until it rests at equilibrium ($g = 9.8\\text{ m/s}^2$). (a) How far does the spring stretch? (b) If the block is pulled down an additional $y = 0.080\\text{ m}$ and released, find the spring force and the block's initial upward acceleration right after release.",
+          "strategy": "遇到竖直弹簧别慌：先用受力平衡 $\\sum F = 0$ 求静伸长量 $x_0$；算**弹力本身**必须用相对原长的总伸长量 $x_0 + y$，而算**合力**时重力 $mg$ 和静弹力 $kx_0$ 刚好抵消，净恢复力直接就是 $ky$！",
+          "steps": [
+            {
+              "hd": "Step 1：求平衡静伸长量 $x_0$（用受力平衡）",
+              "md": "静止平衡时，向上的弹力与向下的重力相等：\n$$k x_0 = mg \\implies x_0 = \\frac{mg}{k} = \\frac{(0.60)(9.8)}{120} = \\mathbf{0.049\\text{ m}} \\; (4.9\\text{ cm})$$"
+            },
+            {
+              "hd": "Step 2：求再下拉 $y = 0.080\\text{ m}$ 时的弹簧弹力 $F_s$",
+              "md": "胡克定律中的伸长量必须从**自然原长**算起，此时总伸长量 $x_{\\text{tot}} = x_0 + y = 0.049 + 0.080 = 0.129\\text{ m}$：\n$$F_s = k(x_0 + y) = 120 \\times 0.129 = \\mathbf{15.5\\text{ N}} \\; (\\text{upward})$$"
+            },
+            {
+              "hd": "Step 3：列牛顿第二定律求释放瞬间的向上加速度 $a$",
+              "md": "取向上为正方向，重力 $mg = (0.60)(9.8) = 5.88\\text{ N}$ 向下：\n$$F_{\\text{net}} = k(x_0 + y) - mg = (k x_0 - mg) + ky = ky = 120(0.080) = 9.6\\text{ N}$$\n（也可以直接用 $15.48 - 5.88 = 9.60\\text{ N}$ 验算）\n$$a = \\frac{F_{\\text{net}}}{m} = \\frac{9.60}{0.60} = \\mathbf{16\\text{ m/s}^2} \\; (\\text{upward})$$"
+            }
+          ],
+          "trap": "高频易错：算**弹力** $F_s$ 时忘了加 $x_0$（漏掉原长到平衡位置的伸长），或者算**合力**时用了 $k(x_0 + y)$ 却忘了减去重力 $mg$！"
+        },
+        {
+          "level": "adv",
+          "tag": "🔥 进阶拉分题",
+          "title": "不等长剪断弹簧再并联：符号推导 $k_{\\text{eff}}$ 与新平衡伸长量",
+          "prompt": "A uniform spring of natural length $L$ and spring constant $k$ is cut into two pieces of lengths $\\frac{1}{3}L$ and $\\frac{2}{3}L$. (a) Find the spring constants $k_1$ and $k_2$ of the two pieces in terms of $k$. (b) The two pieces are then connected in **parallel** to hang a block of mass $m$ vertically. Find $k_{\\text{eff}}$ and the new static stretch $x_{\\text{new}}$ in terms of $m$, $g$, and $k$.",
+          "strategy": "AP C 爱考符号题！核心物理直觉：**均匀弹簧的 $k$ 与长度成反比**（$k \\propto 1/L$），因为相同拉力下每一段分摊到的伸长量与它的长度成正比。",
+          "steps": [
+            {
+              "hd": "Step 1：用“相同拉力分摊伸长量”推各段 $k$",
+              "md": "若对整根原弹簧施力 $F$，总伸长 $\\Delta x = \\frac{F}{k}$。由于均匀，长为 $\\frac{1}{3}L$ 的段只伸长 $\\Delta x_1 = \\frac{1}{3}\\Delta x$，长为 $\\frac{2}{3}L$ 的段伸长 $\\Delta x_2 = \\frac{2}{3}\\Delta x$，且每段内部张力都是 $F$：\n$$k_1 = \\frac{F}{\\Delta x_1} = \\frac{F}{\\frac{1}{3}(F/k)} = \\mathbf{3k}, \\qquad k_2 = \\frac{F}{\\Delta x_2} = \\frac{F}{\\frac{2}{3}(F/k)} = \\mathbf{\\frac{3}{2}k}$$"
+            },
+            {
+              "hd": "Step 2：用串联公式反向验算（考场防粗心绝招）",
+              "md": "把两段拼回原长就是串联，检查是否等于原 $k$：\n$$\\frac{1}{k_1} + \\frac{1}{k_2} = \\frac{1}{3k} + \\frac{2}{3k} = \\frac{3}{3k} = \\frac{1}{k} \\quad \\checkmark$$"
+            },
+            {
+              "hd": "Step 3：两段并联求 $k_{\\text{eff}}$ 与悬挂质量 $m$ 的静伸长量",
+              "md": "并联时两段伸长量相同、恢复力相加：\n$$k_{\\text{eff}} = k_1 + k_2 = 3k + \\frac{3}{2}k = \\mathbf{\\frac{9}{2}k}$$\n竖直悬挂静止平衡时 $k_{\\text{eff}} x_{\\text{new}} = mg$：\n$$x_{\\text{new}} = \\frac{mg}{k_{\\text{eff}}} = \\mathbf{\\frac{2mg}{9k}}$$\n（仅为整根原弹簧静伸长量 $mg/k$ 的 $\\frac{2}{9}$！）"
+            }
+          ],
+          "trap": "直觉陷阱：剪成两半并联得 $4k$，但按 $1:2$ 剪断再并联竟然更硬（$4.5k$）！只要记住 $k_i = (L/L_i)\\,k$，任意比例剪断都能 10 秒秒杀。"
+        }
+      ]
+    },
+    {
+      "id": "drag-force",
+      "title": "2. Resistive (drag) force",
+      "body_md": "A resistive force opposes velocity and grows with speed, so an object approaches a **terminal velocity** exponentially instead of accelerating forever. This is the topic where AP C expects you to set up and solve a **separable differential equation**.\n\n$$\\vec{F}_r = -b\\,\\vec{v} \\quad \\text{(linear, low speed)} \\qquad\\quad F_r = c\\,v^2 \\quad \\text{(quadratic, high speed)}$$\n\n**Terminal velocity.** Terminal speed is reached when **net force = 0**, so drag balances gravity:\n\n$$mg = b\\,v_T \\;\\Rightarrow\\; v_T = \\frac{mg}{b} \\qquad\\qquad mg = c\\,v_T^2 \\;\\Rightarrow\\; v_T = \\sqrt{\\frac{mg}{c}}$$\n\n### Falling from rest with $F = -bv$ (down = positive)\n\n1. **Newton's second law**: $m\\frac{dv}{dt} = mg - bv$.\n2. **Separate variables**: $\\frac{dv}{mg - bv} = \\frac{dt}{m}$.\n3. **Integrate** from $v = 0$ at $t = 0$ to $v$ at $t$: $-\\frac{m}{b}\\ln\\!\\left(\\frac{mg - bv}{mg}\\right) = t$.\n4. **Solve for $v$**, then integrate again for position or differentiate for acceleration:\n\n$$v(t) = v_T\\left(1 - e^{-t/\\tau}\\right), \\qquad a(t) = g\\,e^{-t/\\tau}, \\qquad \\tau = \\frac{m}{b}$$\n\n- $\\tau = m/b$ is the **time constant**: after one $\\tau$, $v$ reaches about **63%** of $v_T$; after $5\\tau$, over **99%**.\n- At $t = 0$, $a = g$ (no drag yet). As $t \\to \\infty$, $a \\to 0$.\n\n**Horizontal coasting with only drag** (initial speed $v_0$, e.g. a boat cutting its engine):\n\n$$v(t) = v_0\\,e^{-bt/m}, \\qquad x_{\\max} = \\frac{m v_0}{b}$$\n\n**Thrown upward with drag:** both gravity and drag point down on the way up, so the ball decelerates faster than $g$; on the way down drag points up, so $a < g$. **Time up is shorter than time down.**\n\n**Graph shapes to recognise:** $v$–$t$ rises and flattens to $v_T$; $a$–$t$ decays from $g$ to $0$; the slope of $v$–$t$ at $t = 0$ equals $g$.",
+      "viz_html": "<div id='dr-lab'><div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px'><b style='font-size:14px'>Interactive Linear Drag Lab（F = −bv 下落曲线）<\/b><button type='button' id='dr-q4' class='btn ghost' style='height:28px;font-size:12px'>Load Practice Q4 (m=2.0 kg, b=4.0 kg/s)<\/button><\/div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px;font-size:13px'><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Mass m: <b id='dr-mv'>2.0<\/b> kg<input id='dr-m' type='range' min='0.5' max='6' step='0.1' value='2.0' style='width:100%'><\/label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Drag coeff b: <b id='dr-bv'>4.0<\/b> kg/s<input id='dr-b' type='range' min='0.5' max='8' step='0.1' value='4.0' style='width:100%'><\/label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Probe time t: <b id='dr-tv'>1.0<\/b> s<input id='dr-t' type='range' min='0' max='3' step='0.05' value='1.0' style='width:100%'><\/label><\/div><svg id='dr-svg' viewBox='0 0 560 190' style='width:100%;height:auto;display:block;border-radius:8px;background:var(--page);border:1px solid var(--line)'><\/svg><div id='dr-out' style='margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink-2)'><\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};var G=9.8;function draw(){var m=+g('dr-m').value,b=+g('dr-b').value,tp=+g('dr-t').value;g('dr-mv').textContent=m.toFixed(1);g('dr-bv').textContent=b.toFixed(1);g('dr-tv').textContent=tp.toFixed(2);var vt=m*G/b,tau=m/b,tmax=Math.max(3,5.2*tau);if(tp>tmax)tp=tmax;var vp=vt*(1-Math.exp(-tp/tau)),ap=G*Math.exp(-tp/tau),yp=vt*(tp-tau*(1-Math.exp(-tp/tau)));var ptsV=[],ptsA=[],N=70;var x0=44,x1=536,y0=160,y1=22,w=x1-x0,h=y0-y1;var vmax=Math.max(vt*1.15,1);for(var i=0;i<=N;i++){var t=tmax*i/N,x=x0+w*(t/tmax);var v=vt*(1-Math.exp(-t/tau)),a=G*Math.exp(-t/tau);ptsV.push(x.toFixed(1)+','+(y0-h*(v/vmax)).toFixed(1));ptsA.push(x.toFixed(1)+','+(y0-h*(a/G)).toFixed(1));}var xTau=x0+w*(tau/tmax),yVt=y0-h*(vt/vmax),xP=x0+w*(tp/tmax),yVP=y0-h*(vp/vmax);var svg='<line x1=\"'+x0+'\" y1=\"'+y0+'\" x2=\"'+x1+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/><line x1=\"'+x0+'\" y1=\"'+y1+'\" x2=\"'+x0+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-width=\"1.2\"/><line x1=\"'+x0+'\" y1=\"'+yVt.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yVt.toFixed(1)+'\" stroke=\"var(--clay)\" stroke-dasharray=\"5 4\" opacity=\"0.7\"/><text x=\"'+(x1-4)+'\" y=\"'+(yVt-5).toFixed(1)+'\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--clay)\">v_T = '+vt.toFixed(2)+' m/s<\/text>';if(xTau<x1-10){svg+='<line x1=\"'+xTau.toFixed(1)+'\" y1=\"'+y1+'\" x2=\"'+xTau.toFixed(1)+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" stroke-dasharray=\"3 3\" opacity=\"0.6\"/><text x=\"'+(xTau+4).toFixed(1)+'\" y=\"'+(y1+12)+'\" font-size=\"10.5\" fill=\"var(--muted)\">τ='+tau.toFixed(2)+'s (63%)<\/text>';}svg+='<polyline fill=\"none\" stroke=\"var(--clay)\" stroke-width=\"2.6\" points=\"'+ptsV.join(' ')+'\"/><polyline fill=\"none\" stroke=\"var(--link)\" stroke-width=\"2\" stroke-dasharray=\"6 3\" points=\"'+ptsA.join(' ')+'\"/><circle cx=\"'+xP.toFixed(1)+'\" cy=\"'+yVP.toFixed(1)+'\" r=\"5\" fill=\"var(--clay)\"/><text x=\"'+x0+'\" y=\"178\" font-size=\"10.5\" fill=\"var(--muted)\">t = 0<\/text><text x=\"'+x1+'\" y=\"178\" text-anchor=\"end\" font-size=\"10.5\" fill=\"var(--muted)\">t = '+tmax.toFixed(1)+' s<\/text><text x=\"'+(x0+8)+'\" y=\"15\" font-size=\"11\" fill=\"var(--clay)\">━ v(t)<\/text><text x=\"'+(x0+62)+'\" y=\"15\" font-size=\"11\" fill=\"var(--link)\">┄ a(t)/g<\/text>';g('dr-svg').innerHTML=svg;g('dr-out').innerHTML='v_T = mg/b = <b>'+vt.toFixed(2)+' m/s<\/b> · τ = m/b = <b>'+tau.toFixed(2)+' s<\/b><br>At t = '+tp.toFixed(2)+' s: v(t) = <b style=\"color:var(--clay)\">'+vp.toFixed(2)+' m/s<\/b> ('+(vp/vt*100).toFixed(1)+'% of v_T) · a(t) = <b style=\"color:var(--link)\">'+ap.toFixed(2)+' m/s²<\/b> · y(t) = <b>'+yp.toFixed(2)+' m<\/b>';}['dr-m','dr-b','dr-t'].forEach(function(id){g(id).addEventListener('input',draw)});g('dr-q4').onclick=function(){g('dr-m').value=2.0;g('dr-b').value=4.0;g('dr-t').value=1.0;draw()};draw()})();<\/script>",
+      "examples": [
+        {
+          "level": "basic",
+          "tag": "🟢 常规必拿分",
+          "title": "水平滑行只受线性阻力：分离变量解 $v(t)$ 与最大滑行距离 $x_{\\max}$",
+          "prompt": "A $50\\text{ kg}$ kayak moving at $v_0 = 4.0\\text{ m/s}$ stops paddling at $t = 0$. The water exerts a linear drag force $F_r = -bv$ with $b = 25\\text{ kg/s}$. (a) Set up and solve the differential equation for $v(t)$. (b) Find the speed at $t = 2.0\\text{ s}$ and the maximum coasting distance $x_{\\max}$ as $t \\to \\infty$.",
+          "strategy": "水平方向只有阻力（无重力分量），是最干净的可分离变量微分方程模板：列 $\\sum F = m\\frac{dv}{dt}$ → 分离变量 → 带上下限定积分 → 对 $v(t)$ 积分求 $x_{\\max}$。",
+          "steps": [
+            {
+              "hd": "Step 1：列微分方程并分离变量",
+              "md": "水平净力就是阻力 $F_r = -bv$：\n$$m\\frac{dv}{dt} = -bv \\implies \\frac{dv}{v} = -\\frac{b}{m}\\,dt$$"
+            },
+            {
+              "hd": "Step 2：两边带初始条件定积分（FRQ 必写上下限！）",
+              "md": "从 $t = 0$ 时 $v = v_0$ 积到时刻 $t$ 时速度 $v$：\n$$\\int_{v_0}^{v} \\frac{dv'}{v'} = -\\frac{b}{m}\\int_0^t dt' \\implies \\ln\\!\\left(\\frac{v}{v_0}\\right) = -\\frac{b}{m}t$$\n取指数并代入 $v_0 = 4.0\\text{ m/s}$、$\\tau = \\frac{m}{b} = \\frac{50}{25} = 2.0\\text{ s}$：\n$$v(t) = v_0 e^{-bt/m} = \\mathbf{4.0\\,e^{-0.50t}\\text{ m/s}}$$"
+            },
+            {
+              "hd": "Step 3：代入 $t = 2.0\\text{ s}$ 并积分求最大滑行距离 $x_{\\max}$",
+              "md": "在 $t = 2.0\\text{ s} = 1\\tau$ 时：\n$$v(2.0) = 4.0\\,e^{-1} \\approx 4.0 \\times 0.368 = \\mathbf{1.47\\text{ m/s}}$$\n求最大距离，把 $v(t)$ 从 $0$ 积到 $\\infty$：\n$$x_{\\max} = \\int_0^{\\infty} v_0 e^{-bt/m}\\,dt = v_0\\left[-\\frac{m}{b}e^{-bt/m}\\right]_0^{\\infty} = \\frac{m v_0}{b} = \\frac{50 \\times 4.0}{25} = \\mathbf{8.0\\text{ m}}$$"
+            }
+          ],
+          "trap": "AP C 评分细则：写不定积分容易忘求常数 $C$，强烈建议全程写**定积分上下限**（$v_0 \\to v$，$0 \\to t$），一次到位直接拿满过程分！"
+        },
+        {
+          "level": "adv",
+          "tag": "🔥 进阶拉分题",
+          "title": "超终端速度向下发射 + 二次阻力 $F_r = cv^2$ 的动力学与图像定性分析",
+          "prompt": "A small steel sphere of mass $m$ falls through air with quadratic drag $F_r = c v^2$. (a) Find the terminal speed $v_T$ in terms of $m, g, c$. (b) If the sphere is launched **straight downward** at $t = 0$ with initial speed $v_0 = 2v_T$ (faster than terminal speed!), find its initial acceleration $a(0)$ (magnitude and direction), describe how $v(t)$ evolves as $t \\to \\infty$, and explain why $t_{\\text{up}} < t_{\\text{down}}$ when thrown upward.",
+          "strategy": "很多同学背死 $v(t) = v_T(1 - e^{-t/\\tau})$，但一旦遇到 **二次阻力** 或 **初速度超过 $v_T$** 就会懵！回归牛顿第二定律 $ma = mg - cv^2$，瞬间秒懂。",
+          "steps": [
+            {
+              "hd": "Step 1：先声明 $\\sum F = 0$ 求终端速度 $v_T$",
+              "md": "达到终端速度时净力为零（FRQ 必须写出这句话！）：\n$$\\sum F = 0 \\implies mg - c v_T^2 = 0 \\implies v_T = \\mathbf{\\sqrt{\\frac{mg}{c}}}$$"
+            },
+            {
+              "hd": "Step 2：代入 $v_0 = 2v_T$ 求初始加速度 $a(0)$",
+              "md": "规定**向下为正**，阻力向上，牛顿第二定律为 $ma = mg - cv^2$。在 $t = 0$ 时 $v_0 = 2v_T$，注意平方带来 **4 倍**阻力：\n$$c v_0^2 = c(2v_T)^2 = 4(c v_T^2) = 4mg$$\n代回牛顿第二定律：\n$$m a(0) = mg - 4mg = -3mg \\implies a(0) = \\mathbf{-3g} \\; (\\text{magnitude } 3g,\\text{ directed UPWARD})$$"
+            },
+            {
+              "hd": "Step 3：判断 $v(t)$ 趋势及上抛/下落时间比较",
+              "md": "- **速度演化**：因为此时向上阻力远大于重力，小球向下运动但**不断减速**，$v(t)$ 从 $2v_T$ 单调下降并从上方渐近逼近 $v_T$（同时 $|a| \\to 0$）。\n- **为何 $t_{\\text{up}} < t_{\\text{down}}$**：上升时重力与阻力**同向向下**（$|a_{\\text{up}}| > g$），下落时两者**反向**（$|a_{\\text{down}}| < g$）；且阻力一直耗散机械能，同一高度处 $v_{\\text{down}} < v_{\\text{up}}$，故上升平均速度严格大于下落平均速度，**上升时间更短**。"
+            }
+          ],
+          "trap": "经典挖坑：题目把速度改成 $2v_T$，如果是线性阻力 $-bv$ 阻力变成 $2mg$（$a = -g$）；但二次阻力 $-cv^2$ 阻力变成 **$4mg$**（$a = -3g$），千万别漏平方！"
+        }
+      ]
+    },
+    {
+      "id": "work-done",
+      "title": "3. Work done",
+      "body_md": "Work is the energy a force transfers to an object as it moves; only the component of force along the displacement counts. In AP C, **work by a variable force is always an integral**.\n\n$$W = \\int_{\\vec{r}_i}^{\\vec{r}_f} \\vec{F}\\cdot d\\vec{r} \\qquad\\Rightarrow\\qquad W = F\\,d\\cos\\theta \\;\\text{ (constant force, straight line)}$$\n\n- **Unit**: joule ($1\\text{ J} = 1\\text{ N}\\cdot\\text{m}$). Work is a scalar and can be positive, negative or zero.\n- $\\theta < 90^\\circ$: positive work (speeds up). $\\theta > 90^\\circ$: negative work (slows down). $\\theta = 90^\\circ$: zero work (e.g. normal force on a level surface, centripetal force in uniform circular motion).\n- Graphically, $W =$ **signed area** under the $F$–$x$ graph.\n- With $F(x)$ given as a function, $W = \\int F(x)\\,dx$; with $F(t)$ or $F(v)$ given, convert first (e.g. use $dx = v\\,dt$).\n\n### Work by common forces\n\n| Force | Work | Notes |\n|---|---|---|\n| Gravity (near Earth) | $W_g = -mg\\Delta y$ | Path-independent; negative when rising |\n| Spring, from $x_1$ to $x_2$ | $W_s = -\\frac{1}{2}k(x_2^2 - x_1^2)$ | Area of a triangle/trapezoid on $F$–$x$ |\n| Kinetic friction | $W_f = -\\mu_k N \\cdot (\\text{path length})$ | Always negative; depends on path |\n| Normal force (fixed surface) | $0$ | Perpendicular to motion |\n| Universal gravity, $r_1$ to $r_2$ | $W = GMm\\left(\\frac{1}{r_2} - \\frac{1}{r_1}\\right)$ | From $\\int (-GMm/r^2)\\,dr$ |\n| Linear drag | $W = -\\int b v^2\\,dt$ | Always negative |\n\n**Net work** = sum of works by each force = work done by the net force.\n\n**Power** is the rate of doing work:\n\n$$P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}$$",
+      "examples": [
+        {
+          "level": "basic",
+          "tag": "🟢 常规必拿分",
+          "title": "斜向上恒力拉箱子：各力做功与瞬时功率（防支持力 $N$ 扣分！）",
+          "prompt": "A student pulls a $10\\text{ kg}$ crate $d = 5.0\\text{ m}$ across a rough horizontal floor ($\\mu_k = 0.25$) with a constant force $F = 60\\text{ N}$ angled at $37^\\circ$ above the horizontal ($\\cos 37^\\circ = 0.80,\\; \\sin 37^\\circ = 0.60,\\; g = 9.8\\text{ m/s}^2$). (a) Find the work done by the pulling force $F$, the normal force $N$, and kinetic friction $f_k$. (b) At an instant when $v = 3.0\\text{ m/s}$, find the student's instantaneous power $P$.",
+          "strategy": "求各力做功分三步：每个力单独算 $F d \\cos\\theta$；**遇到斜拉力必须先画竖直方向受力分析重算 $N$**，绝不能直接拿 $N = mg$ 套摩擦力！",
+          "steps": [
+            {
+              "hd": "Step 1：求拉力做功 $W_F$ 与支持力做功 $W_N$",
+              "md": "拉力与水平位移夹角 $37^\\circ$：\n$$W_F = F d \\cos 37^\\circ = 60 \\times 5.0 \\times 0.80 = \\mathbf{240\\text{ J}}$$\n支持力竖直向上，与水平位移垂直（$\\theta = 90^\\circ$）：\n$$W_N = N d \\cos 90^\\circ = \\mathbf{0\\text{ J}}$$"
+            },
+            {
+              "hd": "Step 2：竖直平衡求真实支持力 $N$，再算摩擦力做功 $W_f$",
+              "md": "因为有向上的分力 $F\\sin 37^\\circ = 60(0.60) = 36\\text{ N}$，竖直方向 $\\sum F_y = 0$：\n$$N + F\\sin 37^\\circ = mg \\implies N = 10(9.8) - 36 = 62\\text{ N}$$\n于是摩擦力 $f_k = \\mu_k N = 0.25 \\times 62 = 15.5\\text{ N}$（与位移夹角 $180^\\circ$）：\n$$W_f = -f_k d = -15.5 \\times 5.0 = \\mathbf{-77.5\\text{ J}}$$"
+            },
+            {
+              "hd": "Step 3：用点积算瞬时功率 $P = \\vec{F}\\cdot\\vec{v}$",
+              "md": "只取沿速度方向的分力：\n$$P = F v \\cos 37^\\circ = 60 \\times 3.0 \\times 0.80 = \\mathbf{144\\text{ W}}$$"
+            }
+          ],
+          "trap": "头号扣分点：直接用 $f_k = \\mu_k mg = 24.5\\text{ N}$ 会算出错误的 $W_f = -122.5\\text{ J}$！只要拉力有竖直分量，$N \\ne mg$！"
+        },
+        {
+          "level": "adv",
+          "tag": "🔥 进阶拉分题",
+          "title": "给的是 $F(t)$ 而不是 $F(x)$：用 $dx = v\\,dt$ 积分求功（与冲量区分！）",
+          "prompt": "A $2.0\\text{ kg}$ particle starts from rest at $x = 0$ at $t = 0$ and moves along the $x$-axis under a time-dependent net force $F(t) = 6t$ (in N, $t$ in s). (a) Find $v(t)$ and instantaneous power $P(t)$. (b) Compute the total work done from $t = 0$ to $t = 2.0\\text{ s}$ via $W = \\int F(t)\\,v(t)\\,dt$, and verify with $\\Delta K$.",
+          "strategy": "看到 $F(t)$ 千万别手快写 $\\int F(t)\\,dt$——那是**冲量（Impulse）**不是功！功是对位移积分 $\\int F\\,dx$，必须先由 $F(t) \\to a(t) \\to v(t)$ 再用 $dx = v\\,dt$ 换元！",
+          "steps": [
+            {
+              "hd": "Step 1：由 $F(t)$ 求加速度 $a(t)$ 再积分得 $v(t)$",
+              "md": "$$a(t) = \\frac{F(t)}{m} = \\frac{6t}{2.0} = 3t\\text{ m/s}^2$$\n由静止出发 $v(0) = 0$：\n$$v(t) = \\int_0^t 3t'\\,dt' = \\mathbf{1.5\\,t^2\\text{ m/s}}$$"
+            },
+            {
+              "hd": "Step 2：写出瞬时功率 $P(t) = F(t)\\,v(t)$ 并对时间积分求功",
+              "md": "$$P(t) = F(t)\\,v(t) = (6t)(1.5\\,t^2) = \\mathbf{9\\,t^3\\text{ W}}$$\n因为 $dW = F\\,dx = F\\,v\\,dt = P(t)\\,dt$：\n$$W = \\int_0^{2.0} 9t^3\\,dt = \\left[\\frac{9}{4}t^4\\right]_0^{2.0} = \\frac{9}{4}(16) = \\mathbf{36\\text{ J}}$$"
+            },
+            {
+              "hd": "Step 3：用动能定理 $\\Delta K$ 交叉验算",
+              "md": "在 $t = 2.0\\text{ s}$ 时 $v(2.0) = 1.5(2.0)^2 = 6.0\\text{ m/s}$：\n$$\\Delta K = \\frac{1}{2}m v(2)^2 - 0 = \\frac{1}{2}(2.0)(6.0)^2 = \\mathbf{36\\text{ J}} \\quad \\checkmark$$"
+            }
+          ],
+          "trap": "致命混淆：$\\int_0^2 6t\\,dt = 12\\text{ N}\\cdot\\text{s}$ 算出的是**动量变化 $\\Delta p$**（冲量），完全不是功！见到 $F(t)$ 问功，脑子立刻亮起 $W = \\int F(t)\\,v(t)\\,dt$ 或 $\\Delta K$。"
+        }
+      ]
+    },
+    {
+      "id": "work-energy",
+      "title": "4. Kinetic energy and the work–energy theorem",
+      "body_md": "The net work done on an object equals its change in kinetic energy. **This holds for any forces, conservative or not.**\n\n$$K = \\tfrac{1}{2}mv^2 \\qquad\\qquad W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2$$\n\n**Derivation (know this for FRQs):**\n\n$$W_{\\text{net}} = \\int F_{\\text{net}}\\,dx = \\int m\\frac{dv}{dt}\\,dx = \\int m\\,v\\,dv = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2$$\n\n- $K$ is never negative and depends only on speed, not direction.\n- Doubling $v$ quadruples $K$; doubling $m$ doubles $K$.\n- If speed is constant, $W_{\\text{net}} = 0$ even though individual forces may do work (e.g. lifting a box at constant speed: $W_{\\text{you}} = +mgh$, $W_g = -mgh$).\n- Use the theorem when the question gives **distance** and asks for **speed** (or vice versa) with **no time involved**.\n- Relation to momentum: $K = \\frac{p^2}{2m}$.",
+      "examples": [
+        {
+          "level": "basic",
+          "tag": "🟢 常规必拿分",
+          "title": "不涉及时间的距离–速度题：粗糙雪地减速与总滑行距离",
+          "prompt": "A $4.0\\text{ kg}$ sled slides across ice at $v_i = 6.0\\text{ m/s}$ and enters a rough snow patch ($\\mu_k = 0.30$) of length $d = 5.0\\text{ m}$ ($g = 9.8\\text{ m/s}^2$). (a) Use the Work–Energy Theorem to find its speed $v_f$ as it exits the patch. (b) How much farther would it slide before stopping if the rough snow continued indefinitely?",
+          "strategy": "题目只给**速度**和**距离**、完全没提时间 $t$ → 动能定理 $W_{\\text{net}} = \\Delta K$ 最快最不容易错。",
+          "steps": [
+            {
+              "hd": "Step 1：算净功 $W_{\\text{net}}$（水平面仅滑动摩擦力做功）",
+              "md": "重力和支持力与水平位移垂直，做功均为 $0$。摩擦力 $f_k = \\mu_k mg = 0.30(4.0)(9.8) = 11.76\\text{ N}$：\n$$W_{\\text{net}} = W_f = -f_k d = -(11.76)(5.0) = -58.8\\text{ J}$$"
+            },
+            {
+              "hd": "Step 2：代入 $W_{\\text{net}} = K_f - K_i$ 解出离境速度 $v_f$",
+              "md": "初动能 $K_i = \\frac{1}{2}(4.0)(6.0)^2 = 72.0\\text{ J}$：\n$$K_f = K_i + W_{\\text{net}} = 72.0 - 58.8 = 13.2\\text{ J}$$\n$$\\frac{1}{2}(4.0)v_f^2 = 13.2 \\implies v_f = \\sqrt{6.6} \\approx \\mathbf{2.57\\text{ m/s}}$$"
+            },
+            {
+              "hd": "Step 3：求完全停下的总距离及剩余滑行距离",
+              "md": "令末动能 $K_f = 0$，注意质量 $m$ 自动约掉：\n$$-\\mu_k m g\\,d_{\\text{total}} = 0 - \\frac{1}{2}m v_i^2 \\implies d_{\\text{total}} = \\frac{v_i^2}{2\\mu_k g} = \\frac{36}{2(0.30)(9.8)} \\approx 6.12\\text{ m}$$\n超过 $5.0\\text{ m}$ 后还能再滑：$6.12 - 5.0 = \\mathbf{1.12\\text{ m}}$。"
+            }
+          ],
+          "trap": "易错点：摩擦力做功永远带**负号**（$W_f = -f_k d$），如果忘写负号会算出离开雪地反而变快，考场一眼就能用物理直觉查错！"
+        },
+        {
+          "level": "adv",
+          "tag": "🔥 进阶拉分题",
+          "title": "变力 $F(x) = 8 - 4x$：求最大速度位置、$v_{\\max}$ 与再次静止点",
+          "prompt": "A $0.50\\text{ kg}$ bead starts from rest at $x = 0$ on a frictionless horizontal wire under a net force $F(x) = 8 - 4x$ (in N, $x$ in m). (a) At what position $x$ does the bead reach its **maximum speed**, and what is $v_{\\max}$? (b) At what position $x > 0$ does the bead momentarily come to rest again?",
+          "strategy": "两个 AP C 高频变力考点合二为一：① **最大速度出现在净力由正变负的零点 $F(x) = 0$**（因为此前一直在做正功加速，此后开始做负功减速）；② **再次静止意味着总净功（$F$–$x$ 正负面积之和）归零**！",
+          "steps": [
+            {
+              "hd": "Step 1：令 $F(x) = 0$ 找最大速度的位置",
+              "md": "当 $0 < x < 2$ 时 $F > 0$（加速）；当 $x > 2$ 时 $F < 0$（减速）。故速度最大值在：\n$$F(x) = 8 - 4x = 0 \\implies \\mathbf{x = 2.0\\text{ m}}$$"
+            },
+            {
+              "hd": "Step 2：积分求 $0 \\to 2\\text{ m}$ 的净功，再用动能定理求 $v_{\\max}$",
+              "md": "$$W_{0\\to 2} = \\int_0^2 (8 - 4x)\\,dx = \\left[8x - 2x^2\\right]_0^2 = 16 - 8 = 8.0\\text{ J}$$\n（也可以直接算 $F$–$x$ 直角三角形面积 $\\frac{1}{2} \\times 2 \\times 8 = 8.0\\text{ J}$！）\n由 $W_{\\text{net}} = \\Delta K$（初速为 $0$）：\n$$\\frac{1}{2}(0.50)v_{\\max}^2 = 8.0 \\implies v_{\\max}^2 = 32 \\implies v_{\\max} = \\sqrt{32} \\approx \\mathbf{5.66\\text{ m/s}}$$"
+            },
+            {
+              "hd": "Step 3：令总净功 $W_{0 \\to x} = 0$ 求再次静止的位置",
+              "md": "再次静止意味着 $K_f = K_i = 0$，即总功归零：\n$$W(x) = \\int_0^x (8 - 4x')\\,dx' = 8x - 2x^2 = 2x(4 - x) = 0$$\n舍去起点 $x = 0$，得再次瞬时静止点 **$\\mathbf{x = 4.0\\text{ m}}$**（$[0,2]$ 的正功 $+8\\text{ J}$ 刚好被 $[2,4]$ 的负功 $-8\\text{ J}$ 抵消）。"
+            }
+          ],
+          "trap": "常见误区：很多同学以为“力归零（$x=2$）就停下来了”——错！$F = 0$ 是加速度归零，速度恰好达到**最大**；真正停下来要等反向负功把全部动能都扣完（$x=4$）。"
+        }
+      ]
+    },
+    {
+      "id": "potential-energy",
+      "title": "5. Potential energy, Conservation & U(x) graphs",
+      "body_md": "Potential energy exists **only for conservative forces**, and it is defined so that the force does work equal to minus the change in $U$. **Force is the negative slope of $U$.**\n\n$$\\Delta U = -W_{\\text{cons}} = -\\int_{x_i}^{x_f} F(x)\\,dx \\qquad\\qquad F(x) = -\\frac{dU}{dx}$$\n\n### Conservative vs non-conservative\n\n| Conservative | Non-conservative |\n|---|---|\n| Work is path-independent | Work depends on path |\n| Work around a closed loop $= 0$ | Closed-loop work $\\ne 0$ |\n| Has a $U$: gravity, spring, electric | No $U$: friction, drag, applied push, tension (in general) |\n\n### Potential energy functions\n\n| Force | $U$ | Zero point |\n|---|---|---|\n| Gravity near Earth | $U = mgh$ | Any height you choose |\n| Spring | $U = \\frac{1}{2}kx^2$ | Natural length ($x = 0$) |\n| Universal gravity | $U = -\\frac{GMm}{r}$ | $r = \\infty$ |\n\n- Only $\\Delta U$ is physical; you may put $U = 0$ anywhere (except where the formula fixes it, as for $-GMm/r$).\n- $U = -GMm/r$ is always negative: a bound object has negative total energy.\n- **Escape speed**: set $\\frac{1}{2}mv^2 - \\frac{GMm}{R} = 0$, giving $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}$.\n\n### Energy conservation\n\n$$K_i + U_i + W_{\\text{nc}} = K_f + U_f \\qquad\\qquad W_{\\text{nc}} = \\Delta E_{\\text{mech}}$$\n\nWith no non-conservative work, mechanical energy $E = K + U$ is constant. Friction gives $W_{\\text{nc}} = -f\\cdot d$, which turns into thermal energy.\n\n### Reading a $U(x)$ graph\n\n- **Force direction**: $F = -dU/dx$, so the force always points **downhill** on the $U$ graph.\n- **Equilibrium**: $dU/dx = 0$. A **minimum** is stable; a **maximum** is unstable; a flat region is neutral.\n- Draw a horizontal line at total energy $E$. $K = E - U$ at each $x$, so the object is only allowed where $U \\le E$.\n- **Turning points** are where $E = U$ ($K = 0$). Motion between two turning points is bound (trapped between them).",
+      "viz_html": "<div id='ux-lab'><div style='font-size:14px;font-weight:600;margin-bottom:8px'>Interactive U(x) Graph Explorer — Practice Q3: U(x) = 2x³ − 6x (J)<\/div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:10px;font-size:13px'><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Total Energy E: <b id='ux-ev'>0.0<\/b> J<input id='ux-e' type='range' min='-5' max='6' step='0.2' value='0' style='width:100%'><\/label><label style='display:block;padding:8px 10px;border-radius:8px;background:var(--page);border:1px solid var(--line)'>Particle position x: <b id='ux-xv'>1.0<\/b> m<input id='ux-x' type='range' min='-2' max='2.2' step='0.05' value='1.0' style='width:100%'><\/label><\/div><svg id='ux-svg' viewBox='0 0 560 205' style='width:100%;height:auto;display:block;border-radius:8px;background:var(--page);border:1px solid var(--line)'><\/svg><div id='ux-out' style='margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink-2)'><\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};function U(x){return 2*x*x*x-6*x}function F(x){return -(6*x*x-6)}function draw(){var E=+g('ux-e').value,xp=+g('ux-x').value;g('ux-ev').textContent=E.toFixed(1);g('ux-xv').textContent=xp.toFixed(2);var x0=42,x1=536,y0=182,y1=20,w=x1-x0,h=y0-y1,xmin=-2.1,xmax=2.3,umin=-7,umax=8;var sx=function(x){return x0+w*(x-xmin)/(xmax-xmin)};var sy=function(u){return y0-h*(u-umin)/(umax-umin)};var pts=[];for(var i=0;i<=110;i++){var x=xmin+(xmax-xmin)*i/110,u=U(x);if(u>=umin-1&&u<=umax+1)pts.push(sx(x).toFixed(1)+','+sy(u).toFixed(1));}var up=U(xp),fp=F(xp),kp=E-up;var yZero=sy(0),xZero=sx(0),yE=sy(E),px=sx(xp),py=sy(Math.max(umin,Math.min(umax,up)));var svg='<line x1=\"'+x0+'\" y1=\"'+yZero.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yZero.toFixed(1)+'\" stroke=\"var(--muted)\" opacity=\"0.4\"/><line x1=\"'+xZero.toFixed(1)+'\" y1=\"'+y1+'\" x2=\"'+xZero.toFixed(1)+'\" y2=\"'+y0+'\" stroke=\"var(--muted)\" opacity=\"0.4\"/><line x1=\"'+x0+'\" y1=\"'+yE.toFixed(1)+'\" x2=\"'+x1+'\" y2=\"'+yE.toFixed(1)+'\" stroke=\"var(--link)\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"'+(x1-4)+'\" y=\"'+(yE-5).toFixed(1)+'\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--link)\">E = '+E.toFixed(1)+' J<\/text><polyline fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.4\" points=\"'+pts.join(' ')+'\"/><circle cx=\"'+sx(-1).toFixed(1)+'\" cy=\"'+sy(4).toFixed(1)+'\" r=\"4.5\" fill=\"var(--bad)\"/><text x=\"'+sx(-1).toFixed(1)+'\" y=\"'+(sy(4)-9).toFixed(1)+'\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--bad)\">x=-1 (unstable max)<\/text><circle cx=\"'+sx(1).toFixed(1)+'\" cy=\"'+sy(-4).toFixed(1)+'\" r=\"4.5\" fill=\"var(--ok)\"/><text x=\"'+sx(1).toFixed(1)+'\" y=\"'+(sy(-4)+16).toFixed(1)+'\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"var(--ok)\">x=+1 (stable min)<\/text>';if(kp>=0){svg+='<line x1=\"'+px.toFixed(1)+'\" y1=\"'+py.toFixed(1)+'\" x2=\"'+px.toFixed(1)+'\" y2=\"'+yE.toFixed(1)+'\" stroke=\"var(--ok)\" stroke-width=\"3\"/>';}svg+='<circle cx=\"'+px.toFixed(1)+'\" cy=\"'+py.toFixed(1)+'\" r=\"6\" fill=\"'+(kp>=0?'var(--clay)':'var(--muted)')+'\"/>';g('ux-svg').innerHTML=svg;g('ux-out').innerHTML='At x = <b>'+xp.toFixed(2)+' m<\/b>: U(x) = <b>'+up.toFixed(2)+' J<\/b> · F(x) = −dU/dx = <b style=\"color:var(--clay)\">'+fp.toFixed(2)+' N<\/b> ('+(Math.abs(fp)<0.05?'equilibrium':(fp>0?'points +x':'points −x'))+')<br>'+(kp>=0?'<span style=\"color:var(--ok)\">Allowed region (U ≤ E): Kinetic energy K = E − U = <b>'+kp.toFixed(2)+' J<\/b><\/span>':'<span style=\"color:var(--bad)\">Classically forbidden (U > E): particle cannot reach x = '+xp.toFixed(2)+' m!<\/span>');}g('ux-e').addEventListener('input',draw);g('ux-x').addEventListener('input',draw);draw()})();<\/script>",
+      "examples": [
+        {
+          "level": "basic",
+          "tag": "🟢 常规必拿分",
+          "title": "重力势能 + 弹簧势能 + 粗糙段耗能：一站式能量守恒",
+          "prompt": "A $1.5\\text{ kg}$ cart starts from rest at height $h = 3.0\\text{ m}$ on a frictionless curved track, reaches the bottom ($y = 0$), and compresses a horizontal spring ($k = 300\\text{ N/m}$). ($g = 9.8\\text{ m/s}^2$) (a) Find the speed at the bottom. (b) Find the maximum compression $x_{\\max}$ of the spring. (c) If a $d = 2.0\\text{ m}$ rough flat section ($\\mu_k = 0.25$) is placed right before the spring, find the new compression $x_{\\max}'$.",
+          "strategy": "统一套用万能能量方程 $K_i + U_i + W_{\\text{nc}} = K_f + U_f$：选好初末状态（挑速度或高度为 $0$ 的点最省计算！），把非保守力（摩擦）直接放进 $W_{\\text{nc}}$。",
+          "steps": [
+            {
+              "hd": "Step 1：最高点 → 最低点，用机械能守恒求底端速度",
+              "md": "无摩擦时 $W_{\\text{nc}} = 0$，取底端 $y = 0$ 为重力势能零点：\n$$mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh} = \\sqrt{2(9.8)(3.0)} = \\sqrt{58.8} \\approx \\mathbf{7.67\\text{ m/s}}$$"
+            },
+            {
+              "hd": "Step 2：最高点 → 弹簧最大压缩（跳过中间底端一步到位！）",
+              "md": "初末状态速度都为 $0$，全部重力势能转成弹性势能：\n$$mgh = \\frac{1}{2}k x_{\\max}^2 \\implies (1.5)(9.8)(3.0) = \\frac{1}{2}(300)x_{\\max}^2$$\n$$44.1 = 150\\,x_{\\max}^2 \\implies x_{\\max} = \\sqrt{0.294} \\approx \\mathbf{0.542\\text{ m}}$$"
+            },
+            {
+              "hd": "Step 3：加入粗糙段后用 $E_i + W_{\\text{nc}} = E_f$",
+              "md": "粗糙段摩擦做功 $W_{\\text{nc}} = -\\mu_k mg\\,d = -(0.25)(1.5)(9.8)(2.0) = -7.35\\text{ J}$：\n$$44.1 - 7.35 = \\frac{1}{2}(300)x_{\\max}'^2 \\implies 36.75 = 150\\,x_{\\max}'^2 \\implies x_{\\max}' = \\sqrt{0.245} \\approx \\mathbf{0.495\\text{ m}}$$"
+            }
+          ],
+          "trap": "记住第 6 节铁律：绝不要重复计算重力（要么算 $U_g = mgh$，要么算 $W_g$，二选一），另外摩擦做功 $W_{\\text{nc}}$ 永远放在方程左边为**负值**（或右边写 $+f_k d$）。"
+        },
+        {
+          "level": "adv",
+          "tag": "🔥 进阶拉分题",
+          "title": "双势阱 $U(x) = x^4 - 8x^2$：平衡分类、受力加速度、越垒与折返点",
+          "prompt": "A $0.50\\text{ kg}$ particle moves in a 1D conservative potential $U(x) = x^4 - 8x^2$ (in J, $x$ in m). (a) Find all equilibrium positions and classify each as stable or unstable. (b) Released from rest at $x = 1.0\\text{ m}$, find the force $F$ and initial acceleration at $x = 1.0\\text{ m}$. (c) Determine whether the particle can cross $x = 0$, find its maximum speed $v_{\\max}$, and find the other turning point.",
+          "strategy": "这是 AP Physics C $U(x)$ 图像冲 5 分的标志性压轴题型！记住四连招：一阶导为零找平衡 → 二阶导正负判稳定 → $F = -dU/dx$ 算受力与加速度 → 画总能量线 $E$ 判势垒、求 $K_{\\max} = E - U_{\\min}$ 与折返点 $U(x) = E$。",
+          "steps": [
+            {
+              "hd": "Step 1：一阶导归零找全部平衡点，二阶导判稳定/不稳定",
+              "md": "$$\\frac{dU}{dx} = 4x^3 - 16x = 4x(x^2 - 4) = 0 \\implies x = 0,\\; +2\\text{ m},\\; -2\\text{ m}$$\n求二阶导 $\\frac{d^2U}{dx^2} = 12x^2 - 16$：\n- $x = 0$：$U''(0) = -16 < 0$（极大值，$U(0) = 0\\text{ J}$）→ **Unstable equilibrium**\n- $x = \\pm 2\\text{ m}$：$U''(\\pm 2) = 12(4) - 16 = +32 > 0$（极小值，$U(\\pm 2) = -16\\text{ J}$）→ **Stable equilibria**"
+            },
+            {
+              "hd": "Step 2：用 $F(x) = -dU/dx$ 求释放瞬间的受力与加速度",
+              "md": "千万别漏负号！力总是指向势能下坡方向：\n$$F(x) = -\\frac{dU}{dx} = -(4x^3 - 16x) = 16x - 4x^3$$\n代入 $x = 1.0\\text{ m}$：\n$$F(1.0) = 16(1.0) - 4(1.0)^3 = \\mathbf{+12\\text{ N}} \\; (\\text{points in }+x\\text{ toward }x = +2)$$\n$$a = \\frac{F}{m} = \\frac{12}{0.50} = \\mathbf{+24\\text{ m/s}^2}$$"
+            },
+            {
+              "hd": "Step 3：由总能量 $E$ 判越垒、求最大速度 $v_{\\max}$ 与另一折返点",
+              "md": "在 $x = 1.0\\text{ m}$ 静止释放（$K_i = 0$），总机械能：\n$$E = U(1.0) = (1.0)^4 - 8(1.0)^2 = -7.0\\text{ J}$$\n- **能否穿过 $x = 0$？** 中间势垒高度 $U(0) = 0\\text{ J} > E = -7.0\\text{ J}$（在该处 $K = E - U < 0$，物理禁止），所以粒子被困在右侧势阱 $x > 0$ 中，**无法穿过 $x = 0$**。\n- **最大速度**：出现在势能最低点 $x = +2\\text{ m}$（$U_{\\min} = -16\\text{ J}$）：\n$$K_{\\max} = E - U_{\\min} = -7.0 - (-16) = 9.0\\text{ J} = \\frac{1}{2}(0.50)v_{\\max}^2 \\implies v_{\\max} = \\sqrt{36} = \\mathbf{6.0\\text{ m/s}}$$\n- **另一折返点（$K = 0 \\implies U(x) = E$）**：\n$$x^4 - 8x^2 = -7 \\implies (x^2 - 1)(x^2 - 7) = 0 \\implies x = \\sqrt{7} \\approx \\mathbf{2.65\\text{ m}}$$\n（因被困在 $x > 0$ 区间，粒子在 $x = 1.0\\text{ m}$ 与 $x = 2.65\\text{ m}$ 之间往返运动。）"
+            }
+          ],
+          "trap": "负号陷阱警告：$E = -7.0\\text{ J}$ 和 $U_{\\min} = -16\\text{ J}$ 都是负数，算 $K = E - U$ 时一定要写 $-7 - (-16) = +9\\text{ J}$；千万别因为 $E < 0$ 就误以为动能是负的（只要 $E \\ge U$ 就允许运动）！"
+        }
+      ]
+    },
+    {
+      "id": "practice-problems",
+      "title": "6. Practice problems (Q1–Q5 MCQ & FRQ)",
+      "body_md": "Use $g = 9.8\\text{ m/s}^2$. Try each problem before checking or revealing the solution!\n\n### Q3 (short answer)\nA particle has $U(x) = 2x^3 - 6x\\text{ (J)}$. (a) Find the equilibrium positions and classify them. (b) Find the force at $x = 2\\text{ m}$.\n\n<details class=\"sol\"><summary>Reveal Q3 Solution</summary><div class=\"sol-bd\"><p>(a) $\\frac{dU}{dx} = 6x^2 - 6 = 0 \\implies x = \\pm 1\\text{ m}$. $\\frac{d^2U}{dx^2} = 12x$: positive at $x = +1$ (minimum, <strong>stable</strong>), negative at $x = -1$ (maximum, <strong>unstable</strong>).</p><p>(b) $F = -\\frac{dU}{dx} = -(6\\cdot 4 - 6) = \\mathbf{-18\\text{ N}}$ (pointing in $-x$).</p></div></details>\n\n### Q4 (FRQ, drag)\nA $2.0\\text{ kg}$ object is released from rest and falls with a resistive force $F = -bv$, where $b = 4.0\\text{ kg/s}$.\n(a) Find the terminal speed. (b) Derive $v(t)$. (c) Find the speed and the distance fallen at $t = 1.0\\text{ s}$. (d) How much work does drag do in the first $1.0\\text{ s}$?\n\n<details class=\"sol\"><summary>Reveal Q4 Step-by-Step Solution</summary><div class=\"sol-bd\"><ol><li><strong>(a)</strong> At terminal speed $\\sum F = 0$: $mg = bv_T \\implies v_T = \\frac{(2.0)(9.8)}{4.0} = \\mathbf{4.9\\text{ m/s}}$.</li><li><strong>(b)</strong> $m\\frac{dv}{dt} = mg - bv \\implies \\int_0^v \\frac{dv}{mg - bv} = \\int_0^t \\frac{dt}{m} \\implies v(t) = \\frac{mg}{b}\\left(1 - e^{-bt/m}\\right) = \\mathbf{4.9(1 - e^{-2t})\\text{ m/s}}$. Time constant $\\tau = m/b = 0.50\\text{ s}$.</li><li><strong>(c)</strong> $v(1.0) = 4.9(1 - e^{-2}) = 4.9(0.865) \\approx \\mathbf{4.24\\text{ m/s}}$. Integrating $v(t)$: $y(t) = v_T\\left[t - \\tau(1 - e^{-t/\\tau})\\right] = 4.9[1 - 0.5(0.865)] \\approx \\mathbf{2.78\\text{ m}}$.</li><li><strong>(d)</strong> Work–energy: $W_g + W_{\\text{drag}} = \\Delta K$. $W_g = mgy = 19.6 \\times 2.78 \\approx 54.5\\text{ J}$; $\\Delta K = \\frac{1}{2}(2.0)(4.24)^2 \\approx 18.0\\text{ J}$. So $W_{\\text{drag}} \\approx 18.0 - 54.5 = \\mathbf{-36.6\\text{ J}}$.</li></ol></div></details>\n\n### Q5 (FRQ, energy with friction and spring)\nA $2.0\\text{ kg}$ block starts from rest and slides $1.5\\text{ m}$ down a $30^\\circ$ incline ($\\mu_k = 0.20$), then hits a spring ($k = 500\\text{ N/m}$) parallel to the incline.\n(a) Find the block's speed just before it touches the spring. (b) Find the maximum compression of the spring.\n\n<details class=\"sol\"><summary>Reveal Q5 Step-by-Step Solution</summary><div class=\"sol-bd\"><ol><li>Forces along the incline while moving down: $mg\\sin 30^\\circ = 9.8\\text{ N}$ (down the slope); friction $\\mu_k mg\\cos 30^\\circ = 0.20 \\times 19.6 \\times 0.866 \\approx 3.39\\text{ N}$ (up the slope). Net driving force $\\approx 6.41\\text{ N}$.</li><li><strong>(a)</strong> $W_{\\text{net}} = \\Delta K$ over $1.5\\text{ m}$: $6.41 \\times 1.5 \\approx 9.61\\text{ J} = \\frac{1}{2}(2.0)v^2$, so $v \\approx \\mathbf{3.10\\text{ m/s}}$.</li><li><strong>(b)</strong> From the start to maximum compression $x$ (gravity and friction act over $1.5 + x$): $6.41(1.5 + x) = \\frac{1}{2}(500)x^2 \\implies 250x^2 - 6.41x - 9.61 = 0$.</li><li>Quadratic formula (positive root): $x = \\frac{6.41 + \\sqrt{6.41^2 + 4\\cdot 250\\cdot 9.61}}{500} \\approx \\mathbf{0.21\\text{ m}}$.</li><li><em>Check</em>: ignoring the extra distance $x$ would give $0.196\\text{ m}$, so friction and gravity during compression matter here!</li></ol></div></details>",
+      "quiz": [
+        {
+          "type": "choice",
+          "q": "**Q1 (MCQ).** A spring ($k = 200\\text{ N/m}$) is compressed $0.10\\text{ m}$ and launches a $0.50\\text{ kg}$ block across a frictionless floor. What is the block's speed?",
+          "options": ["1.0 m/s", "2.0 m/s", "2.8 m/s", "4.0 m/s"],
+          "answer": 1,
+          "explain": "$\\frac{1}{2}kx^2 = \\frac{1}{2}(200)(0.10)^2 = 1.0\\text{ J} = \\frac{1}{2}mv^2$, so $v^2 = 2(1.0)/0.50 = 4 \\implies v = \\mathbf{2.0\\text{ m/s}}$ **(B)**."
+        },
+        {
+          "type": "choice",
+          "q": "**Q2 (MCQ).** A force $F(x) = 3x^2 - 2x$ (N, $x$ in m) acts on an object. How much work does it do from $x = 0$ to $x = 2\\text{ m}$?",
+          "options": ["4 J", "8 J", "12 J", "16 J"],
+          "answer": 0,
+          "explain": "$W = \\int_0^2 (3x^2 - 2x)\\,dx = [x^3 - x^2]_0^2 = 8 - 4 = \\mathbf{4\\text{ J}}$ **(A)**."
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    "**Measuring spring stretch from the wrong point**: $x$ is always from the **natural (relaxed) length**.",
+    "**Using $W = Fd$ for a spring or any variable force**: Integrate $W = \\int F(x)\\,dx$, or take signed area under $F$–$x$.",
+    "**Sign of $U$**: $\\Delta U = -W_{\\text{cons}}$. Forgetting the minus sign is the most common FRQ error.",
+    "**Writing $F = +dU/dx$**: It is **$F = -dU/dx$**.",
+    "**Counting a force twice**: either include gravity as $W_g$ OR as $\\Delta U_g$, never both.",
+    "**Drag ODE**: keep the sign convention consistent (choose down = positive for falling objects) and show the separation and limits of integration.",
+    "**Writing $v_T = mg/b$ without saying “net force = 0 at terminal velocity”**: FRQs reward stating the condition.",
+    "**Treating static friction as doing work on a rolling or walking object**: it does **no work** when there is no slipping.",
+    "**Choosing a method**: time involved → Newton's laws/kinematics; distance and speed only → energy; collisions → momentum.",
+    "**“Justify” or “derive” questions**: start from a fundamental equation ($\\sum F = ma$, $W = \\int \\vec{F}\\cdot d\\vec{r}$, $F = -dU/dx$) and substitute step by step."
+  ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Contents">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="reset-btn" type="button"><span class="txt" id="reset-txt"></span></button>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  const T = {brand:'Review Sheet', kp:'Core Exam Equations & Rules', pit:'Common Mistakes & Exam Tips', quiz:'Interactive MCQ Check', check:'Check', show:'Show Answer', right:'✓ Correct', wrong:'✗ Try again', ans:'Answer: ', score:(a,b)=>`MCQ ${a}/${b} correct`, reset:'Reset progress', g1:'Topics', g2:'Exam Tips'};
+  const KEY = 'class-sum:' + (D.subject||'') + ':' + (D.date||'') + ':' + (D.title||'');
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    warn:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3l7.5 13h-15z"/><path d="M10 8.5v3.5M10 14.3v.2"/></svg>',
+    note:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.4"/></svg>'
+  };
+  function md(src){
+    src = String(src||'');
+    const math = [];
+    src = src.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^\$\n]+?\$/g, m => { math.push(m); return '\u0000M' + (math.length-1) + '\u0000'; });
+    let html = window.marked ? marked.parse(src) : src.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    return html.replace(/\u0000M(\d+)\u0000/g, (_,i) => math[+i].replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+  }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+  function renderMath(root){
+    if(window.renderMathInElement) renderMathInElement(root, {delimiters:[
+      {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}], throwOnError:false});
+  }
+  function buildExamples(sec){
+    const pack = el('div', 'ex-pack');
+    pack.appendChild(el('div', 'ex-pack-hd', '✦ 本章精讲例题 · 常规题 + 进阶题（先自己想，再点开 AI 逐步骤拆解）'));
+    sec.examples.forEach((ex) => {
+      const card = el('div', 'ex-card');
+      const top = el('div', 'ex-top');
+      top.appendChild(el('div', 'ex-badges',
+        '<span class="ex-lvl ' + (ex.level === 'adv' ? 'adv' : 'basic') + '">' + ex.tag + '</span>' +
+        '<span class="ex-title">' + mdInline(ex.title) + '</span>'
+      ));
+      top.appendChild(el('div', 'ex-prompt', md(ex.prompt)));
+      card.appendChild(top);
+
+      const det = document.createElement('details');
+      det.className = 'ex-walk';
+      det.appendChild(el('summary', null, '<span>📖 展开 AI 逐步骤拆解（共 ' + ex.steps.length + ' 步 + 防坑点）</span><span>▾</span>'));
+      const bd = el('div', 'ex-walk-body');
+      if(ex.strategy) bd.appendChild(el('div', 'ai-strat', '<b>AI 思路定位：</b>' + mdInline(ex.strategy)));
+      const stepsWrap = el('div', 'ai-steps');
+      ex.steps.forEach((st) => {
+        const sb = el('div', 'ai-step');
+        sb.appendChild(el('div', 'st-hd', mdInline(st.hd)));
+        sb.appendChild(el('div', null, md(st.md)));
+        stepsWrap.appendChild(sb);
+      });
+      bd.appendChild(stepsWrap);
+      if(ex.trap) bd.appendChild(el('div', 'ai-trap', '<b>⚠️ AP C 防坑提醒：</b>' + mdInline(ex.trap)));
+      det.appendChild(bd);
+      card.appendChild(det);
+      pack.appendChild(card);
+    });
+    return pack;
+  }
+  function buildQuiz(sec, si){
+    const wrap = el('div','quiz');
+    wrap.appendChild(el('div','quiz-hd', ICON.check + T.quiz));
+    sec.quiz.forEach((q, qi) => {
+      const qid = si + '.' + qi, box = el('div','q');
+      box.appendChild(el('div','stem', md(q.q)));
+      const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+      q.options.forEach((o, oi) => {
+        const lab = el('label'); const inp = document.createElement('input');
+        inp.type = 'radio'; inp.name = 'q'+qid; inp.value = oi;
+        lab.appendChild(inp); lab.appendChild(el('span', null, '<strong>' + String.fromCharCode(65+oi) + '.</strong> ' + mdInline(o))); box.appendChild(lab);
+      });
+      const getVal = () => [...box.querySelectorAll('input:checked')].map(i => +i.value);
+      const checkVal = v => v.length === ans.length && ans.every(a => v.includes(+a));
+      const row = el('div','row');
+      const b1 = el('button', 'btn', T.check); b1.type = 'button';
+      const b2 = el('button', 'btn ghost', T.show); b2.type = 'button';
+      row.append(b1, b2); box.appendChild(row);
+      const verdict = el('div','verdict'); box.appendChild(verdict);
+      const ansText = ans.map(a => String.fromCharCode(65 + +a)).join(', ');
+      box.appendChild(el('div','explain', '<p><strong>' + T.ans + '</strong>' + ansText + '</p>' + (q.explain ? md(q.explain) : '')));
+      function apply(st){
+        box.classList.toggle('correct', st.ok === true);
+        box.classList.toggle('wrong', st.ok === false);
+        box.classList.toggle('revealed', !!st.revealed || st.ok !== undefined);
+        verdict.textContent = st.ok === true ? T.right : st.ok === false ? T.wrong : '';
+      }
+      b1.addEventListener('click', () => { const v = getVal(); const st = store.get(); st[qid] = {v, ok: checkVal(v), revealed:true}; store.set(st); apply(st[qid]); score(); renderMath(box); });
+      b2.addEventListener('click', () => { const st = store.get(); st[qid] = Object.assign(st[qid]||{}, {revealed:true}); store.set(st); apply(st[qid]); renderMath(box); });
+      const saved = store.get()[qid];
+      if(saved){ if(saved.v) box.querySelectorAll('input').forEach(i => i.checked = saved.v.includes(+i.value)); apply(saved); }
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+  function score(){
+    const qAll = document.querySelectorAll('.q').length;
+    const p = document.getElementById('progress'); if(!p || !qAll) return;
+    const st = store.get();
+    const qOk = Object.values(st).filter(v => v && v.ok).length;
+    p.querySelector('.txt').textContent = T.score(qOk, qAll);
+    p.querySelector('.bar>span').style.width = (100 * qOk / qAll) + '%';
+  }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+  function render(){
+    document.getElementById('brand-name').textContent = T.brand;
+    document.getElementById('brand-subj').textContent = D.subject;
+    document.getElementById('reset-txt').textContent = T.reset;
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date, 'By Eason'].map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', D.title));
+    if(D.summary) art.appendChild(el('p','lede', D.summary));
+    if(D.key_points?.length) art.appendChild(callout('tip', T.kp, '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    const lessonNav = [], reviewNav = [];
+    D.sections.forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const wrap = el('section', 'sec-block');
+      const h = el('h2', null, sec.title); h.id = id; wrap.appendChild(h);
+      const body = el('div', 'body', md(sec.body_md));
+      body.querySelectorAll('blockquote').forEach(bq => bq.replaceWith(callout('note', '', bq.innerHTML)));
+
+      const hasVizOrQuiz = !!(sec.viz_html || sec.quiz?.length);
+      const hasExamples = !!sec.examples?.length;
+      const grid = el('div', 'sec-grid' + (hasVizOrQuiz || hasExamples ? ' has-side' : ''));
+      const left = el('div', 'sec-main');
+      left.appendChild(body);
+      grid.appendChild(left);
+
+      if(hasVizOrQuiz){
+        const right = el('div', 'sec-side');
+        if(sec.viz_html) right.appendChild(el('div','viz', sec.viz_html));
+        if(sec.quiz?.length) right.appendChild(buildQuiz(sec, si));
+        grid.appendChild(right);
+        wrap.appendChild(grid);
+        if(hasExamples){
+          const pack = buildExamples(sec);
+          pack.classList.add('is-full');
+          wrap.appendChild(pack);
+        }
+      } else if(hasExamples){
+        const right = el('div', 'sec-side');
+        right.appendChild(buildExamples(sec));
+        grid.appendChild(right);
+        wrap.appendChild(grid);
+      } else {
+        wrap.appendChild(grid);
+      }
+
+      art.appendChild(wrap);
+      lessonNav.push([id, sec.title]);
+    });
+    if(D.pitfalls?.length){
+      art.appendChild(el('hr'));
+      const h = el('h2', null, T.pit); h.id = 'pitfalls'; art.appendChild(h);
+      art.appendChild(callout('warn', '', '<ul>' + D.pitfalls.map(p => '<li>' + mdInline(p) + '</li>').join('') + '</ul>'));
+      reviewNav.push(['pitfalls', T.pit]);
+    }
+    const sb = document.getElementById('sidebar');
+    const group = (label, items) => items.length ? '<div class="side-group"><div class="side-label">' + label + '</div><ul class="side-list">' + items.map(([id,t]) => '<li><a href="#' + id + '">' + t + '</a></li>').join('') + '</ul></div>' : '';
+    sb.innerHTML = group(T.g1, lessonNav) + group(T.g2, reviewNav) + '<div class="progress" id="progress"><span class="txt"></span><div class="bar"><span></span></div></div>';
+    runScripts(art); renderMath(document.body); score();
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){ let cur = heads[0]?.id; for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; } links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur)); }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    links.forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => { store.set({}); location.reload(); });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN" data-subject-color="magenta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.5 量热法 + 5.8 键焓法补充（Calorimetry &amp; Bond Enthalpy）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+/* 视觉风格参考 Claude 官方文档：暖白纸色底、衬线标题、无衬线正文、三栏布局、圆角提示框 */
+:root{
+  --page:#faf9f5; --bg:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.05); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --accent:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --warn:#a15c07; --warn-soft:#fbf3e4; --warn-line:#f0dcb4;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --bad:#b3372b; --bad-soft:#fbeceb; --bad-line:#f1cbc7;
+  --code-bg:#f0eee6;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --bg:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --accent:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+    --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+    --code-bg:#262624;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --bg:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.06); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --accent:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.10); --warn-line:rgba(227,176,92,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  --bad:#f2938a; --bad-soft:rgba(242,147,138,.10); --bad-line:rgba(242,147,138,.30);
+  --code-bg:#262624;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none;opacity:.8}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sep{color:var(--faint);font-weight:400}
+.brand .subj{font-weight:500;color:var(--ink-2)}
+.topbar .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{display:none}
+
+/* 三栏 */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1280px;margin:0 auto}
+.sidebar{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:20px 12px 24px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
+.side-group{margin:0 0 18px}
+.side-label{padding:0 10px 6px;font:600 13px var(--sans);color:var(--ink)}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.45}
+.side-list a:hover{background:var(--hover);text-decoration:none}
+.side-list a.active{background:var(--active);color:var(--ink);font-weight:500}
+.progress{margin:6px 10px 0;font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .3s}
+
+main{min-width:0;padding:36px 48px 120px}
+.article{max-width:740px;margin:0 auto}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumbs .chev{color:var(--faint)}
+h1.title{font:600 34px/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+.lede{font-size:17px;color:var(--muted);margin:0 0 28px}
+.article h2{font:600 24px/1.3 var(--serif);margin:48px 0 14px;padding-top:4px;color:var(--ink)}
+.article h3{font:600 18px/1.4 var(--sans);margin:28px 0 10px}
+.article p{margin:0 0 16px;color:var(--ink-2)}
+.article li{color:var(--ink-2);margin:4px 0}
+.article strong{color:var(--ink);font-weight:600}
+.article hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.article code{font:0.88em var(--mono);background:var(--code-bg);padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.article pre{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.6 var(--mono)}
+.article pre code{background:none;border:0;padding:0}
+.article table{width:max-content;max-width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 20px;font-size:15px;display:block;overflow-x:auto}
+.article th{text-align:left;font-weight:600;color:var(--ink);background:var(--hover)}
+.article th,.article td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article tr:last-child td{border-bottom:0}
+.article blockquote{margin:0 0 16px;padding:12px 16px;border:1px solid var(--note-line);background:var(--note-soft);border-radius:12px;color:var(--ink-2)}
+.article blockquote p:last-child{margin:0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+
+/* 提示框（文档里的 Note / Tip / Warning） */
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin:0 0 20px}
+.callout .ic{flex:none;width:20px;height:20px;margin-top:2px}
+.callout .bd{min-width:0;flex:1}
+.callout .hd{font-weight:600;color:var(--ink);margin-bottom:4px}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin:3px 0}
+.callout.tip{background:var(--clay-soft);border-color:var(--clay-line)} .callout.tip .ic{color:var(--clay)}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn-line)} .callout.warn .ic{color:var(--warn)}
+.callout.note{background:var(--note-soft);border-color:var(--note-line)} .callout.note .ic{color:var(--note)}
+.tag{display:inline-block;font:600 11px/1 var(--sans);letter-spacing:.02em;padding:4px 7px;border-radius:6px;background:var(--clay-soft);color:var(--clay);border:1px solid var(--clay-line);margin-right:6px;vertical-align:2px}
+.tag.doubt{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+
+.viz{margin:4px 0 22px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.viz input[type=range]{accent-color:var(--clay)}
+
+/* 自测卡片 */
+.quiz{margin:8px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.quiz-hd{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.q{padding:16px;border-bottom:1px solid var(--line);transition:background .2s}
+.q:last-child{border-bottom:0}
+.q .stem{color:var(--ink);margin-bottom:10px}
+.q .stem p{margin:0;color:var(--ink)}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink-2)}
+.q label:hover{background:var(--hover)}
+.q label input{margin-top:5px;accent-color:var(--clay)}
+.q input[type=text]{font:15px var(--sans);padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--page);color:var(--ink);min-width:220px;max-width:100%}
+.q input[type=text]:focus{outline:2px solid var(--clay-line);border-color:var(--clay)}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{height:32px;padding:0 14px;border-radius:8px;font:500 13px var(--sans);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--page)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.btn:hover{opacity:.88}
+.q.correct{background:var(--ok-soft)} .q.wrong{background:var(--bad-soft)}
+.q .verdict{display:none;font:600 13px var(--sans);margin-top:10px}
+.q.correct .verdict{display:block;color:var(--ok)} .q.wrong .verdict{display:block;color:var(--bad)}
+.q .explain{display:none;margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--page);border:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.q .explain p:last-child{margin-bottom:0}
+.q.revealed .explain{display:block}
+
+/* 自查清单 */
+.chk{margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.chk-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.chk-hd .l{display:flex;align-items:center;gap:8px}
+.chk-hd .cnt{font:500 12px var(--mono);color:var(--muted)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink-2);transition:background .15s}
+.chk label:last-child{border-bottom:0}
+.chk label:hover{background:var(--hover)}
+.chk label input{margin-top:4px;accent-color:var(--clay);flex:none}
+.chk label.done{background:var(--ok-soft);color:var(--muted)}
+.chk label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+.sec-block{margin-top:44px}
+.sec-block>h2{margin-top:0}
+
+/* 桌面宽屏左右分栏（左讲解、右交互实验与自测题），手机与窄屏保持原单栏排版 */
+@media (min-width: 960px){
+  .shell{grid-template-columns:224px minmax(0,1fr);max-width:none;width:100%}
+  main{padding:28px clamp(20px,2.8vw,44px) 100px}
+  .article{max-width:none}
+  .lede{max-width:96ch}
+  .callout.tip ul,.callout.warn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 26px}
+  .sec-grid.has-side{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(350px,.98fr);gap:24px;align-items:start}
+  .sec-grid.has-side .sec-main,.sec-grid.has-side .sec-side{min-width:0;position:sticky;top:72px}
+  .sec-grid.has-side .sec-side .viz,.sec-grid.has-side .sec-side .quiz{margin-top:0}
+  .sec-grid:not(.has-side) .sec-main{max-width:1080px}
+}
+@media (min-width: 1360px){
+  .shell{grid-template-columns:248px minmax(0,1fr)}
+}
+
+@media (max-width: 860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;top:56px;left:0;bottom:0;width:min(300px,85vw);height:auto;z-index:15;transform:translateX(-105%);transition:transform .2s;box-shadow:none}
+  .sidebar.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .menu-btn{display:inline-flex}
+  .brand .subj,.brand .sep{display:none}
+  main{padding:24px 16px 100px}
+  h1.title{font-size:28px}
+  .article h2{font-size:21px;margin-top:40px}
+  .icon-btn .txt{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../assets/note-glass.css?v=20261208">
+</head>
+<body>
+<!--
+  class-sum 模板。只需替换下面 lesson-data 里的 JSON（以及 <title>）。
+-->
+<script id="lesson-data" type="application/json">
+{
+ "subject": "AP Chemistry",
+ "title": "5.5 量热法 + 5.8 键焓法补充（Calorimetry & Bond Enthalpy）",
+ "date": "2026-11-24",
+ "lang": "zh",
+ "summary": "AP 化学第 3 次月考 Ch05 5.5 量热法 + 5.8 键焓法专项补充：键焓左减右 vs 生成焓右减左、ΔH = q_p 环境温度计、三大算 q 公式单位反推互动计算器、弹式/咖啡杯量热计与中和热例题 + 13 道随堂自测。",
+ "key_points": [
+  "求 ΔH 三种方法：键焓 **左减右**，生成焓 **右减左**，量热实验 calorimetry",
+  "$\\Delta H = q_p$；温度计测的是**环境**，所以 $q_{rxn} = -q_{surr}$",
+  "$q = c_s m\\Delta T$ / $q = C\\Delta T$ / $q = C_m n\\Delta T$：**看单位反推**用哪个，目标是乘出 J",
+  "水的比热容 **4.18 J/(g·°C)** 要背；水溶液一律近似为纯水，m 取**溶液总质量**",
+  "ΔH 的负号先用常识预判，“这个负号如果丢了的话，那全盘就全白算了”"
+ ],
+ "sections": [
+  {
+   "id": "review",
+   "title": "复习：键焓 vs 生成焓",
+   "body_md": "到这一章为止，求反应焓变 ΔH 一共有三种方法，前两种都是**查表 + 求和**。\n\n**① 键焓 bond enthalpy（左减右）**\n\n$$\\Delta H = \\sum BE_{\\text{broken}} - \\sum BE_{\\text{formed}}$$\n\n表里的键焓定义为**断键吸收的能量**（正值）。反应物一侧在断键，所以直接加；生成物一侧在成键、放能，所以要加负号。只适用于能画结构式的纯分子（共价）反应，你只数那些单键、双键、三键。\n\n**② 标准生成焓 ΔHf°（右减左）**\n\n$$\\Delta H^\\circ_{rxn} = \\sum n\\,\\Delta H_f^\\circ(\\text{products}) - \\sum n\\,\\Delta H_f^\\circ(\\text{reactants})$$\n\n为什么是右减左？formation 的定义是“由单质生成 1 mol 该物质”。生成物的生成反应方向本来就对；反应物 A、B 的生成反应要**倒过来**才能用 Hess's law（赫斯定律）相加，倒过来 ΔH 变号，所以左边整体带负号。别忘了乘配平系数。\n\n[老师] 把这两个公式分清楚，哪个是左减右，哪个是右减左。\n\n> 记忆技巧（补充）：键焓的“表”记的是**拆**的代价，所以“拆掉的（左）减去建起的（右）”；生成焓的“表”记的是**造**出来的代价，所以“造出的（右）减去原料（左）”。\n\n选哪个公式，就看题目给的是什么数据。",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "题目给了一张 H–H、Cl–Cl、H–Cl 的键焓表，求 $H_2 + Cl_2 \\to 2HCl$ 的 ΔH。正确的列式是？",
+     "options": [
+      "$[BE(H\\!-\\!H) + BE(Cl\\!-\\!Cl)] - 2\\,BE(H\\!-\\!Cl)$",
+      "$2\\,BE(H\\!-\\!Cl) - [BE(H\\!-\\!H) + BE(Cl\\!-\\!Cl)]$",
+      "$2\\,\\Delta H_f^\\circ(HCl) - 0$",
+      "$BE(H\\!-\\!H) + BE(Cl\\!-\\!Cl) + 2\\,BE(H\\!-\\!Cl)$"
+     ],
+     "answer": 0,
+     "explain": "给的是键焓，用**左减右**：反应物断的键减去生成物成的键。选项 C 是生成焓法，用的不是题目给的数据。"
+    },
+    {
+     "type": "choice",
+     "q": "生成焓法里，反应物的 ΔHf° 前面为什么要带负号？",
+     "options": [
+      "因为反应物的生成反应要倒过来才能和其他反应相加，逆反应 ΔH 变号",
+      "因为反应物总是吸热的",
+      "因为键焓都是正值",
+      "因为单质的 ΔHf° 是零"
+     ],
+     "answer": 0,
+     "explain": "这是 Hess's law 的应用：反应物在目标反应的左边，而它的生成反应把它放在右边，要倒过来用，所以变号。"
+    }
+   ]
+  },
+  {
+   "id": "qp",
+   "title": "ΔH = q_p：温度计测的是谁？",
+   "body_md": "第三种方法是**做实验**。焓变的本质没有什么高端的：它就是**恒压条件下**吸收或放出的热量，$\\Delta H = q_p$。实验室里压强本来就不变，这个条件自然满足。\n\n热量用八年级物理的公式算：\n\n$$q = c_s\\, m\\, \\Delta T, \\qquad \\Delta T = T_{final} - T_{initial}$$\n\n实验只需要读温度计：初温、末温。\n\n**课堂讨论：温度上升，为什么反而是放热反应？**\n\n直觉：温度升高 → 能量升高 → 不就是吸热吗？问题出在**主语**。温度计伸不进 A、B、C、D 分子里，它只能测周围的水溶液，也就是**环境 surroundings**。\n\n- 环境（水）温度升高 → 环境**吸热**\n- 环境吸的热从哪来？→ 反应（**系统 system**）**放出**的\n\n所以：\n\n$$q_{rxn} = -q_{surr} \\quad\\Longrightarrow\\quad \\Delta H_{rxn} = -\\,c_s m \\Delta T_{water}$$\n\n[老师] 环境吸热反推系统放热，所以这个公式严谨一些，需要添一个负号。\n\n**水的比热容**：$c_s = 4.18\\ \\text{J/(g·°C)}$，自然界最大。含义：1 g 水升高 1 °C 吸 4.18 J，降低 1 °C 放 4.18 J。\n\n[老师] 4.18 这个数据是要背的。AP 考试公式表里会有，但我们的考试不给公式表。",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "咖啡杯量热计里做一个水溶液反应，温度计读数**下降**了。下列说法正确的是？",
+     "options": [
+      "水（环境）放热，反应吸热，ΔH > 0",
+      "水吸热，反应放热，ΔH < 0",
+      "水放热，反应放热，ΔH < 0",
+      "无法判断，因为不知道 q 的符号"
+     ],
+     "answer": 0,
+     "explain": "温度计测的是环境。环境降温说明环境放出热量，这些热被反应吸收了，所以反应是吸热的，ΔH > 0（比如“冰宝宝”冷敷袋）。"
+    },
+    {
+     "type": "fill",
+     "q": "水的比热容 $c_s$ = ____ J/(g·°C)（填数字）",
+     "answer": [
+      "4.18",
+      "4.184"
+     ],
+     "explain": "4.18 J/(g·°C)，要背。"
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "title": "三个算 q 的公式：看单位反推",
+   "body_md": "| 物理量 | 符号 | 单位 | 公式 |\n|---|---|---|---|\n| 比热容 specific heat capacity | $c_s$ | J/(g·°C) | $q = c_s m\\Delta T$ |\n| 热容 heat capacity | $C$（大写，无下标） | J/°C 或 kJ/°C | $q = C\\Delta T$ |\n| 摩尔热容 molar heat capacity | $C_m$ | J/(mol·°C) | $q = C_m n\\Delta T$ |\n\n关系：$C = c_s \\times m$——热容就是“整个物体”升高 1 °C 要的热，已经把质量算进去了。\n\n[老师] 这个公式我到现在自己都没有背过，因为具体做题的时候，我都是根据单位反推的。\n\n**单位反推法**：目标永远是乘出焦耳。\n\n- 参数单位是 J/(g·°C) → 还缺“g”和“°C”→ 乘 m、乘 ΔT\n- 参数单位是 kJ/°C → 只缺“°C”→ 只乘 ΔT\n- 参数单位是 J/(mol·°C) → 乘 n、乘 ΔT\n\n题目不会告诉你这个参数叫什么、用什么符号；还可能出现第四、第五种参数，原则一样。\n\n[老师] 他把质量也给你了，但是他给你这个参数是一个热容……又多乘了一个质量。千万不要。\n\n下面的计算器可以切换三种模式，看看单位是怎么约掉的。",
+   "viz_html": "<div style='border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)'><div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px'><label>参数类型 <select id='cz-mode' style='font:inherit;padding:3px'><option value='cs'>比热容 c_s：J/(g·°C)<\/option><option value='C'>热容 C：kJ/°C<\/option><option value='Cm'>摩尔热容 C_m：J/(mol·°C)<\/option><\/select><\/label><\/div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px'><label>参数值 <input id='cz-p' type='number' step='any' value='4.18' style='width:100%;font:inherit'><\/label><label id='cz-amt-l'>质量 m (g) <input id='cz-amt' type='number' step='any' value='218.6' style='width:100%;font:inherit'><\/label><label>T₁ (°C) <input id='cz-t1' type='number' step='any' value='23.7' style='width:100%;font:inherit'><\/label><label>T₂ (°C) <input id='cz-t2' type='number' step='any' value='44.5' style='width:100%;font:inherit'><\/label><\/div><div id='cz-units' style='margin-top:12px;font-family:var(--mono);font-size:14px;color:var(--muted)'><\/div><div id='cz-out' style='margin-top:8px;font-size:17px'><\/div><div id='cz-bar' style='margin-top:10px;height:14px;border-radius:7px;background:var(--line);overflow:hidden'><div id='cz-fill' style='height:100%;width:0;transition:width .3s'><\/div><\/div><div id='cz-note' style='margin-top:8px;font-size:14px;color:var(--muted)'><\/div><\/div><script>(function(){var g=function(i){return document.getElementById(i)};var mode=g('cz-mode'),p=g('cz-p'),amt=g('cz-amt'),amtL=g('cz-amt-l'),t1=g('cz-t1'),t2=g('cz-t2');var presets={cs:{p:4.18,a:218.6,t1:23.7,t2:44.5},C:{p:8.5,a:'',t1:25.00,t2:29.49},Cm:{p:75.3,a:2.0,t1:20.0,t2:30.0}};function setMode(){var m=mode.value,s=presets[m];p.value=s.p;t1.value=s.t1;t2.value=s.t2;if(m==='C'){amtL.style.display='none'}else{amtL.style.display='';amtL.firstChild.nodeValue=(m==='cs'?'质量 m (g) ':'物质的量 n (mol) ');amt.value=s.a}calc()}function calc(){var m=mode.value,P=parseFloat(p.value),A=parseFloat(amt.value),dT=parseFloat(t2.value)-parseFloat(t1.value),qJ,u;if(m==='cs'){qJ=P*A*dT;u='(J/(g·°C)) × (g) × (°C) → J'}else if(m==='C'){qJ=P*1000*dT;u='(kJ/°C) × (°C) → kJ（不乘质量！）'}else{qJ=P*A*dT;u='(J/(mol·°C)) × (mol) × (°C) → J'}g('cz-units').textContent='单位约分：'+u;if(!isFinite(qJ)){g('cz-out').textContent='请填写数值';return}var kJ=qJ/1000;g('cz-out').innerHTML='ΔT = '+dT.toFixed(2)+' °C　q<sub>surr<\/sub> = <b>'+kJ.toFixed(2)+' kJ<\/b>　→　q<sub>rxn<\/sub> = <b style=\"color:'+(kJ>0?'var(--bad)':'var(--accent)')+'\">'+(-kJ).toFixed(2)+' kJ<\/b>';var w=Math.min(100,Math.abs(kJ)/40*100);var f=g('cz-fill');f.style.width=w+'%';f.style.background=kJ>0?'var(--warn)':'var(--accent)';g('cz-note').textContent=dT>0?'温度升高：环境吸热 → 反应放热（ΔH < 0）':(dT<0?'温度降低：环境放热 → 反应吸热（ΔH > 0）':'温度没变')}mode.addEventListener('change',setMode);[p,amt,t1,t2].forEach(function(e){e.addEventListener('input',calc)});setMode()})();<\/script>",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "题目给出：量热计热容 2.50 kJ/°C，样品质量 0.800 g，ΔT = 3.00 °C。量热计吸收的热量是？",
+     "options": [
+      "7.50 kJ",
+      "6.00 kJ",
+      "9.38 kJ",
+      "无法计算，缺比热容"
+     ],
+     "answer": 0,
+     "explain": "单位是 kJ/°C → 热容 C，只乘 ΔT：2.50 × 3.00 = 7.50 kJ。0.800 g 是干扰项，乘了就是 6.00（老师说的“多乘一个质量”）。"
+    },
+    {
+     "type": "choice",
+     "q": "某参数单位为 J/(mol·°C)，要算 q 还需要哪些量？",
+     "options": [
+      "物质的量 n 和 ΔT",
+      "质量 m 和 ΔT",
+      "只需要 ΔT",
+      "质量 m 和物质的量 n"
+     ],
+     "answer": 0,
+     "explain": "要把 mol 和 °C 约掉，乘出 J：$q = C_m n \\Delta T$。"
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "title": "例题：醌在弹式量热计中燃烧（课本 26 题）",
+   "body_md": "**已知**：1.50 g 醌 quinone $C_6H_4O_2$ 在 **bomb calorimeter（弹式量热计）** 中燃烧；量热计热容 $C = 8.500\\ \\text{kJ/°C}$；温度 25.00 °C → 29.49 °C。\n\n**(a) 写方程式**（默认标况：O₂、CO₂ 为气体，H₂O 为液体）\n\n$$C_6H_4O_2 + 6O_2 \\to 6CO_2(g) + 2H_2O(l)$$\n\n配平思路：C 配 6 → H 配 2 → 右边 O 共 12 + 2 = 14，醌自带 2 个 → 还要 12 个 O → O₂ 配 6。\n\n[老师] 顺手标记一下，ΔH 现在不知道是多少，但是它一定小于零……燃烧一定是一个放热反应。\n\n**(b) 求反应热**\n\n第 1 步——“初二物理”：单位 kJ/°C → 热容，用 $q = C\\Delta T$，**不乘质量**。\n\n$$\\Delta T = 29.49 - 25.00 = 4.49\\ \\text{°C}$$\n$$q_{cal} = (8.500\\ \\text{kJ/°C})(4.49\\ \\text{°C}) = 38.2\\ \\text{kJ}$$\n\n正值：量热计**吸收**了 38.2 kJ，来自 1.50 g 醌燃烧放出的热。\n\n第 2 步——“化学”：换算成标准值。\n\n- 每克：$\\dfrac{-38.2\\ \\text{kJ}}{1.50\\ \\text{g}} = -25.4\\ \\text{kJ/g}$\n- 每摩尔：$M = 12.0\\times6 + 1.0\\times4 + 16.0\\times2 = 108.0\\ \\text{g/mol}$\n\n$$n = \\frac{1.50}{108.0} = 0.01389\\ \\text{mol},\\qquad \\Delta H = \\frac{-38.2\\ \\text{kJ}}{0.01389\\ \\text{mol}} = -2.75\\times10^3\\ \\text{kJ/mol}$$\n\n[老师] 这种题目的套路就是，他一定会有两个小问。第一个小问只是一个初二物理题……b 小问才是化学。",
+   "quiz": [
+    {
+     "type": "fill",
+     "q": "同一个量热计（C = 8.500 kJ/°C）中燃烧另一样品，温度升高 2.00 °C。量热计吸收的热量是多少 kJ？（填数字）",
+     "answer": [
+      "17.0",
+      "17",
+      "17.00"
+     ],
+     "explain": "$q = C\\Delta T = 8.500 \\times 2.00 = 17.0$ kJ，不乘样品质量。"
+    },
+    {
+     "type": "choice",
+     "q": "算出 $q_{cal} = +38.2$ kJ 后，题目要每摩尔的 ΔH。最后的符号应该是？",
+     "options": [
+      "负，因为燃烧放热（量热计吸的热是反应放的）",
+      "正，因为 q 是正的",
+      "正，因为温度升高了",
+      "看配平系数决定"
+     ],
+     "answer": 0,
+     "explain": "q 是量热计（环境）的，正值表示环境吸热；反应放热，ΔH < 0。老师强调：不要用 q 的正负来定 ΔH 的符号，用常识预判。"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "title": "例题：KOH 溶于水（课本 25 题）",
+   "body_md": "**已知**：18.6 g KOH 溶于 200 g 水，在 **coffee-cup calorimeter（咖啡杯量热计）** 中；温度 23.7 °C → 44.5 °C。\n\n先判断：KOH 溶于水只是**溶解**，是物理过程，不是化学反应。强碱溶解**天然放热**。\n\n**(a) 算 heat（普通的 q）**——三个量的主语必须统一，全都是“水（溶液）”：\n\n| 量 | 取值 | 为什么 |\n|---|---|---|\n| $c_s$ | 4.18 J/(g·°C) | 水溶液一律近似为水，不查 KOH 的比热容 |\n| $m$ | 18.6 + 200 = **218.6 g** | 溶液**总质量** |\n| $\\Delta T$ | 44.5 − 23.7 = 20.8 °C | 减法对齐小数点后一位 → 三位有效数字 |\n\n$$q = (4.18\\ \\text{J/(g·°C)})(218.6\\ \\text{g})(44.5 - 23.7)\\ \\text{°C} = 1.90\\times10^4\\ \\text{J} = 19.0\\ \\text{kJ}$$\n\n[老师] 以后我们的 cmΔT 的格式都是这样，就全部是括号……不要出现乘号，带数字，带单位。温度这一项请你把单位写在减法的外面。\n\n题目说的是 *quantity of heat* → 普通 q；如果说 *enthalpy* → 才是 ΔH，要考虑符号。\n\n**(b) 每摩尔 KOH 的 ΔH**\n\n$$n_{KOH} = \\frac{18.6\\ \\text{g}}{56.1\\ \\text{g/mol}} = 0.332\\ \\text{mol}$$\n$$\\Delta H = \\frac{-q}{n_{KOH}} = \\frac{-19.0\\ \\text{kJ}}{0.332\\ \\text{mol}} = -57.3\\ \\text{kJ/mol}$$\n\n[老师] 只要是水溶液里的反应，不管这个溶液是酸还是碱还是盐……全部近似为纯水来进行计算。",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "把 10.0 g NaOH 溶于 90.0 g 水，用 $q = c_s m\\Delta T$ 计算，m 应取？",
+     "options": [
+      "100.0 g",
+      "90.0 g",
+      "10.0 g",
+      "80.0 g"
+     ],
+     "answer": 0,
+     "explain": "温度计测的是整个溶液，所以 m 取溶液总质量 10.0 + 90.0 = 100.0 g，c_s 用水的 4.18。"
+    },
+    {
+     "type": "fill",
+     "q": "44.5 − 23.7 的结果有几位有效数字？（填数字）",
+     "answer": [
+      "3",
+      "三"
+     ],
+     "explain": "加减法按小数点后位数对齐：20.8，三位有效数字。对比中和热那题 27.5 − 21.0 = 6.5，只有两位。"
+    }
+   ]
+  },
+  {
+   "id": "neutralization",
+   "title": "例题：强酸强碱中和热（PPT）",
+   "body_md": "**已知**：50 mL 1.0 mol/L HCl + 50 mL 1.0 mol/L NaOH，等体积等浓度 → 恰好完全反应（不用考虑 limiting / excess）；温度 21.0 °C → 27.5 °C。\n\n预判：温度上升 → 环境吸热 → **反应放热**。\n\n**(a) 本次实验的热量**\n\n- $c_s = 4.18$ J/(g·°C)（混合后是一杯很稀的 NaCl 溶液，近似为水）\n- 总体积 100 mL，水的密度 1 g/mL → $m = 100$ g\n- $\\Delta T = 27.5 - 21.0 = 6.5$ °C → **两位有效数字**，后面全部保留两位\n\n$$q = (4.18)(100)(6.5) = 2.7\\times10^3\\ \\text{J} = 2.7\\ \\text{kJ}$$\n\n**(b) 中和热 heat of neutralization**——“每摩尔”指每摩尔 HCl = 每摩尔 NaOH = 每摩尔反应。\n\n$$n_{HCl} = 0.050\\ \\text{L}\\times1.0\\ \\text{mol/L} = 0.050\\ \\text{mol}$$\n$$\\Delta H_{neut} = \\frac{-2.7\\ \\text{kJ}}{0.050\\ \\text{mol}} = -54\\ \\text{kJ/mol}$$\n\n（相当于把 0.050 mol 的结果放大 20 倍。）\n\n[老师] 这个时候你才有资格写千焦每摩尔……前面那只是 0.05 摩尔对应的能量变化。\n\n[老师] 题目会加一句“密度近似为 1 g/mL”，AP 考试其实不会给这句话，默认你自己用常识。",
+   "quiz": [
+    {
+     "type": "fill",
+     "q": "若改为 100 mL 1.0 mol/L HCl + 100 mL 1.0 mol/L NaOH，同样的量热计中，ΔT 大约是多少 °C？（填数字）",
+     "answer": [
+      "6.5",
+      "6.50"
+     ],
+     "explain": "放热翻倍（0.10 mol），溶液质量也翻倍（200 g），$\\Delta T = q/(c_s m)$ 不变，仍约 6.5 °C。这说明中和热是每摩尔的强度量。"
+    },
+    {
+     "type": "choice",
+     "q": "算中和热时，n 应取多少？",
+     "options": [
+      "0.050 mol（参与反应的 HCl 或 NaOH）",
+      "0.10 mol（HCl 和 NaOH 加起来）",
+      "100 mol（溶液体积 100 mL）",
+      "5.6 mol（100 g 水的物质的量）"
+     ],
+     "answer": 0,
+     "explain": "中和热按“每摩尔反应”算，1 mol 反应含 1 mol HCl 和 1 mol NaOH，所以 n = 0.050 mol，不是两者相加。"
+    }
+   ]
+  },
+  {
+   "id": "common-sense",
+   "title": "两种量热计 + 两条常识",
+   "body_md": "**两种量热计**\n\n- **Bomb calorimeter（弹式量热计）**：测燃烧反应，密封的“燃烧弹”，材料更精细、更贵。通常给的是整台仪器的**热容 C**（kJ/°C）。\n- **Coffee-cup calorimeter（咖啡杯量热计）**：泡沫塑料外壳保温，像保温杯，适合**水溶液**中的反应。通常用水的 $c_s$ 和溶液质量。\n\n**今天积累的常识**（用来预判 ΔH 的符号）\n\n1. 强碱 strong base（NaOH、KOH）**溶解放热**——溶解 NaOH 时摸烧杯外壁会微微发暖。\n2. **强酸强碱中和放热**。\n3. 燃烧反应一定放热。\n4. 反过来，有些盐溶解**吸热**，可以做成“冰宝宝”（冷敷袋），甚至能让周围的水结冰。\n\n[老师] 不要以这个 q 是大于零还是小于零去确定你的 ΔH……最好是自己根据常识。\n\n第五章到此结束：三种求 ΔH 的方法——键焓、生成焓（这两个要结合 Hess's law）、量热实验。",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "下列过程中，ΔH > 0 的是？",
+     "options": [
+      "某些盐溶于水做成的冷敷袋",
+      "KOH 溶于水",
+      "HCl 与 NaOH 中和",
+      "醌燃烧"
+     ],
+     "answer": 0,
+     "explain": "冷敷袋（“冰宝宝”）溶解吸热，ΔH > 0；其余三个都是今天学的放热过程。"
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  "给的是热容 C（kJ/°C）却又乘了质量——题目给的质量可能是干扰项",
+  "m 只取溶质或只取水的质量，应取溶液总质量",
+  "c_s 去查溶质的比热容，应统一按水的 4.18 J/(g·°C)",
+  "ΔT 反着减；永远是 $T_{final} - T_{initial}$",
+  "最后的 ΔH 漏掉负号——用常识预判，而不是看 q 的正负",
+  "温度升高 ≠ 吸热反应：升温的是环境，系统在放热",
+  "减法有效数字按小数点后位数对齐（6.5 只有两位）",
+  "?“1000克里摩尔……写成1000，点零一定要带上”理解为醌的摩尔质量 108.0 g/mol",
+  "?“负的2.75×10的三次方焦尔每摩尔”按计算应为 −2.75×10³ kJ/mol",
+  "?“标况下六个碳以上的一般是液体”理解为 H₂O 标 (l)；醌本身室温下为固体（补充）",
+  "?“23点7上升到四14点50”理解为 23.7 → 44.5 °C；“12.6÷56.1”应为 18.6 ÷ 56.1",
+  "?“答案是54负的504000焦美摩尔”理解为 −54 kJ/mol；“一摩尔的硫酸”应为盐酸",
+  "?章节编号（“第一章”“第八章”“第五章”）转写可能有误，以课本为准"
+ ],
+ "homework": [
+  "作业：无（课上未布置）",
+  "通知：第五章结束；有机化学明年三月再学",
+  "下节预告：未说明（本节后休息 10 分钟）"
+ ]
+}
+</script>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="目录">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <a class="brand" href="../index.html" title="返回全部课程目录"><span class="dot"></span><span id="brand-name"></span><span class="sep">/</span><span class="subj" id="brand-subj"></span></a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="reset-btn" type="button">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3"/></svg><span class="txt" id="reset-txt"></span>
+  </button>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="切换深浅色">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main><article class="article" id="article"></article></main>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('lesson-data').textContent);
+  const zh = D.lang !== 'en';
+  const T = zh ? {brand:'课堂笔记', kp:'本节考点', pit:'易错点与存疑', hw:'作业 · 通知 · 下节预告', quiz:'自测', chk:'自查清单', check:'提交', show:'看答案', right:'✓ 回答正确', wrong:'✗ 再想想', ans:'答案：', score:(a,b)=>`自测 ${a}/${b} 答对`, chkScore:(a,b)=>`清单 ${a}/${b} 完成`, doubt:'存疑', teacher:'老师强调', placeholder:'输入答案', reset:'重置进度', toc:'本页内容', g1:'本节内容', g2:'复习'}
+               : {brand:'Class notes', kp:'Key points', pit:'Pitfalls & open questions', hw:'Homework · Notices · Next class', quiz:'Self-check', chk:'Checklist', check:'Check', show:'Show answer', right:'✓ Correct', wrong:'✗ Not quite', ans:'Answer: ', score:(a,b)=>`Self-check ${a}/${b} correct`, chkScore:(a,b)=>`Checklist ${a}/${b} done`, doubt:'unclear', teacher:'teacher', placeholder:'your answer', reset:'Reset progress', toc:'On this page', g1:'This lesson', g2:'Review'};
+  const KEY = 'class-sum:' + (D.subject||'') + ':' + (D.date||'') + ':' + (D.title||'');
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+  };
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+
+  const ICON = {
+    tip:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>',
+    warn:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3l7.5 13h-15z"/><path d="M10 8.5v3.5M10 14.3v.2"/></svg>',
+    note:'<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>',
+    check:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M5 8.2l2 2 4-4.4"/></svg>'
+  };
+
+  function md(src){
+    src = String(src||'');
+    const math = [];
+    src = src.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^\$\n]+?\$/g, m => { math.push(m); return '\u0000M' + (math.length-1) + '\u0000'; });
+    let html = window.marked ? marked.parse(src) : src.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    html = html.replace(/\u0000M(\d+)\u0000/g, (_,i) => math[+i].replace(/&/g,'&amp;').replace(/</g,'&lt;'));
+    return html.replace(/\[老师\]|\[Teacher\]/g, '<span class="tag">' + T.teacher + '</span>');
+  }
+  function mdInline(src){ const h = md(src).trim(); return h.startsWith('<p>') && h.endsWith('</p>') && h.indexOf('<p>',1)<0 ? h.slice(3,-4) : h; }
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+  const plain = s => { const d = el('div', null, mdInline(s)); return d.textContent; };
+  function callout(kind, title, innerHtml){ return el('div', 'callout ' + kind, ICON[kind] + '<div class="bd">' + (title ? '<div class="hd">' + title + '</div>' : '') + innerHtml + '</div>'); }
+
+  function buildQuiz(sec, si){
+    const wrap = el('div','quiz');
+    wrap.appendChild(el('div','quiz-hd', ICON.check + T.quiz));
+    sec.quiz.forEach((q, qi) => {
+      const qid = si + '.' + qi, box = el('div','q'); box.dataset.qid = qid;
+      box.appendChild(el('div','stem', md(q.q)));
+      const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
+      let getVal;
+      if(q.type === 'choice'){
+        const multi = Array.isArray(q.answer) && q.answer.length > 1;
+        q.options.forEach((o, oi) => {
+          const lab = el('label'); const inp = document.createElement('input');
+          inp.type = multi ? 'checkbox' : 'radio'; inp.name = 'q'+qid; inp.value = oi;
+          lab.appendChild(inp); lab.appendChild(el('span', null, '<strong>' + String.fromCharCode(65+oi) + '.</strong> ' + mdInline(o))); box.appendChild(lab);
+        });
+        getVal = () => [...box.querySelectorAll('input:checked')].map(i => +i.value);
+        box._check = v => v.length === ans.length && ans.every(a => v.includes(+a));
+        box._fill = v => box.querySelectorAll('input').forEach(i => i.checked = v.includes(+i.value));
+      } else {
+        const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = T.placeholder; box.appendChild(inp);
+        const norm = s => String(s).toLowerCase().replace(/[\s，,。.;；]/g,'');
+        getVal = () => inp.value;
+        box._check = v => ans.some(a => norm(a) === norm(v));
+        box._fill = v => inp.value = v;
+        inp.addEventListener('keydown', e => { if(e.key === 'Enter') check(); });
+      }
+      const row = el('div','row');
+      const b1 = el('button', 'btn', T.check); b1.type = 'button';
+      const b2 = el('button', 'btn ghost', T.show); b2.type = 'button';
+      row.append(b1, b2); box.appendChild(row);
+      const verdict = el('div','verdict'); box.appendChild(verdict);
+      const ansText = q.type === 'choice' ? ans.map(a => String.fromCharCode(65 + +a)).join(', ') : ans[0];
+      box.appendChild(el('div','explain', '<p><strong>' + T.ans + '</strong>' + mdInline(String(ansText)) + '</p>' + (q.explain ? md(q.explain) : '')));
+      function apply(state){
+        box.classList.toggle('correct', state.ok === true);
+        box.classList.toggle('wrong', state.ok === false);
+        box.classList.toggle('revealed', !!state.revealed || state.ok !== undefined);
+        verdict.textContent = state.ok === true ? T.right : state.ok === false ? T.wrong : '';
+      }
+      function check(){
+        const v = getVal(); const ok = box._check(v);
+        const st = store.get(); st[qid] = {v, ok, revealed:true}; store.set(st); apply(st[qid]); score(); renderMath(box);
+      }
+      b1.addEventListener('click', check);
+      b2.addEventListener('click', () => { const st = store.get(); st[qid] = Object.assign(st[qid]||{}, {revealed:true}); store.set(st); apply(st[qid]); renderMath(box); });
+      const saved = store.get()[qid]; if(saved){ if(saved.v !== undefined) box._fill(saved.v); apply(saved); }
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+
+  function buildChecklist(sec, si){
+    const wrap = el('div','chk');
+    const hd = el('div','chk-hd', '<span class="l">' + ICON.check + (sec.checklist_title || T.chk) + '</span><span class="cnt"></span>');
+    wrap.appendChild(hd);
+    const cnt = hd.querySelector('.cnt');
+    const total = sec.checklist.length;
+    function updCnt(){
+      const done = wrap.querySelectorAll('input:checked').length;
+      cnt.textContent = done + '/' + total;
+    }
+    sec.checklist.forEach((item, ci) => {
+      const cid = 'chk:' + si + '.' + ci;
+      const lab = el('label');
+      const inp = document.createElement('input');
+      inp.type = 'checkbox';
+      const saved = !!store.get()[cid];
+      inp.checked = saved;
+      lab.classList.toggle('done', saved);
+      lab.appendChild(inp);
+      lab.appendChild(el('span', null, mdInline(item)));
+      inp.addEventListener('change', () => {
+        const st = store.get(); st[cid] = inp.checked; store.set(st);
+        lab.classList.toggle('done', inp.checked);
+        updCnt(); score();
+      });
+      wrap.appendChild(lab);
+    });
+    updCnt();
+    return wrap;
+  }
+
+  function score(){
+    const qAll = document.querySelectorAll('.q').length;
+    const cAll = document.querySelectorAll('.chk input[type=checkbox]').length;
+    const p = document.getElementById('progress'); if(!p) return;
+    if(!qAll && !cAll){ p.style.display = 'none'; return; }
+    const st = store.get();
+    const qOk = Object.entries(st).filter(([k,v]) => !k.startsWith('chk:') && v && v.ok).length;
+    const cOk = Object.entries(st).filter(([k,v]) => k.startsWith('chk:') && v === true).length;
+    const parts = [];
+    if(qAll) parts.push(T.score(qOk, qAll));
+    if(cAll) parts.push(T.chkScore(cOk, cAll));
+    p.querySelector('.txt').textContent = parts.join(' · ');
+    const pct = (qOk + cOk) / (qAll + cAll);
+    p.querySelector('.bar>span').style.width = (100 * pct) + '%';
+  }
+  function renderMath(root){
+    if(window.renderMathInElement) renderMathInElement(root, {delimiters:[
+      {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}], throwOnError:false});
+  }
+  function runScripts(node){
+    node.querySelectorAll('script').forEach(old => { const s = document.createElement('script'); [...old.attributes].forEach(a => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+  }
+
+  function render(){
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    document.title = plain(D.title || '') || document.title;
+    document.getElementById('brand-name').textContent = T.brand;
+    document.getElementById('brand-subj').textContent = D.subject || '';
+    document.getElementById('reset-txt').textContent = T.reset;
+
+    const art = document.getElementById('article');
+    art.appendChild(el('div','crumbs', [D.subject, D.date].filter(Boolean).map(x => '<span>' + x + '</span>').join('<span class="chev">›</span>')));
+    art.appendChild(el('h1','title', mdInline(D.title || '')));
+    if(D.summary) art.appendChild(el('p','lede', mdInline(D.summary)));
+    if(D.key_points && D.key_points.length){
+      art.appendChild(callout('tip', T.kp, '<ul>' + D.key_points.map(k => '<li>' + mdInline(k) + '</li>').join('') + '</ul>'));
+    }
+
+    const lessonNav = [], reviewNav = [];
+    (D.sections||[]).forEach((sec, si) => {
+      const id = sec.id || ('s' + (si+1));
+      const wrap = el('section', 'sec-block');
+      const h = el('h2', null, mdInline(sec.title)); h.id = id; wrap.appendChild(h);
+      const body = el('div', 'body', md(sec.body_md));
+      body.querySelectorAll('blockquote').forEach(bq => { const c = callout('note', '', bq.innerHTML); bq.replaceWith(c); });
+      const hasSide = !!(sec.viz_html || (sec.quiz && sec.quiz.length) || (sec.checklist && sec.checklist.length));
+      const grid = el('div', 'sec-grid' + (hasSide ? ' has-side' : ''));
+      const left = el('div', 'sec-main');
+      left.appendChild(body);
+      grid.appendChild(left);
+      if(hasSide){
+        const right = el('div', 'sec-side');
+        if(sec.viz_html) right.appendChild(el('div','viz', sec.viz_html));
+        if(sec.checklist && sec.checklist.length) right.appendChild(buildChecklist(sec, si));
+        if(sec.quiz && sec.quiz.length) right.appendChild(buildQuiz(sec, si));
+        grid.appendChild(right);
+      }
+      wrap.appendChild(grid);
+      art.appendChild(wrap);
+      lessonNav.push([id, sec.title]);
+    });
+    if((D.pitfalls && D.pitfalls.length) || (D.homework && D.homework.length)) art.appendChild(el('hr'));
+    if(D.pitfalls && D.pitfalls.length){
+      const h = el('h2', null, T.pit); h.id = 'pitfalls'; art.appendChild(h);
+      const items = D.pitfalls.map(p => { const doubt = /^\s*[?？]/.test(p); return '<li>' + (doubt ? '<span class="tag doubt">' + T.doubt + '</span>' : '') + mdInline(p.replace(/^\s*[?？]\s*/, '')) + '</li>'; }).join('');
+      art.appendChild(callout('warn', '', '<ul>' + items + '</ul>'));
+      reviewNav.push(['pitfalls', T.pit]);
+    }
+    if(D.homework && D.homework.length){
+      const h = el('h2', null, T.hw); h.id = 'homework'; art.appendChild(h);
+      art.appendChild(el('ul', null, D.homework.map(x => '<li>' + mdInline(x) + '</li>').join('')));
+      reviewNav.push(['homework', T.hw]);
+    }
+
+    const sb = document.getElementById('sidebar');
+    const group = (label, items) => items.length ? '<div class="side-group"><div class="side-label">' + label + '</div><ul class="side-list">' + items.map(([id,t]) => '<li><a href="#' + id + '">' + mdInline(t) + '</a></li>').join('') + '</ul></div>' : '';
+    sb.innerHTML = group(T.g1, lessonNav) + group(T.g2, reviewNav) + '<div class="progress" id="progress"><span class="txt"></span><div class="bar"><span></span></div></div>';
+
+    runScripts(art); renderMath(document.body); score();
+
+    const links = [...document.querySelectorAll('.side-list a')];
+    const heads = [...art.querySelectorAll('h2[id]')];
+    function spy(){
+      let cur = heads[0] && heads[0].id;
+      for(const h of heads){ if(h.getBoundingClientRect().top < 120) cur = h.id; }
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }
+    addEventListener('scroll', spy, {passive:true}); spy();
+    document.querySelectorAll('.side-list a').forEach(a => a.addEventListener('click', () => sb.classList.remove('open')));
+  }
+
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => { store.set({}); location.reload(); });
+  window.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+</body>
+</html>
