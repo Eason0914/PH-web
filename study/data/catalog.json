@@ -7,8 +7,8 @@
     "summary": "50 分钟 / 72 分考前 10–20 分钟急救速览（无公式表）：3 条扣分红线、Ch03 燃烧分析与强制三行表、Ch04 电解质/强酸白名单/沉淀颜色/水解/滴定、Ch05 三种求 ΔH 对比/标准态/老师剧透原题与 30 秒草稿纸速抄卡。",
     "date": "2026-12-07",
     "file": "materials/chem/2026-12-07-3rd-mt-cram-sheet.html",
-    "v": "tpohzu-v6u",
-    "size": "39 KB",
+    "v": "tpqg3k-v9l",
+    "size": "40 KB",
     "template": "html",
     "exams": [
       "monthly",
@@ -70,7 +70,7 @@
     "summary": "G10 AP Chemistry 第 3 次月考（Ch03–05）全真模拟复习卷：20 道全英文 MCQ（40 分）+ 5 道月考级 FRQ（60 分，含强制三行表、滴定、热化学、弹式量热计），支持 60 分钟计时、中文提示开关、一键批改与 6 大模块薄弱点诊断包导出。",
     "date": "2026-12-05",
     "file": "materials/chem/2026-12-05-3rd-mt-mock-exam.html",
-    "v": "tpknvr-1l1s",
+    "v": "tpqg3k-1l4j",
     "size": "72 KB",
     "template": "html",
     "exams": [
@@ -123,7 +123,7 @@
     "summary": "Eason 整理的 AP Physics C 力学月考冲刺全解（KaTeX 高清公式 + 2 个交互实验台 + 每章配套 2 道「常规必拿分 + 进阶拉分题」AI 逐步骤拆解 + 原卷 Q1–Q5 全解）：Spring Force、Resistive Drag ODE、Work Integral、Work–Energy Theorem、Potential Energy & U(x) Graphs 与高频 FRQ 易错点。",
     "date": "2026-12-03",
     "file": "materials/phys/2026-12-03-forces-work-energy-review.html",
-    "v": "tpgu0m-1l2c",
+    "v": "tpqg3k-1l55",
     "size": "72 KB",
     "template": "class-sum",
     "exams": [
@@ -195,7 +195,7 @@
     "summary": "同学分享的高质量 11 页 Pre-AP English 2 月考实战指南《Between the Lines》完整互动版：以《麦田里的守望者》（Holden、Phoebe、旋转木马、博物馆、Allie 棒球手套、红猎帽）拆解 Thematic Statements 与 Symbolism，附 12 个必考修辞表（含 Anaphora！）与完整 40 分钟 39 分（+2 分 Bonus）全真模拟卷 + 第 10–11 页参考答案！",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-between-the-lines-field-guide.html",
-    "v": "tpgqto-txv",
+    "v": "tpqg3k-u0l",
     "size": "38 KB",
     "template": "class-sum",
     "exams": [
@@ -263,7 +263,7 @@
     "summary": "Monthly Test Sprint: Thematic Sentences, Symbolism & Written Analysis / ◐",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-thematic-symbolism-written-guide.html",
-    "v": "tpgqtp-t3g",
+    "v": "tpqg3k-t66",
     "size": "37 KB",
     "template": "class-sum",
     "exams": [
@@ -319,7 +319,7 @@
     "summary": "AP 化学第 3 次月考 Ch05 5.5 量热法 + 5.8 键焓法专项补充：键焓左减右 vs 生成焓右减左、ΔH = q p 环境温度计、三大算 q 公式单位反推互动计算器、弹式/咖啡杯量热计与中和热例题 + 13 道随堂自测。",
     "date": "2026-11-24",
     "file": "materials/chem/2026-12-05-calorimetry-bond-enthalpy.html",
-    "v": "tpknuy-11c9",
+    "v": "tpqg3k-11f0",
     "size": "47 KB",
     "template": "class-sum",
     "exams": [
@@ -400,7 +400,7 @@
     "summary": "从动态平衡的宏观特征与浓度-时间图像出发，掌握平衡常数 Kc/Kp（含非均相平衡）的书写、用反应商 Q 判定平衡移动与二次平衡、方程式组合对 K 的影响，以及用 ICE 三行表进行定量计算。",
     "date": "2026-12-07",
     "file": "materials/chem/2026-12-07-ch15-chemical-equilibrium.html",
-    "v": "tpnr58-1m5a",
+    "v": "tpqg3k-1m81",
     "size": "74 KB",
     "template": "class-sum",
     "exams": [
@@ -470,7 +470,7 @@
     "summary": "Pre-AP English 2 考前必背 4 页完整速查表（26 个修辞与相关文学手法）：涵盖 Comparisons & Exaggeration、Contradiction & Wordplay、Imagery/Symbolism & Irony、Sound & Contrast，附互动翻卡自测、原句仿写框与 Analysis Starter 分析模板。",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-figurative-language-cheatsheet.html",
-    "v": "tpgqtq-v4o",
+    "v": "tpqg3k-v7e",
     "size": "39 KB",
     "template": "class-sum",
     "exams": [
@@ -536,7 +536,7 @@
     "summary": "完整整合第四章（电离、Table 4.1–4.3、溶解性、净离子方程式、盐类水解与 Quiz 全解）及第 3 次月考复习卷（Q1–Q39）与 Ch03/Ch05 考前冲刺（燃烧分析、强制三行表与有效数字、Molarity 与中和滴定、热容单位、Hess 跟踪法、C/S/P 标准态与 1 mol reaction）。",
     "date": "2026-12-01",
     "file": "materials/chem/2026-12-01-ch04-monthly-review.html",
-    "v": "tpi9sp-28fl",
+    "v": "tpqg3k-28ic",
     "size": "102 KB",
     "template": "class-sum",
     "exams": [
@@ -633,8 +633,8 @@
     "summary": "Grade 10 / Pre-AP English 2 完整 5 页测验互动版（共 40 题）：Section 1 定义选择（Q1–Q10）、Section 2 例句配对（Q11–Q20）、Section 3 语境释义（Q21–Q25）、Section 4 仿写例句（Q26–Q35）、Section 5 短文找 5 处修辞（Maya 后台拉小提琴）。先自己刷题，再一键核对标准答案！",
     "date": "2026-12-03",
     "file": "materials/eng/2026-12-03-figurative-language-quiz.html",
-    "v": "tpgqts-rzs",
-    "size": "35 KB",
+    "v": "tpqg3k-s2i",
+    "size": "36 KB",
     "template": "class-sum",
     "exams": [
       "monthly",

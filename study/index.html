@@ -1,173 +1,375 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="flagship">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>考前大作战！· 多巴胺漫画复习特刊</title>
-<meta name="description" content="高能多巴胺漫画风月考与期末复习平台：双考期紧迫度雷达、必背精华标记、交互式 HTML 笔记沉浸阅读。">
-<link rel="stylesheet" href="./assets/app.css?v=20261203e">
+<meta name="theme-color" content="#05060b" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PH Study</title>
+<meta name="description" content="PH Study 复习资料库与沉浸阅读器。">
+<link rel="stylesheet" href="./assets/app.css?v=20261208e">
 </head>
 <body>
-  <!-- 顶部漫画周刊眉条 -->
-  <div class="ticker">
-    <div class="ticker-in">
-      <div class="ticker-left">
-        <span class="ticker-issue" id="siteIssue">ISSUE #03</span>
-        <span class="ticker-sub" id="siteSub">PH 考神特刊</span>
-      </div>
-      <div class="ticker-right">
-        <span class="ticker-alert" id="nextAlert" hidden></span>
-        <button class="ticker-stat" id="statsBtn" type="button" hidden title="查看全站冲刺人数与讲义热度榜"></button>
-        <button class="ticker-btn" id="mySubjectsBtn" type="button" hidden>🎯 我的课表</button>
-      </div>
-    </div>
-  </div>
+  <!-- Floating Unified Liquid Glass Navigation Island -->
+  <header class="nav-wrap" id="navWrap" data-polarity="dark">
+    <div class="nav-island lg-glass" id="navIsland">
+      <a class="nav-brand" href="#top" id="navBrand" aria-label="PH Study">
+        <span class="brand-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.75L20.25 7.5V16.5L12 21.25L3.75 16.5V7.5L12 2.75Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+            <path d="M12 2.75V12M12 12L20.25 7.5M12 12L3.75 7.5M12 12V21.25" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">PH Study</span>
+      </a>
 
-  <!-- 热血日漫刊头 + 双考期切换器 -->
-  <header class="mast">
-    <div class="mast-brand">
-      <div class="mast-top">
-        <span class="issue-burst" id="examTagBadge">VOL.1 月考冲刺</span>
-        <span class="mast-kicker" id="mastKicker">WEEKLY EXAM JUMP</span>
+      <div class="nav-center" aria-label="考期">
+        <div class="seg-control" id="examSwitch" role="tablist"></div>
       </div>
-      <h1 class="mast-title" id="siteTitle">考前大作战！</h1>
-      <p class="mast-tagline" id="siteTagline"></p>
-    </div>
 
-    <div class="season-dock" aria-label="考期切换">
-      <span class="season-label">切换考期篇目</span>
-      <div class="season-switch" id="examSwitch" role="tablist"></div>
+      <div class="nav-actions">
+        <button class="nav-pill nav-pulse" id="statsBtn" type="button" hidden aria-label="冲刺热度">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="nav-pulse-txt" id="statsBtnText"></span>
+        </button>
+
+        <button class="nav-pill nav-search-btn" id="spotlightBtn" type="button" aria-label="搜索">
+          <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="8.75" cy="8.75" r="5.5"/>
+            <path d="M13 13L17.25 17.25" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-search-label">搜索</span>
+          <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button class="nav-icon-btn" id="mySubjectsBtn" type="button" hidden aria-label="我的课表">
+          <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3" y="3.5" width="14" height="13" rx="3"/>
+            <path d="M7 8h6M7 12h4" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-icon-label">课表</span>
+          <span class="nav-badge" id="mySubjectsBadge" hidden></span>
+        </button>
+
+        <button class="nav-icon-btn" id="themeBtn" type="button" aria-label="切换外观">
+          <span class="theme-ic" id="themeIcon" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- 漫画跨页分镜：考前紧迫度雷达 -->
-    <section class="spread-frame" aria-label="考试倒计时与紧迫度雷达">
-      <div class="spread-meta">
-        <span>PAGE 01 · EXAM RADAR</span>
-        <span id="spreadStatus"></span>
+  <div id="top" class="page-root">
+    <!-- STAGE 1: Obsidian Optical Hero -->
+    <section class="hero-stage" id="heroStage" aria-label="考程概览">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+        <div class="ambient-vignette"></div>
       </div>
-      <div id="heroSpread"></div>
-    </section>
 
-    <!-- 资料库主区域 -->
-    <section class="deck" id="deck" aria-label="复习资料库">
-      <div class="deck-bar">
-        <div class="deck-head">
-          <h2 class="deck-title">
-            <span class="deck-sfx" aria-hidden="true">必胜!</span>
-            <span>复习资料库</span>
-            <span class="deck-count" id="deckCount">0 份</span>
-          </h2>
-          <p class="deck-note" id="deckNote"></p>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" id="heroEyebrowText">2026 冬季</p>
+          <h1 class="hero-title" id="heroTitle">1 月期末总攻</h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
         </div>
 
-        <label class="speech-search">
-          <span class="sr-only">搜索复习资料</span>
-          <svg class="s-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <circle cx="9" cy="9" r="6"></circle>
-            <path d="M13.8 13.8L18 18" stroke-linecap="round"></path>
+        <div class="hero-bento" id="heroSpread"></div>
+
+        <!-- Shown only when live ./stats.json data is available -->
+        <div class="hero-pulse-bar" id="heroPulseBar" hidden>
+          <button class="pulse-ribbon lg-glass" id="heroPulseBtn" type="button">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="pulse-ribbon-main" id="heroPulseText"></span>
+            <svg class="ic-xs pulse-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-threshold" aria-hidden="true"></div>
+    </section>
+
+    <!-- STAGE 2: Porcelain Daylight Gallery -->
+    <main class="gallery-stage" id="deck" aria-label="复习资料">
+      <div class="gallery-ambient" aria-hidden="true">
+        <div class="g-orb g-orb-1"></div>
+        <div class="g-orb g-orb-2"></div>
+      </div>
+
+      <div class="gallery-inner">
+        <div class="gallery-head">
+          <h2 class="gallery-title" id="galleryTitle">全部讲义</h2>
+          <div class="mastery-pill lg-glass" id="masteryPill" aria-label="复习进度"></div>
+        </div>
+
+        <div class="control-dock lg-glass" id="controlDock">
+          <div class="dock-row-top">
+            <nav class="seg-control is-subjects" id="subjectTabs" aria-label="按科目筛选" hidden></nav>
+
+            <div class="dock-search-wrap">
+              <label class="inline-search">
+                <span class="sr-only">筛选讲义</span>
+                <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="8.75" cy="8.75" r="5.5"/>
+                  <path d="M13 13L17.25 17.25" stroke-linecap="round"/>
+                </svg>
+                <input id="searchInput" type="search" autocomplete="off" placeholder="筛选讲义或考点">
+                <button class="s-clear" id="searchClear" type="button" aria-label="清空" hidden>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke-linecap="round"/></svg>
+                </button>
+              </label>
+            </div>
+          </div>
+
+          <div class="dock-row-bottom">
+            <div class="filter-strip" id="filterBar" aria-label="状态筛选"></div>
+            <span class="deck-count-pill" id="deckCount">0 份</span>
+          </div>
+        </div>
+
+        <div class="featured-section" id="featuredSection" hidden>
+          <div class="section-subhead">
+            <span class="subhead-label">精选</span>
+          </div>
+          <div class="featured-grid" id="featuredList"></div>
+        </div>
+
+        <div class="catalog-section" id="catalogSection">
+          <div class="section-subhead" id="catalogSubhead" hidden>
+            <span class="subhead-label">全部</span>
+          </div>
+          <div class="bento-grid" id="materialList"></div>
+        </div>
+      </div>
+
+      <footer class="site-foot">
+        <div class="foot-inner">
+          <span class="foot-mark">PH Study</span>
+          <button class="foot-search-link" id="footSearchBtn" type="button">
+            <span>搜索</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- iOS 26 Native Mobile Floating Bottom Liquid Glass Dock -->
+  <nav class="mobile-dock-wrap" id="mobileDockWrap" data-polarity="dark" aria-label="导航">
+    <div class="mobile-dock lg-glass" id="mobileDock">
+      <div class="mobile-dock-thumb" id="mobileDockThumb" aria-hidden="true"></div>
+      <button class="md-item is-active" type="button" data-md="home">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4.5 10.5L12 4.25L19.5 10.5V18.5C19.5 19.33 18.83 20 18 20H6C5.17 20 4.5 19.33 4.5 18.5V10.5Z" stroke-linejoin="round"/>
+          <path d="M9.5 20V14.5H14.5V20" stroke-linejoin="round"/>
+        </svg>
+        <span>概览</span>
+      </button>
+      <button class="md-item" type="button" data-md="deck">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="4.5" width="7" height="7" rx="2"/>
+          <rect x="13" y="4.5" width="7" height="7" rx="2"/>
+          <rect x="4" y="13.5" width="7" height="6.5" rx="2"/>
+          <rect x="13" y="13.5" width="7" height="6.5" rx="2"/>
+        </svg>
+        <span>资料</span>
+      </button>
+      <button class="md-item" type="button" data-md="search">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="M16 16L20 20" stroke-linecap="round"/>
+        </svg>
+        <span>搜索</span>
+      </button>
+      <button class="md-item" type="button" data-md="stats" id="mobileStatsTab">
+        <span class="md-ic-wrap">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4.5 19.5V12.5M9.5 19.5V8.5M14.5 19.5V11M19.5 19.5V5.5" stroke-linecap="round"/>
           </svg>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="搜章节、公式或考点，如「水解」「三行表」「Hess」…">
-          <button class="s-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
-        </label>
-      </div>
-
-      <!-- 科目胶囊栏（多科目时自动显示） -->
-      <nav class="sub-tabs" id="subjectTabs" aria-label="按科目筛选" hidden></nav>
-
-      <!-- 快速状态 & 类型筛选 -->
-      <div class="filter-bar" id="filterBar" aria-label="快捷筛选"></div>
-
-      <!-- 资料漫画卡片流 -->
-      <div class="cards" id="materialList"></div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="foot-in">
-      <span id="footSummary">考前大作战 · 纯静态高速访问，收藏与「已搞定」自动保存在当前浏览器</span>
-      <span class="foot-tip">按 <code>/</code> 快捷搜索 · <code>Esc</code> 退出阅读器</span>
+          <span class="md-live-dot" id="mobileLiveDot" hidden></span>
+        </span>
+        <span>热度</span>
+      </button>
+      <button class="md-item" type="button" data-md="subjects" id="mobileSubjectsTab">
+        <span class="md-ic-wrap">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="14" rx="3"/>
+            <path d="M8.5 10h7M8.5 14h4.5" stroke-linecap="round"/>
+          </svg>
+          <span class="md-count-dot" id="mobileSubjDot" hidden></span>
+        </span>
+        <span>课表</span>
+      </button>
     </div>
-  </footer>
+  </nav>
 
-  <!-- 我的课表筛选弹窗（多科目时可勾选自己考的课） -->
-  <div class="modal" id="subjectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <span class="modal-badge">MY SCHEDULE</span>
-          <h2 id="modalTitle">勾选我这次要考的科目</h2>
-        </div>
-        <button class="m-close" type="button" data-close-modal aria-label="关闭">×</button>
+  <!-- Floating Liquid Glass Chapter Popover -->
+  <div class="chap-popover-backdrop" id="chapPopoverBackdrop" hidden></div>
+  <div class="chap-popover lg-glass" id="chapPopover" hidden role="menu" aria-label="章节目录">
+    <div class="cp-head">
+      <div class="cp-meta">
+        <span class="cp-dot" id="cpDot" aria-hidden="true"></span>
+        <span class="cp-title" id="cpTitle">目录</span>
       </div>
-      <p class="modal-desc">勾选后，顶部的考前紧迫度雷达与下方资料库都会自动聚焦到你自己的考程（保存在本机浏览器，随时可切回全部科目）。</p>
-      <div class="modal-grid" id="subjectPickerGrid"></div>
-      <div class="modal-foot">
-        <button class="comic-btn ghost" id="pickAllBtn" type="button">全部显示</button>
-        <button class="comic-btn primary" id="pickSaveBtn" type="button">搞定，聚焦我的考程！</button>
+      <span class="cp-count" id="cpCount"></span>
+    </div>
+    <div class="cp-list" id="cpList"></div>
+  </div>
+
+  <!-- Spotlight Global Search -->
+  <div class="modal-layer is-spotlight" id="spotlightModal" hidden role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="modal-scrim" data-close-spotlight></div>
+    <div class="spotlight-shell lg-glass">
+      <div class="sp-input-row">
+        <svg class="sp-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M16.5 16.5L21 21" stroke-linecap="round"/>
+        </svg>
+        <input id="spotlightInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索讲义或章节">
+        <button class="sp-clear" id="spotlightClear" type="button" hidden aria-label="清空">清空</button>
+        <button class="sp-esc" type="button" data-close-spotlight aria-label="关闭">Esc</button>
+      </div>
+      <div class="sp-results" id="spotlightResults" role="listbox"></div>
+      <div class="sp-foot">
+        <span class="sp-foot-stat" id="spotlightStat"></span>
       </div>
     </div>
   </div>
 
-  <!-- 全站冲刺热度榜弹窗 -->
-  <div class="modal" id="statsModal" hidden role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
-    <div class="modal-backdrop" data-close-stats></div>
-    <div class="modal-box is-wide">
-      <div class="modal-head">
-        <div>
-          <span class="modal-badge">LIVE PULSE</span>
-          <h2 id="statsModalTitle">🔥 考前冲刺热度榜</h2>
-        </div>
-        <button class="m-close" type="button" data-close-stats aria-label="关闭">×</button>
+  <!-- My Schedule Sheet -->
+  <div class="modal-layer" id="subjectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-scrim" data-close-modal></div>
+    <div class="glass-sheet lg-glass">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="modalTitle">我的课表</h2>
+        <button class="sheet-close" type="button" data-close-modal aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <p class="modal-desc" id="statsModalDesc">按匿名设备 ID 去重，已自动剔除公网扫描器；切 Wi-Fi / 5G / 代理不重复计数（每 2 分钟自动汇总）</p>
-      <div id="statsModalBody"></div>
-      <div class="modal-foot">
+      <div class="subject-picker-grid" id="subjectPickerGrid"></div>
+      <div class="sheet-foot">
+        <button class="lg-btn ghost" id="pickAllBtn" type="button">全部科目</button>
+        <button class="lg-btn primary" id="pickSaveBtn" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Sprint Pulse Sheet -->
+  <div class="modal-layer" id="statsModal" hidden role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="modal-scrim" data-close-stats></div>
+    <div class="glass-sheet is-wide lg-glass">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="statsModalTitle">冲刺热度</h2>
+        <button class="sheet-close" type="button" data-close-stats aria-label="关闭">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="stats-body" id="statsModalBody"></div>
+      <div class="sheet-foot">
         <span class="stats-meta-note" id="statsUpdatedNote"></span>
-        <button class="comic-btn ghost" id="statsRefreshBtn" type="button">↻ 刷新数据</button>
-        <button class="comic-btn primary" type="button" data-close-stats>继续冲刺！</button>
+        <div class="sheet-foot-acts">
+          <button class="lg-btn ghost" id="statsRefreshBtn" type="button">刷新</button>
+          <button class="lg-btn primary" type="button" data-close-stats>完成</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 护眼纯净沉浸阅读器 -->
-  <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <header class="reader-bar" id="readerBar">
-      <button class="r-btn r-back" id="rBack" type="button">← 返回目录</button>
-      <div class="r-info">
-        <span class="r-subj" id="rSubj"></span>
-        <h2 class="r-title" id="rTitle"></h2>
-        <span class="r-ess" id="rEss" hidden>⚡ 必背</span>
-      </div>
-      <div class="r-acts">
-        <div class="r-toc-wrap" id="rTocWrap" hidden>
-          <button class="r-btn" id="rTocBtn" type="button" aria-expanded="false">📑 章节跳转</button>
-          <div class="r-toc-menu" id="rTocMenu" hidden></div>
+  <!-- Immersive Reader -->
+  <div class="reader-overlay" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <header class="reader-chrome" id="readerChrome">
+      <div class="reader-bar lg-glass" id="readerBar">
+        <div class="rb-left">
+          <button class="rb-btn is-back" id="rBack" type="button" aria-label="返回">
+            <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12.5 4.75L7.25 10L12.5 15.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="rb-back-label">返回</span>
+          </button>
+
+          <div class="rb-info">
+            <span class="rb-subj-dot" id="rSubjDot" aria-hidden="true"></span>
+            <span class="rb-subj" id="rSubj"></span>
+            <span class="rb-sep" aria-hidden="true">·</span>
+            <h2 class="rb-title" id="rTitle"></h2>
+            <span class="rb-ess" id="rEss" hidden>必读</span>
+          </div>
         </div>
-        <button class="r-btn r-nav" id="rPrev" type="button" title="上一份资料" hidden>‹</button>
-        <button class="r-btn r-nav" id="rNext" type="button" title="下一份资料" hidden>›</button>
-        <button class="r-btn" id="rFav" type="button"></button>
-        <button class="r-btn" id="rDone" type="button"></button>
-        <a class="r-btn r-open" id="rOpen" target="_blank" rel="noopener">新窗口 ↗</a>
+
+        <div class="rb-actions">
+          <div class="rb-toc-wrap" id="rTocWrap" hidden>
+            <button class="rb-btn" id="rTocBtn" type="button" aria-expanded="false" aria-label="目录">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 5.5h12M4 10h9M4 14.5h11" stroke-linecap="round"/>
+              </svg>
+              <span class="rb-lbl">目录</span>
+            </button>
+            <div class="rb-toc-menu lg-glass" id="rTocMenu" hidden></div>
+          </div>
+
+          <div class="rb-nav-group" id="rNavGroup" hidden>
+            <button class="rb-btn is-icon" id="rPrev" type="button" aria-label="上一份">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5L7 10L12 15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="rb-btn is-icon" id="rNext" type="button" aria-label="下一份">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5L13 10L8 15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <button class="rb-btn" id="rFav" type="button" aria-pressed="false" aria-label="收藏"></button>
+          <button class="rb-btn" id="rDone" type="button" aria-pressed="false" aria-label="已掌握"></button>
+
+          <button class="rb-btn is-icon" id="rThemeToggle" type="button" aria-label="切换讲义明暗">
+            <span id="rThemeIcon" aria-hidden="true"></span>
+          </button>
+
+          <a class="rb-btn is-icon" id="rOpen" target="_blank" rel="noopener" aria-label="新窗口打开">
+            <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M11.5 4.5H15.5V8.5M15.25 4.75L9.5 10.5M14.5 12V14.5C14.5 15.05 14.05 15.5 13.5 15.5H5.5C4.95 15.5 4.5 15.05 4.5 14.5V6.5C4.5 5.95 4.95 5.5 5.5 5.5H8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <button class="rb-btn is-icon rb-collapse" id="rCollapse" type="button" aria-label="收起工具栏">
+            <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12.5L10 7.5L15 12.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-mini-pill lg-glass" id="readerMiniPill" hidden>
+        <button class="rm-btn" id="rMiniBack" type="button" aria-label="返回">
+          <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.5 4.75L7.25 10L12.5 15.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="rm-div" aria-hidden="true"></span>
+        <button class="rm-btn is-expand" id="rExpand" type="button" aria-label="展开工具栏">
+          <span class="rb-subj-dot" id="rMiniDot" aria-hidden="true"></span>
+          <span class="rm-txt">工具</span>
+        </button>
       </div>
     </header>
-    <div class="reader-body">
-      <div class="reader-pdf-bar" id="rPdfBar" hidden>
-        <span>手机/微信内置浏览器如仅显示第一页，请点击右侧在新窗口打开或下载完整 PDF</span>
-        <a class="r-pdf-link" id="rPdfLink" target="_blank" rel="noopener">打开完整 PDF ↗</a>
+
+    <div class="reader-viewport">
+      <div class="reader-pdf-bar lg-glass" id="rPdfBar" hidden>
+        <span>无法预览完整页？</span>
+        <a class="lg-btn primary is-sm" id="rPdfLink" target="_blank" rel="noopener">打开 PDF ↗</a>
       </div>
       <iframe
         id="rFrame"
-        title="复习资料阅读器"
+        title="讲义阅读器"
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"
       ></iframe>
     </div>
   </div>
 
+  <div class="glass-toast lg-glass" id="glassToast" hidden role="status" aria-live="polite"></div>
+
   <script src="./data/config.js?v=20261204a"></script>
   <script src="./data/catalog.js?v=20261207c"></script>
-  <script src="./assets/app.js?v=20261203g"></script>
+  <script src="./assets/app.js?v=20261208e"></script>
 </body>
 </html>
