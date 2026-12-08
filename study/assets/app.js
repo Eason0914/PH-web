@@ -79,17 +79,17 @@
   const THEME_META = {
     flagship: {
       label: '光影旗舰模式',
-      metaColor: '#05060b',
+      metaColor: '#090712',
       icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5V16.5A6.5 6.5 0 0 1 10 3.5Z" fill="currentColor"/></svg>`,
     },
     light: {
       label: '晴空白昼模式',
-      metaColor: '#eef2fa',
+      metaColor: '#fff1e6',
       icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/></svg>`,
     },
     dark: {
       label: '暗夜 Pro 模式',
-      metaColor: '#05060b',
+      metaColor: '#090712',
       icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M15.6 12.6A6.4 6.4 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z" stroke-linejoin="round"/></svg>`,
     },
   };
@@ -336,14 +336,15 @@
   }
 
   // ---------- Apple Activity Mastery Ring SVG ----------
-  function renderRingSvg(pct, size = 44, stroke = 3.5) {
+  function renderRingSvg(pct, size = 44, stroke = 3.5, useDawnGrad = false) {
     const r = (size - stroke) / 2;
     const c = 2 * Math.PI * r;
     const clamped = Math.max(0, Math.min(100, pct));
     const offset = c * (1 - clamped / 100);
+    const strokeAttr = useDawnGrad ? ' style="stroke:url(#grad-dawn-ring)"' : '';
     return `<svg class="ring-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
       <circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}"/>
-      <circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+      <circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"${strokeAttr}/>
     </svg>`;
   }
 
@@ -669,8 +670,8 @@
     const mp = $('masteryPill');
     if (mp) {
       mp.innerHTML = `
-        <div class="mp-ring-box" data-color="emerald">
-          ${renderRingSvg(pct, 36, 3.2)}
+        <div class="mp-ring-box">
+          ${renderRingSvg(pct, 36, 3.2, true)}
           <span class="mp-pct">${pct}%</span>
         </div>
         <div class="mp-meta">
