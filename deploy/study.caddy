@@ -46,7 +46,7 @@ classflow.asia {
 	@sw path /sw.js
 	header @sw Cache-Control "no-store"
 
-	@dynamic path / /index.html /data/* /assets/app.js /assets/app.css /materials/*
+	@dynamic path / /index.html /data/* /assets/app.js /assets/app.css /assets/note-glass.css /materials/*
 	header @dynamic Cache-Control "no-cache"
 
 	# 匿名设备心跳统计接口（零后端，直接返回 204 并记入访问日志）
