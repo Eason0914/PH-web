@@ -21,7 +21,9 @@ classflow.asia {
 
 	# 禁止外部访问本地导入工作台脚本与隐藏文件
 	@blocked path /tools/* /.*
-	respond @blocked 404
+	handle @blocked {
+		respond 404
+	}
 
 	# 基础安全头
 	header {
