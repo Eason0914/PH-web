@@ -74,27 +74,25 @@
     if (!SUBJ_MAP[id]) mySubjects.delete(id);
   }
 
-  // ---------- Theme Engine (flagship | light | dark) ----------
-  const THEME_ORDER = ['flagship', 'light', 'dark'];
+  // ---------- Theme Engine (Pure Apple Titanium: light | dark) ----------
+  const THEME_ORDER = ['light', 'dark'];
   const THEME_META = {
-    flagship: {
-      label: '光影旗舰模式',
-      metaColor: '#090712',
-      icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5V16.5A6.5 6.5 0 0 1 10 3.5Z" fill="currentColor"/></svg>`,
-    },
     light: {
-      label: '晴空白昼模式',
-      metaColor: '#fff1e6',
+      label: '浅色钛银',
+      metaColor: '#f5f5f7',
+      statusBar: 'default',
       icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/></svg>`,
     },
     dark: {
-      label: '暗夜 Pro 模式',
-      metaColor: '#090712',
+      label: '纯黑钛银',
+      metaColor: '#000000',
+      statusBar: 'black-translucent',
       icon: `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M15.6 12.6A6.4 6.4 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z" stroke-linejoin="round"/></svg>`,
     },
   };
 
-  let themeMode = THEME_ORDER.includes(loadStr('study:theme')) ? loadStr('study:theme') : 'flagship';
+  const savedTheme = loadStr('study:theme');
+  let themeMode = savedTheme === 'dark' ? 'dark' : 'light';
   let readerThemeOverride = loadStr('study:reader-theme'); // '' | 'light' | 'dark'
 
   function resolvedReaderTheme() {
@@ -104,16 +102,16 @@
 
   function applyTheme(announce = false) {
     document.documentElement.dataset.theme = themeMode;
-    const heroStage = $('heroStage');
-    if (heroStage) heroStage.classList.toggle('is-light-hero', themeMode === 'light');
-    const meta = THEME_META[themeMode] || THEME_META.flagship;
+    const meta = THEME_META[themeMode] || THEME_META.light;
+    const nextTheme = themeMode === 'dark' ? 'light' : 'dark';
     const metaEl = $('metaThemeColor');
     if (metaEl) metaEl.setAttribute('content', meta.metaColor);
+    const statusEl = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (statusEl) statusEl.setAttribute('content', meta.statusBar);
     const ic = $('themeIcon');
-    if (ic) ic.innerHTML = meta.icon;
+    if (ic) ic.innerHTML = THEME_META[nextTheme].icon;
     const btn = $('themeBtn');
-    if (btn) btn.title = `当前：${meta.label}（点击切换）`;
-    updateNavPolarity();
+    if (btn) btn.title = nextTheme === 'dark' ? '切换深色外观' : '切换浅色外观';
     syncIframeTheme();
     updateReaderThemeButton();
     if (announce) showToast(`已切换至${meta.label}`);
@@ -335,16 +333,15 @@
     return `${d.getMonth() + 1}月${d.getDate()}日`;
   }
 
-  // ---------- Apple Activity Mastery Ring SVG ----------
-  function renderRingSvg(pct, size = 44, stroke = 3.5, useDawnGrad = false) {
+  // ---------- Monochrome Mastery Ring SVG ----------
+  function renderRingSvg(pct, size = 44, stroke = 3.2) {
     const r = (size - stroke) / 2;
     const c = 2 * Math.PI * r;
     const clamped = Math.max(0, Math.min(100, pct));
     const offset = c * (1 - clamped / 100);
-    const strokeAttr = useDawnGrad ? ' style="stroke:url(#grad-dawn-ring)"' : '';
     return `<svg class="ring-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
       <circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}"/>
-      <circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"${strokeAttr}/>
+      <circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${stroke}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
     </svg>`;
   }
 
@@ -470,7 +467,7 @@
     const subs = sortedSubjectsForExam(activeExam);
     const allOver = subs.length > 0 && subs.every((s) => calcExamStatus(s.exams?.[activeExam]).over);
 
-    $('heroEyebrowText').textContent = allOver ? '2026 冬季 · 已结束' : '2026 冬季';
+    $('heroEyebrowText').textContent = allOver ? '2026 WINTER · 已结束' : '2026 WINTER';
     $('heroTitle').textContent = examTitle;
 
     const names = visibleSubjects().map((s) => s.name);
@@ -528,7 +525,6 @@
 
     const crystalHtml = `
       <article class="hero-crystal lg-glass" data-color="${esc(boss.color || 'cobalt')}">
-        <div class="crystal-aura" aria-hidden="true"></div>
         <div class="crystal-top">
           <span class="crystal-subj-badge">
             <span class="crystal-subj-dot" aria-hidden="true"></span>
@@ -618,7 +614,7 @@
               <span class="rt-glyph">${esc(s.glyph || s.code || '')}</span>
             </div>
             <div class="rt-info">
-              <span class="rt-name">${esc(s.name)}</span>
+              <span class="rt-name-row"><span class="rt-dot" aria-hidden="true"></span><span class="rt-name">${esc(s.name)}</span></span>
               <span class="rt-sub">${metaStr}</span>
             </div>
           </div>
@@ -671,7 +667,7 @@
     if (mp) {
       mp.innerHTML = `
         <div class="mp-ring-box">
-          ${renderRingSvg(pct, 36, 3.2, true)}
+          ${renderRingSvg(pct, 34, 3)}
           <span class="mp-pct">${pct}%</span>
         </div>
         <div class="mp-meta">
@@ -839,7 +835,6 @@
         : '';
 
     return `<article class="m-card lg-glass${featured ? ' is-featured' : ''}${isDone ? ' is-done' : ''}" data-id="${esc(m.id)}" data-color="${esc(subj.color || 'cobalt')}">
-      <div class="m-card-aura" aria-hidden="true"></div>
 
       <div class="mc-top">
         <div class="mc-badges">
@@ -1555,6 +1550,7 @@
     }
 
     setReaderCollapsed(false);
+    syncIframeTheme();
     updateReaderButtons(m.id);
     $('reader').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1970,34 +1966,11 @@
     );
   }
 
-  // ---------- Scroll Choreography: Dynamic Nav Island Polarity + Hero Depth ----------
+  // ---------- Scroll Choreography: Subtle Hero Depth & Mobile Dock Sync ----------
   let scrollRaf = 0;
-  function updateNavPolarity() {
-    const navWrap = $('navWrap');
-    const mobileDockWrap = $('mobileDockWrap');
-    const heroStage = $('heroStage');
-    if (!navWrap || !heroStage) return;
-    if (themeMode === 'dark') {
-      navWrap.dataset.polarity = 'dark';
-      if (mobileDockWrap) mobileDockWrap.dataset.polarity = 'dark';
-      return;
-    }
-    if (themeMode === 'light') {
-      navWrap.dataset.polarity = 'light';
-      if (mobileDockWrap) mobileDockWrap.dataset.polarity = 'light';
-      return;
-    }
-    // Flagship dual-stage: smoothly transition polarity right at the Hero -> Gallery threshold
-    const rect = heroStage.getBoundingClientRect();
-    navWrap.dataset.polarity = rect.bottom > 108 ? 'dark' : 'light';
-    if (mobileDockWrap) {
-      mobileDockWrap.dataset.polarity = rect.bottom > window.innerHeight - 64 ? 'dark' : 'light';
-    }
-  }
 
   function onScrollFrame() {
     scrollRaf = 0;
-    updateNavPolarity();
 
     const heroStage = $('heroStage');
     const heroInner = heroStage?.querySelector('.hero-inner');
@@ -2028,7 +2001,6 @@
   );
 
   window.addEventListener('resize', () => {
-    updateNavPolarity();
     syncSegThumb($('examSwitch'), true);
     syncSegThumb($('subjectTabs'), true);
     syncMobileDockThumb(
@@ -2093,8 +2065,6 @@
 
   applyTheme(false);
   renderAll();
-  updateNavPolarity();
-  requestAnimationFrame(() => updateNavPolarity());
   syncMobileDockThumb('home', true);
   sendPing('home');
   syncRoute();

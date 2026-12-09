@@ -1,133 +1,185 @@
 /* ==========================================================================
-   PH Study — Unified Apple Liquid Glass Theme for Study Notes
+   PH Study — Pure Apple Titanium Monochrome & Editorial Typography for Notes
+   Zero gradients · Zero color orbs · Self-hosted Newsreader + Geist + Geist Mono
    Harmonizes all 10 interactive study guides & mock exams with the outer shell
    while preserving maximum long-form reading clarity, KaTeX, and interactive labs.
    ========================================================================== */
 
-:root {
-  --note-accent: #0071e3;
-  --note-accent-soft: rgba(0, 113, 227, 0.10);
-  --note-accent-line: rgba(0, 113, 227, 0.24);
-  --note-accent-glow: rgba(0, 113, 227, 0.22);
-
-  /* Sunlit Pearl Dawn Tokens (1:1 with PH Study Dawn-Dusk Gallery, AAA Readability) */
-  --page: #faf7f5;
-  --surface: rgba(255, 253, 251, 0.80);
-  --surface-solid: #ffffff;
-  --sidebar: rgba(255, 252, 250, 0.72);
-  --ink: #1c1921;
-  --ink-2: #393440;
-  --muted: #6e6776;
-  --faint: #8e8696;
-  --line: rgba(34, 24, 48, 0.08);
-  --line-2: rgba(34, 24, 48, 0.14);
-  --hover: rgba(34, 24, 48, 0.045);
-  --active: rgba(235, 108, 92, 0.10);
-
-  --link: #5b4fd6;
-  --clay: var(--note-accent);
-  --clay-soft: var(--note-accent-soft);
-  --clay-line: var(--note-accent-line);
-  --brand: var(--note-accent);
-  --brand-soft: var(--note-accent-soft);
-  --brand-line: var(--note-accent-line);
-
-  --note: #5b4fd6;
-  --note-soft: rgba(91, 79, 214, 0.075);
-  --note-line: rgba(91, 79, 214, 0.20);
-  --warn: #b86e00;
-  --warn-soft: rgba(230, 138, 0, 0.09);
-  --warn-line: rgba(230, 138, 0, 0.24);
-  --ok: #1f9d4c;
-  --ok-soft: rgba(31, 157, 76, 0.09);
-  --ok-line: rgba(31, 157, 76, 0.24);
-  --bad: #d9382e;
-  --bad-soft: rgba(217, 56, 46, 0.085);
-  --bad-line: rgba(217, 56, 46, 0.24);
-  --imp: #8944ab;
-  --imp-soft: rgba(137, 68, 171, 0.085);
-  --imp-line: rgba(137, 68, 171, 0.24);
-  --code-bg: rgba(34, 24, 48, 0.046);
-
-  /* Dawn Liquid Glass Surface Optics (Light) */
-  --ng-glass-bg: rgba(255, 253, 251, 0.78);
-  --ng-glass-top: rgba(255, 255, 255, 0.98);
-  --ng-glass-bot: rgba(48, 26, 54, 0.04);
-  --ng-glass-shadow: 0 12px 32px -10px rgba(48, 26, 54, 0.09), 0 2px 8px -2px rgba(48, 26, 54, 0.04);
-  --ng-topbar-bg: rgba(250, 247, 245, 0.78);
-  --ng-orb-1: rgba(255, 162, 132, 0.28);
-  --ng-orb-2: rgba(255, 206, 142, 0.24);
-  --ng-orb-3: rgba(164, 152, 255, 0.20);
-  --ng-accent-grad: linear-gradient(90deg, #ff6e68, #ffa852 52%, #8074ff);
-
-  /* Unified Apple Typography */
-  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/geist-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/geist-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/geist-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/geist-mono-latin-500-normal.woff2") format("woff2");
 }
 
-/* Subject Optical Accent Alignment */
+:root {
+  color-scheme: light;
+
+  /* Surgical Subject Dot Accent (used sparingly on tiny dots & structural accents) */
+  --note-accent: #111111;
+  --note-accent-soft: rgba(17, 17, 17, 0.06);
+  --note-accent-line: rgba(17, 17, 17, 0.16);
+
+  /* Pure Apple Titanium Light Palette (1:1 with PH Study Shell, AAA Contrast) */
+  --page: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --sidebar: rgba(255, 255, 255, 0.80);
+  --ink: #111111;
+  --ink-2: #3f3f46;
+  --muted: #71717a;
+  --faint: #9898a0;
+  --line: rgba(0, 0, 0, 0.075);
+  --line-2: rgba(0, 0, 0, 0.14);
+  --hover: rgba(0, 0, 0, 0.042);
+  --active: rgba(0, 0, 0, 0.07);
+
+  --link: #111111;
+  --clay: var(--ink);
+  --clay-soft: var(--hover);
+  --clay-line: var(--line-2);
+  --brand: var(--ink);
+  --brand-soft: var(--hover);
+  --brand-line: var(--line-2);
+
+  /* Restrained Semantic Study Callout & Quiz Grading Tokens */
+  --note: #27272a;
+  --note-soft: rgba(0, 0, 0, 0.036);
+  --note-line: rgba(0, 0, 0, 0.12);
+  --warn: #9a5b00;
+  --warn-soft: rgba(180, 108, 0, 0.075);
+  --warn-line: rgba(180, 108, 0, 0.22);
+  --ok: #167a3c;
+  --ok-soft: rgba(22, 148, 71, 0.08);
+  --ok-line: rgba(22, 148, 71, 0.24);
+  --bad: #c42b23;
+  --bad-soft: rgba(196, 43, 35, 0.075);
+  --bad-line: rgba(196, 43, 35, 0.22);
+  --imp: #4c3a78;
+  --imp-soft: rgba(76, 58, 120, 0.07);
+  --imp-line: rgba(76, 58, 120, 0.20);
+  --code-bg: rgba(0, 0, 0, 0.04);
+
+  /* Achromatic Crystal Liquid Glass Optics (Light) */
+  --ng-glass-bg: rgba(255, 255, 255, 0.84);
+  --ng-glass-top: rgba(255, 255, 255, 0.98);
+  --ng-glass-bot: rgba(0, 0, 0, 0.03);
+  --ng-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px -16px rgba(0, 0, 0, 0.08);
+  --ng-topbar-bg: rgba(245, 245, 247, 0.82);
+
+  /* Luxury Editorial Typography (1:1 with PH Study Shell) */
+  --serif: "Newsreader", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Surgical Subject Dot Colors (kept tiny & tasteful) */
 :root[data-subject-color="magenta"] {
   --note-accent: #d62853;
-  --note-accent-soft: rgba(214, 40, 83, 0.10);
+  --note-accent-soft: rgba(214, 40, 83, 0.09);
   --note-accent-line: rgba(214, 40, 83, 0.24);
-  --note-accent-glow: rgba(214, 40, 83, 0.22);
 }
 :root[data-subject-color="cobalt"] {
   --note-accent: #0071e3;
-  --note-accent-soft: rgba(0, 113, 227, 0.10);
+  --note-accent-soft: rgba(0, 113, 227, 0.09);
   --note-accent-line: rgba(0, 113, 227, 0.24);
-  --note-accent-glow: rgba(0, 113, 227, 0.22);
 }
 :root[data-subject-color="tangerine"] {
   --note-accent: #d96b00;
-  --note-accent-soft: rgba(217, 107, 0, 0.10);
+  --note-accent-soft: rgba(217, 107, 0, 0.09);
   --note-accent-line: rgba(217, 107, 0, 0.24);
-  --note-accent-glow: rgba(217, 107, 0, 0.22);
 }
 
-/* Dark Twilight Dusk Pro Mode (supports data-theme="dark", color-scheme meta, and prefers-color-scheme) */
+/* Pure OLED Piano Black + Titanium Silver Dark Mode */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --page: #090712;
-    --surface: rgba(255, 246, 242, 0.054);
-    --surface-solid: #130f20;
-    --sidebar: rgba(24, 19, 36, 0.74);
-    --ink: #faf6f4;
-    --ink-2: rgba(250, 244, 240, 0.85);
-    --muted: rgba(245, 236, 234, 0.58);
-    --faint: rgba(245, 236, 234, 0.38);
-    --line: rgba(255, 238, 230, 0.10);
-    --line-2: rgba(255, 238, 230, 0.17);
-    --hover: rgba(255, 242, 236, 0.075);
-    --active: rgba(255, 134, 108, 0.16);
+    color-scheme: dark;
+    --page: #000000;
+    --surface: rgba(18, 18, 21, 0.88);
+    --surface-solid: #0e0e10;
+    --sidebar: rgba(18, 18, 21, 0.80);
+    --ink: #fafafa;
+    --ink-2: #d4d4d8;
+    --muted: #8e8e93;
+    --faint: #636366;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-2: rgba(255, 255, 255, 0.18);
+    --hover: rgba(255, 255, 255, 0.07);
+    --active: rgba(255, 255, 255, 0.12);
 
-    --link: #a698ff;
-    --note: #a698ff;
-    --note-soft: rgba(166, 152, 255, 0.12);
-    --note-line: rgba(166, 152, 255, 0.28);
-    --warn: #ffb057;
-    --warn-soft: rgba(255, 176, 87, 0.12);
-    --warn-line: rgba(255, 176, 87, 0.28);
+    --link: #fafafa;
+    --note: #d4d4d8;
+    --note-soft: rgba(255, 255, 255, 0.055);
+    --note-line: rgba(255, 255, 255, 0.16);
+    --warn: #ffba38;
+    --warn-soft: rgba(255, 186, 56, 0.10);
+    --warn-line: rgba(255, 186, 56, 0.26);
     --ok: #30d158;
-    --ok-soft: rgba(48, 209, 88, 0.12);
+    --ok-soft: rgba(48, 209, 88, 0.11);
     --ok-line: rgba(48, 209, 88, 0.28);
     --bad: #ff554a;
-    --bad-soft: rgba(255, 85, 74, 0.13);
-    --bad-line: rgba(255, 85, 74, 0.30);
-    --imp: #cf85ff;
-    --imp-soft: rgba(207, 133, 255, 0.13);
-    --imp-line: rgba(207, 133, 255, 0.30);
-    --code-bg: rgba(255, 244, 238, 0.068);
+    --bad-soft: rgba(255, 85, 74, 0.11);
+    --bad-line: rgba(255, 85, 74, 0.28);
+    --imp: #c4a7ff;
+    --imp-soft: rgba(196, 167, 255, 0.10);
+    --imp-line: rgba(196, 167, 255, 0.24);
+    --code-bg: rgba(255, 255, 255, 0.06);
 
-    --ng-glass-bg: rgba(255, 246, 242, 0.056);
-    --ng-glass-top: rgba(255, 236, 224, 0.20);
-    --ng-glass-bot: rgba(255, 196, 166, 0.05);
-    --ng-glass-shadow: 0 18px 46px -14px rgba(4, 2, 10, 0.66), 0 4px 12px -2px rgba(4, 2, 10, 0.38);
-    --ng-topbar-bg: rgba(13, 10, 22, 0.74);
-    --ng-orb-1: rgba(255, 104, 98, 0.18);
-    --ng-orb-2: rgba(255, 174, 92, 0.14);
-    --ng-orb-3: rgba(128, 114, 255, 0.18);
+    --ng-glass-bg: rgba(18, 18, 21, 0.84);
+    --ng-glass-top: rgba(255, 255, 255, 0.14);
+    --ng-glass-bot: rgba(255, 255, 255, 0.03);
+    --ng-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.50), 0 16px 40px -14px rgba(0, 0, 0, 0.72);
+    --ng-topbar-bg: rgba(0, 0, 0, 0.82);
   }
 }
 
@@ -137,71 +189,65 @@
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --page: #090712;
-  --surface: rgba(255, 246, 242, 0.054);
-  --surface-solid: #130f20;
-  --sidebar: rgba(24, 19, 36, 0.74);
-  --ink: #faf6f4;
-  --ink-2: rgba(250, 244, 240, 0.85);
-  --muted: rgba(245, 236, 234, 0.58);
-  --faint: rgba(245, 236, 234, 0.38);
-  --line: rgba(255, 238, 230, 0.10);
-  --line-2: rgba(255, 238, 230, 0.17);
-  --hover: rgba(255, 242, 236, 0.075);
-  --active: rgba(255, 134, 108, 0.16);
+  --page: #000000;
+  --surface: rgba(18, 18, 21, 0.88);
+  --surface-solid: #0e0e10;
+  --sidebar: rgba(18, 18, 21, 0.80);
+  --ink: #fafafa;
+  --ink-2: #d4d4d8;
+  --muted: #8e8e93;
+  --faint: #636366;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-2: rgba(255, 255, 255, 0.18);
+  --hover: rgba(255, 255, 255, 0.07);
+  --active: rgba(255, 255, 255, 0.12);
 
-  --link: #a698ff;
-  --note: #a698ff;
-  --note-soft: rgba(166, 152, 255, 0.12);
-  --note-line: rgba(166, 152, 255, 0.28);
-  --warn: #ffb057;
-  --warn-soft: rgba(255, 176, 87, 0.12);
-  --warn-line: rgba(255, 176, 87, 0.28);
+  --link: #fafafa;
+  --note: #d4d4d8;
+  --note-soft: rgba(255, 255, 255, 0.055);
+  --note-line: rgba(255, 255, 255, 0.16);
+  --warn: #ffba38;
+  --warn-soft: rgba(255, 186, 56, 0.10);
+  --warn-line: rgba(255, 186, 56, 0.26);
   --ok: #30d158;
-  --ok-soft: rgba(48, 209, 88, 0.12);
+  --ok-soft: rgba(48, 209, 88, 0.11);
   --ok-line: rgba(48, 209, 88, 0.28);
   --bad: #ff554a;
-  --bad-soft: rgba(255, 85, 74, 0.13);
-  --bad-line: rgba(255, 85, 74, 0.30);
-  --imp: #cf85ff;
-  --imp-soft: rgba(207, 133, 255, 0.13);
-  --imp-line: rgba(207, 133, 255, 0.30);
-  --code-bg: rgba(255, 244, 238, 0.068);
+  --bad-soft: rgba(255, 85, 74, 0.11);
+  --bad-line: rgba(255, 85, 74, 0.28);
+  --imp: #c4a7ff;
+  --imp-soft: rgba(196, 167, 255, 0.10);
+  --imp-line: rgba(196, 167, 255, 0.24);
+  --code-bg: rgba(255, 255, 255, 0.06);
 
-  --ng-glass-bg: rgba(255, 246, 242, 0.056);
-  --ng-glass-top: rgba(255, 236, 224, 0.20);
-  --ng-glass-bot: rgba(255, 196, 166, 0.05);
-  --ng-glass-shadow: 0 18px 46px -14px rgba(4, 2, 10, 0.66), 0 4px 12px -2px rgba(4, 2, 10, 0.38);
-  --ng-topbar-bg: rgba(13, 10, 22, 0.74);
-  --ng-orb-1: rgba(255, 104, 98, 0.18);
-  --ng-orb-2: rgba(255, 174, 92, 0.14);
-  --ng-orb-3: rgba(128, 114, 255, 0.18);
+  --ng-glass-bg: rgba(18, 18, 21, 0.84);
+  --ng-glass-top: rgba(255, 255, 255, 0.14);
+  --ng-glass-bot: rgba(255, 255, 255, 0.03);
+  --ng-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.50), 0 16px 40px -14px rgba(0, 0, 0, 0.72);
+  --ng-topbar-bg: rgba(0, 0, 0, 0.82);
 }
 
 :root[data-theme="dark"][data-subject-color="magenta"],
 :root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="magenta"] {
   --note-accent: #ff375f;
-  --note-accent-soft: rgba(255, 55, 95, 0.16);
-  --note-accent-line: rgba(255, 55, 95, 0.34);
-  --note-accent-glow: rgba(255, 55, 95, 0.30);
+  --note-accent-soft: rgba(255, 55, 95, 0.14);
+  --note-accent-line: rgba(255, 55, 95, 0.32);
 }
 :root[data-theme="dark"][data-subject-color="cobalt"],
 :root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="cobalt"] {
   --note-accent: #2997ff;
-  --note-accent-soft: rgba(41, 151, 255, 0.16);
-  --note-accent-line: rgba(41, 151, 255, 0.34);
-  --note-accent-glow: rgba(41, 151, 255, 0.30);
+  --note-accent-soft: rgba(41, 151, 255, 0.14);
+  --note-accent-line: rgba(41, 151, 255, 0.32);
 }
 :root[data-theme="dark"][data-subject-color="tangerine"],
 :root:has(> head > meta[name="color-scheme"][content="dark"])[data-subject-color="tangerine"] {
   --note-accent: #ff9f0a;
-  --note-accent-soft: rgba(255, 159, 10, 0.16);
-  --note-accent-line: rgba(255, 159, 10, 0.34);
-  --note-accent-glow: rgba(255, 159, 10, 0.30);
+  --note-accent-soft: rgba(255, 159, 10, 0.14);
+  --note-accent-line: rgba(255, 159, 10, 0.32);
 }
 
 /* ==========================================================================
-   Canvas, Calm Ambient Optical Backdrop & Overflow Safeguard
+   Pure Monochrome Canvas & Overflow Safeguard (Zero Background Blobs)
    ========================================================================== */
 html {
   background: var(--page);
@@ -216,21 +262,9 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--sans);
-  line-height: 1.7;
+  line-height: 1.72;
   overflow-x: clip;
-}
-
-/* Calm 3-point Dawn-Dusk peripheral optical wash behind glass surfaces (AAA text contrast preserved) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(640px circle at 6% -6%, var(--ng-orb-1), transparent 64%),
-    radial-gradient(580px circle at 94% 4%, var(--ng-orb-2), transparent 64%),
-    radial-gradient(620px circle at 76% 88%, var(--ng-orb-3), transparent 68%);
+  accent-color: var(--ink);
 }
 
 .topbar,
@@ -240,17 +274,17 @@ body::before {
 }
 
 /* ==========================================================================
-   Translucent Liquid Glass Topbar (Standalone & Mock Exam Utility Bar)
+   Achromatic Frosted Glass Topbar (Standalone & Mock Exam Utility Bar)
    ========================================================================== */
 .topbar {
   background: var(--ng-topbar-bg) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
-  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
   border-bottom: 1px solid var(--line) !important;
   box-shadow: inset 0 -1px 0 var(--ng-glass-bot);
 }
 
-/* Inside outer PH Study Reader: hide redundant brand-only topbar, keep Mock Exam utility topbar! */
+/* Inside outer PH Study Reader: hide redundant brand-only topbar, keep Mock Exam utility topbar */
 html.in-study-reader .topbar:not(:has(.timer-pill)) {
   display: none !important;
 }
@@ -260,7 +294,7 @@ html.in-study-reader {
 
 .brand .dot {
   background: var(--note-accent) !important;
-  box-shadow: 0 0 8px var(--note-accent-glow);
+  box-shadow: none !important;
 }
 
 .badge-fast,
@@ -270,15 +304,16 @@ html.in-study-reader {
   background: var(--ng-glass-bg) !important;
   border: 1px solid var(--line) !important;
   box-shadow: inset 0 1px 0 var(--ng-glass-top);
+  font-family: var(--mono);
 }
 .pill.brand {
-  background: var(--note-accent-soft) !important;
-  border-color: var(--note-accent-line) !important;
-  color: var(--note-accent) !important;
+  background: var(--hover) !important;
+  border-color: var(--line-2) !important;
+  color: var(--ink) !important;
 }
 
 /* ==========================================================================
-   Floating Liquid Glass Sidebar TOC (Desktop) & Drawer (Mobile)
+   Floating Frosted Glass Sidebar TOC (Desktop) & Drawer (Mobile)
    ========================================================================== */
 @media (min-width: 861px) {
   .sidebar {
@@ -290,11 +325,11 @@ html.in-study-reader {
     border: 1px solid var(--line) !important;
     border-radius: 22px;
     background: var(--sidebar) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(26px) saturate(140%);
+    backdrop-filter: blur(26px) saturate(140%);
     box-shadow:
-      inset 0 1px 0.5px var(--ng-glass-top),
-      inset 0 -1px 0.5px var(--ng-glass-bot),
+      inset 0 1px 0 var(--ng-glass-top),
+      inset 0 -1px 0 var(--ng-glass-bot),
       var(--ng-glass-shadow);
   }
   html.in-study-reader:not(:has(.timer-pill)) .sidebar {
@@ -310,37 +345,42 @@ html.in-study-reader {
 @media (max-width: 860px) {
   .sidebar {
     background: var(--sidebar) !important;
-    -webkit-backdrop-filter: blur(34px) saturate(210%);
-    backdrop-filter: blur(34px) saturate(210%);
+    -webkit-backdrop-filter: blur(30px) saturate(140%);
+    backdrop-filter: blur(30px) saturate(140%);
     border-right: 1px solid var(--line) !important;
   }
 }
 
 .side-label {
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.04em !important;
+  font-family: var(--mono) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
   color: var(--faint) !important;
   text-transform: uppercase;
 }
 .side-list a {
-  border-radius: 12px !important;
+  border-radius: 11px !important;
   padding: 7px 11px !important;
   transition: background-color 180ms ease, color 180ms ease;
 }
+.side-list a:hover {
+  background: var(--hover) !important;
+  color: var(--ink) !important;
+}
 .side-list a.active {
-  background: var(--note-accent-soft) !important;
-  color: var(--note-accent) !important;
+  background: var(--active) !important;
+  color: var(--ink) !important;
   font-weight: 600 !important;
 }
 .bar {
-  height: 5px !important;
+  height: 4px !important;
   border-radius: 999px !important;
   background: var(--line) !important;
 }
 .bar > span {
   border-radius: 999px !important;
-  background: var(--ng-accent-grad) !important;
+  background: var(--ink) !important;
 }
 
 .side-card,
@@ -352,31 +392,34 @@ html.in-study-reader {
 }
 
 /* ==========================================================================
-   Sculptural Apple Typography & High-Contrast Reading Hierarchy
+   Editorial Serif Display × Swiss Modernist Sans Body × Mono Metadata
    ========================================================================== */
 .crumbs {
-  font-size: 13px !important;
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em;
   color: var(--faint) !important;
 }
 h1.title,
 .hero h1 {
   font-family: var(--serif) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.036em !important;
-  line-height: 1.16 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.028em !important;
+  line-height: 1.15 !important;
   color: var(--ink) !important;
 }
 .lede,
 .hero p {
+  font-family: var(--sans) !important;
   color: var(--muted) !important;
-  line-height: 1.65 !important;
+  line-height: 1.68 !important;
 }
 .article h2,
 h2.sec-hd,
 .sec-hd h2 {
   font-family: var(--serif) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.026em !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
   color: var(--ink) !important;
 }
 .article h3,
@@ -396,15 +439,23 @@ strong {
   color: var(--ink);
   font-weight: 600;
 }
+.article a,
+main a:not(.btn):not(.frq-link) {
+  color: var(--ink);
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
 
 /* Crisp Sculpted Code & KaTeX Formula Containers */
 code {
-  border-radius: 7px !important;
+  font-family: var(--mono) !important;
+  border-radius: 6px !important;
   background: var(--code-bg) !important;
   border: 1px solid var(--line) !important;
   color: var(--ink);
 }
 pre {
+  font-family: var(--mono) !important;
   border-radius: 16px !important;
   background: var(--code-bg) !important;
   border: 1px solid var(--line) !important;
@@ -423,7 +474,7 @@ pre {
 }
 
 /* ==========================================================================
-   Liquid Glass Cards, Callouts, Tables, Quizzes & Interactive Labs
+   Achromatic Frosted Glass Cards, Callouts, Tables, Quizzes & Labs
    ========================================================================== */
 .card,
 .viz,
@@ -437,12 +488,12 @@ details.sol,
 .exam-meta {
   border-radius: 20px !important;
   background: var(--ng-glass-bg) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--line) !important;
   box-shadow:
-    inset 0 1px 0.5px var(--ng-glass-top),
-    inset 0 -1px 0.5px var(--ng-glass-bot),
+    inset 0 1px 0 var(--ng-glass-top),
+    inset 0 -1px 0 var(--ng-glass-bot),
     var(--ng-glass-shadow) !important;
 }
 
@@ -451,7 +502,7 @@ details.sol,
   border-color: var(--note-line) !important;
 }
 
-/* Tinted Glass Callouts & Blockquotes */
+/* Subtle Frosted Callouts & Blockquotes */
 .callout,
 .article blockquote,
 .hint-box,
@@ -459,15 +510,15 @@ details.sol,
 .ai-strat,
 .ai-trap {
   border-radius: 16px !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
   box-shadow: inset 0 1px 0 var(--ng-glass-top);
 }
 .ai-step {
   border-radius: 14px !important;
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
-  border-left: 3px solid var(--note-accent) !important;
+  border-left: 3px solid var(--ink) !important;
 }
 
 /* Tables: Frosted Glass Container + Crisp Hairlines */
@@ -495,13 +546,13 @@ th, td {
   border-bottom: 1px solid var(--line) !important;
 }
 
-/* Interactive Buttons, Quiz Options & Form Inputs */
+/* Solid Monochrome Interactive Buttons & Inputs (Zero Gradients) */
 .btn,
 .icon-btn {
   border-radius: 999px !important;
   font-family: var(--sans) !important;
   font-weight: 500 !important;
-  transition: transform 220ms cubic-bezier(0.22, 1.16, 0.36, 1), background-color 180ms ease, opacity 180ms ease !important;
+  transition: transform 220ms cubic-bezier(0.22, 1.14, 0.36, 1), background-color 180ms ease, opacity 180ms ease !important;
 }
 .btn:active,
 .icon-btn:active {
@@ -516,10 +567,13 @@ th, td {
   background: var(--hover) !important;
 }
 .btn.primary {
-  background: linear-gradient(135deg, #f25f5c 0%, #ef8a4c 52%, #7968f4 100%) !important;
-  border-color: transparent !important;
-  color: #ffffff !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 8px 22px -8px rgba(235, 108, 92, 0.48) !important;
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--page) !important;
+  box-shadow: none !important;
+}
+.btn.primary:hover {
+  opacity: 0.86;
 }
 
 .q label,
@@ -540,6 +594,7 @@ th, td {
   border-color: var(--line-2) !important;
 }
 .nav-dot {
+  font-family: var(--mono);
   border-radius: 10px !important;
   background: var(--surface) !important;
   border: 1px solid var(--line) !important;
@@ -556,6 +611,7 @@ select {
   background: var(--surface-solid) !important;
   border: 1px solid var(--line-2) !important;
   color: var(--ink) !important;
+  font-family: var(--sans);
 }
 :root[data-theme="dark"] .q input[type="text"],
 :root[data-theme="dark"] .fld-in,
@@ -585,14 +641,14 @@ details.sol summary {
 }
 .ex-walk[open] summary,
 details.sol[open] summary {
-  background: var(--note-soft) !important;
+  background: var(--active) !important;
 }
 
 /* Toast inside Mock Exam */
 .toast {
   border-radius: 999px !important;
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
-  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  backdrop-filter: blur(26px) saturate(140%);
 }
 
 /* ==========================================================================
@@ -619,6 +675,7 @@ details.sol[open] summary {
   }
 }
 
+/* Clean Thin Monochrome Scrollbars (Dark & Light) */
 .tbl-wrap,
 .katex-display,
 pre,
@@ -648,7 +705,6 @@ pre::-webkit-scrollbar-thumb,
 }
 
 @media print {
-  body::before { display: none; }
   .card, .viz, .quiz, .chk, .ex-card, .qcard, .sidebar {
     box-shadow: none !important;
     backdrop-filter: none !important;
