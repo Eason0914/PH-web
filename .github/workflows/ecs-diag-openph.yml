@@ -1,0 +1,49 @@
+name: Diagnose openph.cn on ECS (read-only)
+
+# 只读排障：不改任何配置。手动触发：
+#   gh workflow run ecs-diag-openph.yml -R Eason0914/PH-web
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ECS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Collect diagnostics
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@${{ secrets.ECS_HOST }}" 'bash -s' <<'REMOTE'
+          set +e
+          echo "### caddy status"; systemctl is-active caddy; caddy version
+          echo "### listening 80/443"; ss -ltnup | grep -E ':(80|443)\s'
+          echo "### firewall"; (ufw status 2>/dev/null || true); iptables -S INPUT 2>/dev/null | head -20
+          echo "### local TLS check (SNI openph.cn)"
+          curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' --resolve openph.cn:443:127.0.0.1 https://openph.cn/
+          echo "### certificate"; echo | openssl s_client -connect 127.0.0.1:443 -servername openph.cn 2>/dev/null | openssl x509 -noout -subject -issuer -dates
+          echo "### openph access log: last 40 requests (ip, status, uri, ua prefix)"
+          cat >/tmp/openph-log.py <<'PY'
+          import sys, json
+          rows = []
+          for line in sys.stdin:
+              try:
+                  d = json.loads(line)
+              except Exception:
+                  continue
+              r = d.get("request", {})
+              ip = r.get("client_ip") or r.get("remote_ip", "")
+              ip = ".".join(ip.split(".")[:2]) + ".x.x" if "." in ip else ip[:9] + "..."
+              ua = (r.get("headers", {}).get("User-Agent") or [""])[0][:40]
+              rows.append("%d %-14s %s %s %-40s %s" % (d.get("ts", 0), ip, d.get("status"), r.get("proto", ""), r.get("uri", "")[:40], ua))
+          print("\n".join(rows[-40:]))
+          PY
+          tail -n 400 /var/log/caddy/openph-access.log 2>/dev/null | python3 /tmp/openph-log.py
+          echo "### caddy journal: TLS / handshake / openph errors (last 2h)"
+          journalctl -u caddy --since "2 hours ago" --no-pager | grep -iE 'tls|handshake|openph|error' | tail -n 40
+          REMOTE
