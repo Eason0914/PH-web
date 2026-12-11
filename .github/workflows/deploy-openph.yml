@@ -1,0 +1,146 @@
+name: Deploy OpenPH (openph.cn) to ECS
+
+# 站点源码在公开仓库 allen826liu/openPH（web/ 纯静态，无构建步骤）。
+# 那个仓库我们没有 admin 权限、不能放 Secrets，所以部署工作流放在这里：
+#   - ECS 上 git clone 到 /opt/openph-web，并装一个每 5 分钟同步 main 的 systemd timer
+#   - 安装 /etc/caddy/conf.d/openph-web.caddy（先备份 .bak，以 caddy 用户校验，失败自动还原）
+# 手动触发：gh workflow run deploy-openph.yml -R Eason0914/PH-web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/openph-web.caddy'
+      - '.github/workflows/deploy-openph.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-openph-ecs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ECS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload Caddy site config
+        run: |
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            deploy/openph-web.caddy "root@${{ secrets.ECS_HOST }}:/tmp/openph-web.caddy.new"
+
+      - name: Sync site, install timer, reload Caddy
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@${{ secrets.ECS_HOST }}" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          APP=openph-web
+          DIR=/opt/$APP
+          REPO=https://github.com/allen826liu/openPH.git
+          CONF=/etc/caddy/conf.d/$APP.caddy
+
+          # ---- 1. 站点文件 ----
+          if [ ! -d "$DIR/.git" ]; then
+            echo "==> Cloning $REPO into $DIR"
+            git clone --branch main "$REPO" "$DIR"
+          fi
+
+          cat >/usr/local/bin/$APP-sync <<'SYNC'
+          #!/bin/bash
+          set -euo pipefail
+          cd /opt/openph-web
+          git fetch --quiet origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            git reset --quiet --hard origin/main
+            echo "openph-web synced to $(git rev-parse --short HEAD)"
+          fi
+          SYNC
+          chmod 755 /usr/local/bin/$APP-sync
+          /usr/local/bin/$APP-sync
+          chmod -R a+rX "$DIR"
+          echo "==> $DIR at $(git -C "$DIR" log -1 --format='%h %s')"
+
+          # ---- 2. 每 5 分钟自动同步 openPH main ----
+          cat >/etc/systemd/system/$APP-sync.service <<'UNIT'
+          [Unit]
+          Description=Sync OpenPH site (/opt/openph-web) from GitHub main
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/bin/openph-web-sync
+          UNIT
+
+          cat >/etc/systemd/system/$APP-sync.timer <<'UNIT'
+          [Unit]
+          Description=Sync OpenPH site every 5 minutes
+
+          [Timer]
+          OnBootSec=1min
+          OnUnitActiveSec=5min
+          AccuracySec=30s
+          Unit=openph-web-sync.service
+
+          [Install]
+          WantedBy=timers.target
+          UNIT
+
+          systemctl daemon-reload
+          systemctl enable --now $APP-sync.timer
+
+          # ---- 3. Caddy 站点配置 ----
+          CADDY_USER=caddy
+          mkdir -p /var/log/caddy
+          chown -R "$CADDY_USER:$CADDY_USER" /var/log/caddy
+
+          NEW=/tmp/$APP.caddy.new
+          if cmp -s "$NEW" "$CONF" 2>/dev/null; then
+            echo "==> $CONF unchanged, no reload needed"
+            rm -f "$NEW"
+          else
+            HAD_OLD=0
+            if [ -f "$CONF" ]; then
+              cp -p "$CONF" "$CONF.bak"
+              HAD_OLD=1
+            fi
+            install -m 644 "$NEW" "$CONF"
+            rm -f "$NEW"
+
+            if runuser -u "$CADDY_USER" -- caddy validate --config /etc/caddy/Caddyfile \
+               && systemctl reload caddy; then
+              echo "==> Caddy reloaded with new $CONF"
+            else
+              echo "==> Caddy validate/reload FAILED, restoring previous config" >&2
+              if [ "$HAD_OLD" -eq 1 ]; then
+                mv -f "$CONF.bak" "$CONF"
+              else
+                rm -f "$CONF"
+              fi
+              systemctl reload caddy || true
+              journalctl -u caddy -n 30 --no-pager || true
+              exit 1
+            fi
+          fi
+
+          # ---- 4. 验证（首次签发证书可能要几十秒）----
+          for i in $(seq 1 12); do
+            if curl -sfI --max-time 10 https://openph.cn/ >/tmp/openph-head.txt; then
+              head -n 8 /tmp/openph-head.txt
+              curl -sI --max-time 10 https://www.openph.cn/ | head -n 3
+              exit 0
+            fi
+            echo "   waiting for https://openph.cn/ ($i/12)..."
+            sleep 10
+          done
+          echo "==> https://openph.cn/ not reachable yet" >&2
+          journalctl -u caddy -n 30 --no-pager || true
+          exit 1
+          REMOTE
