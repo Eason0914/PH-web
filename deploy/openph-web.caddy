@@ -18,7 +18,7 @@ openph.cn {
 	# 隐藏文件、仓库说明文件不对外
 	@blocked path /.* *.md
 	handle @blocked {
-		respond 404
+		error 404
 	}
 
 	header {
@@ -41,6 +41,16 @@ openph.cn {
 		root * /opt/openph-web/web
 		try_files {path} {path}.html
 		file_server
+	}
+
+	# 不存在的页面返回站点自己的 404.html（仍是 404 状态码）
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			root * /opt/openph-web/web
+			rewrite * /404.html
+			file_server
+		}
 	}
 }
 
