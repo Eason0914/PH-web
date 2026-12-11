@@ -1,16 +1,20 @@
-name: Deploy OpenPH (openph.cn) to ECS
+name: Bootstrap OpenPH (openph.cn) deploy account on ECS
 
-# 站点源码在公开仓库 allen826liu/openPH（web/ 纯静态，无构建步骤）。
-# 那个仓库我们没有 admin 权限、不能放 Secrets，所以部署工作流放在这里：
-#   - ECS 上 git clone 到 /opt/openph-web，并装一个每 5 分钟同步 main 的 systemd timer
-#   - 安装 /etc/caddy/conf.d/openph-web.caddy（先备份 .bak，以 caddy 用户校验，失败自动还原）
+# 需要 root 的一次性服务器配置，放在 Eason0914/PH-web（root 密钥只存在这里）：
+#   - 低权限用户 openph-deploy，站点目录 /opt/openph-site（web/ 与 deploy/）
+#   - CI 密钥（deploy/openph-ci.pub）：强制命令 openph-ci-gate，只能 rsync 到 /opt/openph-site，或执行 apply-caddy
+#   - allen 的密钥（deploy/openph-allen.pub）：openph-deploy 的普通 shell，不能用 root
+#   - sudo 只放行 /usr/local/bin/openph-caddy-apply：只接受 openph.cn / www.openph.cn 站点块，
+#     先备份 .bak，以 caddy 用户校验，reload 失败自动还原并打印 journalctl
+# 站点文件和 Caddy 配置本身由 allen826liu/openPH 的 .github/workflows/deploy.yml 推送。
 # 手动触发：gh workflow run deploy-openph.yml -R Eason0914/PH-web
 
 on:
   push:
     branches: [main]
     paths:
-      - 'deploy/openph-web.caddy'
+      - 'deploy/openph-ci.pub'
+      - 'deploy/openph-allen.pub'
       - '.github/workflows/deploy-openph.yml'
   workflow_dispatch:
 
@@ -19,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  bootstrap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,116 +35,125 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Upload Caddy site config
+      - name: Upload public keys
         run: |
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
-            deploy/openph-web.caddy "root@${{ secrets.ECS_HOST }}:/tmp/openph-web.caddy.new"
+            deploy/openph-ci.pub deploy/openph-allen.pub "root@${{ secrets.ECS_HOST }}:/tmp/"
 
-      - name: Sync site, install timer, reload Caddy
+      - name: Create deploy account, gate and caddy-apply helper
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
             "root@${{ secrets.ECS_HOST }}" 'bash -s' <<'REMOTE'
           set -euo pipefail
-          APP=openph-web
-          DIR=/opt/$APP
-          REPO=https://github.com/allen826liu/openPH.git
-          CONF=/etc/caddy/conf.d/$APP.caddy
+          DUSER=openph-deploy
+          SITE=/opt/openph-site
+          OLD=/opt/openph-web
+          CONF=/etc/caddy/conf.d/openph-web.caddy
 
-          # ---- 1. 站点文件 ----
-          if [ ! -d "$DIR/.git" ]; then
-            echo "==> Cloning $REPO into $DIR"
-            git clone --branch main "$REPO" "$DIR"
+          # ---- 1. rsync / rrsync ----
+          command -v rsync >/dev/null || { apt-get update -qq && apt-get install -y -qq rsync; }
+          RRSYNC=$(command -v rrsync || true)
+          if [ -z "$RRSYNC" ]; then
+            for f in /usr/share/doc/rsync/scripts/rrsync /usr/share/doc/rsync/scripts/rrsync.gz; do
+              if [ -f "$f" ]; then
+                case "$f" in *.gz) gzip -dc "$f" >/usr/local/bin/rrsync ;; *) cp "$f" /usr/local/bin/rrsync ;; esac
+                chmod 755 /usr/local/bin/rrsync; RRSYNC=/usr/local/bin/rrsync; break
+              fi
+            done
+          fi
+          [ -n "$RRSYNC" ] || { echo "rrsync not found" >&2; exit 1; }
+          echo "==> $(rsync --version | head -1), rrsync: $RRSYNC"
+
+          # ---- 2. 用户与目录 ----
+          if ! id "$DUSER" >/dev/null 2>&1; then
+            useradd --create-home --home-dir /home/$DUSER --shell /bin/bash "$DUSER"
+            passwd -l "$DUSER" >/dev/null
+            echo "==> Created user $DUSER"
+          fi
+          install -d -m 755 -o "$DUSER" -g "$DUSER" "$SITE" "$SITE/web" "$SITE/deploy"
+          if [ -d "$OLD/web" ] && [ -z "$(ls -A "$SITE/web")" ]; then
+            rsync -a --chown="$DUSER:$DUSER" "$OLD/web/" "$SITE/web/"
+            echo "==> Seeded $SITE/web from $OLD/web"
           fi
 
-          cat >/usr/local/bin/$APP-sync <<'SYNC'
+          # ---- 3. CI 网关：只允许 rsync 到 $SITE 或 apply-caddy ----
+          cat >/usr/local/bin/openph-ci-gate <<GATE
           #!/bin/bash
           set -euo pipefail
-          cd /opt/openph-web
-          git fetch --quiet origin main
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-            git reset --quiet --hard origin/main
-            echo "openph-web synced to $(git rev-parse --short HEAD)"
+          case "\${SSH_ORIGINAL_COMMAND:-}" in
+            "rsync --server"*) exec $RRSYNC $SITE ;;
+            "apply-caddy") exec sudo -n /usr/local/bin/openph-caddy-apply ;;
+            *) echo "openph-ci-gate: command not allowed" >&2; exit 1 ;;
+          esac
+          GATE
+          chmod 755 /usr/local/bin/openph-ci-gate
+
+          # ---- 4. Caddy 套用脚本（唯一的 sudo 权限）----
+          cat >/usr/local/bin/openph-caddy-apply <<'APPLY'
+          #!/bin/bash
+          # Install /opt/openph-site/deploy/openph.caddy as /etc/caddy/conf.d/openph-web.caddy.
+          set -euo pipefail
+          SRC=/opt/openph-site/deploy/openph.caddy
+          CONF=/etc/caddy/conf.d/openph-web.caddy
+          [ -f "$SRC" ] || { echo "missing $SRC" >&2; exit 1; }
+
+          # 只允许 openph.cn / www.openph.cn 站点块；禁止全局选项块、片段和顶层 import
+          BAD=$(grep -nE '^[^[:space:]#}]' "$SRC" | grep -vE '^[0-9]+:(www\.)?openph\.cn[[:space:]]*\{[[:space:]]*$' || true)
+          if [ -n "$BAD" ]; then
+            echo "refused: only 'openph.cn {' and 'www.openph.cn {' top-level blocks are allowed:" >&2
+            echo "$BAD" >&2
+            exit 1
           fi
-          SYNC
-          chmod 755 /usr/local/bin/$APP-sync
-          /usr/local/bin/$APP-sync
-          chmod -R a+rX "$DIR"
-          echo "==> $DIR at $(git -C "$DIR" log -1 --format='%h %s')"
 
-          # ---- 2. 每 5 分钟自动同步 openPH main ----
-          cat >/etc/systemd/system/$APP-sync.service <<'UNIT'
-          [Unit]
-          Description=Sync OpenPH site (/opt/openph-web) from GitHub main
-          After=network-online.target
-          Wants=network-online.target
+          if cmp -s "$SRC" "$CONF"; then
+            echo "openph-caddy-apply: config unchanged"
+            exit 0
+          fi
 
-          [Service]
-          Type=oneshot
-          ExecStart=/usr/local/bin/openph-web-sync
-          UNIT
+          mkdir -p /var/log/caddy && chown -R caddy:caddy /var/log/caddy
+          HAD_OLD=0
+          if [ -f "$CONF" ]; then cp -p "$CONF" "$CONF.bak"; HAD_OLD=1; fi
+          install -m 644 -o root -g root "$SRC" "$CONF"
 
-          cat >/etc/systemd/system/$APP-sync.timer <<'UNIT'
-          [Unit]
-          Description=Sync OpenPH site every 5 minutes
-
-          [Timer]
-          OnBootSec=1min
-          OnUnitActiveSec=5min
-          AccuracySec=30s
-          Unit=openph-web-sync.service
-
-          [Install]
-          WantedBy=timers.target
-          UNIT
-
-          systemctl daemon-reload
-          systemctl enable --now $APP-sync.timer
-
-          # ---- 3. Caddy 站点配置 ----
-          CADDY_USER=caddy
-          mkdir -p /var/log/caddy
-          chown -R "$CADDY_USER:$CADDY_USER" /var/log/caddy
-
-          NEW=/tmp/$APP.caddy.new
-          if cmp -s "$NEW" "$CONF" 2>/dev/null; then
-            echo "==> $CONF unchanged, no reload needed"
-            rm -f "$NEW"
+          if runuser -u caddy -- caddy validate --config /etc/caddy/Caddyfile >/tmp/openph-validate.log 2>&1 \
+             && systemctl reload caddy; then
+            echo "openph-caddy-apply: Caddy reloaded"
           else
-            HAD_OLD=0
-            if [ -f "$CONF" ]; then
-              cp -p "$CONF" "$CONF.bak"
-              HAD_OLD=1
-            fi
-            install -m 644 "$NEW" "$CONF"
-            rm -f "$NEW"
-
-            if runuser -u "$CADDY_USER" -- caddy validate --config /etc/caddy/Caddyfile \
-               && systemctl reload caddy; then
-              echo "==> Caddy reloaded with new $CONF"
-            else
-              echo "==> Caddy validate/reload FAILED, restoring previous config" >&2
-              if [ "$HAD_OLD" -eq 1 ]; then
-                mv -f "$CONF.bak" "$CONF"
-              else
-                rm -f "$CONF"
-              fi
-              systemctl reload caddy || true
-              journalctl -u caddy -n 30 --no-pager || true
-              exit 1
-            fi
+            echo "openph-caddy-apply: validate/reload FAILED, restoring previous config" >&2
+            tail -n 20 /tmp/openph-validate.log >&2 || true
+            if [ "$HAD_OLD" -eq 1 ]; then mv -f "$CONF.bak" "$CONF"; else rm -f "$CONF"; fi
+            systemctl reload caddy || true
+            journalctl -u caddy -n 30 --no-pager >&2 || true
+            exit 1
           fi
+          APPLY
+          chmod 755 /usr/local/bin/openph-caddy-apply
 
-          # ---- 4. 验证（首次签发证书可能要几十秒）----
-          for i in $(seq 1 12); do
-            if curl -sfI --max-time 10 https://openph.cn/ >/tmp/openph-head.txt; then
-              head -n 8 /tmp/openph-head.txt
-              curl -sI --max-time 10 https://www.openph.cn/ | head -n 3
-              exit 0
+          printf '%s ALL=(root) NOPASSWD: /usr/local/bin/openph-caddy-apply\n' "$DUSER" >/etc/sudoers.d/openph-deploy
+          chmod 440 /etc/sudoers.d/openph-deploy
+          visudo -cf /etc/sudoers.d/openph-deploy
+
+          # ---- 5. authorized_keys ----
+          install -d -m 700 -o "$DUSER" -g "$DUSER" /home/$DUSER/.ssh
+          {
+            printf 'restrict,command="/usr/local/bin/openph-ci-gate" %s\n' "$(cat /tmp/openph-ci.pub)"
+            cat /tmp/openph-allen.pub
+          } >/home/$DUSER/.ssh/authorized_keys
+          chown "$DUSER:$DUSER" /home/$DUSER/.ssh/authorized_keys
+          chmod 600 /home/$DUSER/.ssh/authorized_keys
+          rm -f /tmp/openph-ci.pub /tmp/openph-allen.pub
+          echo "==> authorized_keys for $DUSER:"; cut -c1-60 /home/$DUSER/.ssh/authorized_keys
+
+          # ---- 6. 旧的 git 定时同步：等 Caddy 已指向 $SITE 后再移除 ----
+          if grep -q "root \* $SITE/web" "$CONF" 2>/dev/null; then
+            if [ -f /etc/systemd/system/openph-web-sync.timer ]; then
+              systemctl disable --now openph-web-sync.timer || true
+              rm -f /etc/systemd/system/openph-web-sync.{timer,service} /usr/local/bin/openph-web-sync
+              systemctl daemon-reload
+              echo "==> Removed old openph-web-sync timer"
             fi
-            echo "   waiting for https://openph.cn/ ($i/12)..."
-            sleep 10
-          done
-          echo "==> https://openph.cn/ not reachable yet" >&2
-          journalctl -u caddy -n 30 --no-pager || true
-          exit 1
+            [ -d "$OLD/.git" ] && rm -rf "$OLD" && echo "==> Removed old clone $OLD"
+          else
+            echo "==> Caddy still serves $OLD; old sync timer kept until openPH deploy.yml applies the new config"
+          fi
           REMOTE
