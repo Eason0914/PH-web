@@ -4,6 +4,8 @@ name: Bootstrap OpenPH (openph.cn) deploy account on ECS
 #   - 低权限用户 openph-deploy，站点目录 /opt/openph-site（web/ 与 deploy/）
 #   - CI 密钥（deploy/openph-ci.pub）：强制命令 openph-ci-gate，只能 rsync 到 /opt/openph-site，或执行 apply-caddy
 #   - allen 的密钥（deploy/openph-allen.pub）：openph-deploy 的普通 shell，不能用 root
+#   - 后端服务 openph-pb（deploy/openph-pb.service，PocketBase，以 openph-deploy 运行）；
+#     openph-deploy 可用 sudo openph-pb-ctl start|stop|restart|status 和 sudo openph-pb-logs [行数]
 #   - sudo 只放行 /usr/local/bin/openph-caddy-apply：只接受 openph.cn / www.openph.cn 站点块，
 #     先备份 .bak，以 caddy 用户校验，reload 失败自动还原并打印 journalctl
 # 站点文件和 Caddy 配置本身由 allen826liu/openPH 的 .github/workflows/deploy.yml 推送。
@@ -15,6 +17,7 @@ on:
     paths:
       - 'deploy/openph-ci.pub'
       - 'deploy/openph-allen.pub'
+      - 'deploy/openph-pb.service'
       - '.github/workflows/deploy-openph.yml'
   workflow_dispatch:
 
@@ -35,10 +38,10 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Upload public keys
+      - name: Upload public keys and backend unit
         run: |
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
-            deploy/openph-ci.pub deploy/openph-allen.pub "root@${{ secrets.ECS_HOST }}:/tmp/"
+            deploy/openph-ci.pub deploy/openph-allen.pub deploy/openph-pb.service "root@${{ secrets.ECS_HOST }}:/tmp/"
 
       - name: Create deploy account, gate and caddy-apply helper
         run: |
@@ -129,7 +132,34 @@ jobs:
           APPLY
           chmod 755 /usr/local/bin/openph-caddy-apply
 
-          printf '%s ALL=(root) NOPASSWD: /usr/local/bin/openph-caddy-apply\n' "$DUSER" >/etc/sudoers.d/openph-deploy
+          # ---- 4b. 后端服务 openph-pb 与受限的控制/日志脚本（固定参数、不开分页器）----
+          install -d -m 750 -o "$DUSER" -g "$DUSER" /home/$DUSER/openph-backend
+          install -m 644 -o root -g root /tmp/openph-pb.service /etc/systemd/system/openph-pb.service
+          rm -f /tmp/openph-pb.service
+          systemd-analyze verify /etc/systemd/system/openph-pb.service 2>&1 | grep -v "ConditionPathExists" || true
+          cat >/usr/local/bin/openph-pb-ctl <<'CTL'
+          #!/bin/bash
+          set -euo pipefail
+          case "${1:-}" in
+            start|stop|restart) exec systemctl "$1" openph-pb ;;
+            status) exec systemctl --no-pager --full status openph-pb ;;
+            *) echo "usage: sudo openph-pb-ctl start|stop|restart|status" >&2; exit 2 ;;
+          esac
+          CTL
+          cat >/usr/local/bin/openph-pb-logs <<'LOGS'
+          #!/bin/bash
+          set -euo pipefail
+          N="${1:-100}"
+          [[ "$N" =~ ^[0-9]{1,5}$ ]] || { echo "usage: sudo openph-pb-logs [lines]" >&2; exit 2; }
+          exec journalctl -u openph-pb --no-pager -n "$N"
+          LOGS
+          chmod 755 /usr/local/bin/openph-pb-ctl /usr/local/bin/openph-pb-logs
+          systemctl daemon-reload
+          systemctl enable openph-pb >/dev/null 2>&1
+          echo "==> openph-pb: $(systemctl is-enabled openph-pb), $(systemctl is-active openph-pb || true)"
+          free -m | head -2
+
+          printf '%s ALL=(root) NOPASSWD: /usr/local/bin/openph-caddy-apply, /usr/local/bin/openph-pb-ctl, /usr/local/bin/openph-pb-logs\n' "$DUSER" >/etc/sudoers.d/openph-deploy
           chmod 440 /etc/sudoers.d/openph-deploy
           visudo -cf /etc/sudoers.d/openph-deploy
 

@@ -1,0 +1,37 @@
+# OpenPH 后端（PocketBase）。草稿来自 allen826liu/openPH#7，由 Eason0914/PH-web 的 deploy-openph.yml 以 root 安装。
+# 不会从 openPH 仓库自动安装：服务文件能指定运行用户，改动请在 #7 提出，审过后改这里。
+[Unit]
+Description=OpenPH backend (PocketBase)
+After=network-online.target
+Wants=network-online.target
+# 后端程序和 .env 放好之前不启动（开机时也会干净地跳过）
+ConditionPathExists=/home/openph-deploy/openph-backend/pocketbase
+ConditionPathExists=/home/openph-deploy/openph-backend/.env
+
+[Service]
+Type=simple
+User=openph-deploy
+Group=openph-deploy
+WorkingDirectory=/home/openph-deploy/openph-backend
+EnvironmentFile=/home/openph-deploy/openph-backend/.env
+ExecStart=/home/openph-deploy/openph-backend/pocketbase serve \
+  --http=127.0.0.1:8090 \
+  --dir=/home/openph-deploy/openph-backend/pb_data \
+  --hooksDir=/home/openph-deploy/openph-backend/pb_hooks \
+  --migrationsDir=/home/openph-deploy/openph-backend/pb_migrations
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=4096
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/openph-deploy/openph-backend
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
