@@ -182,7 +182,7 @@ jobs:
               systemctl daemon-reload
               echo "==> Removed old openph-web-sync timer"
             fi
-            [ -d "$OLD/.git" ] && rm -rf "$OLD" && echo "==> Removed old clone $OLD"
+            if [ -d "$OLD/.git" ]; then rm -rf "$OLD"; echo "==> Removed old clone $OLD"; fi
           else
             echo "==> Caddy still serves $OLD; old sync timer kept until openPH deploy.yml applies the new config"
           fi
