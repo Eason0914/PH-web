@@ -50,6 +50,10 @@ jobs:
           tail -n 40 /home/openph-deploy/openph-backend/logs/run.log 2>/dev/null
           echo "### openph backend: pocketbase.log errors / startup (last 30)"
           grep -nE 'Server started|error|Error|panic|failed|migration' /home/openph-deploy/openph-backend/logs/pocketbase.log 2>/dev/null | grep -v '^\s*$' | cut -c1-220 | tail -n 30
+          echo "### openph backend: release dirs / running code / failed code"
+          ls -lt /home/openph-deploy/openph-backend/releases 2>/dev/null
+          cut -c1-12 /home/openph-deploy/openph-backend/code.sha256 2>/dev/null
+          cut -c1-12 /home/openph-deploy/openph-backend/code.failed.sha256 2>/dev/null || echo "(no failed release)"
           echo "### openph backend: process / memory"
           ps -o pid,etime,rss,cmd -u openph-deploy 2>/dev/null | grep -E 'PID|pocketbase' | cut -c1-160
           free -m; uptime
