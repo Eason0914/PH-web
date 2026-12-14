@@ -4,6 +4,11 @@ name: Diagnose openph.cn on ECS (read-only)
 #   gh workflow run ecs-diag-openph.yml -R Eason0914/PH-web
 on:
   workflow_dispatch:
+    inputs:
+      uri:
+        description: "只读：再列出访问路径包含这段文字的最近 60 条请求（可留空）"
+        required: false
+        default: ""
 
 jobs:
   diag:
@@ -17,9 +22,13 @@ jobs:
           ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
 
       - name: Collect diagnostics
+        env:
+          URI_FILTER: ${{ inputs.uri }}
         run: |
+          # 只允许字母数字和 / . _ - ?，防止注入
+          F=$(printf '%s' "$URI_FILTER" | tr -cd 'A-Za-z0-9/._?-' | cut -c1-60)
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
-            "root@${{ secrets.ECS_HOST }}" 'bash -s' <<'REMOTE'
+            "root@${{ secrets.ECS_HOST }}" "URI_FILTER='$F' bash -s" <<'REMOTE'
           set +e
           echo "### caddy status"; systemctl is-active caddy; caddy version
           echo "### listening 80/443"; ss -ltnup | grep -E ':(80|443)\s'
@@ -69,4 +78,26 @@ jobs:
                   print(time.strftime("%m-%d %H:%M:%S", time.localtime(d.get("ts", 0))), d.get("status"), d.get("request", {}).get("uri", "")[:50])
           PY
           tail -n 3000 /var/log/caddy/openph-access.log 2>/dev/null | python3 /tmp/openph-5xx.py | tail -n 40
+          if [ -n "$URI_FILTER" ]; then
+            echo "### requests whose uri contains: $URI_FILTER (server local time, ip, status, proto, tls, duration)"
+            cat >/tmp/openph-uri.py <<'PY'
+          import sys, json, time, os
+          f = os.environ.get("URI_FILTER", "")
+          for line in sys.stdin:
+              try:
+                  d = json.loads(line)
+              except Exception:
+                  continue
+              r = d.get("request", {})
+              if f not in r.get("uri", ""):
+                  continue
+              ip = r.get("client_ip") or r.get("remote_ip", "")
+              ip = ".".join(ip.split(".")[:2]) + ".x.x" if "." in ip else ip[:9] + "..."
+              tls = "tls" if r.get("tls") else "plain-http"
+              ua = (r.get("headers", {}).get("User-Agent") or [""])[0]
+              ua = "Edg" if "Edg/" in ua else ("WeChat" if "MicroMessenger" in ua else ua[:25])
+              print(time.strftime("%m-%d %H:%M:%S", time.localtime(d.get("ts", 0))), "%-14s" % ip, d.get("status"), r.get("proto", ""), tls, "%.2fs" % d.get("duration", 0), r.get("uri", "")[:40], ua)
+          PY
+            tail -n 20000 /var/log/caddy/openph-access.log 2>/dev/null | URI_FILTER="$URI_FILTER" python3 /tmp/openph-uri.py | tail -n 60
+          fi
           REMOTE
