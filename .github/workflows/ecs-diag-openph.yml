@@ -53,10 +53,16 @@ jobs:
           echo "### openph backend: process / memory"
           ps -o pid,etime,rss,cmd -u openph-deploy 2>/dev/null | grep -E 'PID|pocketbase' | cut -c1-160
           free -m; uptime
-          echo "### 502/504 from openph (last 2000 access lines)"
-          tail -n 2000 /var/log/caddy/openph-access.log 2>/dev/null | python3 -c 'import sys,json,time
-for l in sys.stdin:
-    try: d=json.loads(l)
-    except Exception: continue
-    if d.get("status") in (502,503,504): print(time.strftime("%m-%d %H:%M:%S",time.localtime(d.get("ts",0))), d.get("status"), d.get("request",{}).get("uri","")[:50])' | tail -n 40
+          echo "### 502/504 from openph (last 3000 access lines, server local time)"
+          cat >/tmp/openph-5xx.py <<'PY'
+          import sys, json, time
+          for line in sys.stdin:
+              try:
+                  d = json.loads(line)
+              except Exception:
+                  continue
+              if d.get("status") in (502, 503, 504):
+                  print(time.strftime("%m-%d %H:%M:%S", time.localtime(d.get("ts", 0))), d.get("status"), d.get("request", {}).get("uri", "")[:50])
+          PY
+          tail -n 3000 /var/log/caddy/openph-access.log 2>/dev/null | python3 /tmp/openph-5xx.py | tail -n 40
           REMOTE
