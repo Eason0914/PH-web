@@ -1,0 +1,142 @@
+name: Setup OpenPH Prometheus Metrics & Optional vmagent on ECS
+
+# 为 openph.cn 的 PocketBase 启用 OPENPH_METRICS_TOKEN，并在配置了 Grafana Cloud 凭据时
+# 一并部署无 root 轻量 vmagent（内存硬上限 48 MB，推指标到 Grafana Cloud）。
+# 所有敏感凭据均通过本仓库 GitHub Actions Secrets 传入，不落仓库、不打印日志：
+#   必填：ECS_HOST、ECS_SSH_KEY、OPENPH_METRICS_TOKEN
+#   可选（启用 Grafana Cloud 推送时全填）：
+#     GRAFANA_REMOTE_WRITE_URL、GRAFANA_REMOTE_WRITE_USER、GRAFANA_REMOTE_WRITE_PASS
+#
+# 手动触发：
+#   gh workflow run openph-metrics-setup.yml -R Eason0914/PH-web
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: openph-metrics-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.ECS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 22 -H "${{ secrets.ECS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Configure OPENPH_METRICS_TOKEN and optional vmagent on ECS
+        env:
+          METRICS_TOKEN: ${{ secrets.OPENPH_METRICS_TOKEN }}
+          RW_URL: ${{ secrets.GRAFANA_REMOTE_WRITE_URL }}
+          RW_USER: ${{ secrets.GRAFANA_REMOTE_WRITE_USER }}
+          RW_PASS: ${{ secrets.GRAFANA_REMOTE_WRITE_PASS }}
+        run: |
+          set -euo pipefail
+          [ -n "$METRICS_TOKEN" ] || { echo "Missing secret OPENPH_METRICS_TOKEN" >&2; exit 1; }
+
+          SCRIPT_B64=$(base64 -w0 <<'REMOTE'
+          set -euo pipefail
+          trim() { printf '%s' "$1" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'; }
+          IFS= read -r RAW_METRICS_TOKEN
+          IFS= read -r RAW_RW_URL || true
+          IFS= read -r RAW_RW_USER || true
+          IFS= read -r RAW_RW_PASS || true
+
+          METRICS_TOKEN="$(trim "$RAW_METRICS_TOKEN")"
+          RW_URL="$(trim "$RAW_RW_URL")"
+          RW_USER="$(trim "$RAW_RW_USER")"
+          RW_PASS="$(trim "$RAW_RW_PASS")"
+
+          DUSER=openph-deploy
+          PB_ENV="/home/$DUSER/openph-backend/.env"
+          [ -f "$PB_ENV" ] || { echo "Missing $PB_ENV" >&2; exit 1; }
+          [ -f /opt/openph-site/deploy/backend/pb_hooks/metrics.pb.js ] || {
+            echo "metrics.pb.js not deployed yet under /opt/openph-site/deploy/backend/pb_hooks/" >&2
+            exit 1
+          }
+
+          # 1. 安全更新 ~/openph-backend/.env 中的 OPENPH_METRICS_TOKEN（保留原配置，权限 600）
+          umask 077
+          TMP_ENV="${PB_ENV}.tmp.$$"
+          grep -v '^OPENPH_METRICS_TOKEN=' "$PB_ENV" > "$TMP_ENV" || true
+          printf 'OPENPH_METRICS_TOKEN=%q\n' "$METRICS_TOKEN" >> "$TMP_ENV"
+          chown "$DUSER:$DUSER" "$TMP_ENV"
+          chmod 600 "$TMP_ENV"
+          mv -f "$TMP_ENV" "$PB_ENV"
+          echo "==> Updated OPENPH_METRICS_TOKEN in $PB_ENV (mode 600)"
+
+          # 2. 以 openph-deploy 身份平滑重启后端并验证本机指标输出
+          su - "$DUSER" -c 'bash /opt/openph-site/deploy/backend-run.sh restart'
+
+          UNAUTH_CODE=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/api/openph/metrics)
+          echo "==> Unauthenticated /api/openph/metrics HTTP status: $UNAUTH_CODE"
+          [ "$UNAUTH_CODE" = "401" ] || { echo "Expected 401 without token, got $UNAUTH_CODE" >&2; exit 1; }
+
+          METRICS_OUT=$(curl -fsS -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:8090/api/openph/metrics)
+          echo "==> Authenticated /api/openph/metrics OK ($(printf '%s\n' "$METRICS_OUT" | wc -l) lines)"
+          printf '%s\n' "$METRICS_OUT" | grep -E '^openph_(host_metrics_available|host_cpu_cores|host_memory_total_bytes|host_memory_used_ratio|process_resident_memory_bytes)\b'
+
+          # 3. 可选：如果 Grafana Cloud 推送 Secrets 齐全，自动安装并拉起轻量 vmagent
+          if [ -n "$RW_URL" ] && [ -n "$RW_USER" ] && [ -n "$RW_PASS" ]; then
+            MDIR="/home/$DUSER/openph-metrics"
+            install -d -m 700 -o "$DUSER" -g "$DUSER" "$MDIR"
+            MENV="$MDIR/.env"
+            TMP_MENV="${MENV}.tmp.$$"
+            {
+              echo "# Managed by openph-metrics-setup.yml"
+              printf 'GRAFANA_REMOTE_WRITE_URL=%q\n' "$RW_URL"
+              printf 'GRAFANA_REMOTE_WRITE_USER=%q\n' "$RW_USER"
+              printf 'GRAFANA_REMOTE_WRITE_PASS=%q\n' "$RW_PASS"
+              printf 'OPENPH_METRICS_INSTANCE=%q\n' "openph.cn"
+              printf 'OPENPH_SCRAPE_INTERVAL=%q\n' "30s"
+            } > "$TMP_MENV"
+            chown "$DUSER:$DUSER" "$TMP_MENV"
+            chmod 600 "$TMP_MENV"
+            mv -f "$TMP_MENV" "$MENV"
+
+            curl -fsSL https://raw.githubusercontent.com/allen826liu/openPH/main/monitoring/ecs/vmagent-run.sh -o "$MDIR/vmagent-run.sh"
+            chown "$DUSER:$DUSER" "$MDIR/vmagent-run.sh"
+            chmod 755 "$MDIR/vmagent-run.sh"
+
+            su - "$DUSER" -c '
+              cur="$(crontab -l 2>/dev/null || true)"
+              {
+                printf "%s\n" "$cur" | grep -v "openph-metrics/vmagent-run.sh" | sed "/^$/d" || true
+                echo "@reboot bash $HOME/openph-metrics/vmagent-run.sh >/dev/null 2>&1"
+                echo "*/5 * * * * bash $HOME/openph-metrics/vmagent-run.sh >/dev/null 2>&1"
+              } | crontab -
+              bash "$HOME/openph-metrics/vmagent-run.sh" restart
+              bash "$HOME/openph-metrics/vmagent-run.sh" status
+            '
+
+            echo "==> Waiting 35s for first scrape + Grafana Cloud remote_write cycle..."
+            sleep 35
+            echo "==> vmagent scrape target status:"
+            curl -fsS http://127.0.0.1:8429/targets || true
+            echo "==> vmagent remote_write counters (URL redacted):"
+            curl -fsS http://127.0.0.1:8429/metrics \
+              | grep -E '^(vmagent_remotewrite_(requests_total|retries_count_total|errors_total|sent_bytes_total|pending_data_bytes)|vm_promscrape_scrapes_total|vm_promscrape_scrape_errors_total)' \
+              | sed -E 's/url="[^"]*"/url="<redacted>"/g' || true
+            echo "==> vmagent status after first cycle:"
+            su - "$DUSER" -c 'bash "$HOME/openph-metrics/vmagent-run.sh" status'
+          else
+            echo "==> Grafana Cloud remote_write secrets not set; skipping vmagent setup."
+          fi
+
+          echo "==> ECS Memory:"
+          free -m
+          REMOTE
+          )
+
+          # 通过 stdin 传入四行敏感值（不出现在命令行、ps 和日志里）
+          {
+            printf '%s\n' "$METRICS_TOKEN"
+            printf '%s\n' "$RW_URL"
+            printf '%s\n' "$RW_USER"
+            printf '%s\n' "$RW_PASS"
+          } | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
+            "root@${{ secrets.ECS_HOST }}" \
+            "bash -c 'tmp=\$(mktemp); echo \"$SCRIPT_B64\" | base64 -d > \"\$tmp\"; bash \"\$tmp\"; rc=\$?; rm -f \"\$tmp\"; exit \$rc'"
