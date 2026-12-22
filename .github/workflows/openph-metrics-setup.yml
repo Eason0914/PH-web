@@ -39,16 +39,23 @@ jobs:
 
           SCRIPT_B64=$(base64 -w0 <<'REMOTE'
           set -euo pipefail
-          trim() { printf '%s' "$1" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'; }
+          clean() {
+            local v
+            v="$(printf '%s' "$1" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+            # 去掉误复制进来的一层首尾引号
+            if [[ "$v" == \"*\" && ${#v} -ge 2 ]]; then v="${v:1:${#v}-2}"; fi
+            if [[ "$v" == \'*\' && ${#v} -ge 2 ]]; then v="${v:1:${#v}-2}"; fi
+            printf '%s' "$v"
+          }
           IFS= read -r RAW_METRICS_TOKEN
           IFS= read -r RAW_RW_URL || true
           IFS= read -r RAW_RW_USER || true
           IFS= read -r RAW_RW_PASS || true
 
-          METRICS_TOKEN="$(trim "$RAW_METRICS_TOKEN")"
-          RW_URL="$(trim "$RAW_RW_URL")"
-          RW_USER="$(trim "$RAW_RW_USER")"
-          RW_PASS="$(trim "$RAW_RW_PASS")"
+          METRICS_TOKEN="$(clean "$RAW_METRICS_TOKEN")"
+          RW_URL="$(clean "$RAW_RW_URL")"
+          RW_USER="$(clean "$RAW_RW_USER")"
+          RW_PASS="$(clean "$RAW_RW_PASS")"
 
           DUSER=openph-deploy
           PB_ENV="/home/$DUSER/openph-backend/.env"
@@ -58,18 +65,23 @@ jobs:
             exit 1
           }
 
-          # 1. 安全更新 ~/openph-backend/.env 中的 OPENPH_METRICS_TOKEN（保留原配置，权限 600）
-          umask 077
-          TMP_ENV="${PB_ENV}.tmp.$$"
-          grep -v '^OPENPH_METRICS_TOKEN=' "$PB_ENV" > "$TMP_ENV" || true
-          printf 'OPENPH_METRICS_TOKEN=%q\n' "$METRICS_TOKEN" >> "$TMP_ENV"
-          chown "$DUSER:$DUSER" "$TMP_ENV"
-          chmod 600 "$TMP_ENV"
-          mv -f "$TMP_ENV" "$PB_ENV"
-          echo "==> Updated OPENPH_METRICS_TOKEN in $PB_ENV (mode 600)"
-
-          # 2. 以 openph-deploy 身份平滑重启后端并验证本机指标输出
-          su - "$DUSER" -c 'bash /opt/openph-site/deploy/backend-run.sh restart'
+          # 1. 安全更新 ~/openph-backend/.env 中的 OPENPH_METRICS_TOKEN（无变化则跳过重启）
+          NEED_PB_RESTART=1
+          if grep -Fxq "OPENPH_METRICS_TOKEN=$(printf '%q' "$METRICS_TOKEN")" "$PB_ENV" \
+             && curl -fsS -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:8090/api/openph/metrics >/dev/null 2>&1; then
+            NEED_PB_RESTART=0
+            echo "==> OPENPH_METRICS_TOKEN unchanged and /api/openph/metrics already healthy; skipping PocketBase restart"
+          else
+            umask 077
+            TMP_ENV="${PB_ENV}.tmp.$$"
+            grep -v '^OPENPH_METRICS_TOKEN=' "$PB_ENV" > "$TMP_ENV" || true
+            printf 'OPENPH_METRICS_TOKEN=%q\n' "$METRICS_TOKEN" >> "$TMP_ENV"
+            chown "$DUSER:$DUSER" "$TMP_ENV"
+            chmod 600 "$TMP_ENV"
+            mv -f "$TMP_ENV" "$PB_ENV"
+            echo "==> Updated OPENPH_METRICS_TOKEN in $PB_ENV (mode 600)"
+            su - "$DUSER" -c 'bash /opt/openph-site/deploy/backend-run.sh restart'
+          fi
 
           UNAUTH_CODE=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/api/openph/metrics)
           echo "==> Unauthenticated /api/openph/metrics HTTP status: $UNAUTH_CODE"
@@ -79,8 +91,15 @@ jobs:
           echo "==> Authenticated /api/openph/metrics OK ($(printf '%s\n' "$METRICS_OUT" | wc -l) lines)"
           printf '%s\n' "$METRICS_OUT" | grep -E '^openph_(host_metrics_available|host_cpu_cores|host_memory_total_bytes|host_memory_used_ratio|process_resident_memory_bytes)\b'
 
-          # 3. 可选：如果 Grafana Cloud 推送 Secrets 齐全，自动安装并拉起轻量 vmagent
+          # 2. 可选：如果 Grafana Cloud 推送 Secrets 齐全，自动安装并拉起轻量 vmagent
           if [ -n "$RW_URL" ] && [ -n "$RW_USER" ] && [ -n "$RW_PASS" ]; then
+            # 只输出脱敏的格式特征，便于排查 401/URL 格式问题，绝不打印真实值
+            URL_OK=$([[ "$RW_URL" =~ ^https://[^[:space:]]+/api/prom/push$ ]] && echo yes || echo no)
+            USER_DIGITS=$([[ "$RW_USER" =~ ^[0-9]+$ ]] && echo yes || echo no)
+            PASS_GLC=$([[ "$RW_PASS" == glc_* ]] && echo yes || echo no)
+            PASS_SPACE=$([[ "$RW_PASS" =~ [[:space:]] ]] && echo yes || echo no)
+            echo "==> Secret format check: url_valid=$URL_OK (len=${#RW_URL}) user_digits=$USER_DIGITS (len=${#RW_USER}) pass_glc=$PASS_GLC pass_has_space=$PASS_SPACE (len=${#RW_PASS})"
+
             MDIR="/home/$DUSER/openph-metrics"
             install -d -m 700 -o "$DUSER" -g "$DUSER" "$MDIR"
             MENV="$MDIR/.env"
@@ -120,6 +139,9 @@ jobs:
             curl -fsS http://127.0.0.1:8429/metrics \
               | grep -E '^(vmagent_remotewrite_(requests_total|retries_count_total|errors_total|sent_bytes_total|pending_data_bytes)|vm_promscrape_scrapes_total|vm_promscrape_scrape_errors_total)' \
               | sed -E 's/url="[^"]*"/url="<redacted>"/g' || true
+            echo "==> vmagent recent log lines (redacted):"
+            tail -n 15 "$MDIR/logs/vmagent.log" 2>/dev/null \
+              | sed -E 's|https://[^[:space:]"]+|https://<redacted>|g; s/glc_[A-Za-z0-9_+=/.-]+/glc_<redacted>/g' || true
             echo "==> vmagent status after first cycle:"
             su - "$DUSER" -c 'bash "$HOME/openph-metrics/vmagent-run.sh" status'
           else
