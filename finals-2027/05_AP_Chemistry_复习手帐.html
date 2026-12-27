@@ -306,20 +306,31 @@ section.beat.mastered .master-summary{display:block}
 body.hide-mastered section.beat.mastered{display:none}
 
 /* Centered Single-Column Editorial Body (zero dead right margin!) */
+.desk-spread, .notebook, .hero-split > *, .organizer, .flow-step,
+section.beat, .beat-body, .prose-col, .stage-band, .viz,
+.lab-notes-band, .lab-note, .contrast-spread, .contrast-pane,
+.clinic-grid, .clinic-card, .recall-grid, .recall, .ref-card,
+details.fold, .fold-in, .pf-hook{
+  min-width:0;max-width:100%;
+}
 .beat-body{display:flex;flex-direction:column;gap:0}
 .prose-col{max-width:860px;width:100%;margin:0 auto}
 .stage-band{width:100%;margin:18px 0 6px}
 
 /* Typography */
+.prose-col p, .prose-col li, .fold-in, .lab-note, .recall, .pf-hook, .clinic-row, .ref-card li, .org-readout{
+  overflow-wrap:anywhere;word-break:break-word;
+}
 .prose-col p{margin:0 0 14px;color:var(--ink-2)}
 .prose-col strong{color:var(--ink);font-weight:600}
 .prose-col h3{font:600 17.5px/1.42 var(--hand);color:var(--ink);margin:24px 0 9px}
 .prose-col ul, .prose-col ol{margin:0 0 15px;padding-left:20px;color:var(--ink-2)}
 .prose-col li{margin:6px 0}
-code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
+code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
 .hl{background:linear-gradient(transparent 52%, var(--hl-1) 52%, var(--hl-1) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.katex{position:relative}
 .katex-display{
-  margin:14px 0;padding:9px 14px;max-width:100%;
+  position:relative;margin:14px 0;padding:9px 14px;max-width:100%;
   background:color-mix(in srgb, var(--accent-soft) 34%, transparent);
   border-radius:2px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
 }
@@ -365,7 +376,7 @@ pre, pre code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 
 /* De-boxed Tables */
-.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tbl-wrap{position:relative;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
 table{width:100%;border-collapse:collapse;font-size:13.8px;background:transparent}
 th{
   text-align:left;font:600 13.5px var(--hand);color:var(--ink);padding:8px 9px;
@@ -375,7 +386,7 @@ td{padding:8px 9px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);ver
 tr:last-child td{border-bottom:1px solid var(--rule-2)}
 
 /* Contrast spread */
-.contrast-spread{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0 20px}
+.contrast-spread{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:30px;margin:14px 0 20px}
 .contrast-pane{padding:12px 4px 10px;border-top:2px solid var(--accent)}
 .contrast-pane.b{border-top-color:var(--accent2)}
 .contrast-pane h3{
@@ -570,7 +581,7 @@ body.mode-ref .ref-view{display:block}
   .rail-fab{display:none !important}
 }
 @media (max-width: 900px){
-  .hero-split, .ref-grid, .contrast-spread, .clinic-grid, .flow-strip, .recall-grid{grid-template-columns:1fr}
+  .hero-split, .ref-grid, .contrast-spread, .clinic-grid, .flow-strip, .recall-grid{grid-template-columns:minmax(0, 1fr)}
   .cup-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
   .hero-memo{transform:none}
   .notebook, body.focus-mode .notebook{padding:26px 20px 54px}
@@ -612,7 +623,12 @@ body.mode-ref .ref-view{display:block}
   .toc-link{min-height:42px;padding:8px 10px}
   .chk-pad label{padding:11px 4px;min-height:44px}
   .chk-pad label input{width:18px;height:18px;margin-top:3px}
-  .lab-notes-band{grid-template-columns:1fr;gap:10px}
+  .lab-notes-band{grid-template-columns:minmax(0, 1fr);gap:10px}
+  .fold-in{padding:4px 2px 14px 10px}
+  .katex:not(.katex-display > .katex){
+    display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;
+    vertical-align:middle;font-size:.93em;-webkit-overflow-scrolling:touch;
+  }
   .focus-exit-fab{top:calc(12px + env(safe-area-inset-top, 0px));right:12px;min-height:40px}
 }
 @media (max-width: 600px){
@@ -931,7 +947,9 @@ body.mode-ref .ref-view{display:block}
             <summary>Ch16 必考计算与微观图折页（例 16.13 HF + 碱性盐五步法 + Q59 NaF + Q57）<span class="fold-meta">期末高概率原题</span></summary>
             <div class="fold-in">
               <p><strong>1. 例 16.13（期末必考 FRQ）</strong>：$0.10\text{ M}\;\mathrm{HF}$（$K_a=6.8\times 10^{-4}$）。检验近似超 $5\%$ 禁止省略 $-x$，解 $x^2+6.8\times 10^{-4}x-6.8\times 10^{-5}=0$ 得 $x=7.9\times 10^{-3}\text{ M}$，<strong>$\mathrm{pH}=2.10$</strong>，电离率 $7.9\%$。</p>
-              <p><strong>2. 碱性盐 FRQ 五步满分示范（$0.10\text{ M}\;\mathrm{NaHCO_3}$）</strong>：① 写水解式 $\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons H_2CO_3(aq)+OH^-(aq)}$ ② 找准共轭酸 $\mathrm{H_2CO_3}$ 算 $K_b=K_w/K_{a1}=2.3\times 10^{-8}$（缺下标零分）③ 列 ICE 解 $x=[\mathrm{OH^-}]$ ④ $\mathrm{pOH}=4.32$ ⑤ $\mathrm{pH}=14.00-4.32=\mathbf{9.68}$。未知钠盐 Q16.100（$0.10\text{ M}, \mathrm{pH}=8.08$）逆算得 $K_a=6.9\times 10^{-4}$，锁定 $\mathrm{NaF}$。</p>
+              <p><strong>2. 碱性盐 FRQ 五步满分示范（$0.10\text{ M}\;\mathrm{NaHCO_3}$）</strong>：① 写水解式：</p>
+              $$\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons H_2CO_3(aq)+OH^-(aq)}$$
+              <p>② 找准共轭酸 $\mathrm{H_2CO_3}$ 算 $K_b=K_w/K_{a1}=2.3\times 10^{-8}$（缺下标零分）③ 列 ICE 解 $x=[\mathrm{OH^-}]$ ④ $\mathrm{pOH}=4.32$ ⑤ $\mathrm{pH}=14.00-4.32=\mathbf{9.68}$。未知钠盐 Q16.100（$0.10\text{ M}, \mathrm{pH}=8.08$）逆算得 $K_a=6.9\times 10^{-4}$，锁定 $\mathrm{NaF}$。</p>
               <p><strong>3. Q59 $\mathrm{NaF(aq)}$ 微观图</strong>：必须同时含旁观 $\mathrm{Na^+}$、剩余 $\mathrm{F^-}$ 及 <strong>1:1 生成的 $\mathrm{HF}$ 分子与 $\mathrm{OH^-}$</strong>（漏画 $\mathrm{HF}$ 错）。</p>
               <p><strong>4. Q57 球棍有机结构</strong>：白=H、红=O、黑=C、蓝=N。现阶段有机酸只认完整羧基 $-\mathrm{COOH}$（普通醇羟基 $-\mathrm{OH}$ 非酸），有机碱认蓝球 N 中心。</p>
             </div>
@@ -953,7 +971,7 @@ body.mode-ref .ref-view{display:block}
           <!-- Predict Slip 2 -->
           <div class="pf-hook">
             <div class="pf-tag">先猜一猜 · 例 17.4 的 FRQ 5% 失效红线</div>
-            <p class="pf-q">极稀缓冲液 $1.00\times 10^{-3}\text{ M}\;\mathrm{CH_3COOH} + 1.00\times 10^{-4}\text{ M}\;\mathrm{CH_3COONa}$（$\mathrm{p}K_a=4.74$），套 HH 方程算得 $\mathrm{pH}=4.74+\log(0.1)=3.74$。精确解二次方程真实 $\mathrm{pH}$ 是多少？</p>
+            <p class="pf-q">极稀缓冲液 $1.00\times 10^{-3}\text{ M}\;\mathrm{CH_3COOH}$ + $1.00\times 10^{-4}\text{ M}\;\mathrm{CH_3COONa}$（$\mathrm{p}K_a=4.74$），套 HH 方程算得 $\mathrm{pH}=4.74+\log(0.1)=3.74$。精确解二次方程真实 $\mathrm{pH}$ 是多少？</p>
             <div class="pf-opts">
               <button class="pf-opt" type="button">几乎相同，约 3.74</button>
               <button class="pf-opt" type="button">略偏高，约 3.80</button>
@@ -1003,7 +1021,7 @@ body.mode-ref .ref-view{display:block}
           <details class="fold">
             <summary>Ch17.2 配制与多元酸对号例题折页（例 17.5 氨缓冲 + Q17.9 vs Q17.66 + Q17.67）<span class="fold-meta">3 道必会计算</span></summary>
             <div class="fold-in">
-              <p><strong>1. 例 17.5（碱性 Buffer 专坑）</strong>：向 $2.0\text{ L}\;0.10\text{ M}\;\mathrm{NH_3}$ 加入多少 $\mathrm{mol}\;\mathrm{NH_4Cl}$ 配成 $\mathrm{pH}=9.00$？查表得 $K_b(\mathrm{NH_3})=1.8\times 10^{-5}\Rightarrow K_a(\mathrm{NH_4^+})=5.6\times 10^{-10}\Rightarrow \mathrm{p}K_a=9.25$。代入 $9.00=9.25+\log(0.10/x)\Rightarrow x=0.18\text{ M}$，别忘乘 $2.0\text{ L}$ 得 <strong>$0.36\text{ mol}$</strong>。</p>
+              <p><strong>1. 例 17.5（碱性 Buffer 专坑）</strong>：向 $2.0\text{ L}$ 的 $0.10\text{ M}\;\mathrm{NH_3}$ 加入多少 $\mathrm{mol}\;\mathrm{NH_4Cl}$ 配成 $\mathrm{pH}=9.00$？查表得 $K_b(\mathrm{NH_3})=1.8\times 10^{-5}$，换算 $K_a(\mathrm{NH_4^+})=5.6\times 10^{-10}$ 得 $\mathrm{p}K_a=9.25$。代入 $9.00=9.25+\log(0.10/x)$ 解出 $x=0.18\text{ M}$，别忘乘 $2.0\text{ L}$ 得 <strong>$0.36\text{ mol}$</strong>。</p>
               <p><strong>2. 多元酸共轭对别查错行（Q17.9 vs Q17.66）</strong>：$\mathrm{NaHCO_3 + Na_2CO_3}$ 对应第二步 $K_{a2}=5.6\times 10^{-11}$（$\mathrm{p}K_{a2}=10.25$），而人体血液 $\mathrm{H_2CO_3 / HCO_3^-}$ 对应第一步 $K_{a1}=4.3\times 10^{-7}$（$\mathrm{p}K_{a1}=6.37$）。</p>
               <p><strong>3. Q17.67 选酸配 $2.0\text{ L}\;\mathrm{pH}=2.50$ Buffer</strong>：比较 $\mathrm{p}K_a$，仅 $\mathrm{H_3PO_4/KH_2PO_4}$（$\mathrm{p}K_{a1}=2.125$）落在 $2.50\pm 1$ 内。由 $V_{\text{base}}/V_{\text{acid}}=10^{0.375}=2.37$ 解得 $0.59\text{ L}\;\mathrm{H_3PO_4} + 1.41\text{ L}\;\mathrm{KH_2PO_4}$。</p>
             </div>
@@ -1133,8 +1151,9 @@ body.mode-ref .ref-view{display:block}
                 <button class="recall-got" type="button">✓ 记住了</button>
               </div>
               <div class="recall-a">
-                <p>$\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons CO_3^{2-}(aq)+H_3O^+(aq)}$</p>
-                <p>$\mathrm{C_6H_5NH_2(aq)+H_2O(l)\rightleftharpoons C_6H_5NH_3^+(aq)+OH^-(aq)}$，$K_b=\dfrac{[\mathrm{C_6H_5NH_3^+}][\mathrm{OH^-}]}{[\mathrm{C_6H_5NH_2}]}$（水不入分母）。</p>
+                $$\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons CO_3^{2-}(aq)+H_3O^+(aq)}$$
+                $$\mathrm{C_6H_5NH_2(aq)+H_2O(l)\rightleftharpoons C_6H_5NH_3^+(aq)+OH^-(aq)}$$
+                <p>$K_b=\dfrac{[\mathrm{C_6H_5NH_3^+}][\mathrm{OH^-}]}{[\mathrm{C_6H_5NH_2}]}$（纯液态水不入分母）。</p>
               </div>
             </div>
 
@@ -1741,7 +1760,7 @@ body.mode-ref .ref-view{display:block}
       if(mode === 'frac'){
         const ag = Math.pow(10, logAg);
         ctrl.innerHTML =
-          '<label style="flex:1;min-width:240px;font-size:12.8px;color:var(--ink-2)">滴加 $\\mathrm{AgNO_3}$ 后 $[\\mathrm{Ag^+}]$：<b id="ksp-agv" style="font-family:var(--mono);color:var(--accent)">'+ag.toExponential(2)+' M</b>' +
+          '<label style="flex:1;min-width:min(240px,100%);font-size:12.8px;color:var(--ink-2)">滴加 $\\mathrm{AgNO_3}$ 后 $[\\mathrm{Ag^+}]$：<b id="ksp-agv" style="font-family:var(--mono);color:var(--accent)">'+ag.toExponential(2)+' M</b>' +
           '<input id="ksp-agr" type="range" min="-9" max="-4" step="0.05" value="'+logAg+'" style="width:100%"></label>' +
           '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
           '<button type="button" class="btn ghost" data-ja="-8.5">未沉淀</button>' +
@@ -1756,7 +1775,7 @@ body.mode-ref .ref-view{display:block}
         }));
       } else {
         ctrl.innerHTML =
-          '<label style="flex:1;min-width:240px;font-size:12.8px;color:var(--ink-2)">固定缓冲溶液 $\\mathrm{pH}$：<b id="ksp-phv" style="font-family:var(--mono);color:var(--accent)">'+bufPH.toFixed(1)+'</b>' +
+          '<label style="flex:1;min-width:min(240px,100%);font-size:12.8px;color:var(--ink-2)">固定缓冲溶液 $\\mathrm{pH}$：<b id="ksp-phv" style="font-family:var(--mono);color:var(--accent)">'+bufPH.toFixed(1)+'</b>' +
           '<input id="ksp-phr" type="range" min="7.0" max="12.0" step="0.1" value="'+bufPH+'" style="width:100%"></label>' +
           '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
           '<button type="button" class="btn ghost" data-jp="7.0">Q17.82(a) pH 7.0</button>' +

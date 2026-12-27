@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="./notes-bundle.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -424,6 +423,7 @@ body.toc-collapsed .toc-aside {
 }
 
 .table-scroll {
+  position: relative;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -459,12 +459,65 @@ body.toc-collapsed .toc-aside {
 }
 
 .katex-display {
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   padding: 6px 0;
   margin: 14px 0;
+}
+
+/* Overflow guards (apply before external KaTeX CSS arrives) */
+.katex {
+  position: relative;
+}
+
+.katex-mathml {
+  position: absolute;
+  left: 0;
+  top: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.layout, .article-wrap, .md-body, .doc-hero, .table-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.md-body p, .md-body li, .md-body blockquote,
+.md-body h1, .md-body h2, .md-body h3, .md-body h4,
+.md-body td, .md-body th, .doc-hero h1 {
+  overflow-wrap: anywhere;
+}
+
+.md-body code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.md-body pre code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.md-body .katex-display > .katex {
+  max-width: none;
+}
+
+.md-body .katex.katex-wide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding: 2px 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .math-fallback {
@@ -509,13 +562,22 @@ body.toc-collapsed .toc-aside {
 
   .hide-sm { display: none !important; }
 
+  .layout {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .doc-hero, .md-body {
     border-left: none;
     border-right: none;
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-left: 0;
+    margin-right: 0;
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .md-body .katex {
+    font-size: 1.06em;
   }
 
   .md-body table {
@@ -800,7 +862,36 @@ body.toc-collapsed .toc-aside {
     wrapTables(bodyEl);
     rewriteInternalLinks(bodyEl);
     buildToc(bodyEl);
+    markWideInlineMath(bodyEl);
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  /* Inline formulas wider than the text column become horizontally scrollable */
+  function markWideInlineMath(container) {
+    const cs = window.getComputedStyle(container);
+    const contentW = container.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    container.querySelectorAll(".katex").forEach(function (k) {
+      if (k.closest(".katex-display")) return;
+      k.classList.remove("katex-wide");
+      const host = k.parentElement;
+      const hostW = host ? Math.min(host.clientWidth || contentW, contentW) : contentW;
+      if (k.getBoundingClientRect().width > hostW - 2) {
+        k.classList.add("katex-wide");
+      }
+    });
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      markWideInlineMath(document.getElementById("md-body"));
+    }, 150);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      markWideInlineMath(document.getElementById("md-body"));
+    }).catch(function () {});
   }
 
   /* Populate dropdown */

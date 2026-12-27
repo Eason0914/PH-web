@@ -424,12 +424,13 @@ section.beat.mastered .master-summary{display:block}
 body.hide-mastered section.beat.mastered{display:none}
 
 /* Typography */
+.notebook, .sheet-inner, .beat, .beat-body, .stage, .clinic-card, .recall, .ref-card, .fold-in{min-width:0;max-width:100%}
 .beat-body p{margin:0 0 14px;color:var(--ink-2)}
 .beat-body strong{color:var(--ink);font-weight:600}
 .beat-body h3{font:600 17.5px/1.4 var(--hand);color:var(--ink);margin:22px 0 9px}
 .beat-body ul, .beat-body ol{margin:0 0 14px;padding-left:20px;color:var(--ink-2)}
 .beat-body li{margin:5px 0}
-code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
+code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
 .hl{background:linear-gradient(transparent 54%, var(--hl-1) 54%, var(--hl-1) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
 .hl-amber{background:linear-gradient(transparent 54%, var(--hl-2) 54%, var(--hl-2) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
 .katex-display{
@@ -478,17 +479,19 @@ td{padding:9px 11px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);ve
 tr:last-child td{border-bottom:1.5px solid var(--rule-2)}
 
 /* Symmetric Derivation Flow (Left Math + Right Intuition, Genuine 2-Col Equivalence) */
-.deriv-list{display:flex;flex-direction:column;margin:10px 0 18px}
+.deriv-list{display:flex;flex-direction:column;margin:10px 0 18px;min-width:0;max-width:100%}
 .deriv-step{
   display:grid;grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);gap:28px;align-items:center;
   padding:15px 4px 17px;border-bottom:1px dashed var(--rule-2);
+  min-width:0;max-width:100%;
 }
+.deriv-step > *{min-width:0;max-width:100%}
 .deriv-step:last-child{border-bottom:0}
 .deriv-tag{
   font:600 11.5px var(--mono);color:var(--accent);padding:1px 7px;
   background:var(--accent-soft);border-radius:2px;display:inline-block;margin-bottom:6px;
 }
-.deriv-why{font:400 14.2px/1.75 var(--hand);color:var(--ink-2)}
+.deriv-why{font:400 14.2px/1.75 var(--hand);color:var(--ink-2);min-width:0;max-width:100%;overflow-wrap:anywhere}
 
 /* Error Clinic (2x2 Balanced Grid, Monthly Test Deductions) */
 .clinic-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:22px;margin:14px 0 18px}
@@ -732,9 +735,9 @@ body.mode-ref .ref-view{display:block}
   .pad-header-strip{margin:0 -30px 24px;padding:10px 30px}
 }
 @media (max-width: 860px){
-  .hero-alert-bar, .ref-grid, .deriv-step, .clinic-grid, .recall-deck{grid-template-columns:1fr}
+  .hero-alert-bar, .ref-grid, .deriv-step, .clinic-grid, .recall-deck{grid-template-columns:minmax(0, 1fr)}
   .dt-flow{grid-template-columns:repeat(2, minmax(0, 1fr))}
-  .note-strip{grid-template-columns:1fr;gap:4px}
+  .note-strip{grid-template-columns:minmax(0, 1fr);gap:4px}
   .notebook{padding:0 20px 54px}
   .pad-header-strip{margin:0 -20px 20px;padding:10px 20px}
 }
@@ -762,37 +765,43 @@ body.mode-ref .ref-view{display:block}
   .rail-chip{min-height:40px;font-size:13px}
 
   .desk-spread, body.rail-collapsed .desk-spread{
-    width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom));
+    width:100%;max-width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom));
   }
   .notebook{
     border-left:0;border-right:0;border-radius:0;box-shadow:none;
-    padding:0 15px 48px;
+    padding:0 15px 48px;min-width:0;max-width:100%;
   }
   .pad-header-strip{
     margin:0 -15px 18px;padding:9px 15px;
   }
   .pad-holes{gap:16px}
   .pad-spec{font-size:10.5px;gap:8px}
-  .sheet-inner{max-width:100%}
+  .sheet-inner{max-width:100%;min-width:0}
+  .deriv-step{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .deriv-step > *{min-width:0;max-width:100%}
+  .dt-readout > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .beat-body p, .beat-body li, .fold-in li, .ref-card li, .pf-q, .pf-reveal, .recall-q, .recall-a{overflow-wrap:anywhere;min-width:0}
+  span.katex{max-width:100%;font-size:0.94em}
+  :not(.katex-display) > .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:-0.2em;-webkit-overflow-scrolling:touch}
   h1.chapter-title{font-size:25px;line-height:1.28}
   .thesis-line{font-size:15.5px;line-height:1.78}
   .beat{margin:0 0 34px;padding-top:20px}
   .beat-hd{flex-wrap:wrap;gap:8px}
   .beat h2{font-size:20.5px}
   .master-btn{min-height:40px;padding:6px 12px;font-size:13px}
-  .dt-flow{grid-template-columns:1fr;gap:8px}
-  .dt-node{min-height:46px;padding:10px 12px}
+  .dt-flow{grid-template-columns:minmax(0, 1fr);gap:8px}
+  .dt-node{min-height:46px;padding:10px 12px;min-width:0;max-width:100%}
   .stage{padding:13px 12px 12px;margin:16px 0 6px}
   .stage-controls{gap:8px}
   .stage-pill{min-height:40px;padding:6px 11px;font-size:13px}
   .slider-wrap{width:100%;justify-content:space-between;padding:4px 0}
   .slider-wrap input[type="range"]{flex:1;max-width:none;height:32px}
   .stage-svg-wrap svg{max-width:100%;height:auto}
-  .pf-opt, .btn-subtle{min-height:40px;padding:7px 12px;font-size:13.5px}
+  .pf-opt, .btn-subtle{min-height:40px;padding:7px 12px;font-size:13.5px;max-width:100%}
   .chk-pad label{padding:11px 4px;font-size:15px}
   .chk-pad label input{width:18px;height:18px;margin-top:4px}
-  .ref-view{width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom))}
-  .ref-board{border-left:0;border-right:0;border-radius:0;box-shadow:none;padding:20px 15px 36px}
+  .ref-view{width:100%;max-width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom))}
+  .ref-board{border-left:0;border-right:0;border-radius:0;box-shadow:none;padding:20px 15px 36px;min-width:0;max-width:100%}
   .ref-grid{gap:16px}
   .ref-card{padding:18px 15px 14px}
 }

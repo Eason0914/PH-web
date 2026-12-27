@@ -237,7 +237,7 @@ body.focus-mode .notebook{
   box-shadow:0 10px 34px rgba(37,30,48,.08);
   padding:44px 54px 86px;
 }
-body.focus-mode .hero-split{grid-template-columns:1fr;padding-bottom:20px;margin-bottom:24px}
+body.focus-mode .hero-split{grid-template-columns:minmax(0, 1fr);padding-bottom:20px;margin-bottom:24px}
 
 .focus-exit-pill{
   position:fixed;right:20px;bottom:20px;z-index:52;
@@ -436,13 +436,14 @@ section.beat.mastered .master-summary{display:block}
 body.hide-mastered section.beat.mastered{display:none}
 
 /* Editorial Typography */
-.beat-body p{margin:0 0 15px;color:var(--ink-2)}
+.notebook,.folio-measure,.beat,.beat-body,.stage,.xray-canvas,.surg-doc,.surg-log,.contrast-pane,.clinic-card,.gloss-ribbon,.recall,.ref-card,.fold-in,.hero-split > *{min-width:0;max-width:100%}
+.beat-body p{margin:0 0 15px;color:var(--ink-2);overflow-wrap:anywhere}
 .beat-body strong{color:var(--ink);font-weight:600}
 .beat-body h3{font:600 18.5px/1.4 var(--serif);color:var(--accent-deep);margin:22px 0 10px}
 .beat-body ul,.beat-body ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
-.beat-body li{margin:6px 0}
-code{font:0.84em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
-.en-inline{font-family:var(--display);font-size:1.1em;font-style:italic;color:var(--ink)}
+.beat-body li{margin:6px 0;overflow-wrap:anywhere}
+code{font:0.84em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.en-inline{font-family:var(--display);font-size:1.1em;font-style:italic;color:var(--ink);overflow-wrap:anywhere}
 .hl{background:linear-gradient(transparent 54%, rgba(176,133,54,.28) 54%, rgba(176,133,54,.28) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
 
 /* Inline Literary Gloss Ribbon (replaces dead right column) */
@@ -485,7 +486,7 @@ td .q-text{font:italic 600 15.5px/1.52 var(--display);color:var(--ink);display:b
 td .q-meta{font:500 11px var(--mono);color:var(--accent2);display:inline-block;margin-top:2px}
 
 /* Balanced Contrast Spread (Option A vs Option B) */
-.contrast-spread{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0 24px}
+.contrast-spread{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:28px;margin:18px 0 24px}
 .contrast-pane{padding:14px 4px 10px;border-top:2px solid var(--accent)}
 .contrast-pane.gold{border-top-color:var(--accent2)}
 .contrast-pane h3{
@@ -704,7 +705,7 @@ body.mode-ref .ref-view{display:block}
 
 /* ==================== Responsive ==================== */
 @media (max-width: 1120px){
-  .desk-spread{grid-template-columns:1fr;width:min(96vw, 960px)}
+  .desk-spread{grid-template-columns:minmax(0, 1fr);width:min(96vw, 960px)}
   .rail-edge-tab{display:none !important}
   .left-rail{
     display:flex !important;
@@ -719,7 +720,7 @@ body.mode-ref .ref-view{display:block}
   .rail-mobile-links{display:flex}
 }
 @media (max-width: 860px){
-  .hero-split,.ref-grid,.contrast-spread,.surg-grid,.recall-deck{grid-template-columns:1fr}
+  .hero-split,.ref-grid,.contrast-spread,.surg-grid,.recall-deck{grid-template-columns:minmax(0, 1fr)}
   .pillar-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .hero-memo{margin-top:0}
   .notebook{padding:28px 20px 56px}
@@ -742,31 +743,33 @@ body.mode-ref .ref-view{display:block}
   .mode-switch{padding:2px;flex:none}
   .mode-btn{height:36px;padding:0 10px;font-size:12.5px;white-space:nowrap}
   .desk-spread,body.rail-collapsed .desk-spread,body.focus-mode .desk-spread{
-    width:100%;margin:0;gap:0;
+    display:block;width:100%;max-width:100%;margin:0;gap:0;
   }
   .notebook,body.focus-mode .notebook{
+    width:100%;max-width:100%;min-width:0;
     border:0;border-radius:0;box-shadow:none;
     padding:20px 15px calc(54px + env(safe-area-inset-bottom, 0px));
   }
   .notebook::before,.bookmark-ribbon{display:none}
-  .ref-view{width:100%;margin:0}
+  .ref-view{width:100%;max-width:100%;margin:0}
   .ref-board{
+    width:100%;max-width:100%;
     border:0;border-radius:0;box-shadow:none;
     padding:20px 15px calc(54px + env(safe-area-inset-bottom, 0px));
   }
-  .gloss-band,.clinic-grid,.contrast-spread,.surg-grid,.recall-deck,.ref-grid{grid-template-columns:1fr;gap:14px}
-  .stage{padding:14px 12px;margin:16px 0 20px}
-  .tab-btn,.dim-btn,.pf-opt,.btn-subtle,.master-btn,.rail-chip,.surg-toggle{min-height:40px;padding:7px 12px}
+  .gloss-band,.clinic-grid,.contrast-spread,.surg-grid,.recall-deck,.ref-grid,.pillar-grid{grid-template-columns:minmax(0, 1fr);gap:14px}
+  .stage{padding:14px 12px;margin:16px 0 20px;min-width:0;max-width:100%}
+  .tab-btn,.dim-btn,.pf-opt,.btn-subtle,.master-btn,.rail-chip,.surg-toggle{min-height:40px;padding:7px 12px;max-width:100%;white-space:normal;text-align:left}
   .toc-link{min-height:42px}
   .chk-pad label{padding:12px 4px;min-height:44px}
   .chk-pad label input{width:18px;height:18px}
   .ratio-svg{height:auto;min-height:28px}
+  .xray-canvas,.surg-doc,.surg-log,.clinic-row,.recall,.fold-in,.scope-readout{overflow-wrap:anywhere;word-break:break-word}
   .xray-canvas,.surg-doc{font-size:15.8px;line-height:1.78;padding:13px 12px}
   table{min-width:520px;font-size:13.4px}
   h1.chapter-title{font-size:25px}
   .beat h2{font-size:20px}
   .beat-hd{flex-wrap:wrap;gap:8px}
-  .pillar-grid{grid-template-columns:1fr}
 }
 @media (max-width: 420px){
   .mode-btn{padding:0 8px;font-size:12px}
