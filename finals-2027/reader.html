@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>笔记阅读器 · 2027 冬季期末复习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"></noscript>
+<script src="./notes-bundle.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root {
+  --bg: #F0EEE9;
+  --surface: #F8F6F2;
+  --surface-2: #E6E2D9;
+  --ink: #181715;
+  --ink-2: #4B4842;
+  --muted: #7A756D;
+  --line: #D2CEC4;
+  --line-strong: #A6A096;
+  --doc-color: #181715;
+  --doc-accent: #B53A31;
+
+  --font-serif: "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111110;
+  --surface: #1A1917;
+  --surface-2: #24221F;
+  --ink: #EDEAE2;
+  --ink-2: #B3ADA3;
+  --muted: #7C776F;
+  --line: #2E2C28;
+  --line-strong: #534F48;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.8;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+
+/* Pantone Top Bar */
+.pantone-bar {
+  height: 5px;
+  background: var(--doc-color);
+  transition: background-color 220ms ease;
+}
+
+/* Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  min-height: 54px;
+  padding: 6px clamp(12px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.icon-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.icon-btn.is-primary {
+  background: var(--doc-accent);
+  border-color: var(--doc-accent);
+  color: #FFFFFF;
+}
+
+.icon-btn.is-primary:hover {
+  filter: brightness(1.08);
+  color: #FFFFFF;
+}
+
+.doc-select-wrap {
+  flex: 1;
+  min-width: 0;
+  max-width: 340px;
+  position: relative;
+}
+
+.doc-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 28px 0 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+
+.doc-select:focus {
+  outline: none;
+  border-color: var(--doc-accent);
+}
+
+.doc-select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.spacer { flex: 1; }
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Main Workspace Layout */
+.layout {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px clamp(14px, 3vw, 28px) calc(56px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+body.toc-collapsed .layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.toc-collapsed .toc-aside {
+  display: none;
+}
+
+/* Table of Contents Rail */
+.toc-aside {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toc-close {
+  display: none;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toc-link {
+  display: block;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  border-left: 2px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.toc-link:hover {
+  color: var(--ink);
+  background: var(--surface);
+  border-left-color: var(--doc-color);
+}
+
+.toc-link.lvl-3 {
+  padding-left: 20px;
+  font-size: 12.2px;
+  color: var(--muted);
+}
+
+.toc-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(17, 17, 16, 0.48);
+}
+
+/* Article Sheet */
+.article-wrap {
+  min-width: 0;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.doc-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--doc-color);
+  padding: clamp(18px, 3vw, 28px);
+  margin-bottom: 24px;
+}
+
+.doc-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.swatch-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--doc-color);
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.doc-hero h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3.4vw, 34px);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.doc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Rendered Markdown Typography */
+.md-body {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3.5vw, 36px);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.md-body h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.3;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.md-body h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.35;
+  margin: 34px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 76px;
+}
+
+.md-body h3 {
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.4;
+  margin: 24px 0 10px;
+  color: var(--ink);
+  scroll-margin-top: 76px;
+}
+
+.md-body h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+  color: var(--ink-2);
+}
+
+.md-body p {
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.md-body ul, .md-body ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.md-body li { margin-bottom: 6px; }
+.md-body li > p { margin-bottom: 6px; }
+
+.md-body blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--doc-color);
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.md-body blockquote p:last-child { margin-bottom: 0; }
+
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 26px 0;
+}
+
+.md-body a {
+  color: var(--doc-accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--doc-accent) 45%, transparent);
+}
+
+.md-body a:hover {
+  border-bottom-color: var(--doc-accent);
+}
+
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.md-body pre {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55;
+}
+
+.md-body pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.md-body th, .md-body td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-body th:last-child, .md-body td:last-child { border-right: none; }
+.md-body tr:last-child td { border-bottom: none; }
+
+.md-body th {
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 0;
+  margin: 14px 0;
+}
+
+.math-fallback {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--ink);
+}
+
+/* Mobile Responsive (< 900px) */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 14px 12px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  .toc-aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(82vw, 310px);
+    max-height: none;
+    z-index: 60;
+    background: var(--surface);
+    border-right: 1px solid var(--line-strong);
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-105%);
+    transition: transform 200ms ease;
+    display: block !important;
+  }
+
+  body.toc-drawer-open .toc-aside {
+    transform: translateX(0);
+  }
+
+  body.toc-drawer-open .toc-backdrop {
+    display: block;
+  }
+
+  .toc-close { display: inline-flex; align-items: center; justify-content: center; }
+
+  .hide-sm { display: none !important; }
+
+  .doc-hero, .md-body {
+    border-left: none;
+    border-right: none;
+    margin-left: -12px;
+    margin-right: -12px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .md-body table {
+    min-width: 520px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="pantone-bar" id="pantone-bar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="icon-btn" href="./index.html" aria-label="返回总览">← 总览</a>
+    <button class="icon-btn" id="toc-btn" type="button" aria-label="切换章节目录">目录</button>
+    <div class="doc-select-wrap">
+      <select class="doc-select" id="doc-select" aria-label="切换复习笔记"></select>
+      <span class="doc-select-arrow" aria-hidden="true">▾</span>
+    </div>
+    <div class="spacer hide-sm"></div>
+    <div class="topbar-actions">
+      <a class="icon-btn is-primary hide-sm" id="top-html-link" href="./index.html">打开手帐</a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="切换明暗主题">NIGHT</button>
+    </div>
+  </div>
+</header>
+
+<div class="toc-backdrop" id="toc-backdrop"></div>
+
+<div class="layout">
+  <aside class="toc-aside" id="toc-aside" aria-label="章节目录">
+    <div class="toc-head">
+      <span>Outline · 章节目录</span>
+      <button class="toc-close" id="toc-close" type="button" aria-label="关闭目录">×</button>
+    </div>
+    <ul class="toc-list" id="toc-list"></ul>
+  </aside>
+
+  <main class="article-wrap">
+    <section class="doc-hero">
+      <div class="doc-hero-top">
+        <span class="swatch-pill"><span class="swatch-dot" aria-hidden="true"></span><span id="hero-pantone">PANTONE</span></span>
+        <span class="swatch-pill" id="hero-file">Markdown Note</span>
+      </div>
+      <h1 id="hero-title">加载笔记中</h1>
+      <div class="doc-hero-actions">
+        <a class="icon-btn is-primary" id="hero-html-link" href="./index.html">打开互动手帐 HTML ↗</a>
+        <a class="icon-btn" id="hero-md-link" href="./期末复习总计划.md" download>下载原始 .md</a>
+        <a class="icon-btn" href="./index.html#subjects">返回八科色票</a>
+      </div>
+    </section>
+
+    <article class="md-body" id="md-body">
+      <p>正在渲染笔记正文。</p>
+    </article>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const THEME_KEY = "eason-winter-2027:theme";
+  const TOC_KEY = "eason-winter-2027:reader-toc";
+  const BUNDLE = window.NOTES_BUNDLE || { order: [], docs: {} };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.unregister(); });
+    }).catch(function () {});
+  }
+
+  /* Theme */
+  const themeBtn = document.getElementById("theme-btn");
+  function applyTheme(mode) {
+    document.documentElement.dataset.theme = mode;
+    themeBtn.textContent = mode === "dark" ? "DAY" : "NIGHT";
+  }
+  (function initTheme() {
+    let saved = "";
+    try { saved = localStorage.getItem(THEME_KEY) || ""; } catch (e) {}
+    if (saved === "dark" || saved === "light") {
+      applyTheme(saved);
+    } else {
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(dark ? "dark" : "light");
+    }
+  })();
+  themeBtn.addEventListener("click", function () {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  /* TOC toggle (desktop collapse + mobile drawer) */
+  const tocBtn = document.getElementById("toc-btn");
+  const tocClose = document.getElementById("toc-close");
+  const tocBackdrop = document.getElementById("toc-backdrop");
+
+  function isMobile() {
+    return window.innerWidth <= 900;
+  }
+
+  try {
+    if (localStorage.getItem(TOC_KEY) === "collapsed") {
+      document.body.classList.add("toc-collapsed");
+    }
+  } catch (e) {}
+
+  function closeDrawer() {
+    document.body.classList.remove("toc-drawer-open");
+  }
+
+  tocBtn.addEventListener("click", function () {
+    if (isMobile()) {
+      document.body.classList.toggle("toc-drawer-open");
+    } else {
+      document.body.classList.toggle("toc-collapsed");
+      try {
+        localStorage.setItem(TOC_KEY, document.body.classList.contains("toc-collapsed") ? "collapsed" : "open");
+      } catch (e) {}
+    }
+  });
+  tocClose.addEventListener("click", closeDrawer);
+  tocBackdrop.addEventListener("click", closeDrawer);
+
+  /* Resolve requested document */
+  function getRequestedDoc() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get("doc") || "";
+    if (raw && BUNDLE.docs[raw]) return raw;
+    const clean = raw.replace(/^\.\//, "");
+    if (clean && BUNDLE.docs[clean]) return clean;
+    return BUNDLE.order[0] || "";
+  }
+
+  /* Protect LaTeX math before marked parses markdown */
+  function protectMath(md) {
+    const codeSlots = [];
+    let text = md.replace(/```[\s\S]*?```/g, function (m) {
+      const idx = codeSlots.length;
+      codeSlots.push(m);
+      return "ZZCODEBLOCK" + idx + "ZZ";
+    });
+    text = text.replace(/`[^`\n]+`/g, function (m) {
+      const idx = codeSlots.length;
+      codeSlots.push(m);
+      return "ZZCODEBLOCK" + idx + "ZZ";
+    });
+
+    const mathSlots = [];
+    text = text.replace(/\$\$([\s\S]+?)\$\$/g, function (_, expr) {
+      const idx = mathSlots.length;
+      mathSlots.push({ display: true, expr: expr.trim() });
+      return "ZZMATHSLOT" + idx + "ZZ";
+    });
+    text = text.replace(/(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, function (_, lead, expr) {
+      const idx = mathSlots.length;
+      mathSlots.push({ display: false, expr: expr });
+      return lead + "ZZMATHSLOT" + idx + "ZZ";
+    });
+
+    text = text.replace(/ZZCODEBLOCK(\d+)ZZ/g, function (_, i) {
+      return codeSlots[Number(i)];
+    });
+    return { text: text, mathSlots: mathSlots };
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fallbackMarkdown(md) {
+    return "<pre style=\"white-space:pre-wrap;\">" + escapeHtml(md) + "</pre>";
+  }
+
+  function restoreMath(html, mathSlots) {
+    return html.replace(/ZZMATHSLOT(\d+)ZZ/g, function (_, i) {
+      const slot = mathSlots[Number(i)];
+      if (!slot) return "";
+      if (window.katex && typeof window.katex.renderToString === "function") {
+        try {
+          return window.katex.renderToString(slot.expr, {
+            displayMode: slot.display,
+            throwOnError: false,
+            strict: false
+          });
+        } catch (e) {}
+      }
+      return slot.display
+        ? '<div class="katex-display"><span class="math-fallback">$$' + escapeHtml(slot.expr) + '$$</span></div>'
+        : '<span class="math-fallback">$' + escapeHtml(slot.expr) + '$</span>';
+    });
+  }
+
+  function rewriteInternalLinks(container) {
+    container.querySelectorAll("a[href]").forEach(function (a) {
+      const href = a.getAttribute("href") || "";
+      if (href.startsWith("file:///")) {
+        a.removeAttribute("href");
+        a.style.borderBottomStyle = "dashed";
+        a.style.color = "var(--muted)";
+        return;
+      }
+      const clean = href.replace(/^\.\//, "");
+      if (BUNDLE.docs[clean]) {
+        a.setAttribute("href", "./reader.html?doc=" + encodeURIComponent(clean));
+      } else if (href === "../期末复习总入口.md" || /^0\d_[^/]+\.md$/.test(clean)) {
+        a.setAttribute("href", "./index.html");
+      }
+    });
+  }
+
+  function buildToc(container) {
+    const tocList = document.getElementById("toc-list");
+    const headings = Array.from(container.querySelectorAll("h2, h3"));
+    if (!headings.length) {
+      tocList.innerHTML = '<li style="font-size:12px;color:var(--muted);padding:6px 8px;">无子章节</li>';
+      return;
+    }
+    tocList.innerHTML = headings.map(function (h, idx) {
+      const id = "sec-h-" + idx;
+      h.id = id;
+      const lvl = h.tagName === "H3" ? "lvl-3" : "lvl-2";
+      return '<li><a class="toc-link ' + lvl + '" href="#' + id + '">' + escapeHtml(h.textContent) + '</a></li>';
+    }).join("");
+
+    tocList.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (isMobile()) closeDrawer();
+      });
+    });
+  }
+
+  function wrapTables(container) {
+    container.querySelectorAll("table").forEach(function (tbl) {
+      const wrap = document.createElement("div");
+      wrap.className = "table-scroll";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  }
+
+  function renderDoc(filename) {
+    const doc = BUNDLE.docs[filename];
+    if (!doc) return;
+
+    document.title = doc.title + " · 2027 冬季期末复习";
+    document.documentElement.style.setProperty("--doc-color", doc.color);
+    document.documentElement.style.setProperty("--doc-accent", doc.accent || doc.color);
+
+    document.getElementById("hero-pantone").textContent = doc.no + " · " + doc.pantoneCode + " " + doc.pantoneName;
+    document.getElementById("hero-file").textContent = doc.filename;
+    document.getElementById("hero-title").textContent = doc.title;
+
+    const htmlLinkTop = document.getElementById("top-html-link");
+    const htmlLinkHero = document.getElementById("hero-html-link");
+    const mdLink = document.getElementById("hero-md-link");
+    const isPlan = doc.id === "plan";
+
+    htmlLinkTop.href = doc.htmlHref;
+    htmlLinkTop.textContent = isPlan ? "打开 13 日打卡" : "打开手帐";
+    htmlLinkHero.href = doc.htmlHref;
+    htmlLinkHero.textContent = isPlan ? "前往 13 日交互打卡板 ↗" : "打开互动手帐 HTML ↗";
+    mdLink.href = "./" + doc.filename;
+    mdLink.setAttribute("download", doc.filename);
+
+    const bodyEl = document.getElementById("md-body");
+    const protectedMd = protectMath(doc.content);
+    let rendered = "";
+    if (window.marked && typeof window.marked.parse === "function") {
+      window.marked.setOptions({ gfm: true, breaks: false });
+      rendered = window.marked.parse(protectedMd.text);
+    } else {
+      rendered = fallbackMarkdown(doc.content);
+    }
+    bodyEl.innerHTML = restoreMath(rendered, protectedMd.mathSlots);
+    wrapTables(bodyEl);
+    rewriteInternalLinks(bodyEl);
+    buildToc(bodyEl);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  /* Populate dropdown */
+  const selectEl = document.getElementById("doc-select");
+  selectEl.innerHTML = BUNDLE.order.map(function (fname) {
+    const d = BUNDLE.docs[fname];
+    return '<option value="' + escapeHtml(fname) + '">' + escapeHtml(d.no + " · " + d.title) + '</option>';
+  }).join("");
+
+  let currentDoc = getRequestedDoc();
+  selectEl.value = currentDoc;
+
+  selectEl.addEventListener("change", function () {
+    currentDoc = selectEl.value;
+    const url = new URL(window.location.href);
+    url.searchParams.set("doc", currentDoc);
+    window.history.replaceState(null, "", url.toString());
+    renderDoc(currentDoc);
+  });
+
+  function bootRender() {
+    renderDoc(currentDoc);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootRender);
+  } else {
+    bootRender();
+  }
+  window.addEventListener("load", function () {
+    if (window.katex || window.marked) {
+      renderDoc(currentDoc);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>02 · Native Politics 高一思想政治 · 期末卷宗手帐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+/* ==========================================================================
+   PANTONE 2019 LIVING CORAL · MARGIN-RULED POLICY DOSSIER (红边政经批注卷宗)
+   Editorial Single-Column Reading Flow + Collapsible Index Rail + Focus Mode
+   Primary: Living Coral #FF6F61 / Cinnabar Coral #C94A3E
+   Secondary: Deep Pine #2B5F56
+   Light Paper: Warm Ivory #fdf9f5 | Dark Paper: Warm Obsidian #181211
+   ========================================================================== */
+:root{
+  --desk:#ebe2d8;
+  --paper:#fdf9f5;
+  --card:#fffdf9;
+  --tint:#f5ebe2;
+  --ink:#291d1b;
+  --ink-2:#4f3e3b;
+  --muted:#846f6a;
+  --faint:#b5a19b;
+  --rule:#e8d8d0;
+  --rule-2:#d5beb4;
+
+  --coral:#FF6F61;
+  --accent:#C94A3E;
+  --accent-soft:#fdebe8;
+  --accent-tape:rgba(255,111,97,.40);
+  --margin-line:rgba(201,74,62,.34);
+  --ruled-line:rgba(182,126,116,.13);
+
+  --pine:#2B5F56;
+  --pine-soft:#e6f1ee;
+  --pine-tape:rgba(43,95,86,.26);
+
+  --butter:#fff6df;
+  --butter-border:#e6cfa2;
+  --hl-coral:rgba(255,111,97,.22);
+  --hl-pine:rgba(43,95,86,.15);
+  --cloze-bg:#f4dfd9;
+  --cloze-border:#d97f75;
+
+  --hand:"Klee One", "LXGW WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --script:"Caveat", "Klee One", cursive;
+  --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+  --sans:system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="dark"]{
+  --desk:#0e0a09;
+  --paper:#181211;
+  --card:#211917;
+  --tint:#2b201e;
+  --ink:#f4eae7;
+  --ink-2:#d3c2bd;
+  --muted:#9b8580;
+  --faint:#655450;
+  --rule:#332624;
+  --rule-2:#4c3936;
+
+  --coral:#FF6F61;
+  --accent:#ff8275;
+  --accent-soft:rgba(255,111,97,.15);
+  --accent-tape:rgba(255,111,97,.28);
+  --margin-line:rgba(255,130,117,.30);
+  --ruled-line:rgba(255,180,168,.065);
+
+  --pine:#6cc4b4;
+  --pine-soft:rgba(108,196,180,.14);
+  --pine-tape:rgba(108,196,180,.24);
+
+  --butter:#282018;
+  --butter-border:#584531;
+  --hl-coral:rgba(255,111,97,.24);
+  --hl-pine:rgba(108,196,180,.19);
+  --cloze-bg:#382320;
+  --cloze-border:#ff8275;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{
+  margin:0;
+  background:var(--desk);
+  color:var(--ink);
+  font:16px/1.85 var(--serif);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+  transition:background .2s ease;
+}
+svg, canvas{max-width:100%;height:auto}
+pre, code{max-width:100%}
+pre{overflow-x:auto;-webkit-overflow-scrolling:touch}
+a{color:var(--pine);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ==================== TOP STICKY BAR ==================== */
+.topbar{
+  position:sticky;top:0;z-index:50;min-height:54px;
+  display:flex;align-items:center;gap:8px;padding:6px 18px;flex-wrap:wrap;
+  background:color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule-2);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.top-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nav-link{
+  display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;
+  border:1px solid var(--rule);border-radius:2px;
+  font:600 12.5px var(--sans);color:var(--ink-2);background:var(--card);
+  transition:all .15s;
+}
+.nav-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.seal-mini{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 8px;border:1.6px solid var(--accent);border-radius:2px;
+  font:700 12px/1 var(--serif);letter-spacing:.08em;color:var(--accent);
+  background:var(--accent-soft);transform:rotate(-1.8deg);
+}
+.brand-title{font:600 14.5px var(--hand);color:var(--ink)}
+.brand-pantone{font:500 11px var(--mono);color:var(--muted)}
+.spacer{flex:1;min-width:6px}
+
+.mode-switch{
+  display:inline-flex;padding:2px;background:var(--tint);
+  border:1px solid var(--rule);border-radius:2px;
+}
+.mode-btn{
+  border:0;background:transparent;color:var(--muted);
+  font:600 12.5px var(--hand);padding:4px 11px;border-radius:2px;cursor:pointer;
+}
+.mode-btn.active{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+
+.util-btn{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+  border:1px solid var(--rule-2);border-radius:2px;background:var(--card);color:var(--ink-2);
+  font:600 12.5px var(--sans);cursor:pointer;transition:all .15s;
+}
+.util-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.util-btn .kbd{
+  font:600 10.5px var(--mono);color:var(--muted);
+  border:1px solid var(--rule-2);border-radius:2px;padding:0 4px;line-height:1.35;
+}
+.util-btn.active-coral{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.util-btn.active-coral:hover{background:var(--coral);color:#fff}
+.util-btn.active-pine{
+  background:var(--pine);border-color:var(--pine);color:#fff;
+}
+.util-btn.active-pine:hover{opacity:.92;color:#fff}
+
+/* Floating Left-Edge Rail Handle (visible when rail collapsed) */
+.rail-edge-tab{
+  position:fixed;left:14px;top:76px;z-index:48;
+  display:none;align-items:center;gap:6px;padding:7px 11px;
+  background:var(--paper);border:1px solid var(--rule-2);border-left:3px solid var(--accent);
+  border-radius:2px;box-shadow:0 6px 18px rgba(0,0,0,.12);
+  font:600 12.5px var(--hand);color:var(--ink);cursor:pointer;transition:all .16s;
+}
+.rail-edge-tab:hover{border-color:var(--accent);color:var(--accent);transform:translateX(2px)}
+body.rail-collapsed:not(.focus-mode) .rail-edge-tab{display:inline-flex}
+body.mode-ref .rail-edge-tab{display:none !important}
+
+/* Focus Mode Floating Exit Pill */
+.focus-pill{
+  position:fixed;right:18px;top:14px;z-index:65;
+  display:none;align-items:center;gap:8px;padding:6px 12px;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--rule-2);border-radius:2px;
+  box-shadow:0 6px 20px rgba(0,0,0,.14);
+  font:600 12.5px var(--hand);color:var(--ink-2);
+}
+.focus-pill button{
+  border:1px solid var(--rule-2);background:var(--card);color:var(--ink);
+  font:600 12px var(--sans);padding:3px 9px;border-radius:2px;cursor:pointer;
+}
+.focus-pill button:hover{border-color:var(--accent);color:var(--accent)}
+.focus-pill button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+body.focus-mode .focus-pill{display:inline-flex}
+body.focus-mode .topbar{
+  opacity:.14;
+  border-bottom-color:transparent;
+}
+body.focus-mode .topbar:hover,
+body.focus-mode .topbar:focus-within{
+  opacity:.98;
+  border-bottom-color:var(--rule-2);
+}
+body.focus-mode{
+  background:var(--paper);
+}
+
+/* Floating Cloze Helper Bar */
+.cloze-bar{
+  display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:55;
+  align-items:center;gap:10px;padding:8px 16px;
+  background:var(--card);border:1.5px solid var(--accent);border-radius:3px;
+  box-shadow:0 8px 26px rgba(0,0,0,.20);font:500 12.5px var(--sans);color:var(--ink);
+  max-width:94vw;flex-wrap:wrap;justify-content:center;
+}
+body.cloze-mode .cloze-bar{display:flex}
+.cloze-bar .cb-dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.cloze-bar button{
+  border:1px solid var(--rule-2);background:var(--tint);color:var(--ink);
+  font:600 12px var(--hand);padding:3px 9px;border-radius:2px;cursor:pointer;
+}
+.cloze-bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ==================== EDITORIAL DESK SHELL (ZERO DEAD RIGHT SPACE) ==================== */
+.desk-spread{
+  width:min(96vw, 1220px);
+  margin:24px auto 96px;
+  display:grid;
+  grid-template-columns:240px minmax(0, 1fr);
+  gap:26px;
+  align-items:start;
+  transition:max-width .24s ease;
+}
+/* Collapsed Rail OR Focus Mode: rail exits layout flow completely, sheet centers cleanly */
+body.rail-collapsed .desk-spread,
+body.focus-mode .desk-spread{
+  display:block;
+  width:min(94vw, 900px);
+}
+body.rail-collapsed .left-rail,
+body.focus-mode .left-rail{
+  display:none;
+}
+
+/* Left Sticky Index Rail */
+.left-rail{
+  position:sticky;top:72px;display:flex;flex-direction:column;gap:14px;
+  max-height:calc(100vh - 88px);overflow:auto;padding-right:2px;
+}
+.rail-card{
+  background:var(--paper);
+  border:1px solid var(--rule);border-top:2.5px solid var(--accent);border-radius:2px;
+  padding:14px 13px;box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+.rail-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font:600 13.5px var(--hand);color:var(--ink);
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--rule-2);
+}
+.rail-hd-right{display:flex;align-items:center;gap:6px}
+.rail-hd .mini-cnt{font:600 11px var(--mono);color:var(--pine)}
+.rail-close-btn{
+  border:1px solid var(--rule);background:transparent;color:var(--muted);
+  font:600 11px var(--mono);padding:1px 6px;border-radius:2px;cursor:pointer;
+}
+.rail-close-btn:hover{border-color:var(--accent);color:var(--accent)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:flex;align-items:center;gap:7px;padding:5.5px 8px;border-radius:2px;
+  font:500 13px/1.35 var(--sans);color:var(--ink-2);transition:all .14s;
+}
+.toc-link:hover{background:var(--tint);color:var(--ink);text-decoration:none}
+.toc-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc-num{font:600 12px var(--mono);color:var(--accent);width:20px;flex:none}
+.toc-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-stamp{font:700 11px var(--mono);color:var(--pine);opacity:0}
+.toc-link.is-mastered .toc-stamp{opacity:1}
+.toc-link.is-mastered .toc-txt{color:var(--muted)}
+.rail-actions{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule-2);
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+}
+.rail-chip{
+  border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
+  font:600 12px var(--hand);padding:5px 6px;border-radius:2px;cursor:pointer;
+}
+.rail-chip:hover{border-color:var(--accent);color:var(--accent)}
+.rail-chip.on{background:var(--pine-soft);border-color:var(--pine);color:var(--pine)}
+
+/* Pocket Red-Tab Card in Left Rail */
+.pocket-card{
+  position:relative;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  padding:14px 13px 12px;box-shadow:0 3px 12px rgba(0,0,0,.07);
+}
+.pocket-card::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(1.2deg);
+  width:52px;height:13px;background:var(--accent-tape);
+}
+.pocket-title{font:600 13px var(--hand);color:var(--accent);margin-bottom:7px;display:flex;justify-content:space-between}
+.pocket-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font:400 12.2px/1.55 var(--sans);color:var(--ink-2)}
+.pocket-list li{padding-bottom:6px;border-bottom:1px dashed var(--butter-border)}
+.pocket-list li:last-child{border-bottom:0;padding-bottom:0}
+.pocket-list b{display:block;font:600 12px var(--hand);color:var(--ink);margin-bottom:1px}
+
+/* ==================== MAIN MARGIN-RULED POLICY DOSSIER SHEET ==================== */
+.dossier{
+  position:relative;
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right,
+      transparent 0,
+      transparent 38px,
+      var(--margin-line) 38px,
+      var(--margin-line) 39.5px,
+      transparent 39.5px,
+      transparent 43px,
+      var(--margin-line) 43px,
+      var(--margin-line) 44px,
+      transparent 44px),
+    linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  background-size:100% 100%, 100% 30px;
+  border:1px solid var(--rule-2);border-radius:2px;
+  box-shadow:3px 3px 0 0 var(--paper), 4px 4px 0 0 var(--rule-2), 0 14px 36px rgba(0,0,0,.09);
+  padding:42px 54px 84px 76px;
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+body.focus-mode .dossier{
+  border-color:transparent;
+  box-shadow:none;
+}
+.dossier::before{
+  content:"";position:absolute;top:-9px;left:76px;width:118px;height:18px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+  border:1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  transform:rotate(-1.1deg);pointer-events:none;
+}
+body.focus-mode .dossier::before{display:none}
+
+/* Red Square Seal */
+.dossier-seal{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  width:56px;height:56px;border:2px solid var(--accent);border-radius:3px;
+  color:var(--accent);font:700 12.5px/1.15 var(--serif);letter-spacing:.12em;
+  background:color-mix(in srgb, var(--accent-soft) 72%, transparent);
+  box-shadow:inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--accent) 42%, transparent);
+  transform:rotate(-3.5deg);user-select:none;flex:none;
+}
+
+/* Editorial Hero + Compact Horizontal Exam Strip */
+.hero-dossier{
+  padding-bottom:24px;margin-bottom:32px;border-bottom:1.5px solid var(--accent);
+}
+.hero-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.date-script{font:600 18.5px/1 var(--script);color:var(--accent)}
+.pantone-pill{
+  font:600 11px var(--mono);padding:2.5px 8px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.hero-head-row{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
+h1.chapter-title{font:700 30px/1.28 var(--serif);margin:0 0 8px;color:var(--ink);letter-spacing:.01em}
+.thesis-line{font:400 15.5px/1.82 var(--serif);color:var(--ink-2);margin:0;max-width:68ch}
+
+.exam-strip{
+  margin-top:16px;
+  display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;
+  padding:12px 14px;background:var(--butter);
+  border:1px solid var(--butter-border);border-radius:2px;
+}
+.es-cell{min-width:0}
+.es-k{display:block;font:600 11px var(--mono);color:var(--muted);letter-spacing:.03em;margin-bottom:2px}
+.es-v{font:600 13px/1.45 var(--sans);color:var(--ink)}
+.es-v strong{color:var(--accent)}
+.es-more-btn{
+  border:0;background:none;padding:0;margin-left:4px;
+  font:600 12px var(--hand);color:var(--pine);cursor:pointer;text-decoration:underline;
+}
+
+/* ==================== CLOZE RECITE MODE ==================== */
+.cloze{
+  display:inline;
+  border-bottom:1.5px dotted color-mix(in srgb, var(--accent) 42%, transparent);
+  padding:0 2px;border-radius:2px;transition:all .16s;
+}
+body.cloze-mode .cloze{
+  background:var(--cloze-bg);
+  color:transparent !important;
+  border:1px dashed var(--cloze-border);
+  border-radius:3px;padding:0 5px;cursor:pointer;user-select:none;
+}
+body.cloze-mode .cloze strong,
+body.cloze-mode .cloze code{color:transparent !important;background:transparent !important}
+body.cloze-mode .cloze:hover{background:color-mix(in srgb, var(--coral) 28%, var(--cloze-bg))}
+body.cloze-mode .cloze.revealed{
+  background:var(--pine-soft);color:var(--ink) !important;border:1px solid var(--pine);user-select:auto;
+}
+body.cloze-mode .cloze.revealed strong,
+body.cloze-mode .cloze.revealed code{color:var(--pine) !important;background:transparent !important}
+
+/* ==================== INTERACTIVE STAGE 1: MECHANISM TREE ==================== */
+.stage{
+  margin:0 0 40px;padding:18px 20px 20px;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  border-top:2px solid var(--accent);border-bottom:1px solid var(--rule-2);
+  border-radius:2px;
+}
+.stage-hd{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:12px;padding-bottom:8px;border-bottom:1px dashed var(--rule-2);
+}
+.stage-title{font:600 17px var(--hand);color:var(--ink);display:flex;align-items:center;gap:8px}
+.stage-badge{
+  font:600 11px var(--mono);padding:2px 7px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.stage-hint{font:400 12.5px var(--sans);color:var(--muted)}
+
+.map-svg-wrap{width:100%;overflow-x:auto;padding:4px 0 8px}
+.map-svg{display:block;width:100%;min-width:620px;height:auto}
+.map-edge{fill:none;stroke:var(--rule-2);stroke-width:1.8;stroke-dasharray:5 4;transition:all .24s ease}
+.map-edge.lit{stroke:var(--coral);stroke-width:2.8;stroke-dasharray:none}
+.map-edge.lit-pine{stroke:var(--pine);stroke-width:2.6;stroke-dasharray:none}
+.map-node{cursor:pointer}
+.map-node rect{fill:var(--paper);stroke:var(--rule-2);stroke-width:1.5;rx:3;transition:all .2s ease}
+.map-node text{fill:var(--ink);font-family:var(--serif);pointer-events:none}
+.map-node .n-sub{fill:var(--muted);font-family:var(--sans);font-size:10.5px}
+.map-node .n-id{fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:600}
+.map-node:hover rect{stroke:var(--accent);fill:var(--accent-soft)}
+.map-node.active rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4}
+.map-node.related rect{fill:var(--pine-soft);stroke:var(--pine);stroke-width:2}
+
+.map-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.map-pill{
+  border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);
+  font:600 12.5px var(--hand);padding:4px 10px;border-radius:2px;cursor:pointer;transition:all .15s;
+}
+.map-pill:hover{border-color:var(--accent);color:var(--accent)}
+.map-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.causal-grid{
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px;
+  padding-top:12px;border-top:1px dashed var(--rule-2);
+}
+.causal-step{
+  padding:11px 13px;background:var(--paper);border-top:2px solid var(--rule-2);
+}
+.causal-step.s1{border-top-color:var(--muted)}
+.causal-step.s2{border-top-color:var(--accent)}
+.causal-step.s3{border-top-color:var(--pine)}
+.causal-k{font:600 11.5px var(--mono);letter-spacing:.04em;margin-bottom:5px;display:block}
+.causal-step.s1 .causal-k{color:var(--muted)}
+.causal-step.s2 .causal-k{color:var(--accent)}
+.causal-step.s3 .causal-k{color:var(--pine)}
+.causal-v{font:400 13.8px/1.7 var(--sans);color:var(--ink-2);margin:0}
+.causal-foot{
+  margin-top:10px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font:500 12.5px var(--sans);color:var(--muted);
+}
+.causal-link{
+  font:600 12.5px var(--hand);color:var(--accent);
+  border:1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding:2px 9px;border-radius:2px;background:var(--accent-soft);
+}
+.causal-link:hover{text-decoration:none;background:var(--accent);color:#fff}
+
+/* ==================== SINGLE-COLUMN EDITORIAL SECTIONS ==================== */
+section.beat{margin:0 0 46px;padding-top:26px;border-top:1px dashed var(--rule-2)}
+.beat-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.beat-title-wrap{display:flex;align-items:baseline;gap:10px;min-width:0}
+.beat-idx{font:700 23px/1 var(--script);color:var(--accent);flex:none}
+.beat h2{font:600 23px/1.32 var(--hand);margin:0;color:var(--ink)}
+
+.master-btn{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:2px;
+  border:1.5px dashed var(--rule-2);background:transparent;color:var(--muted);
+  font:600 12.5px var(--hand);cursor:pointer;transition:all .16s;
+}
+.master-btn:hover{border-color:var(--pine);color:var(--pine)}
+section.beat.mastered{margin-bottom:18px;padding-top:14px}
+section.beat.mastered .beat-body{display:none}
+section.beat.mastered .master-btn{
+  background:var(--accent-soft);border:1.6px solid var(--accent);color:var(--accent);
+  transform:rotate(-2deg);
+}
+.master-summary{
+  display:none;font:400 14px/1.68 var(--sans);color:var(--muted);
+  margin:4px 0 0 32px;padding:6px 0;border-bottom:1px dashed var(--rule);
+}
+section.beat.mastered .master-summary{display:block}
+body.hide-mastered section.beat.mastered{display:none}
+
+/* Clean Reading Typography */
+.beat-body p{margin:0 0 15px;color:var(--ink-2)}
+.beat-body strong{color:var(--ink);font-weight:700}
+.beat-body h3{font:600 17px/1.4 var(--hand);color:var(--ink);margin:22px 0 9px}
+.beat-body ul, .beat-body ol{margin:0 0 15px;padding-left:22px;color:var(--ink-2)}
+.beat-body li{margin:6px 0}
+.hl{
+  background:linear-gradient(transparent 54%, var(--hl-coral) 54%, var(--hl-coral) 92%, transparent 92%);
+  padding:0 3px;color:var(--ink);font-weight:600;
+}
+.hl-pine{
+  background:linear-gradient(transparent 54%, var(--hl-pine) 54%, var(--hl-pine) 92%, transparent 92%);
+  padding:0 3px;color:var(--ink);font-weight:600;
+}
+.kw-tag{
+  display:inline-block;font:600 11.5px/1.2 var(--mono);padding:2px 7px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);margin-right:6px;vertical-align:1px;
+}
+.kw-tag.pine{background:var(--pine-soft);color:var(--pine)}
+
+/* Compact Inline Marginalia Callout Strip (Replaces Tall Empty Right Column) */
+.cue-strip{
+  display:flex;align-items:baseline;gap:12px;
+  margin:18px 0 6px;padding:10px 14px;
+  background:var(--butter);border-top:1px solid var(--butter-border);border-bottom:1px solid var(--butter-border);
+  border-radius:2px;font:400 14px/1.68 var(--sans);color:var(--ink-2);
+}
+.cue-strip.pine{
+  background:var(--pine-soft);
+  border-top-color:color-mix(in srgb, var(--pine) 26%, transparent);
+  border-bottom-color:color-mix(in srgb, var(--pine) 26%, transparent);
+}
+.cue-badge{
+  flex:none;font:600 12.5px var(--hand);color:var(--accent);
+  padding:1px 7px;border-radius:2px;background:color-mix(in srgb, var(--card) 72%, transparent);
+  border:1px solid var(--butter-border);
+}
+.cue-strip.pine .cue-badge{
+  color:var(--pine);border-color:color-mix(in srgb, var(--pine) 32%, transparent);
+}
+.cue-strip p{margin:0;flex:1}
+
+/* True Symmetric Two-Column Contrast Spread */
+.contrast-spread{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:16px 0 20px}
+.contrast-pane{padding:13px 2px 10px;border-top:2px solid var(--accent)}
+.contrast-pane.b{border-top-color:var(--pine)}
+.contrast-pane h3{
+  margin:0 0 10px;font:600 17.5px var(--hand);color:var(--accent);
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  padding-bottom:6px;border-bottom:1px dashed var(--rule-2);
+}
+.contrast-pane.b h3{color:var(--pine)}
+.contrast-pane h3 small{font:500 11px var(--mono);color:var(--muted)}
+.contrast-pane ul{margin:0;padding-left:18px;font:400 14.5px/1.75 var(--sans);color:var(--ink-2)}
+.contrast-pane li{margin:5px 0}
+
+/* De-boxed Tables */
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;font:400 14px/1.72 var(--sans);background:transparent}
+th{
+  text-align:left;font:600 13.5px var(--hand);color:var(--ink);padding:8px 10px;
+  border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+}
+td{padding:9px 10px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:1px solid var(--rule-2)}
+
+/* Collapsible Folds (Progressive Disclosure) */
+details.fold{margin:16px 0;border-top:1px dashed var(--rule-2);border-bottom:1px dashed var(--rule-2);padding:0 2px}
+details.fold summary{
+  list-style:none;cursor:pointer;padding:11px 2px;font:600 15px var(--hand);color:var(--ink);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"▸";font-size:12px;color:var(--accent);transition:transform .15s}
+details.fold[open] summary::before{transform:rotate(90deg)}
+details.fold summary .fold-meta{margin-left:auto;font:500 12px var(--sans);color:var(--muted)}
+details.fold .fold-in{padding:6px 4px 16px 16px}
+
+/* 24-Char Core Values Typo Grid */
+.values-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px;margin:8px 0 10px}
+.val-tier{padding:11px 13px;background:var(--card);border-top:2px solid var(--accent);border-bottom:1px solid var(--rule)}
+.val-tier.t2{border-top-color:var(--coral)}
+.val-tier.t3{border-top-color:var(--pine)}
+.val-tier-k{font:600 12.5px var(--hand);color:var(--muted);margin-bottom:7px}
+.val-words{display:flex;flex-wrap:wrap;gap:6px}
+.val-chip{
+  font:700 15px var(--serif);padding:3px 8px;background:var(--paper);
+  border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);
+}
+.val-chip.warn{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* Productive Failure Slip (先猜一猜) */
+.pf-hook{
+  margin:0 0 20px;padding:14px 16px 15px;background:var(--butter);
+  border-top:2.5px solid var(--coral);border-bottom:1px solid var(--butter-border);
+  border-radius:2px;
+}
+.pf-tag{font:600 12.5px var(--hand);color:var(--accent);margin-bottom:4px}
+.pf-q{font:500 14.8px/1.68 var(--sans);color:var(--ink);margin:0 0 11px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf-opt{
+  border:1px solid var(--butter-border);background:var(--card);color:var(--ink-2);
+  font:500 13.2px var(--sans);padding:5.5px 12px;border-radius:2px;cursor:pointer;transition:all .15s;
+}
+.pf-opt:hover{border-color:var(--accent);color:var(--ink)}
+.pf-opt.picked{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pf-opt.truth{border-color:var(--pine);background:var(--pine-soft);color:var(--pine);font-weight:700}
+.pf-reveal{
+  display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--butter-border);
+  font:400 13.8px/1.68 var(--sans);color:var(--ink-2);
+}
+.pf-hook.done .pf-reveal{display:block}
+.pf-skip{
+  margin-left:auto;border:0;background:none;font:500 12.5px var(--hand);
+  color:var(--muted);cursor:pointer;text-decoration:underline;
+}
+
+/* ==================== HORIZONTAL 2-COLUMN RECALL DECK (ZERO RIGHT-COLUMN GAP) ==================== */
+.recall-deck-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:22px 0 12px;
+}
+.recall-deck-head h3{margin:0;font:600 17.5px var(--hand);color:var(--ink)}
+.recall-deck-head span{font:400 12.5px var(--sans);color:var(--muted)}
+.recall-deck{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px;
+  margin:0 0 26px;
+}
+.recall{
+  padding:15px 16px;border:1px solid var(--rule);border-top:3px double var(--accent);
+  border-radius:2px;background:var(--card);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.recall.c-pine{border-top-color:var(--pine)}
+.recall-label{font:600 12px var(--hand);color:var(--accent)}
+.recall.c-pine .recall-label{color:var(--pine)}
+.recall-q{font:500 14.2px/1.66 var(--sans);color:var(--ink);margin:6px 0 12px}
+.recall-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-subtle{
+  border:1px solid var(--rule-2);background:transparent;color:var(--ink);
+  font:600 12px var(--hand);padding:4px 10px;border-radius:2px;cursor:pointer;
+}
+.btn-subtle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.recall-a{
+  display:none;margin-top:11px;padding-top:11px;border-top:1px dashed var(--rule-2);
+  font:400 13.5px/1.68 var(--sans);color:var(--ink-2);
+}
+.recall-a p{margin:0 0 6px}
+.recall-a p:last-child{margin-bottom:0}
+.recall.open .recall-a{display:block}
+.recall-got{
+  display:none;font:600 12px var(--hand);color:var(--muted);cursor:pointer;border:0;background:none;padding:3px 5px;
+}
+.recall.open .recall-got{display:inline-flex;align-items:center;gap:4px}
+.recall.memorized{border-color:var(--pine);background:var(--pine-soft)}
+.recall.memorized .recall-got{color:var(--pine)}
+
+/* ==================== INTERACTIVE STAGE 2: COMMUNICATION LAB ==================== */
+.comm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.comm-tab{
+  border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-2);
+  font:600 13px var(--hand);padding:5px 13px;border-radius:2px;cursor:pointer;
+}
+.comm-tab.active{background:var(--pine);border-color:var(--pine);color:#fff}
+.comm-panel{display:none}
+.comm-panel.active{display:block}
+
+.comm-grid{display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr);gap:20px;align-items:center}
+.comm-svg-box{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:12px}
+#svg-knowledge g, #svg-knowledge circle, #svg-spiral rect, #svg-spiral text, #svg-spiral g{transition:all .26s ease}
+.comm-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stage-btn{
+  border:1px solid var(--rule-2);background:var(--card);color:var(--ink-2);
+  font:600 12.5px var(--hand);padding:6px 12px;border-radius:2px;cursor:pointer;transition:all .15s;
+}
+.stage-btn:hover{border-color:var(--accent);color:var(--accent)}
+.stage-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.comm-readout{
+  padding:12px 14px;background:var(--paper);border:1px dashed var(--rule-2);border-radius:2px;
+  font:400 13.8px/1.72 var(--sans);color:var(--ink-2);
+}
+.comm-readout strong{color:var(--ink)}
+
+/* Time Quadrant Matrix */
+.quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+.quad-cell{
+  padding:13px 15px;background:var(--card);border:1px solid var(--rule);border-radius:2px;
+  font:400 13.8px/1.64 var(--sans);color:var(--ink-2);
+}
+.quad-cell.hero-quad{
+  background:var(--accent-soft);border:1.6px solid var(--accent);color:var(--ink);
+}
+.quad-cell b{display:block;font:600 14.5px var(--hand);margin-bottom:4px;color:var(--ink)}
+.quad-cell.hero-quad b{color:var(--accent)}
+
+/* Material Analysis Logic Chain Board */
+.chain-filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.chain-chip{
+  border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
+  font:600 12.5px var(--hand);padding:4.5px 11px;border-radius:2px;cursor:pointer;
+}
+.chain-chip.active{background:var(--pine);border-color:var(--pine);color:#fff}
+.chain-list{display:flex;flex-direction:column;gap:12px}
+.chain-item{
+  padding:14px 16px;background:var(--card);
+  border-top:2px solid var(--accent);border-bottom:1px solid var(--rule);
+  border-radius:2px;
+}
+.chain-item.hidden{display:none}
+.chain-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chain-trigger{font:600 14.5px var(--hand);color:var(--ink)}
+.chain-arrow{color:var(--accent);font:700 13px var(--mono)}
+.chain-theory{
+  font:600 12.5px var(--sans);color:var(--pine);
+  background:var(--pine-soft);padding:2px 8px;border-radius:2px;
+}
+.chain-script{font:400 14px/1.74 var(--sans);color:var(--ink-2);margin:0}
+
+/* Checklist Pad */
+.chk-pad{border-top:2px solid var(--pine);border-bottom:1px solid var(--rule-2);margin:20px 0 6px}
+.chk-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 4px;border-bottom:1px dashed var(--rule-2);
+  font:600 15.5px var(--hand);color:var(--ink);
+}
+.chk-hd span.chk-cnt{font:600 12px var(--mono);color:var(--pine)}
+.chk-pad label{
+  display:flex;gap:10px;align-items:flex-start;padding:9.5px 4px;
+  border-bottom:1px dashed var(--rule);cursor:pointer;
+  font:400 14px/1.65 var(--sans);color:var(--ink-2);
+}
+.chk-pad label:last-child{border-bottom:0}
+.chk-pad label input{margin-top:4px;accent-color:var(--pine);flex:none}
+.chk-pad label.done{color:var(--muted)}
+.chk-pad label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ==================== QUICK REFERENCE VIEW (DIATAXIS) ==================== */
+.ref-view{display:none;width:min(95vw, 1140px);margin:24px auto 84px}
+body.mode-ref .desk-spread{display:none}
+body.mode-ref .ref-view{display:block}
+.ref-board{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 34px, var(--margin-line) 34px, var(--margin-line) 35.5px, transparent 35.5px),
+    linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  background-size:100% 100%, 100% 30px;
+  border:1px solid var(--rule-2);border-radius:2px;
+  box-shadow:3px 3px 0 var(--paper), 4px 4px 0 var(--rule-2), 0 12px 30px rgba(0,0,0,.09);
+  padding:34px 40px 46px 60px;
+}
+.ref-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;margin-top:22px}
+.ref-card{
+  position:relative;padding:20px 20px 16px;background:var(--card);
+  border:1px solid var(--rule);border-top:3px double var(--accent);border-radius:2px;
+}
+.ref-card::before{
+  content:"";position:absolute;top:-8px;left:22px;width:68px;height:14px;
+  background:var(--accent-tape);transform:rotate(-1.3deg);
+}
+.ref-card.c2{border-top-color:var(--pine)}
+.ref-card.c2::before{background:var(--pine-tape);transform:rotate(1.2deg)}
+.ref-card h3{
+  font:600 17px var(--hand);margin:0 0 10px;padding-bottom:8px;border-bottom:1px dashed var(--rule-2);
+  display:flex;justify-content:space-between;align-items:baseline;color:var(--ink);
+}
+.ref-card h3 span{font:600 11px var(--mono);color:var(--accent)}
+.ref-card.c2 h3 span{color:var(--pine)}
+.ref-card ul{margin:0;padding-left:18px;font:400 14px/1.72 var(--sans);color:var(--ink-2)}
+.ref-card li{margin:6px 0}
+
+/* ==================== EXAM INFO DRAWER ==================== */
+.drawer-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(12,8,8,.46)}
+.drawer-backdrop.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px, 92vw);
+  background:var(--paper);
+  background-image:linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  background-size:100% 30px;
+  border-left:2px solid var(--accent);padding:24px 24px 40px;overflow:auto;
+  transform:translateX(102%);transition:transform .22s ease;
+}
+.drawer.open{transform:none}
+.drawer-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1.5px dashed var(--rule-2);
+}
+.drawer-hd h3{font:600 19px var(--hand);margin:0;color:var(--ink)}
+.drawer-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.drawer-list li{
+  padding:11px 13px;background:var(--butter);border:1px solid var(--butter-border);
+  border-radius:1px;font:400 13.8px/1.68 var(--sans);color:var(--ink-2);
+}
+
+/* Mobile-only quick tools inside left drawer */
+.rail-mobile-tools{
+  display:none;
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule-2);
+  grid-template-columns:1fr 1fr;gap:6px;
+}
+.rail-mobile-tools .rail-chip,
+.rail-mobile-tools .rail-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:6px 8px;
+  border:1px solid var(--rule-2);background:var(--card);color:var(--ink-2);
+  font:600 12.5px var(--sans);border-radius:2px;text-align:center;cursor:pointer;
+}
+.rail-mobile-tools .rail-link:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.rail-mobile-tools .rail-chip.active-coral{background:var(--accent);border-color:var(--accent);color:#fff}
+.rail-mobile-tools .rail-chip.active-pine{background:var(--pine);border-color:var(--pine);color:#fff}
+
+/* ==================== RESPONSIVE & MOBILE POLISH ==================== */
+@media (max-width: 1120px){
+  .desk-spread{display:block;width:min(96vw, 900px)}
+  .left-rail{
+    display:flex !important;
+    position:fixed;top:calc(52px + env(safe-area-inset-top));left:0;bottom:0;z-index:58;
+    width:min(286px, 84vw);max-height:none;padding:14px 14px calc(24px + env(safe-area-inset-bottom));
+    background:var(--desk);border-right:1.5px dashed var(--rule-2);
+    transform:translateX(-106%);transition:transform .2s ease;
+  }
+  .left-rail.mobile-open{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.30)}
+  body.rail-collapsed .rail-edge-tab{display:none}
+}
+@media (max-width: 820px){
+  .exam-strip{grid-template-columns:1fr 1fr}
+  .ref-grid, .contrast-spread, .causal-grid, .comm-grid, .values-grid, .recall-deck{
+    grid-template-columns:1fr;
+  }
+  .dossier{
+    padding:28px 22px 62px 36px;
+    background-image:
+      linear-gradient(to right,
+        transparent 0, transparent 16px,
+        var(--margin-line) 16px, var(--margin-line) 17.5px,
+        transparent 17.5px, transparent 20px,
+        var(--margin-line) 20px, var(--margin-line) 21px,
+        transparent 21px),
+      linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  }
+  .dossier::before{left:32px}
+  .ref-board{padding:24px 18px 36px 32px}
+  .cue-strip{flex-direction:column;gap:6px}
+}
+@media (max-width: 768px){
+  html{scroll-padding-top:calc(58px + env(safe-area-inset-top))}
+  body{font-size:15.5px;line-height:1.8;background:var(--paper)}
+  .topbar{
+    min-height:calc(50px + env(safe-area-inset-top));
+    padding:calc(5px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 5px max(10px, env(safe-area-inset-left));
+    flex-wrap:nowrap;gap:6px;overflow:hidden;
+  }
+  .top-nav{flex-wrap:nowrap;gap:6px;min-width:0}
+  .seal-mini, .brand-title, .brand-pantone, .util-btn .kbd, #btn-focus, #btn-exam, #nav-reader{display:none}
+  .rail-mobile-tools{display:grid}
+  .nav-link, .util-btn{min-height:40px;min-width:40px;padding:0 10px;white-space:nowrap;flex:none}
+  .mode-switch{padding:2px;flex:none}
+  .mode-btn{min-height:36px;padding:0 9px;font-size:12.5px;white-space:nowrap}
+  #btn-cloze{padding:0 9px;font-size:12px}
+  .desk-spread{width:100%;margin:0 auto 76px}
+  .ref-view{width:100%;margin:0 auto 76px}
+  .dossier{
+    max-width:none;border:0;border-radius:0;box-shadow:none;
+    padding:18px 16px 64px 20px;
+    background-image:
+      linear-gradient(to right,
+        transparent 0, transparent 7px,
+        var(--margin-line) 7px, var(--margin-line) 8.5px,
+        transparent 8.5px),
+      linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  }
+  .dossier::before{display:none}
+  .ref-board{
+    border:0;border-radius:0;box-shadow:none;
+    padding:18px 16px 48px 20px;
+    background-image:
+      linear-gradient(to right,
+        transparent 0, transparent 7px,
+        var(--margin-line) 7px, var(--margin-line) 8.5px,
+        transparent 8.5px),
+      linear-gradient(to bottom, transparent 29px, var(--ruled-line) 30px);
+  }
+  .hero-head-row{gap:12px}
+  .dossier-seal{width:46px;height:46px;font-size:11px}
+  h1.chapter-title{font-size:23px;line-height:1.3}
+  .beat{margin-bottom:34px;padding-top:20px}
+  .beat h2{font-size:19.5px}
+  .stage{padding:14px 12px 16px;margin-bottom:28px}
+  .map-svg-wrap{-webkit-overflow-scrolling:touch}
+  .map-svg{min-width:540px}
+  .map-pill, .stage-btn, .comm-tab, .chain-chip, .pf-opt, .btn-subtle, .master-btn, .rail-chip{
+    min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;
+  }
+  .toc-link{min-height:42px;padding:8px 10px}
+  .chk-pad label{padding:11px 4px;min-height:44px}
+  details.fold summary{min-height:44px;padding:10px 2px}
+  .cloze-bar{
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    padding:8px 12px;gap:6px;font-size:12px;
+  }
+  .cloze-bar button{min-height:36px;padding:4px 10px}
+  .focus-pill{top:calc(8px + env(safe-area-inset-top));right:10px}
+  .focus-pill button{min-height:36px}
+  .drawer{padding:calc(18px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+  .quad-grid, .exam-strip{grid-template-columns:1fr}
+}
+@media (max-width: 480px){
+  .topbar{gap:4px;padding-left:8px;padding-right:8px}
+  .nav-link, .util-btn{padding:0 8px;font-size:12px}
+  #btn-cloze{display:none}
+  .mode-btn{padding:0 8px;font-size:12px}
+  .dossier, .ref-board{padding-left:16px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-nav">
+    <a class="nav-link" href="./index.html" title="返回期末总复习台">← 首页</a>
+    <button class="util-btn" id="btn-rail" type="button" title="收起或展开左侧目录（快捷键 [）">
+      <span id="rail-btn-txt">收起目录</span><span class="kbd">[</span>
+    </button>
+    <a class="nav-link" id="nav-reader" href="./reader.html?doc=02_Native_Politics_复习笔记.md" title="在线阅读精排复习笔记">笔记 MD</a>
+    <span class="seal-mini">卷宗·02</span>
+    <span class="brand-title">Native Politics 高一思想政治</span>
+    <span class="brand-pantone">PANTONE 16-1546 Living Coral</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="mode-switch" role="tablist" aria-label="视图切换">
+    <button class="mode-btn active" id="btn-explain" type="button">精读手帐</button>
+    <button class="mode-btn" id="btn-ref" type="button">考前速查</button>
+  </div>
+  <button class="util-btn" id="btn-focus" type="button" aria-pressed="false" title="隐藏辅助栏，进入纯净纸面专注阅读">专注阅读</button>
+  <button class="util-btn" id="btn-cloze" type="button" aria-pressed="false">挖空抽背：关</button>
+  <button class="util-btn" id="btn-exam" type="button">考场 · 414</button>
+  <button class="util-btn" id="btn-theme" type="button" aria-label="切换日间与夜间主题">☀</button>
+</header>
+
+<!-- Floating Left Edge Tab when Rail Collapsed -->
+<button class="rail-edge-tab" id="btn-rail-edge" type="button" title="展开左侧卷宗目录（快捷键 [）">☰ 目录 [</button>
+
+<!-- Floating Minimal Controls in Focus Mode -->
+<div class="focus-pill" id="focus-pill">
+  <span>专注阅读态</span>
+  <button type="button" id="btn-focus-cloze">挖空抽背</button>
+  <button type="button" id="btn-focus-exit">退出专注</button>
+</div>
+
+<!-- Floating Cloze Helper Bar -->
+<div class="cloze-bar" id="cloze-bar" role="region" aria-label="挖空抽背控制栏">
+  <span class="cb-dot"></span>
+  <span>挖空抽背已开启：点击单个红框显现术语，再点重新遮罩</span>
+  <button type="button" id="btn-cloze-hide-all">重新全遮</button>
+  <button type="button" id="btn-cloze-show-all">临时全显</button>
+  <button type="button" id="btn-cloze-exit">退出抽背</button>
+</div>
+
+<div class="desk-spread">
+  <!-- LEFT COLLAPSIBLE RAIL -->
+  <aside class="left-rail" id="left-rail" aria-label="卷宗索引栏">
+    <div class="rail-card">
+      <div class="rail-hd">
+        <span>卷宗目录</span>
+        <div class="rail-hd-right">
+          <span class="mini-cnt" id="master-cnt">0/8 已核</span>
+          <button class="rail-close-btn" id="btn-rail-inner-close" type="button" title="收起目录（快捷键 [）">←</button>
+        </div>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#stage-map" data-toc="stage-map"><span class="toc-num">00</span><span class="toc-txt">知识逻辑链图谱</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-1" data-toc="sec-1"><span class="toc-num">01</span><span class="toc-txt">中特政治与经济</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-2" data-toc="sec-2"><span class="toc-num">02</span><span class="toc-txt">法治教育与宪法</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-3" data-toc="sec-3"><span class="toc-num">03</span><span class="toc-txt">社会正义双尺度</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-4" data-toc="sec-4"><span class="toc-num">04</span><span class="toc-txt">陪审团制度</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-5" data-toc="sec-5"><span class="toc-num">05</span><span class="toc-txt">传播学双机制</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-6" data-toc="sec-6"><span class="toc-num">06</span><span class="toc-txt">优绩主义辩证评</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-7" data-toc="sec-7"><span class="toc-num">07</span><span class="toc-txt">战略时间管理</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#sec-8" data-toc="sec-8"><span class="toc-num">08</span><span class="toc-txt">回忆卡 · 逻辑链 · 抽背</span><span class="toc-stamp">✓</span></a></li>
+      </ul>
+      <div class="rail-actions">
+        <button class="rail-chip" id="btn-only-todo" type="button">只看未掌握</button>
+        <button class="rail-chip" id="btn-expand-all" type="button">展开折页</button>
+      </div>
+      <div class="rail-mobile-tools" aria-label="手机端快捷工具">
+        <button class="rail-chip" id="btn-rail-cloze" type="button">挖空抽背：关</button>
+        <button class="rail-chip" id="btn-rail-focus" type="button">专注阅读</button>
+        <button class="rail-chip" id="btn-rail-exam" type="button">考场 · 414</button>
+        <a class="rail-link" href="./reader.html?doc=02_Native_Politics_复习笔记.md">在线笔记 MD</a>
+      </div>
+    </div>
+
+    <div class="pocket-card">
+      <div class="pocket-title"><span>随身红签口袋</span><span>考前 60s</span></div>
+      <ul class="pocket-list">
+        <li><b>防错别字红线</b>社会层面第四词是<strong>法治</strong>（严禁写「法制」），国家层面防「和<strong>谐</strong>」笔误。</li>
+        <li><b>介词一线辨析</b>法制 = Rule <strong>by</strong> Law（工具/人治）<br>法治 = Rule <strong>of</strong> Law（限权/约束所有人）</li>
+        <li><b>宪法合法性四来源</b>口诀「强契权稳」：强制性、契约有效性、权威性、稳定性。</li>
+        <li><b>战略时间铁律</b>最重要的是<strong>重要且不紧急</strong>的任务。</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- CENTERED SINGLE-COLUMN POLICY DOSSIER -->
+  <main class="dossier" id="dossier">
+    <!-- Hero -->
+    <header class="hero-dossier">
+      <div class="hero-meta">
+        <span class="date-script">2027-01-04 · Mon 13:00–14:00</span>
+        <span class="pantone-pill">Living Coral × Deep Pine · 红边政经批注卷宗</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="3" x2="12" y2="20"/>
+          <line x1="6" y1="20" x2="18" y2="20"/>
+          <line x1="5" y1="7" x2="19" y2="7"/>
+          <path d="M5 7l-2.5 5h5L5 7z"/>
+          <path d="M19 7l-2.5 5h5L19 7z"/>
+        </svg>
+      </div>
+      <div class="hero-head-row">
+        <div class="dossier-seal" aria-hidden="true"><span>政经</span><span>卷宗</span></div>
+        <div>
+          <h1 class="chapter-title">高一思想政治 · 期末考纲批注卷宗</h1>
+          <p class="thesis-line">紧扣 2026-12-25 官方 4 页《G10 政治期末复习要点》七大板块，围绕「资源分配、权力约束、正义尺度与公共理性」主线完成概念辨析、挖空抽背与材料题逻辑建模。</p>
+        </div>
+      </div>
+
+      <div class="exam-strip">
+        <div class="es-cell">
+          <span class="es-k">EXAM TIME</span>
+          <div class="es-v">1/4 周一 <strong>13:00–14:00</strong>（60m）</div>
+        </div>
+        <div class="es-cell">
+          <span class="es-k">ROOM &amp; PROCTORS</span>
+          <div class="es-v"><strong>Room 414</strong> · 李海一 / D. Anderson</div>
+        </div>
+        <div class="es-cell">
+          <span class="es-k">PRE-EXAM WINDOW</span>
+          <div class="es-v">微积分后 <strong>2h30m</strong> 午休速背</div>
+        </div>
+        <div class="es-cell">
+          <span class="es-k">FORMAT STATUS</span>
+          <div class="es-v">开闭卷/题型 <code>[UNVERIFIED]</code> <button class="es-more-btn" id="hero-open-exam" type="button">详情</button></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAGE 1: INTERACTIVE POLICY MECHANISM GRAPH -->
+    <div class="stage" id="stage-map">
+      <div class="stage-hd">
+        <div class="stage-title">
+          <span class="stage-badge">交互舞台 01</span>
+          <span>政经知识逻辑链与制度机制图谱</span>
+        </div>
+        <span class="stage-hint">点击节点高亮因果链路，查看「背景原因 → 核心机制 → 意义与答题落点」</span>
+      </div>
+
+      <div class="map-svg-wrap">
+        <svg class="map-svg" viewBox="0 0 820 278" role="img" aria-label="高一思想政治七大板块知识逻辑链图谱">
+          <defs>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="var(--rule-2)"/>
+            </marker>
+            <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="var(--coral)"/>
+            </marker>
+            <marker id="arr-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 z" fill="var(--pine)"/>
+            </marker>
+          </defs>
+
+          <path class="map-edge" id="e-1-2" data-from="n1" data-to="n2" d="M 188 134 C 218 134, 224 72, 256 72" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-1-3" data-from="n1" data-to="n3" d="M 188 148 C 218 148, 224 206, 256 206" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-2-4" data-from="n2" data-to="n4" d="M 426 66 C 456 66, 464 56, 496 56" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-2-3" data-from="n2" data-to="n3" d="M 341 106 L 341 168" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-3-6" data-from="n3" data-to="n6" d="M 426 206 C 458 206, 464 210, 496 210" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-4-5" data-from="n4" data-to="n5" d="M 581 94 L 581 116" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-5-7" data-from="n5" data-to="n7" d="M 666 150 C 688 150, 694 128, 704 128" marker-end="url(#arr-muted)"/>
+          <path class="map-edge" id="e-6-7" data-from="n6" data-to="n7" d="M 666 210 C 688 210, 694 166, 704 166" marker-end="url(#arr-muted)"/>
+
+          <g class="map-node" data-node="n1" tabindex="0" role="button" aria-label="板块一 做蛋糕与价值论">
+            <rect x="18" y="106" width="170" height="68"/>
+            <text class="n-id" x="30" y="125">01 · 资源与制度</text>
+            <text x="30" y="145" font-size="13.5" font-weight="700">做蛋糕与主客观价值</text>
+            <text class="n-sub" x="30" y="162">分配权与选择权分开</text>
+          </g>
+
+          <g class="map-node" data-node="n2" tabindex="0" role="button" aria-label="板块二 法治教育">
+            <rect x="256" y="34" width="170" height="72"/>
+            <text class="n-id" x="268" y="53">02 · 权力底线</text>
+            <text x="268" y="73" font-size="13.5" font-weight="700">法治 Rule of Law</text>
+            <text class="n-sub" x="268" y="92">制约权力 · 宪法四来源</text>
+          </g>
+
+          <g class="map-node" data-node="n3" tabindex="0" role="button" aria-label="板块三 社会正义理论">
+            <rect x="256" y="170" width="170" height="72"/>
+            <text class="n-id" x="268" y="189">03 · 公平双尺</text>
+            <text x="268" y="209" font-size="13.5" font-weight="700">程序性 vs 补偿性正义</text>
+            <text class="n-sub" x="268" y="228">罗尔斯 · 1965 平权法案</text>
+          </g>
+
+          <g class="map-node" data-node="n4" tabindex="0" role="button" aria-label="板块四 陪审团制度">
+            <rect x="496" y="22" width="170" height="72"/>
+            <text class="n-id" x="508" y="41">04 · 司法民主</text>
+            <text x="508" y="61" font-size="13.5" font-weight="700">陪审团参与式制衡</text>
+            <text class="n-sub" x="508" y="80">英美法系 · 7 价值 4 缺点</text>
+          </g>
+
+          <g class="map-node" data-node="n5" tabindex="0" role="button" aria-label="板块五 传播学要点">
+            <rect x="496" y="116" width="170" height="66"/>
+            <text class="n-id" x="508" y="135">05 · 公共舆论</text>
+            <text x="508" y="155" font-size="13.5" font-weight="700">沉默螺旋与公共知识</text>
+            <text class="n-sub" x="508" y="171">中坚分子 · 皇帝的新衣</text>
+          </g>
+
+          <g class="map-node" data-node="n6" tabindex="0" role="button" aria-label="板块六 优绩主义">
+            <rect x="496" y="198" width="170" height="68"/>
+            <text class="n-id" x="508" y="217">06 · 压轴综合</text>
+            <text x="508" y="237" font-size="13.5" font-weight="700">优绩主义辩证评价</text>
+            <text class="n-sub" x="508" y="253">结合程序与补偿双正义</text>
+          </g>
+
+          <g class="map-node" data-node="n7" tabindex="0" role="button" aria-label="板块七 战略时间管理">
+            <rect x="704" y="102" width="102" height="90"/>
+            <text class="n-id" x="714" y="122">07 · 战略</text>
+            <text x="714" y="145" font-size="13" font-weight="700">时间管理</text>
+            <text class="n-sub" x="714" y="166">重要且</text>
+            <text class="n-sub" x="714" y="180">不紧急</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="map-pills" id="map-pills"></div>
+
+      <div class="causal-grid">
+        <div class="causal-step s1">
+          <span class="causal-k">01 · 背景 / 起点问题</span>
+          <p class="causal-v" id="mc-bg"></p>
+        </div>
+        <div class="causal-step s2">
+          <span class="causal-k">02 · 核心机制 / 精准表述</span>
+          <p class="causal-v" id="mc-mech"></p>
+        </div>
+        <div class="causal-step s3">
+          <span class="causal-k">03 · 制度意义 / 考题落点</span>
+          <p class="causal-v" id="mc-impact"></p>
+        </div>
+      </div>
+      <div class="causal-foot">
+        <span id="mc-links">关联模块：</span>
+        <a class="causal-link" id="mc-jump" href="#sec-1">跳转至本节精读 ↓</a>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 01 ==================== -->
+    <section class="beat" id="sec-1" data-sec="sec-1">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">01.</span>
+          <h2>中国特色社会主义政治与经济</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：习思想总目标、24 字核心价值观（严防「法治」错字）、基本经济制度、主客观价值论、做蛋糕公平机制（分配权与选择权分开）。</div>
+
+      <div class="beat-body">
+        <p><span class="kw-tag">总目标任务</span>习近平新时代中国特色社会主义思想总目标任务：<span class="cloze"><strong>实现社会主义现代化和中华民族伟大复兴</strong></span>。</p>
+        <p><span class="kw-tag">基本经济制度</span>我国基本经济制度：<span class="cloze"><strong>以公有制为主体、多种所有制经济共同发展</strong></span>。</p>
+
+        <h3>做蛋糕类比：经济、政治与公平制度</h3>
+        <ul>
+          <li><strong>经济</strong>：研究<span class="cloze">如何做大蛋糕</span>。</li>
+          <li><strong>政治</strong>：研究<span class="cloze">如何分配蛋糕</span>。</li>
+          <li><strong>制度</strong>：分配蛋糕的规定（<span class="cloze">谁先拿、谁后拿</span>）。</li>
+          <li><strong>公平的制度</strong>：<span class="cloze">分蛋糕的人最后拿蛋糕</span>，核心原则是<span class="hl"><span class="cloze">分配权和选择权分开</span></span>。</li>
+        </ul>
+
+        <div class="contrast-spread">
+          <div class="contrast-pane">
+            <h3>马克思主义政治经济学 <small>客观价值论</small></h3>
+            <ul>
+              <li>核心理论：<span class="cloze"><strong>劳动价值论</strong></span>与<span class="cloze"><strong>剩余价值理论</strong></span>。</li>
+              <li>价值定位：属于<span class="cloze"><strong>客观价值论</strong></span>，价值根源于客观劳动。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane b">
+            <h3>奥地利学派财货定义 <small>主观价值论</small></h3>
+            <ul>
+              <li>要件一：人类意识到某种物品可以<span class="cloze">直接或间接满足欲望</span>。</li>
+              <li>要件二：并且该物品<span class="cloze"><strong>可以获取</strong></span>（缺此要件不算财货）。</li>
+              <li>价值定位：属于<span class="cloze"><strong>主观价值论</strong></span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>社会主义核心价值观 24 字三层默写与易错字核对 <span class="fold-meta">提纲原文特别提醒错别字</span></summary>
+          <div class="fold-in">
+            <div class="values-grid">
+              <div class="val-tier">
+                <div class="val-tier-k">国家层面（4 词）</div>
+                <div class="val-words">
+                  <span class="val-chip"><span class="cloze">富强</span></span>
+                  <span class="val-chip"><span class="cloze">民主</span></span>
+                  <span class="val-chip"><span class="cloze">文明</span></span>
+                  <span class="val-chip warn"><span class="cloze">和谐</span></span>
+                </div>
+              </div>
+              <div class="val-tier t2">
+                <div class="val-tier-k">社会层面（4 词）</div>
+                <div class="val-words">
+                  <span class="val-chip"><span class="cloze">自由</span></span>
+                  <span class="val-chip"><span class="cloze">平等</span></span>
+                  <span class="val-chip"><span class="cloze">公正</span></span>
+                  <span class="val-chip warn"><span class="cloze">法治</span></span>
+                </div>
+              </div>
+              <div class="val-tier t3">
+                <div class="val-tier-k">个人层面（4 词）</div>
+                <div class="val-words">
+                  <span class="val-chip"><span class="cloze">爱国</span></span>
+                  <span class="val-chip"><span class="cloze">敬业</span></span>
+                  <span class="val-chip"><span class="cloze">诚信</span></span>
+                  <span class="val-chip"><span class="cloze">友善</span></span>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:var(--accent);margin:8px 0 0"><strong>高频笔误警戒</strong>：社会层面必须是「<strong>法治</strong>」（三点水），绝不可误写成「法制」。国家层面注意「和<strong>谐</strong>」（言字旁加皆），三个层面严禁串层。</p>
+          </div>
+        </details>
+
+        <div class="cue-strip">
+          <span class="cue-badge">材料题切入点</span>
+          <p>凡题干出现「规则制定者借权谋私」「既当裁判又当运动员」，直接落点到<strong>分蛋糕的人最后拿蛋糕</strong>，点明<strong>分配权和选择权分开</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02 ==================== -->
+    <section class="beat" id="sec-2" data-sec="sec-2">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">02.</span>
+          <h2>法治教育：法制与法治的本质界线</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：国体（人民民主专政）与政体（人民代表大会制度）、Rule by Law（人治工具）vs Rule of Law（民意授权/制约权力）、宪法四来源（强契权稳）。</div>
+
+      <div class="beat-body">
+        <div class="pf-hook" data-pf="pf1">
+          <div class="pf-tag">先猜一猜 · 10 秒纠偏纸条</div>
+          <p class="pf-q">某统治者制定了极其严密的刑法典，民众违法必受严惩，但统治者本人可以随时豁免自身。这属于以下哪一种？</p>
+          <div class="pf-opts">
+            <button class="pf-opt" type="button" data-truth="1">法制（Rule by Law）</button>
+            <button class="pf-opt" type="button">法治（Rule of Law）</button>
+            <button class="pf-skip" type="button">直接翻开</button>
+          </div>
+          <div class="pf-reveal">
+            <p><strong>结论：法制（Rule by Law）</strong>。有严法不等于法治。只要立法者与统治者不必遵守法律、法律沦为单向统治工具，本质仍然是<strong>人治</strong>。</p>
+          </div>
+        </div>
+
+        <div class="contrast-spread">
+          <div class="contrast-pane">
+            <h3>法制 · 以法统治 <small>Rule by Law</small></h3>
+            <ul>
+              <li>法律定位：以法律为<span class="cloze">统治工具</span>。</li>
+              <li>权力边界：立法者为统治者，但<span class="cloze"><strong>统治者不必遵守</strong></span>。</li>
+              <li>本质属性：本质是<span class="cloze"><strong>人治</strong></span>。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane b">
+            <h3>法治 <small>Rule of Law</small></h3>
+            <ul>
+              <li>三要素：以<span class="cloze">民意授权</span>为前提立法，以<span class="cloze">严格依法治国</span>为核心，以<span class="cloze"><strong>制约权力</strong></span>为关键。</li>
+              <li>约束对象：法律约束每个人，包括<span class="cloze">立法者、行政官员和法官</span>，与人治相对。</li>
+              <li>典型举例：<span class="cloze">议会制、人民代表大会制度</span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><span class="kw-tag pine">中国特色社会主义法系</span>在党的领导下，保证人民根本利益、保证人民当家作主的权利，保证<span class="hl-pine"><span class="cloze">人民民主专政的国体</span></span>和<span class="hl-pine"><span class="cloze">人民代表大会制度的政体</span></span>。</p>
+        <p><span class="kw-tag">宪法合法性四来源</span><span class="cloze"><strong>强制性</strong></span>、<span class="cloze"><strong>契约有效性</strong></span>、<span class="cloze"><strong>权威性</strong></span>、<span class="cloze"><strong>稳定性</strong></span>（口诀：强契权稳）。</p>
+
+        <div class="cue-strip pine">
+          <span class="cue-badge">材料题切入点</span>
+          <p>看到「把权力关进制度的笼子」「法律约束官员与法官」写 <strong>Rule of Law</strong>。看到「法条仅管百姓不管权贵」写 <strong>Rule by Law</strong>（本质人治）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03 ==================== -->
+    <section class="beat" id="sec-3" data-sec="sec-3">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">03.</span>
+          <h2>社会正义理论：程序性正义与补偿性正义</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：罗尔斯《正义论》（公平即是正义）、程序性正义（形式平等但忽略历史经济文化遗留）vs 补偿性正义（纠起点不公但倾斜程度难算）、1965 约翰逊平权法案与种族配额归类。</div>
+
+      <div class="beat-body">
+        <p><span class="kw-tag">理论原点</span>罗尔斯《正义论》核心观点：<span class="hl"><span class="cloze"><strong>公平即是正义</strong></span></span>。</p>
+
+        <div class="contrast-spread">
+          <div class="contrast-pane">
+            <h3>程序性正义 <small>形式中立</small></h3>
+            <ul>
+              <li><strong>定义</strong>：建立一个<span class="cloze">中立的程序适用于所有人</span>。</li>
+              <li><strong>优势</strong>：<span class="cloze">形式上的平等与可操作</span>。</li>
+              <li><strong>最大问题</strong>：忽略了<span class="cloze"><strong>历史、经济、文化的遗留问题</strong></span>。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane b">
+            <h3>补偿性正义 <small>起点纠偏</small></h3>
+            <ul>
+              <li><strong>定义</strong>：规则制定根据历史、文化和经济问题<span class="cloze">向弱势群体倾斜</span>。</li>
+              <li><strong>优势</strong>：有利于<span class="cloze">纠正起点不公</span>。</li>
+              <li><strong>核心困难</strong>：实操性存疑，核心困难是<span class="cloze"><strong>倾斜程度难以计算</strong></span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>经典案例：1965 平权法案（Affirmative Action）与大学种族配额 <span class="fold-meta">归类高频考点</span></summary>
+          <div class="fold-in">
+            <p><strong>平权法案（Affirmative Action）</strong>：由美国总统<span class="cloze"><strong>约翰逊</strong></span>于 <span class="cloze"><strong>1965 年</strong></span>签署的行政命令，防止对肤色、宗教、性别、国族出身等少数、弱势群体的歧视，并在<span class="cloze">大学招生、政府招标</span>等情况下照顾少数族裔和弱势群体。</p>
+            <p style="margin-bottom:0"><strong>直接归类结论</strong>：美国大学录取中使用<strong>种族配额</strong>属于<span class="hl-pine"><span class="cloze">补偿性正义</span></span>。</p>
+          </div>
+        </details>
+
+        <div class="cue-strip">
+          <span class="cue-badge">材料题切入点</span>
+          <p>答题切忌只站一边：统一标准先肯定其<strong>形式平等与可操作</strong>，再指<strong>忽略历史经济文化遗留</strong>。定向照顾先肯定其<strong>纠正起点不公</strong>，再指<strong>倾斜程度难以计算</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04 ==================== -->
+    <section class="beat" id="sec-4" data-sec="sec-4">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">04.</span>
+          <h2>陪审团制度：法系边界与利弊权衡</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：英美法系（英、加、中国香港、美）惯常使用 vs 大陆法系（德、法）非惯常使用，随机选取与无直接利害关系回避，7 项价值与 4 项缺点。</div>
+
+      <div class="beat-body">
+        <div class="contrast-spread">
+          <div class="contrast-pane">
+            <h3>英美法系 <small>惯常使用陪审制</small></h3>
+            <ul>
+              <li>代表国家与地区：英国、加拿大、<span class="cloze"><strong>中国香港</strong></span>、美国。</li>
+              <li>防错提醒：选择题常把「中国香港」混入干扰项，务必确认其属英美法系。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane b">
+            <h3>大陆法系 <small>非惯常使用陪审制</small></h3>
+            <ul>
+              <li>代表国家：<span class="cloze"><strong>德国、法国</strong></span>等大陆法系国家。</li>
+              <li>特点：不属于惯常使用陪审制的情形。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><span class="kw-tag pine">选取与回避</span>陪审员经<span class="cloze"><strong>随机选取</strong></span>，<span class="cloze">学历、职业不决定资格</span>，重点是<span class="hl"><span class="cloze">与案件无直接利害关系</span></span>，与案件有利害关联者应<span class="cloze"><strong>回避</strong></span>。</p>
+
+        <details class="fold">
+          <summary>陪审团的 7 点价值与 4 点缺点不足（含个人作业补漏） <span class="fold-meta">简答与材料评析核心库</span></summary>
+          <div class="fold-in">
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr><th style="width:54%">陪审团的价值（7 条）</th><th style="width:46%">陪审团的缺点和不足（4 条）</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      1. 反映公民的<span class="cloze">常识、价值观、情理与习惯</span><br>
+                      2. 培养公民的<span class="cloze">公正心与同理心</span><br>
+                      3. <span class="cloze"><strong>打破阶级壁垒</strong></span>（易漏）<br>
+                      4. 是<span class="cloze"><strong>参与型民主、实现人民自治</strong></span>的重要方法（易漏）<br>
+                      5. <span class="cloze">抑制公权力滥用</span><br>
+                      6. 培养公民责任心、政治道德<br>
+                      7. 具有公民教育功能，是<span class="cloze"><strong>免费的公民教育学校</strong></span>（易漏）
+                    </td>
+                    <td>
+                      1. 易受陪审员<span class="cloze">情感与固有偏见、地域与历史因素</span>影响<br><br>
+                      2. 陪审员<span class="cloze">法律适用能力受到质疑</span><br><br>
+                      3. <span class="cloze"><strong>律师辩论易戏剧化以博取同情</strong></span>（易漏）<br><br>
+                      4. <span class="cloze">经济成本高、耗时</span>，影响当事人与陪审员的工作学习
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:13.2px;color:var(--pine);margin:4px 0 0"><strong>作业衔接提示</strong>：《洞穴奇案》19/20 作业已覆盖「贴近民意、减少偏见、避免法官独裁、效率低、缺法律专业知识」，考前重点补记上方加粗的 4 条官方表述。</p>
+          </div>
+        </details>
+
+        <div class="cue-strip pine">
+          <span class="cue-badge">材料题切入点</span>
+          <p>问陪审制价值时，按「<strong>情理常识 → 公民教育与打破阶级壁垒 → 参与型民主抑制公权</strong>」三层分点作答，不易漏分。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05 ==================== -->
+    <section class="beat" id="sec-5" data-sec="sec-5">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">05.</span>
+          <h2>传播学要点：沉默的螺旋与知识相变</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：沉默的螺旋 4 机制（孤立恐惧、民意评估、中坚分子与螺旋倒转），共有知识（mutual，小男孩说话前）vs 公共知识（common，小男孩说话后）。</div>
+
+      <div class="beat-body">
+        <h3>沉默的螺旋四项核心机制</h3>
+        <ul>
+          <li>人们若觉得自己的观点是少数派，就不愿传播自己的看法。</li>
+          <li>社会以<span class="cloze">孤立威胁</span>与大多数人不一致的人，对被孤立的恐惧难以抗拒。</li>
+          <li>公众行为会受到<span class="cloze"><strong>民意评估</strong></span>的影响。</li>
+          <li>无视被孤立威胁、坚持表达的人称为<span class="hl"><span class="cloze"><strong>中坚分子</strong></span></span>，中坚分子的言行可能导致<span class="hl-pine"><span class="cloze"><strong>螺旋倒转</strong></span></span>。</li>
+        </ul>
+
+        <div class="contrast-spread">
+          <div class="contrast-pane">
+            <h3>共有知识 <small>mutual knowledge</small></h3>
+            <ul>
+              <li>定义：所有人都掌握同一条信息，但<span class="cloze">未必知道彼此之间掌握这条知识</span>。</li>
+              <li>经典案例：《皇帝的新衣》<span class="cloze"><strong>小男孩说话前</strong></span>。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane b">
+            <h3>公共知识 <small>common knowledge</small></h3>
+            <ul>
+              <li>定义：包含两层，其一是<span class="cloze">这项知识本身</span>，其二是<span class="cloze"><strong>每个人都知道所有人都掌握了该知识</strong></span>。</li>
+              <li>经典案例：《皇帝的新衣》<span class="cloze"><strong>小男孩说话后</strong></span>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STAGE 2: COMMUNICATION MECHANISM VISUAL LAB -->
+        <div class="stage" id="stage-comm" style="margin:20px 0 14px">
+          <div class="stage-hd">
+            <div class="stage-title">
+              <span class="stage-badge">交互舞台 02</span>
+              <span>传播学双机制可视展板</span>
+            </div>
+            <span class="stage-hint">切换展板观察「知识相变」与「中坚分子打破沉默螺旋」</span>
+          </div>
+
+          <div class="comm-tabs">
+            <button class="comm-tab active" type="button" data-ctab="knowledge">展板 A · 《皇帝的新衣》知识相变</button>
+            <button class="comm-tab" type="button" data-ctab="spiral">展板 B · 沉默的螺旋与倒转</button>
+          </div>
+
+          <div class="comm-panel active" id="panel-knowledge">
+            <div class="comm-grid">
+              <div class="comm-svg-box">
+                <svg id="svg-knowledge" viewBox="0 0 460 220" width="100%" role="img" aria-label="共有知识与公共知识切换示意图">
+                  <g id="k-links" opacity="0.12" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3">
+                    <line x1="90" y1="62" x2="230" y2="46"/>
+                    <line x1="230" y1="46" x2="370" y2="62"/>
+                    <line x1="90" y1="62" x2="90" y2="162"/>
+                    <line x1="370" y1="62" x2="370" y2="162"/>
+                    <line x1="90" y1="162" x2="230" y2="178"/>
+                    <line x1="230" y1="178" x2="370" y2="162"/>
+                    <line x1="90" y1="62" x2="370" y2="162"/>
+                    <line x1="370" y1="62" x2="90" y2="162"/>
+                    <line x1="230" y1="46" x2="230" y2="178"/>
+                  </g>
+                  <circle id="k-wave" cx="230" cy="112" r="24" fill="none" stroke="var(--coral)" stroke-width="2" opacity="0"/>
+                  <circle id="k-center" cx="230" cy="112" r="26" fill="var(--tint)" stroke="var(--rule-2)" stroke-width="1.8"/>
+                  <text id="k-center-t1" x="230" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">沉默中</text>
+                  <text id="k-center-t2" x="230" y="124" text-anchor="middle" font-size="9.5" fill="var(--muted)">各自猜测</text>
+
+                  <g class="k-person">
+                    <circle cx="90" cy="62" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="90" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 A</text>
+                    <text x="90" y="34" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                  <g class="k-person">
+                    <circle cx="230" cy="46" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="230" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 B</text>
+                    <text x="230" y="20" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                  <g class="k-person">
+                    <circle cx="370" cy="62" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="370" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 C</text>
+                    <text x="370" y="34" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                  <g class="k-person">
+                    <circle cx="90" cy="162" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="90" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 D</text>
+                    <text x="90" y="196" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                  <g class="k-person">
+                    <circle cx="230" cy="178" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="230" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 E</text>
+                    <text x="230" y="211" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                  <g class="k-person">
+                    <circle cx="370" cy="162" r="19" fill="var(--card)" stroke="var(--pine)" stroke-width="1.8"/>
+                    <text x="370" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">民众 F</text>
+                    <text x="370" y="196" text-anchor="middle" font-size="10" fill="var(--pine)">知：没穿衣</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div>
+                <div class="comm-controls">
+                  <button class="stage-btn active" type="button" data-kmode="mutual">小男孩开口前 · 共有知识</button>
+                  <button class="stage-btn" type="button" data-kmode="common">小男孩开口后 · 公共知识</button>
+                </div>
+                <div class="comm-readout" id="k-readout">
+                  <strong>共有知识（mutual knowledge）</strong>：场上每个人都亲眼看见「皇帝没穿衣服」（掌握信息本身），但彼此之间没有公开确认连线，谁也无法确定别人是否和自己看到一样，因此无人敢率先打破假象。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comm-panel" id="panel-spiral">
+            <div class="comm-grid">
+              <div class="comm-svg-box">
+                <svg id="svg-spiral" viewBox="0 0 460 220" width="100%" role="img" aria-label="沉默的螺旋四阶段演化图">
+                  <line x1="36" y1="184" x2="432" y2="184" stroke="var(--rule-2)" stroke-width="1.5"/>
+                  <text x="234" y="206" text-anchor="middle" font-size="11" fill="var(--muted)">声量对比：旧主流意见（珊瑚）vs 原少数派意见（深松绿）</text>
+
+                  <rect id="sp-bar-a" x="96" y="64" width="84" height="120" rx="2" fill="var(--coral)" opacity="0.82"/>
+                  <text id="sp-lbl-a" x="138" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">表面多数声量</text>
+
+                  <rect id="sp-bar-b" x="276" y="134" width="84" height="50" rx="2" fill="var(--pine)" opacity="0.82"/>
+                  <text id="sp-lbl-b" x="318" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pine)">少数派声量</text>
+
+                  <g id="sp-hardcore" opacity="0.18">
+                    <circle cx="318" cy="48" r="18" fill="var(--pine-soft)" stroke="var(--pine)" stroke-width="2.2"/>
+                    <text x="318" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--pine)">中坚</text>
+                    <path d="M 294 56 C 254 68, 224 84, 194 94" fill="none" stroke="var(--pine)" stroke-width="2" stroke-dasharray="4 3"/>
+                  </g>
+
+                  <text id="sp-stage-txt" x="234" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">阶段 1 · 民意评估感知失衡</text>
+                </svg>
+              </div>
+
+              <div>
+                <div class="comm-controls">
+                  <button class="stage-btn active" type="button" data-sstep="0">1. 民意评估</button>
+                  <button class="stage-btn" type="button" data-sstep="1">2. 孤立沉默</button>
+                  <button class="stage-btn" type="button" data-sstep="2">3. 中坚发声</button>
+                  <button class="stage-btn" type="button" data-sstep="3">4. 螺旋倒转</button>
+                </div>
+                <div class="comm-readout" id="sp-readout">
+                  <strong>阶段 1 · 民意评估</strong>：公众行为会受到民意评估的影响。当个体感知到自己的观点处于少数派位置时，开始犹豫是否公开表达。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cue-strip">
+          <span class="cue-badge">材料题切入点</span>
+          <p>「人人心里清楚却不敢说，某人公开挑破后风向突变」常同时考两个考点：信息层面的<strong>共有 → 公共知识</strong>，与行动层面的<strong>中坚分子触发螺旋倒转</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06 ==================== -->
+    <section class="beat" id="sec-6" data-sec="sec-6">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">06.</span>
+          <h2>优绩主义（Meritocracy）与双正义辩证评价</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：以才能/努力/成就分配资源，积极面（激发积极性与创造力），3 项局限（忽视结构限制、功利化忽视道德责任、掩盖结构不平等固化阶层），结合程序与补偿双正义做辩证评价。</div>
+
+      <div class="beat-body">
+        <p><span class="kw-tag">核心定义</span>以个人的<span class="hl"><span class="cloze"><strong>才能、努力和成就</strong></span></span>作为分配社会资源和机会的主要依据。</p>
+
+        <div class="contrast-spread">
+          <div class="contrast-pane b">
+            <h3>积极面 <small>激励效应</small></h3>
+            <ul>
+              <li>激发个人的<span class="cloze"><strong>积极性和创造力</strong></span>。</li>
+            </ul>
+          </div>
+          <div class="contrast-pane">
+            <h3>局限面 <small>三层隐忧</small></h3>
+            <ul>
+              <li>忽视<span class="cloze">社会结构和外部环境</span>对个人发展的限制，导致社会不公平加剧。</li>
+              <li>使人过度追求<span class="cloze">功利性成就</span>，忽视<span class="cloze">道德品质与社会责任</span>的培养。</li>
+              <li>可能掩盖<span class="cloze">结构性不平等</span>，使起点低者难以突破阶层局限。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>辩证评价必答收束句（压轴大题核心）</h3>
+        <p>评价优绩主义须结合<span class="hl"><span class="cloze"><strong>程序性正义与补偿性正义</strong></span></span>：只看程序公平会<span class="cloze">忽略起点差异</span>，只靠补偿又面临<span class="cloze">倾斜程度与可操作性问题</span>。</p>
+
+        <div class="cue-strip">
+          <span class="cue-badge">材料题三段式</span>
+          <p>遇「唯分数/精英选拔/内卷固化」材料题，严格走三步：① 界定优绩主义并肯定积极面，② 拆出三层局限面，③ 用<strong>程序性正义 + 补偿性正义</strong>收束平衡。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 07 ==================== -->
+    <section class="beat" id="sec-7" data-sec="sec-7">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">07.</span>
+          <h2>时间管理：战略性思维优先级</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：战略性思维下最重要的是「重要且不紧急」的任务（原文加粗，严防直觉误选重要且紧急）。</div>
+
+      <div class="beat-body">
+        <div class="pf-hook" data-pf="pf2">
+          <div class="pf-tag">先猜一猜 · 破除应急直觉</div>
+          <p class="pf-q">从战略性思维来看，在时间管理四象限中，哪一类任务最重要？</p>
+          <div class="pf-opts">
+            <button class="pf-opt" type="button">重要且紧急</button>
+            <button class="pf-opt" type="button" data-truth="1">重要且不紧急</button>
+            <button class="pf-opt" type="button">紧急但不重要</button>
+            <button class="pf-skip" type="button">直接翻开</button>
+          </div>
+          <div class="pf-reveal">
+            <p><strong>结论：重要且不紧急</strong>（PDF 提纲原文专门加粗）。只顾应付「重要且紧急」会陷入救火循环，战略性规划的核心在于提前投入「重要且不紧急」的长期关键事务。</p>
+          </div>
+        </div>
+
+        <div class="quad-grid">
+          <div class="quad-cell">
+            <b>象限 I · 重要且紧急</b>
+            迫在眉睫的危机与硬截止任务，需立即处理但并非战略重点。
+          </div>
+          <div class="quad-cell hero-quad">
+            <b>象限 II · <span class="cloze">重要且不紧急</span>（战略核心）</b>
+            决定长期成长与主动权的布局任务，提前投入可从源头减少象限 I 危机。
+          </div>
+          <div class="quad-cell">
+            <b>象限 III · 紧急但不重要</b>
+            高频干扰与琐碎事务，容易制造忙碌错觉。
+          </div>
+          <div class="quad-cell">
+            <b>象限 IV · 不重要且不紧急</b>
+            低价值消耗活动，应尽量压缩。
+          </div>
+        </div>
+
+        <div class="cue-strip pine">
+          <span class="cue-badge">考场防坑</span>
+          <p>审题盯住<strong>「战略性思维」</strong>五字，直接锁死<strong>重要且不紧急</strong>，不要被日常急事直觉带偏。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 08 ==================== -->
+    <section class="beat" id="sec-8" data-sec="sec-8">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">08.</span>
+          <h2>高频翻面回忆阵、材料逻辑链与考前抽背</h2>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">已核：4 张全卷高频回忆卡阵、6 类材料分析题「设问关键词 → 理论落点 → 规范话术」及 12 项闭卷抽背清单。</div>
+
+      <div class="beat-body">
+        <!-- 2x2 Compact Horizontal Recall Card Grid -->
+        <div class="recall-deck-head">
+          <h3>四张核心轻翻面回忆卡（纯自测 · 无自动判分）</h3>
+          <span>口头作答后点击翻面核对，点击「记住了」可本地标记</span>
+        </div>
+        <div class="recall-deck">
+          <div class="recall" data-rid="r1">
+            <div>
+              <span class="recall-label">回忆卡 01 · 价值论双学派</span>
+              <div class="recall-q">奥地利学派定义「财货」必须同时具备哪两个要件？它与马克思主义政治经济学分别属于哪类价值论？</div>
+            </div>
+            <div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">
+                <p><strong>要件</strong>：① 人类意识到该物品可以直接或间接满足欲望，② 并且该物品可以获取。</p>
+                <p><strong>对照</strong>：奥地利学派属<strong>主观价值论</strong>，马克思（劳动价值论、剩余价值理论）属<strong>客观价值论</strong>。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recall c-pine" data-rid="r2">
+            <div>
+              <span class="recall-label">回忆卡 02 · 国体政体与宪法</span>
+              <div class="recall-q">我国的国体与政体分别是什么？宪法合法性的四个来源是哪四项？</div>
+            </div>
+            <div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">
+                <p><strong>国体</strong>：人民民主专政。<strong>政体</strong>：人民代表大会制度（切勿写反）。</p>
+                <p><strong>宪法合法性四来源</strong>：强制性、契约有效性、权威性、稳定性。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recall c-pine" data-rid="r3">
+            <div>
+              <span class="recall-label">回忆卡 03 · 知识相变双术语</span>
+              <div class="recall-q">共有知识与公共知识的英文分别是什么？《皇帝的新衣》小男孩开口前后各对应哪一个？</div>
+            </div>
+            <div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">
+                <p><strong>共有知识</strong> = <code>mutual knowledge</code>（小男孩说话<strong>前</strong>：各自知道，彼此不知对方知道）。</p>
+                <p><strong>公共知识</strong> = <code>common knowledge</code>（小男孩说话<strong>后</strong>：两层都成立，人人都知所有人皆知）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recall" data-rid="r4">
+            <div>
+              <span class="recall-label">回忆卡 04 · 压轴双正义评价</span>
+              <div class="recall-q">优绩主义有哪三层局限面？为什么评价它不能只用单一正义尺度？</div>
+            </div>
+            <div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">
+                <p><strong>三局限</strong>：① 忽视社会结构与外部环境限制加剧不公，② 过度追逐功利忽视道德品质与社会责任，③ 掩盖结构性不平等使起点低者难破阶层局限。</p>
+                <p><strong>双正义平衡</strong>：只看程序公平忽略起点差异，只靠补偿面临倾斜程度与可操作性难题。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Material Analysis Logic Chains -->
+        <h3>材料分析题「设问关键词 → 理论落点 → 规范话术」筛选台</h3>
+        <div class="chain-filters" id="chain-filters">
+          <button class="chain-chip active" type="button" data-cat="all">全部场景（6）</button>
+          <button class="chain-chip" type="button" data-cat="cake">公平制度</button>
+          <button class="chain-chip" type="button" data-cat="law">法治辨析</button>
+          <button class="chain-chip" type="button" data-cat="justice">双正义与优绩</button>
+          <button class="chain-chip" type="button" data-cat="jury">陪审团评析</button>
+          <button class="chain-chip" type="button" data-cat="comm">传播机制</button>
+        </div>
+
+        <div class="chain-list" id="chain-list">
+          <div class="chain-item" data-cat="cake">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：规则制定者既当裁判又当运动员，如何设计公平制度</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 01 · 做蛋糕公平机制</span>
+            </div>
+            <p class="chain-script">答题骨架：经济研究做大蛋糕，政治研究分配蛋糕，制度是分配规定。公平制度须做到「分蛋糕的人最后拿蛋糕」，即把<strong>分配权和选择权分开</strong>，从规则源头防止偏私。</p>
+          </div>
+
+          <div class="chain-item" data-cat="law">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：有严密法律但掌权者不受约束 / 强调约束公权力</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 02 · 法制 vs 法治 + 宪法四来源</span>
+            </div>
+            <p class="chain-script">答题骨架：法律仅作统治工具且统治者不必遵守属于<strong>法制（Rule by Law）</strong>，本质是人治。真正的<strong>法治（Rule of Law）</strong>以民意授权为前提立法、严格依法治国为核心、制约权力为关键，法律约束立法者、行政官员和法官在内的每一个人。</p>
+          </div>
+
+          <div class="chain-item" data-cat="justice">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：大学种族配额、1965 平权法案、统一分数线争议</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 03 · 程序性正义 vs 补偿性正义</span>
+            </div>
+            <p class="chain-script">答题骨架：罗尔斯主张「公平即是正义」。统一中立标准属<strong>程序性正义</strong>，形式平等且可操作，但忽略历史、经济、文化遗留问题。种族配额与 1965 年约翰逊签署的平权法案属<strong>补偿性正义</strong>，利于纠正起点不公，但核心困难是倾斜程度难以计算。</p>
+          </div>
+
+          <div class="chain-item" data-cat="justice">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：评析「唯分数论 / 优绩至上 / 阶层固化与精致利己」</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 06 + 03 · 优绩主义辩证评价</span>
+            </div>
+            <p class="chain-script">答题骨架：优绩主义以才能、努力和成就分配资源，能激发积极性与创造力，但忽视社会结构与外部环境限制、诱导功利而忽视道德责任、掩盖结构性不平等。评价它必须结合<strong>程序性正义与补偿性正义</strong>，只重程序忽略起点差异，只靠补偿又面临倾斜程度与可操作性难题。</p>
+          </div>
+
+          <div class="chain-item" data-cat="jury">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：普通人随机审案是否合理、如何全面看待陪审团制度</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 04 · 选取回避 + 7 价值 4 缺点</span>
+            </div>
+            <p class="chain-script">答题骨架：陪审员随机选取、不看学历职业，重在与案件无直接利害关系（有利害者回避）。正面反映常识情理、打破阶级壁垒、培养公正心同理心与公民责任道德、抑制公权滥用，是参与型民主和免费的公民教育学校。反面易受情感偏见和地域历史影响、法律适用能力受质疑、律师易戏剧化博同情且耗时耗财。</p>
+          </div>
+
+          <div class="chain-item" data-cat="comm">
+            <div class="chain-head">
+              <span class="chain-trigger">设问：网络舆论一边倒、少数敢言者扭转风向 / 公开点破真相</span>
+              <span class="chain-arrow">→</span>
+              <span class="chain-theory">板块 05 · 沉默的螺旋 + 共有/公共知识</span>
+            </div>
+            <p class="chain-script">答题骨架：受民意评估与被孤立恐惧驱使，自认少数派者趋向沉默，直至无视孤立威胁的<strong>中坚分子</strong>发声引发<strong>螺旋倒转</strong>。信息被公开点破后，从人人各自知晓的<strong>共有知识（mutual）</strong>跃迁为人人皆知所有人知晓的<strong>公共知识（common）</strong>。</p>
+          </div>
+        </div>
+
+        <div class="chk-pad" id="chk-pad">
+          <div class="chk-hd">
+            <span>考前口头抽背自检撕页（闭卷自查，勾选自动保存）</span>
+            <span class="chk-cnt" id="chk-cnt">0/12</span>
+          </div>
+          <label><input type="checkbox" data-cid="c1"><span>无错别字手写社会主义核心价值观 24 字（核对「法治」与「和谐」，不串层）</span></label>
+          <label><input type="checkbox" data-cid="c2"><span>背出习思想总目标任务与我国基本经济制度的官方完整表述</span></label>
+          <label><input type="checkbox" data-cid="c3"><span>对比马克思（客观价值论两核心）与奥地利学派（主观价值论财货两要件）</span></label>
+          <label><input type="checkbox" data-cid="c4"><span>用「做蛋糕」讲清经济、政治、制度与公平制度（分配权和选择权分开）</span></label>
+          <label><input type="checkbox" data-cid="c5"><span>精准区分国体（人民民主专政）与政体（人民代表大会制度）</span></label>
+          <label><input type="checkbox" data-cid="c6"><span>中英文区分法制（Rule by Law）与法治（Rule of Law），说出法治前提/核心/关键及两例</span></label>
+          <label><input type="checkbox" data-cid="c7"><span>流畅背出宪法合法性 4 来源（强制性、契约有效性、权威性、稳定性）</span></label>
+          <label><input type="checkbox" data-cid="c8"><span>说出罗尔斯核心观点、程序 vs 补偿正义双面评价、1965 约翰逊平权法案及种族配额归类</span></label>
+          <label><input type="checkbox" data-cid="c9"><span>准确分类英美法系（含中国香港）vs 大陆法系（德法），背出陪审团 7 价值 4 缺点</span></label>
+          <label><input type="checkbox" data-cid="c10"><span>讲清沉默的螺旋 4 要点（孤立恐惧、民意评估、中坚分子、螺旋倒转）</span></label>
+          <label><input type="checkbox" data-cid="c11"><span>用 mutual / common 及《皇帝的新衣》小男孩开口前后区分共有与公共知识</span></label>
+          <label><input type="checkbox" data-cid="c12"><span>完整复述优绩主义定义、积极面、3 局限、双正义辩证评价句及「重要且不紧急」</span></label>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== QUICK REFERENCE VIEW (DIATAXIS) ==================== -->
+<section class="ref-view" id="ref-view" aria-label="考前速查视图">
+  <div class="ref-board">
+    <div class="date-script">Quick Reference Dossier · 2027-01-04 · Room 414</div>
+    <h1 class="chapter-title" style="font-size:27px;margin:4px 0 6px">Native Politics · 考前 5 分钟速查卡</h1>
+    <p style="margin:0;color:var(--muted);font:400 13.8px var(--sans)">仅保留精准默写句、五大易混辨析、陪审团/传播学浓缩要点与失分红线。点击顶栏「精读手帐」或开启「挖空抽背」均可联动自检。</p>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>01 · 精准默写与 24 字防错 <span>P0 必背</span></h3>
+        <ul>
+          <li><strong>习思想总目标任务</strong>：<span class="cloze">实现社会主义现代化和中华民族伟大复兴</span>。</li>
+          <li><strong>核心价值观 24 字</strong>：国家（富强、民主、文明、和<strong>谐</strong>）、社会（自由、平等、公正、<strong>法治</strong>）、个人（爱国、敬业、诚信、友善）。</li>
+          <li><strong>基本经济制度</strong>：<span class="cloze">以公有制为主体、多种所有制经济共同发展</span>。</li>
+          <li><strong>蛋糕公平</strong>：经济做大、政治分配、制度定规、公平是<strong>分蛋糕的人最后拿</strong>（<span class="cloze">分配权和选择权分开</span>）。</li>
+          <li><strong>国体 / 政体</strong>：国体=<span class="cloze">人民民主专政</span>，政体=<span class="cloze">人民代表大会制度</span>。</li>
+          <li><strong>宪法合法性四来源</strong>：<span class="cloze">强制性、契约有效性、权威性、稳定性</span>。</li>
+          <li><strong>时间管理战略重点</strong>：<span class="cloze"><strong>重要且不紧急</strong></span>的任务。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>02 · 五大易混概念一线辨析 <span>CONTRAST</span></h3>
+        <ul>
+          <li><strong>客观 vs 主观价值论</strong>：马克思（<span class="cloze">劳动价值论、剩余价值理论</span>）vs 奥地利学派财货（意识到可满足欲望 + <span class="cloze">可以获取</span>）。</li>
+          <li><strong>法制 vs 法治</strong>：Rule <strong>by</strong> Law（统治工具、统治者不守、本质人治）vs Rule <strong>of</strong> Law（民意授权、依法治国、制约权力、约束所有人，例议会制/人大制）。</li>
+          <li><strong>程序 vs 补偿正义</strong>：中立程序（形式平等可操作 / 忽略历史经济文化遗留）vs 弱势倾斜（纠起点不公 / <span class="cloze">倾斜程度难计算</span>）。1965 约翰逊平权法案与大学种族配额属<strong>补偿性正义</strong>。</li>
+          <li><strong>英美 vs 大陆法系</strong>：英、加、<strong>中国香港</strong>、美惯常使用陪审制，德、法不惯常使用。</li>
+          <li><strong>共有 vs 公共知识</strong>：<code>mutual</code>（人人知事实，未必知彼此知，小男孩说话<strong>前</strong>）vs <code>common</code>（知事实 + 人人知所有人皆知，说话<strong>后</strong>）。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>03 · 陪审团、传播学与优绩主义 <span>HIGH-YIELD</span></h3>
+        <ul>
+          <li><strong>陪审员规则</strong>：随机选取、学历职业不决定资格、重点与案件无直接利害关系（有利害者回避）。</li>
+          <li><strong>陪审团 7 价值</strong>：常识情理习惯、公正心同理心、<strong>打破阶级壁垒</strong>、<strong>参与型民主与人民自治</strong>、抑制公权滥用、责任心与政治道德、<strong>免费的公民教育学校</strong>。</li>
+          <li><strong>陪审团 4 缺点</strong>：情感偏见与地域历史影响、法律适用能力受质疑、<strong>律师辩论戏剧化</strong>、经济成本高耗时影响工作学习。</li>
+          <li><strong>沉默的螺旋</strong>：少数派不愿传播、孤立威胁与恐惧、民意评估影响行为、<strong>中坚分子</strong>坚持表达可致<strong>螺旋倒转</strong>。</li>
+          <li><strong>优绩主义辩证评价</strong>：以才能努力成就分配（激积极创造力 / 忽视结构限制、功利忽视道德责任、掩盖结构不平等），评价须结合<span class="cloze">程序性正义与补偿性正义</span>。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card">
+        <h3>04 · 高频失分红线与考场核实 <span>RED LINE</span></h3>
+        <ul>
+          <li>绝不把核心价值观「<strong>法治</strong>」误写成「法制」，不把「国体」与「政体」写反。</li>
+          <li><code>Rule by Law</code>（法制）与 <code>Rule of Law</code>（法治）介词勿颠倒。</li>
+          <li>奥地利学派财货定义漏写「<strong>并且该物品可以获取</strong>」会丢分。</li>
+          <li>优绩主义材料题绝不单边作答，末尾必补「结合程序性正义与补偿性正义」平衡句。</li>
+          <li><strong>待核实事项 <code>[UNVERIFIED]</code></strong>：开卷/闭卷形式、具体题型与分值分布未在 ManageBac 明示，考前向李海一老师口头确认。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM INFO DRAWER -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer-exam" aria-label="考场与考纲核实详情">
+  <div class="drawer-hd">
+    <h3>考场安排与考纲核实</h3>
+    <button class="util-btn" type="button" id="btn-close-drawer">合上</button>
+  </div>
+  <ul class="drawer-list">
+    <li><strong>考试时间</strong>：2027-01-04（周一）13:00–14:00（60 分钟，周一第 2 场）。上午 09:00–10:30 为 AP Calculus BC（417 考场），两场之间有 2 小时 30 分钟午休冲刺窗口。</li>
+    <li><strong>考场与监考</strong>：Room 414（与平时教室一致，校方原表红字标注），28 人，监考李海一 / Darryl Anderson。</li>
+    <li><strong>官方考纲来源</strong>：2026-12-25 ManageBac Class Stream 发布的 4 页《G10 政治期末复习要点.pdf》，锁定 7 大专题板块。</li>
+    <li><strong>平时基线</strong>：12/18《十二怒汉与洞穴奇案》Summative Essay 成绩 <strong>19 / 20（A）</strong>。</li>
+    <li><strong>未明示信息 <code>[UNVERIFIED]</code></strong>：本次考试是否开卷/闭卷、具体题型及分值配比、官方不考清单均未书面公布，请考前向老师确认，复习严格按闭卷精准默写标准执行。</li>
+  </ul>
+</aside>
+
+<script>
+(function(){
+  const STORE_KEY = 'politics-dossier-2027-v1';
+  const loadState = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e) { return {}; } };
+  const saveState = (s) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e) {} };
+  const initSt = loadState();
+
+  /* -------------------- 1. THEME TOGGLE -------------------- */
+  const btnTheme = document.getElementById('btn-theme');
+  function syncTheme(){
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    btnTheme.textContent = cur === 'dark' ? '☾' : '☀';
+  }
+  try {
+    const savedTh = localStorage.getItem('politics-dossier:theme');
+    if(savedTh) document.documentElement.dataset.theme = savedTh;
+  } catch(e){}
+  syncTheme();
+  btnTheme.addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nxt = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nxt;
+    try { localStorage.setItem('politics-dossier:theme', nxt); } catch(e){}
+    syncTheme();
+  });
+
+  /* -------------------- 2. VIEW SWITCH (STUDY vs REF) -------------------- */
+  const btnExp = document.getElementById('btn-explain');
+  const btnRef = document.getElementById('btn-ref');
+  function setMode(m){
+    const isRef = m === 'ref';
+    document.body.classList.toggle('mode-ref', isRef);
+    btnExp.classList.toggle('active', !isRef);
+    btnRef.classList.toggle('active', isRef);
+  }
+  btnExp.addEventListener('click', () => setMode('explain'));
+  btnRef.addEventListener('click', () => setMode('ref'));
+
+  /* -------------------- 3. COLLAPSIBLE LEFT RAIL + FOCUS MODE + OVERLAYS -------------------- */
+  const rail = document.getElementById('left-rail');
+  const btnRail = document.getElementById('btn-rail');
+  const railBtnTxt = document.getElementById('rail-btn-txt');
+  const btnRailEdge = document.getElementById('btn-rail-edge');
+  const btnRailInnerClose = document.getElementById('btn-rail-inner-close');
+  const btnFocus = document.getElementById('btn-focus');
+  const btnFocusExit = document.getElementById('btn-focus-exit');
+  const btnFocusCloze = document.getElementById('btn-focus-cloze');
+  const btnRailCloze = document.getElementById('btn-rail-cloze');
+  const btnRailFocus = document.getElementById('btn-rail-focus');
+  const btnRailExam = document.getElementById('btn-rail-exam');
+  const backdrop = document.getElementById('backdrop');
+  const drawer = document.getElementById('drawer-exam');
+
+  const isMobileLayout = () => window.innerWidth <= 1120;
+  let railCollapsed = !!initSt.railCollapsed;
+  let focusMode = !!initSt.focusMode;
+
+  function syncLayoutChrome(){
+    document.body.classList.toggle('rail-collapsed', railCollapsed);
+    document.body.classList.toggle('focus-mode', focusMode);
+    if(isMobileLayout()){
+      railBtnTxt.textContent = rail.classList.contains('mobile-open') ? '收起' : '目录';
+    } else {
+      railBtnTxt.textContent = (railCollapsed || focusMode) ? '展开目录' : '收起目录';
+    }
+    btnFocus.classList.toggle('active-pine', focusMode);
+    btnFocus.setAttribute('aria-pressed', String(focusMode));
+    btnFocus.textContent = focusMode ? '退出专注' : '专注阅读';
+    if(btnRailFocus){
+      btnRailFocus.classList.toggle('active-pine', focusMode);
+      btnRailFocus.textContent = focusMode ? '退出专注' : '专注阅读';
+    }
+  }
+
+  function setRailCollapsed(val){
+    railCollapsed = !!val;
+    if(!railCollapsed && focusMode){
+      focusMode = false;
+    }
+    const s = loadState();
+    s.railCollapsed = railCollapsed;
+    s.focusMode = focusMode;
+    saveState(s);
+    syncLayoutChrome();
+  }
+
+  function toggleRail(){
+    if(isMobileLayout()){
+      const opening = !rail.classList.contains('mobile-open');
+      drawer.classList.remove('open');
+      rail.classList.toggle('mobile-open', opening);
+      backdrop.classList.toggle('open', opening);
+      syncLayoutChrome();
+      return;
+    }
+    if(focusMode){
+      focusMode = false;
+      setRailCollapsed(false);
+      return;
+    }
+    setRailCollapsed(!railCollapsed);
+  }
+
+  function setFocusMode(on){
+    focusMode = !!on;
+    if(focusMode){
+      rail.classList.remove('mobile-open');
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+    const s = loadState();
+    s.focusMode = focusMode;
+    saveState(s);
+    syncLayoutChrome();
+  }
+
+  function closeAllOverlays(){
+    backdrop.classList.remove('open');
+    drawer.classList.remove('open');
+    rail.classList.remove('mobile-open');
+    syncLayoutChrome();
+  }
+  function openExamDrawer(){
+    closeAllOverlays();
+    backdrop.classList.add('open');
+    drawer.classList.add('open');
+  }
+
+  btnRail.addEventListener('click', toggleRail);
+  btnRailEdge.addEventListener('click', () => setRailCollapsed(false));
+  btnRailInnerClose.addEventListener('click', () => {
+    if(isMobileLayout()) closeAllOverlays();
+    else setRailCollapsed(true);
+  });
+  btnFocus.addEventListener('click', () => setFocusMode(!focusMode));
+  btnFocusExit.addEventListener('click', () => setFocusMode(false));
+  if(btnRailFocus) btnRailFocus.addEventListener('click', () => { closeAllOverlays(); setFocusMode(!focusMode); });
+  if(btnRailExam) btnRailExam.addEventListener('click', openExamDrawer);
+  document.getElementById('btn-exam').addEventListener('click', openExamDrawer);
+  document.getElementById('hero-open-exam').addEventListener('click', openExamDrawer);
+  document.getElementById('btn-close-drawer').addEventListener('click', closeAllOverlays);
+  backdrop.addEventListener('click', closeAllOverlays);
+  document.querySelectorAll('.toc-link').forEach(a => a.addEventListener('click', () => {
+    if(isMobileLayout()) closeAllOverlays();
+  }));
+  window.addEventListener('resize', syncLayoutChrome);
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+    if(e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+      toggleRail();
+    } else if(e.key === 'Escape'){
+      if(drawer.classList.contains('open') || rail.classList.contains('mobile-open')){
+        closeAllOverlays();
+      } else if(focusMode){
+        setFocusMode(false);
+      }
+    }
+  });
+  syncLayoutChrome();
+
+  /* -------------------- 4. CLOZE SELF-RECITE MODE (NO AUTO-GRADING) -------------------- */
+  const btnCloze = document.getElementById('btn-cloze');
+  const clozeEls = [...document.querySelectorAll('.cloze')];
+  let clozeOn = false;
+
+  function setClozeMode(on){
+    clozeOn = on;
+    document.body.classList.toggle('cloze-mode', on);
+    btnCloze.classList.toggle('active-coral', on);
+    btnCloze.setAttribute('aria-pressed', String(on));
+    btnCloze.textContent = on ? '挖空抽背：开' : '挖空抽背：关';
+    btnFocusCloze.classList.toggle('on', on);
+    btnFocusCloze.textContent = on ? '挖空：开' : '挖空抽背';
+    if(btnRailCloze){
+      btnRailCloze.classList.toggle('active-coral', on);
+      btnRailCloze.textContent = on ? '挖空抽背：开' : '挖空抽背：关';
+    }
+    if(on){
+      clozeEls.forEach(el => el.classList.remove('revealed'));
+    }
+  }
+  btnCloze.addEventListener('click', () => setClozeMode(!clozeOn));
+  btnFocusCloze.addEventListener('click', () => setClozeMode(!clozeOn));
+  if(btnRailCloze) btnRailCloze.addEventListener('click', () => { setClozeMode(!clozeOn); if(isMobileLayout()) closeAllOverlays(); });
+  document.getElementById('btn-cloze-exit').addEventListener('click', () => setClozeMode(false));
+  document.getElementById('btn-cloze-hide-all').addEventListener('click', () => {
+    clozeEls.forEach(el => el.classList.remove('revealed'));
+  });
+  document.getElementById('btn-cloze-show-all').addEventListener('click', () => {
+    clozeEls.forEach(el => el.classList.add('revealed'));
+  });
+  clozeEls.forEach(el => {
+    el.addEventListener('click', (e) => {
+      if(!clozeOn) return;
+      e.stopPropagation();
+      el.classList.toggle('revealed');
+    });
+  });
+
+  /* -------------------- 5. STAGE 1: INTERACTIVE MECHANISM TREE -------------------- */
+  const MAP_DATA = {
+    n1: {
+      label: '01 · 蛋糕与价值论',
+      bg: '社会既要把资源蛋糕做大，又要解决如何分配蛋糕，防止规则制定者借分配权谋取私利。',
+      mech: '经济做大、政治分配、制度定规。公平制度要求「分蛋糕的人最后拿蛋糕」（分配权和选择权分开），并区分马克思客观价值论与奥地利学派主观财货观。',
+      impact: '奠定整张考卷的制度公平出发点。考场必防社会主义核心价值观「法治」错别字，材料题遇偏私规则直接落点分配权与选择权分离。',
+      related: ['n2', 'n3'],
+      edges: ['e-1-2', 'e-1-3'],
+      linksText: '直接驱动 → 02 法治约束权力、03 社会正义双尺度',
+      href: '#sec-1'
+    },
+    n2: {
+      label: '02 · 法治与宪法',
+      bg: '仅有严密法律却放任统治者不受约束，本质仍是人治（Rule by Law），无法保障制度公平落地。',
+      mech: '法治（Rule of Law）以民意授权为前提、严格依法治国为核心、制约权力为关键，法律约束所有人。宪法合法性来自强制性、契约有效性、权威性、稳定性。',
+      impact: '为司法民主与社会正义托底。辨析题牢记 Rule by vs of Law，同时准确区分人民民主专政（国体）与人民代表大会制度（政体）。',
+      related: ['n1', 'n3', 'n4'],
+      edges: ['e-1-2', 'e-2-3', 'e-2-4'],
+      linksText: '承接 01 公平制度 → 延伸至 03 社会正义、04 陪审团限权',
+      href: '#sec-2'
+    },
+    n3: {
+      label: '03 · 社会正义双尺',
+      bg: '制定分配规则时，形式上「所有人适用同一标准」常与现实中历史、经济、文化起点不公产生张力。',
+      mech: '罗尔斯提出「公平即是正义」。程序性正义强调中立程序与可操作性，补偿性正义通过向弱势群体倾斜纠正起点不公（如 1965 约翰逊平权法案与大学种族配额）。',
+      impact: '提供评判一切分配政策的双向标尺：程序正义忽略遗留问题，补偿正义难算倾斜程度。直接为 06 优绩主义压轴评价提供工具。',
+      related: ['n1', 'n2', 'n6'],
+      edges: ['e-1-3', 'e-2-3', 'e-3-6'],
+      linksText: '承接 01/02 制度框架 → 核心支撑 06 优绩主义辩证评价',
+      href: '#sec-3'
+    },
+    n4: {
+      label: '04 · 陪审团制度',
+      bg: '司法实践如何防止公权力滥用与法官独裁，同时把普通公民的常识情理引入判决过程。',
+      mech: '英美法系（英、加、中国香港、美）惯常使用，随机选取不看学历职业，核心是与案件无直接利害关系且有利害者回避。',
+      impact: '兼具 7 点价值（打破阶级壁垒、参与型民主、免费公民教育学校等）与 4 点缺点（情感偏见、法律适用存疑、辩论戏剧化、耗时耗财），答题须双面展开。',
+      related: ['n2', 'n5'],
+      edges: ['e-2-4', 'e-4-5'],
+      linksText: '落实 02 制约公权 → 与 05 群体意见博弈相呼应',
+      href: '#sec-4'
+    },
+    n5: {
+      label: '05 · 传播学双机制',
+      bg: '公共空间中，个体为何常常迎合表面主流而保持沉默，又为何会被一句话瞬间打破僵局。',
+      mech: '沉默的螺旋由孤立恐惧与民意评估驱动，中坚分子坚持表达可致螺旋倒转。共有知识（mutual）经公开挑破跃迁为两层俱全的公共知识（common）。',
+      impact: '精准解释舆情一边倒、舆论反转与《皇帝的新衣》临界点，材料题常把两机制组合设问。',
+      related: ['n4', 'n7'],
+      edges: ['e-4-5', 'e-5-7'],
+      linksText: '衔接 04 公民公共讨论 → 指向 07 理性决策与长期规划',
+      href: '#sec-5'
+    },
+    n6: {
+      label: '06 · 优绩主义评价',
+      bg: '现代社会广泛以才能、努力和成就分配机会，但伴随内卷加剧、功利化与阶层固化争议。',
+      mech: '肯定其激发个人积极性与创造力，同时揭示其忽视社会结构限制、忽视道德与社会责任、掩盖结构性不平等三层局限。',
+      impact: '全卷最高概率综合大题落点：必须结合程序性正义与补偿性正义做辩证权衡，绝不可单向极端评价。',
+      related: ['n3', 'n7'],
+      edges: ['e-3-6', 'e-6-7'],
+      linksText: '综合运用 03 程序性正义与补偿性正义进行终极检验',
+      href: '#sec-6'
+    },
+    n7: {
+      label: '07 · 战略时间管理',
+      bg: '面对高频紧急琐事与长期关键目标的挤压，个体容易陷入短期应急救火而失去长期主动权。',
+      mech: '在时间管理四象限中，跳出眼前紧迫感，优先布局「重要且不紧急」的高杠杆事务。',
+      impact: 'PDF 提纲原文重点加粗考点，单选与判断高频反直觉题，务必锁定「重要且不紧急」。',
+      related: ['n5', 'n6'],
+      edges: ['e-5-7', 'e-6-7'],
+      linksText: '从社会制度回归个人战略决策与长期价值规划',
+      href: '#sec-7'
+    }
+  };
+
+  const mapNodes = [...document.querySelectorAll('.map-node')];
+  const mapEdges = [...document.querySelectorAll('.map-edge')];
+  const pillsWrap = document.getElementById('map-pills');
+  const mcBg = document.getElementById('mc-bg');
+  const mcMech = document.getElementById('mc-mech');
+  const mcImpact = document.getElementById('mc-impact');
+  const mcLinks = document.getElementById('mc-links');
+  const mcJump = document.getElementById('mc-jump');
+
+  Object.entries(MAP_DATA).forEach(([id, item]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'map-pill';
+    b.dataset.node = id;
+    b.textContent = item.label;
+    b.addEventListener('click', () => selectMapNode(id));
+    pillsWrap.appendChild(b);
+  });
+
+  function selectMapNode(id){
+    const d = MAP_DATA[id];
+    if(!d) return;
+    mapNodes.forEach(g => {
+      const nid = g.dataset.node;
+      g.classList.toggle('active', nid === id);
+      g.classList.toggle('related', d.related.includes(nid));
+    });
+    pillsWrap.querySelectorAll('.map-pill').forEach(p => p.classList.toggle('active', p.dataset.node === id));
+    mapEdges.forEach(e => {
+      const lit = d.edges.includes(e.id);
+      e.classList.toggle('lit', lit && e.dataset.from === id);
+      e.classList.toggle('lit-pine', lit && e.dataset.to === id);
+      e.setAttribute('marker-end', lit ? (e.dataset.from === id ? 'url(#arr-coral)' : 'url(#arr-pine)') : 'url(#arr-muted)');
+    });
+    mcBg.textContent = d.bg;
+    mcMech.textContent = d.mech;
+    mcImpact.textContent = d.impact;
+    mcLinks.textContent = d.linksText;
+    mcJump.href = d.href;
+  }
+  mapNodes.forEach(g => {
+    g.addEventListener('click', () => selectMapNode(g.dataset.node));
+    g.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectMapNode(g.dataset.node); }
+    });
+  });
+  selectMapNode('n6');
+
+  /* -------------------- 6. STAGE 2: COMMUNICATION VISUAL LAB -------------------- */
+  const commTabs = [...document.querySelectorAll('.comm-tab')];
+  commTabs.forEach(t => t.addEventListener('click', () => {
+    commTabs.forEach(x => x.classList.toggle('active', x === t));
+    document.getElementById('panel-knowledge').classList.toggle('active', t.dataset.ctab === 'knowledge');
+    document.getElementById('panel-spiral').classList.toggle('active', t.dataset.ctab === 'spiral');
+  }));
+
+  const kBtns = [...document.querySelectorAll('[data-kmode]')];
+  const kLinks = document.getElementById('k-links');
+  const kWave = document.getElementById('k-wave');
+  const kCenter = document.getElementById('k-center');
+  const kT1 = document.getElementById('k-center-t1');
+  const kT2 = document.getElementById('k-center-t2');
+  const kReadout = document.getElementById('k-readout');
+
+  kBtns.forEach(b => b.addEventListener('click', () => {
+    const common = b.dataset.kmode === 'common';
+    kBtns.forEach(x => x.classList.toggle('active', x === b));
+    kLinks.setAttribute('opacity', common ? '0.92' : '0.12');
+    kLinks.setAttribute('stroke-dasharray', common ? 'none' : '4 3');
+    kWave.setAttribute('opacity', common ? '0.55' : '0');
+    kWave.setAttribute('r', common ? '62' : '24');
+    kCenter.setAttribute('fill', common ? 'var(--accent-soft)' : 'var(--tint)');
+    kCenter.setAttribute('stroke', common ? 'var(--accent)' : 'var(--rule-2)');
+    kT1.textContent = common ? '小男孩喊破' : '沉默中';
+    kT2.textContent = common ? '全员互认' : '各自猜测';
+    kReadout.innerHTML = common
+      ? '<strong>公共知识（common knowledge）</strong>：小男孩喊出「他什么也没穿」后，两层结构同时成立。第一层是「没穿衣服」这个事实本身，第二层是<strong>每个人都知道所有人都掌握了该知识</strong>，虚假沉默瞬间瓦解。'
+      : '<strong>共有知识（mutual knowledge）</strong>：场上每个人都亲眼看见「皇帝没穿衣服」（掌握信息本身），但彼此之间没有公开确认连线，谁也无法确定别人是否和自己看到一样，因此无人敢率先打破假象。';
+  }));
+
+  const SPIRAL_STEPS = [
+    {
+      title: '阶段 1 · 民意评估感知失衡',
+      aY: 64, aH: 120, bY: 134, bH: 50, hc: 0.16,
+      text: '<strong>阶段 1 · 民意评估</strong>：公众行为会受到民意评估的影响。当个体感知到自己的观点处于少数派位置时，开始犹豫是否公开表达。'
+    },
+    {
+      title: '阶段 2 · 孤立恐惧引发螺旋下沉',
+      aY: 42, aH: 142, bY: 162, bH: 22, hc: 0.25,
+      text: '<strong>阶段 2 · 孤立恐惧与沉默放大</strong>：社会以孤立威胁与多数不一致者，对被孤立的恐惧难以抗拒，少数派愈发沉默，表面主流声量进一步膨胀。'
+    },
+    {
+      title: '阶段 3 · 中坚分子无视孤立坚持发声',
+      aY: 76, aH: 108, bY: 112, bH: 72, hc: 1,
+      text: '<strong>阶段 3 · 中坚分子打破沉默</strong>：无视被孤立威胁、坚持表达的<strong>中坚分子</strong>持续发声，松动了原有的民意评估，让隐性认同者看到并非孤立无援。'
+    },
+    {
+      title: '阶段 4 · 螺旋倒转形成新主流',
+      aY: 136, aH: 48, bY: 50, bH: 134, hc: 1,
+      text: '<strong>阶段 4 · 螺旋倒转</strong>：中坚分子的言行持续聚集公开表达者，原来的少数派转为新的主流声量，旧主流反而趋向沉默，完成<strong>螺旋倒转</strong>。'
+    }
+  ];
+  const sBtns = [...document.querySelectorAll('[data-sstep]')];
+  const spA = document.getElementById('sp-bar-a');
+  const spB = document.getElementById('sp-bar-b');
+  const spLA = document.getElementById('sp-lbl-a');
+  const spLB = document.getElementById('sp-lbl-b');
+  const spHC = document.getElementById('sp-hardcore');
+  const spTitle = document.getElementById('sp-stage-txt');
+  const spReadout = document.getElementById('sp-readout');
+
+  sBtns.forEach(b => b.addEventListener('click', () => {
+    const st = SPIRAL_STEPS[+b.dataset.sstep];
+    sBtns.forEach(x => x.classList.toggle('active', x === b));
+    spA.setAttribute('y', st.aY); spA.setAttribute('height', st.aH);
+    spB.setAttribute('y', st.bY); spB.setAttribute('height', st.bH);
+    spLA.setAttribute('y', st.aY - 10);
+    spLB.setAttribute('y', st.bY - 10);
+    spHC.setAttribute('opacity', st.hc);
+    spTitle.textContent = st.title;
+    spReadout.innerHTML = st.text;
+  }));
+
+  /* -------------------- 7. PRODUCTIVE FAILURE SLIPS -------------------- */
+  document.querySelectorAll('.pf-hook').forEach(box => {
+    const opts = [...box.querySelectorAll('.pf-opt')];
+    function reveal(picked){
+      box.classList.add('done');
+      opts.forEach(o => {
+        o.classList.toggle('picked', o === picked && !o.dataset.truth);
+        if(o.dataset.truth) o.classList.add('truth');
+      });
+    }
+    opts.forEach(o => o.addEventListener('click', () => reveal(o)));
+    box.querySelector('.pf-skip').addEventListener('click', () => reveal(null));
+  });
+
+  /* -------------------- 8. LIGHT RECALL FLIP CARDS -------------------- */
+  document.querySelectorAll('.recall').forEach(card => {
+    const rid = card.dataset.rid;
+    const flip = card.querySelector('.recall-flip');
+    const got = card.querySelector('.recall-got');
+    if(initSt['r:' + rid]){
+      card.classList.add('open', 'memorized');
+      flip.textContent = '合上背面';
+    }
+    flip.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      flip.textContent = open ? '合上背面' : '翻看背面';
+    });
+    got.addEventListener('click', () => {
+      const s = loadState();
+      s['r:' + rid] = !s['r:' + rid];
+      saveState(s);
+      card.classList.toggle('memorized', !!s['r:' + rid]);
+    });
+  });
+
+  /* -------------------- 9. MATERIAL LOGIC CHAIN FILTER -------------------- */
+  const chainChips = [...document.querySelectorAll('.chain-chip')];
+  const chainItems = [...document.querySelectorAll('.chain-item')];
+  chainChips.forEach(ch => ch.addEventListener('click', () => {
+    const cat = ch.dataset.cat;
+    chainChips.forEach(x => x.classList.toggle('active', x === ch));
+    chainItems.forEach(it => it.classList.toggle('hidden', cat !== 'all' && it.dataset.cat !== cat));
+  }));
+
+  /* -------------------- 10. CHECKLIST PERSISTENCE -------------------- */
+  const chkBoxes = [...document.querySelectorAll('#chk-pad input[type="checkbox"]')];
+  const chkCnt = document.getElementById('chk-cnt');
+  function updateChk(){
+    chkCnt.textContent = chkBoxes.filter(b => b.checked).length + '/' + chkBoxes.length;
+  }
+  chkBoxes.forEach(inp => {
+    const cid = 'chk:' + inp.dataset.cid;
+    const lab = inp.closest('label');
+    if(initSt[cid]){ inp.checked = true; lab.classList.add('done'); }
+    inp.addEventListener('change', () => {
+      const s = loadState();
+      s[cid] = inp.checked;
+      saveState(s);
+      lab.classList.toggle('done', inp.checked);
+      updateChk();
+    });
+  });
+  updateChk();
+
+  /* -------------------- 11. SECTION MASTERED STAMPING & TOC SPY -------------------- */
+  const secEls = [...document.querySelectorAll('section.beat')];
+  const tocEls = [...document.querySelectorAll('.toc-link')];
+  const masterCnt = document.getElementById('master-cnt');
+
+  function syncMaster(){
+    const s = loadState();
+    let cnt = 0;
+    secEls.forEach(sec => {
+      const id = sec.dataset.sec;
+      const done = !!s['m:' + id];
+      if(done) cnt++;
+      sec.classList.toggle('mastered', done);
+      sec.querySelector('.master-btn').textContent = done ? '已核 · 掌握（点此展开）' : '盖章 · 已掌握';
+      const lk = tocEls.find(a => a.dataset.toc === id);
+      if(lk) lk.classList.toggle('is-mastered', done);
+    });
+    masterCnt.textContent = cnt + '/' + secEls.length + ' 已核';
+  }
+  secEls.forEach(sec => {
+    sec.querySelector('.master-btn').addEventListener('click', () => {
+      const s = loadState();
+      s['m:' + sec.dataset.sec] = !s['m:' + sec.dataset.sec];
+      saveState(s);
+      syncMaster();
+    });
+  });
+  syncMaster();
+
+  const btnTodo = document.getElementById('btn-only-todo');
+  btnTodo.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-mastered');
+    btnTodo.classList.toggle('on', on);
+    btnTodo.textContent = on ? '显示全部节' : '只看未掌握';
+  });
+
+  let allFold = false;
+  const btnFold = document.getElementById('btn-expand-all');
+  btnFold.addEventListener('click', () => {
+    allFold = !allFold;
+    document.querySelectorAll('details.fold').forEach(d => d.open = allFold);
+    btnFold.classList.toggle('on', allFold);
+    btnFold.textContent = allFold ? '收起折页' : '展开折页';
+  });
+
+  const spyTargets = [document.getElementById('stage-map'), ...secEls].filter(Boolean);
+  function spy(){
+    let cur = spyTargets[0] && spyTargets[0].id;
+    for(const t of spyTargets){
+      if(t.getBoundingClientRect().top < 150) cur = t.id;
+    }
+    tocEls.forEach(a => a.classList.toggle('active', a.dataset.toc === cur));
+  }
+  addEventListener('scroll', spy, {passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>

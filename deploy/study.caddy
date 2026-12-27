@@ -1,10 +1,10 @@
-# 考前大作战（study/）独立静态复习站 — Caddy 配置（挂载至 classflow.asia）
+# 2027 冬季期末复习总站（finals-2027/）独立静态站 — Caddy 配置（挂载至 classflow.asia）
 # 安装路径：/etc/caddy/conf.d/study.caddy
 #
 # 说明：
-# - 替换原 classflow.asia 反向代理，静态托管 /opt/openph/study
-# - 主站壳子保持严格 CSP 且屏蔽 /tools/*
-# - /materials/* 单独放行 HTML 学习资料所需的内联脚本与 KaTeX / Marked 等 CDN
+# - 静态托管 /opt/openph/finals-2027（index.html + reader.html + notes-bundle.js + 8 科复习手帐与笔记 + 期末复习总计划.md + sw.js）
+# - 整站放行内联脚本、Google Fonts 与 jsDelivr（KaTeX / Marked）CDN
+# - 完整保留访问日志、@blocked、/_ping、/stats.json 与 www.classflow.asia 301 重定向
 
 classflow.asia {
 	encode zstd gzip
@@ -25,30 +25,21 @@ classflow.asia {
 		respond 404
 	}
 
-	# 基础安全头
+	# 基础安全头与整站 CSP（放行内联脚本、Google Fonts 与 jsDelivr KaTeX/Marked CDN）
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "SAMEORIGIN"
+		Content-Security-Policy "default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'"
 		-Server
 	}
 
-	# 主站壳子：自托管字体、零外部脚本，保持严格 CSP
-	@shell not path /materials/*
-	header @shell Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
-
-	# 学习资料目录（/materials/*）：放行内联交互脚本、公式 CDN 与本地 PDF 嵌入
-	@materials path /materials/*
-	header @materials Content-Security-Policy "default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; font-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'"
-
-	# 字体长期缓存；页面与脚本走 ETag 协商缓存，确保更新立刻生效
-	@fonts path /assets/fonts/*
-	header @fonts Cache-Control "public, max-age=2592000, immutable"
-
+	# 杀旧缓存 Service Worker 永不缓存
 	@sw path /sw.js
 	header @sw Cache-Control "no-store"
 
-	@dynamic path / /index.html /data/* /assets/app.js /assets/app.css /assets/note-glass.css /materials/*
+	# 页面、Markdown 笔记与脚本走 ETag 协商缓存，确保更新立刻生效
+	@dynamic path / /*.html /*.md /notes-bundle.js
 	header @dynamic Cache-Control "no-cache"
 
 	# 匿名设备心跳统计接口（零后端，直接返回 204 并记入访问日志）
@@ -65,7 +56,7 @@ classflow.asia {
 	}
 
 	handle {
-		root * /opt/openph/study
+		root * /opt/openph/finals-2027
 		file_server
 	}
 }

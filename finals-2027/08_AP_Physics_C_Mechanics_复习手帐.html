@@ -1,0 +1,2526 @@
+<!doctype html>
+<html lang="zh-CN" data-kit="blueprint-grid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Physics C: Mechanics · 2027 冬季期末蓝图手帐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ==================== PANTONE 19-4052 Classic Blue · 5mm Engineering Blueprint ==================== */
+:root{
+  --desk:#dfe5ee;
+  --paper:#f7f9fc;
+  --card:#ffffff;
+  --tint:#eaf0f7;
+  --ink:#182636;
+  --ink-2:#394b60;
+  --muted:#64778e;
+  --faint:#97a7ba;
+  --rule:#d2dde9;
+  --rule-2:#b4c5d9;
+  --accent:#0f4c81;
+  --accent-soft:#e6eff7;
+  --accent-tape:rgba(15,76,129,.26);
+  --accent2:#d45a46;
+  --accent2-soft:#fcede9;
+  --accent2-tape:rgba(212,90,70,.28);
+  --ok:#2c7558;
+  --ok-soft:#e6f4ee;
+  --ok-tape:rgba(44,117,88,.28);
+  --butter:#fdf7e3;
+  --butter-border:#e2d3a6;
+  --hl-1:rgba(15,76,129,.14);
+  --hl-2:rgba(212,90,70,.20);
+  --grid-major:rgba(15,76,129,.095);
+  --grid-minor:rgba(15,76,129,.042);
+  --paper-bg-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  --paper-bg-size:80px 80px, 80px 80px, 16px 16px, 16px 16px;
+
+  --hand:"Klee One", "LXGW WenKai", "KaiTi", "Noto Serif SC", serif;
+  --script:"Caveat", "Klee One", cursive;
+  --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+  --sans:system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* Deep Cyanotype Blueprint Dark Mode */
+:root[data-theme="dark"]{
+  --desk:#09101a;
+  --paper:#0f1927;
+  --card:#152336;
+  --tint:#1a2b42;
+  --ink:#eaf2fb;
+  --ink-2:#b7cadf;
+  --muted:#7d98b6;
+  --faint:#4b6480;
+  --rule:#1e324a;
+  --rule-2:#2c4666;
+  --accent:#6db4f7;
+  --accent-soft:rgba(109,180,247,.14);
+  --accent-tape:rgba(109,180,247,.26);
+  --accent2:#f58a74;
+  --accent2-soft:rgba(245,138,116,.14);
+  --accent2-tape:rgba(245,138,116,.26);
+  --ok:#66d1a4;
+  --ok-soft:rgba(102,209,164,.13);
+  --ok-tape:rgba(102,209,164,.24);
+  --butter:#1a2433;
+  --butter-border:#334a68;
+  --hl-1:rgba(109,180,247,.22);
+  --hl-2:rgba(245,138,116,.22);
+  --grid-major:rgba(109,180,247,.12);
+  --grid-minor:rgba(109,180,247,.045);
+}
+
+*{box-sizing:border-box}
+html, body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--desk);
+  color:var(--ink);
+  font:15.5px/1.8 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ==================== TOP BAR ==================== */
+.topbar{
+  position:sticky;top:0;z-index:45;
+  min-height:calc(52px + env(safe-area-inset-top, 0px));
+  display:flex;align-items:center;gap:10px;
+  padding:env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px dashed var(--rule-2);
+}
+.brand-home-arrow{display:none;font:700 13px var(--mono)}
+.brand-name{white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--hand);color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none;opacity:.88}
+.brand-stamp{
+  font:600 14px/1 var(--mono);letter-spacing:.04em;padding:4px 8px;
+  border:1.5px solid var(--accent);border-radius:2px;color:var(--accent);
+  background:var(--accent-soft);
+}
+.brand-sub{color:var(--muted);font:400 12.5px var(--mono)}
+.spacer{flex:1}
+.mode-switch{display:inline-flex;padding:3px;background:var(--tint);border:1px solid var(--rule-2);border-radius:3px}
+.mode-btn{
+  border:0;background:transparent;color:var(--muted);
+  font:600 13px var(--hand);padding:4px 12px;border-radius:2px;cursor:pointer;
+}
+.mode-btn.active{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.util-btn{
+  display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 10px;
+  border:1px dashed var(--rule-2);border-radius:2px;background:transparent;color:var(--ink-2);
+  font:500 12.5px var(--sans);cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.util-btn:hover{border-color:var(--accent);color:var(--ink);background:var(--tint);text-decoration:none}
+.util-btn.active{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.util-btn .dot-cnt{font:600 11.5px var(--mono);color:var(--accent2)}
+.util-btn .kbd-hint{
+  font:600 10.5px var(--mono);padding:1px 4px;border:1px solid var(--rule-2);border-radius:2px;
+  color:var(--muted);background:var(--paper);line-height:1.1;
+}
+body.mode-ref #btn-rail, body.mode-ref #btn-focus{display:none}
+
+/* Edge Floating Tab when Left Rail is collapsed */
+.rail-edge-tab{
+  position:fixed;top:76px;left:0;z-index:42;
+  display:none;align-items:center;gap:5px;
+  padding:8px 11px 8px 9px;
+  background:color-mix(in srgb, var(--paper) 95%, transparent);
+  border:1px solid var(--accent);border-left:0;border-radius:0 3px 3px 0;
+  color:var(--accent);font:600 12.5px var(--mono);cursor:pointer;
+  box-shadow:3px 4px 14px rgba(0,0,0,.12);transition:all .16s;
+}
+.rail-edge-tab:hover{background:var(--accent);color:#fff;padding-left:13px}
+body.rail-collapsed:not(.mode-ref):not(.focus-mode) .rail-edge-tab{display:inline-flex}
+
+/* Focus Mode Exit Pill */
+.focus-exit{
+  position:fixed;top:14px;right:18px;z-index:50;
+  display:none;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:2px;
+  border:1px solid var(--accent);background:color-mix(in srgb, var(--paper) 94%, transparent);
+  color:var(--accent);font:600 12.5px var(--hand);cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.14);backdrop-filter:blur(8px);
+}
+.focus-exit:hover{background:var(--accent);color:#fff}
+body.focus-mode .focus-exit{display:inline-flex}
+
+/* ==================== BLUEPRINT WORKBENCH LAYOUT (CENTERED + COLLAPSIBLE RAIL) ==================== */
+.desk-spread{
+  width:min(96vw, 1340px);
+  margin:22px auto 84px;
+  display:grid;
+  grid-template-columns:256px minmax(0, 1fr);
+  gap:24px;
+  align-items:start;
+  transition:width .2s ease;
+}
+body.rail-collapsed .desk-spread{
+  grid-template-columns:minmax(0, 1fr);
+  width:min(94vw, 960px);
+}
+body.rail-collapsed .left-rail{display:none}
+
+/* Focus Reading Mode */
+body.focus-mode .topbar{
+  opacity:0;pointer-events:none;height:0;overflow:hidden;border:0;padding:0;
+}
+body.focus-mode .left-rail{display:none}
+body.focus-mode .desk-spread{
+  grid-template-columns:minmax(0, 1fr);
+  width:min(94vw, 920px);
+  margin-top:34px;
+}
+body.focus-mode .notebook{
+  padding:42px 54px 86px;
+  box-shadow:0 18px 46px rgba(0,0,0,.12);
+}
+body.focus-mode .bp-titleblock{opacity:.94}
+
+/* Left Rail + Pocket Formula Card */
+.left-rail{
+  position:sticky;top:72px;display:flex;flex-direction:column;gap:16px;
+  max-height:calc(100vh - 88px);overflow:auto;padding-right:2px;
+}
+.rail-card{
+  background:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-radius:2px;padding:15px 14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.07);
+}
+.rail-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:600 14px var(--hand);color:var(--ink);
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--rule-2);
+}
+.rail-hd-right{display:flex;align-items:center;gap:6px}
+.rail-hd .mini-cnt{font:600 11.5px var(--mono);color:var(--ok)}
+.rail-hide-btn{
+  border:1px solid var(--rule-2);background:var(--card);color:var(--muted);
+  font:600 11px var(--mono);padding:2px 6px;border-radius:2px;cursor:pointer;line-height:1.2;
+}
+.rail-hide-btn:hover{border-color:var(--accent);color:var(--accent)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:2px;
+  font:500 13px/1.35 var(--sans);color:var(--ink-2);transition:all .14s;
+}
+.toc-link:hover{background:var(--tint);text-decoration:none;color:var(--ink)}
+.toc-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc-num{font:600 13px var(--mono);color:var(--accent);width:20px;flex:none}
+.toc-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-stamp{font:700 11px var(--mono);color:var(--ok);opacity:0}
+.toc-link.is-mastered .toc-stamp{opacity:1}
+.toc-link.is-mastered .toc-txt{color:var(--muted)}
+.rail-filter{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;gap:6px}
+.rail-chip{
+  flex:1;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);
+  font:600 12px var(--hand);padding:5px 6px;border-radius:2px;cursor:pointer;
+}
+.rail-chip:hover{border-color:var(--accent);color:var(--accent)}
+.rail-chip.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+
+.pocket-card{
+  position:relative;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  padding:15px 14px 14px;box-shadow:0 4px 14px rgba(0,0,0,.10);transform:rotate(-.45deg);
+}
+.pocket-card::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(1.4deg);
+  width:56px;height:14px;background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.10) 5px 6px);
+}
+.pocket-card::after{
+  content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 55%, var(--butter)) 48%, var(--desk) 50%);
+  pointer-events:none;
+}
+.pocket-title{font:600 13.5px var(--hand);color:var(--accent);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.pocket-title span{font:500 10.5px var(--mono);color:var(--muted)}
+.pocket-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.pocket-list li{padding-bottom:7px;border-bottom:1px dashed var(--butter-border)}
+.pocket-list li:last-child{border-bottom:0;padding-bottom:0}
+.pocket-list b{display:block;font:600 12px var(--hand);color:var(--ink);margin-bottom:2px}
+.pocket-eq{font-size:12.5px;color:var(--accent)}
+
+/* ==================== MAIN BLUEPRINT SHEET ==================== */
+.notebook{
+  position:relative;
+  background-color:var(--paper);
+  background-image:var(--paper-bg-image);
+  background-size:var(--paper-bg-size);
+  border:1.5px solid var(--rule-2);
+  border-radius:2px;
+  box-shadow:3px 3px 0 0 var(--paper), 4px 4px 0 0 var(--rule-2), 0 18px 42px rgba(0,0,0,.11);
+  padding:38px 48px 78px;
+}
+/* Blueprint registration corner marks */
+.notebook::before{
+  content:"";position:absolute;top:-10px;left:46px;width:118px;height:20px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.10) 5px 6px);
+  border:1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  transform:rotate(-1.3deg);pointer-events:none;
+}
+
+/* Engineering Blueprint Title Block */
+.bp-titleblock{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 320px;
+  gap:24px;
+  border:1.5px solid var(--accent);
+  background:color-mix(in srgb, var(--card) 82%, transparent);
+  margin-bottom:30px;
+}
+.bp-tb-main{padding:20px 24px 18px}
+.bp-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bp-code{
+  font:600 12px var(--mono);letter-spacing:.05em;
+  color:var(--accent);padding:2px 8px;border:1px solid var(--accent);background:var(--accent-soft);
+}
+.bp-pantone{font:500 12px var(--mono);color:var(--muted)}
+.doodle-wrap{display:inline-flex;align-items:center;margin-left:auto;color:var(--accent)}
+h1.chapter-title{font:600 30px/1.25 var(--hand);margin:2px 0 8px;color:var(--ink)}
+.thesis-line{font:400 15px/1.75 var(--serif);color:var(--ink-2);margin:0}
+
+.bp-tb-grid{
+  border-left:1.5px solid var(--accent);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  font-size:12.5px;
+}
+.bp-cell{
+  padding:9px 12px;
+  border-bottom:1px solid var(--rule-2);
+  border-right:1px solid var(--rule-2);
+  display:flex;flex-direction:column;gap:2px;
+}
+.bp-cell:nth-child(2n){border-right:0}
+.bp-cell.span2{grid-column:1 / -1;border-right:0}
+.bp-cell:last-child{border-bottom:0}
+.bp-lbl{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bp-val{font:600 13px/1.35 var(--sans);color:var(--ink)}
+.bp-val.alert{color:var(--accent2)}
+.bp-val.ok{color:var(--ok)}
+
+/* ==================== SECTIONS & DERIVATION LADDER ==================== */
+section.beat{margin:0 0 46px;padding-top:24px;border-top:1.5px dashed var(--rule-2)}
+section.beat:first-of-type{border-top:0;padding-top:4px}
+.beat-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.beat-title-wrap{display:flex;align-items:baseline;gap:10px;min-width:0}
+.beat-idx{font:600 22px/1 var(--script);color:var(--accent);flex:none}
+.beat h2{font:600 22.5px/1.3 var(--hand);margin:0;color:var(--ink)}
+.prio-pill{
+  font:600 11px var(--mono);padding:2px 7px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.prio-pill.hot{background:var(--accent2-soft);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 34%, transparent)}
+.master-btn{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:2px;
+  border:1.5px dashed var(--rule-2);background:transparent;color:var(--muted);
+  font:600 12.5px var(--hand);cursor:pointer;transition:all .16s;
+}
+.master-btn:hover{border-color:var(--ok);color:var(--ok)}
+section.beat.mastered{margin-bottom:16px;padding-top:14px}
+section.beat.mastered .beat-body{display:none}
+section.beat.mastered .master-btn{background:var(--ok-soft);border:1.5px solid var(--ok);color:var(--ok);transform:rotate(-1.8deg)}
+.master-summary{display:none;font-size:13.8px;color:var(--muted);margin:4px 0 0 32px;padding:6px 0;border-bottom:1px dashed var(--rule)}
+section.beat.mastered .master-summary{display:block}
+body.hide-mastered section.beat.mastered{display:none}
+
+/* Clean Single-Flow Blueprint Body (Zero Right-Side Dead Space) */
+.beat-body{display:flex;flex-direction:column;gap:16px}
+.prose-wrap{max-width:860px;width:100%;margin:0 auto}
+.beat-body p{margin:0 0 14px;color:var(--ink-2);line-height:1.84}
+.beat-body strong{color:var(--ink);font-weight:600}
+.beat-body h3{font:600 17px/1.4 var(--hand);color:var(--ink);margin:20px 0 8px}
+.beat-body ul{margin:0 0 14px;padding-left:20px;color:var(--ink-2);line-height:1.82}
+.beat-body li{margin:6px 0}
+code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
+.hl{background:linear-gradient(transparent 52%, var(--hl-1) 52%, var(--hl-1) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.hl-2{background:linear-gradient(transparent 54%, var(--hl-2) 54%, var(--hl-2) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.katex-display{
+  margin:10px 0;padding:8px 12px;
+  background:color-mix(in srgb, var(--accent-soft) 36%, transparent);
+  border-radius:2px;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+}
+pre, pre code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Inline Engineering Spec Callout Strip (replaces orphaned right margin stickies) */
+.note-band{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;
+  margin:4px 0 6px;
+}
+.eng-callout{
+  padding:12px 15px;
+  background:color-mix(in srgb, var(--butter) 86%, var(--paper));
+  border:1px solid var(--butter-border);
+  border-top:2px solid var(--accent);
+  border-radius:2px;
+  font:400 13.5px/1.68 var(--hand);
+  color:var(--ink-2);
+}
+.eng-callout.coral{
+  background:color-mix(in srgb, var(--accent2-soft) 84%, var(--paper));
+  border-color:color-mix(in srgb, var(--accent2) 30%, transparent);
+  border-top-color:var(--accent2);
+}
+.eng-callout.teal{
+  background:color-mix(in srgb, var(--ok-soft) 84%, var(--paper));
+  border-color:color-mix(in srgb, var(--ok) 30%, transparent);
+  border-top-color:var(--ok);
+}
+.eng-callout .ec-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:600 12.8px var(--mono);color:var(--accent);margin-bottom:5px;letter-spacing:.02em;
+}
+.eng-callout.coral .ec-hd{color:var(--accent2)}
+.eng-callout.teal .ec-hd{color:var(--ok)}
+.eng-callout p{margin:0 0 6px;line-height:1.68}
+.eng-callout p:last-child{margin-bottom:0}
+
+/* Horizontal Multi-Column Recall Deck (replaces right-column vertical stack) */
+.recall-deck{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:16px;
+  margin:6px 0 4px;
+}
+
+/* De-boxed Derivation Ladder */
+.deriv-list{display:flex;flex-direction:column;margin:10px 0 18px}
+.deriv-step{
+  display:grid;
+  grid-template-columns:minmax(0, 1.32fr) minmax(0, .92fr);
+  gap:26px;
+  align-items:center;
+  padding:15px 2px 17px;
+  border-bottom:1px dashed var(--rule-2);
+}
+.deriv-step:last-child{border-bottom:0}
+.deriv-step-tag{
+  font:600 11.5px var(--mono);color:var(--accent);padding:2px 7px;
+  background:var(--accent-soft);border-radius:2px;display:inline-block;margin-bottom:6px;
+}
+.deriv-why{font:400 13.8px/1.72 var(--hand);color:var(--ink-2)}
+.deriv-why strong{color:var(--ink)}
+
+/* De-boxed Tables */
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13.8px;background:transparent}
+th{
+  text-align:left;font:600 13px var(--hand);color:var(--ink);padding:8px 9px;
+  border-top:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+}
+td{padding:8px 9px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:1px solid var(--rule-2)}
+
+/* Clinic cards for Pitfalls */
+.clinic-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:22px;margin:14px 0 20px}
+.clinic-card{border-top:2px solid var(--accent2);padding-top:10px}
+.clinic-hd{font:600 14.8px var(--hand);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;gap:8px}
+.clinic-hd span{font:600 11px var(--mono);color:var(--accent2);flex:none}
+.clinic-row{margin:6px 0;padding:6px 10px;border-radius:2px;font-size:13.4px;line-height:1.6;color:var(--ink-2)}
+.clinic-row.bad{background:color-mix(in srgb, var(--accent2-soft) 72%, transparent)}
+.clinic-row.good{background:color-mix(in srgb, var(--ok-soft) 72%, transparent)}
+
+/* Sticky Notes */
+.sticky{
+  position:relative;padding:14px 15px;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  box-shadow:0 4px 14px rgba(0,0,0,.09);font:400 13.2px/1.64 var(--hand);color:var(--ink-2);transform:rotate(.55deg);
+}
+.sticky::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.8deg);
+  width:50px;height:14px;background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.10) 5px 6px);
+}
+.sticky::after{
+  content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 55%, var(--butter)) 48%, var(--paper) 50%);
+  pointer-events:none;
+}
+.sticky.coral{background:var(--accent2-soft);border-color:color-mix(in srgb, var(--accent2) 32%, transparent);transform:rotate(-.5deg)}
+.sticky.coral::before{background:var(--accent2-tape);transform:translateX(-50%) rotate(1.8deg)}
+.sticky.coral::after{background:linear-gradient(135deg, color-mix(in srgb, var(--accent2) 24%, var(--accent2-soft)) 48%, var(--paper) 50%)}
+.sticky.teal{background:var(--ok-soft);border-color:color-mix(in srgb, var(--ok) 30%, transparent);transform:rotate(.4deg)}
+.sticky.teal::before{background:var(--ok-tape)}
+.sticky.teal::after{background:linear-gradient(135deg, color-mix(in srgb, var(--ok) 24%, var(--ok-soft)) 48%, var(--paper) 50%)}
+.sticky .sn-k{display:block;font:600 13px var(--hand);color:var(--accent);margin-bottom:4px}
+.sticky.coral .sn-k{color:var(--accent2)}
+.sticky.teal .sn-k{color:var(--ok)}
+.sticky p{margin:0 0 6px}
+.sticky p:last-child{margin-bottom:0}
+
+/* Productive Failure Prediction Slip (Non-punitive) */
+.pf-hook{
+  position:relative;margin:0 0 20px;padding:15px 18px 15px;background:var(--butter);
+  border:1px solid var(--butter-border);
+  border-top:3px solid color-mix(in srgb, var(--accent2) 65%, var(--butter-border));
+  border-radius:1px;box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+.pf-hook::before{
+  content:"";position:absolute;top:-8px;right:24px;width:62px;height:15px;
+  background:var(--accent2-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.10) 5px 6px);
+  transform:rotate(1.8deg);
+}
+.pf-tag{font:600 12.8px var(--hand);color:var(--accent2);margin-bottom:4px}
+.pf-q{font:500 14.5px/1.62 var(--sans);color:var(--ink);margin:0 0 10px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf-opt{
+  border:1px solid var(--butter-border);background:var(--card);color:var(--ink-2);
+  font:400 13.2px var(--sans);padding:6px 11px;border-radius:2px;cursor:pointer;transition:all .15s;text-align:left;
+}
+.pf-opt:hover{border-color:var(--accent);color:var(--ink)}
+.pf-opt.picked{border-color:var(--accent2);background:var(--accent2-soft);color:var(--ink);font-weight:500}
+.pf-opt.truth{border-color:var(--ok);background:var(--ok-soft);color:var(--ink);font-weight:600}
+.pf-reveal{display:none;margin-top:11px;padding-top:10px;border-top:1.5px dashed var(--butter-border);font-size:13.6px;color:var(--ink-2)}
+.pf-hook.done .pf-reveal{display:block}
+.pf-skip{margin-left:auto;border:0;background:none;font:400 12.5px var(--hand);color:var(--muted);cursor:pointer;padding:4px;text-decoration:underline}
+
+/* Collapsible folds */
+details.fold{margin:12px 0 16px;border-top:1px dashed var(--rule-2);border-bottom:1px dashed var(--rule-2);padding:0 2px}
+details.fold summary{
+  list-style:none;cursor:pointer;padding:10px 2px;font:600 14.2px var(--hand);color:var(--ink);
+  display:flex;align-items:center;gap:9px;user-select:none;
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"▸";font-size:12px;color:var(--accent);transition:transform .15s}
+details.fold[open] summary::before{transform:rotate(90deg)}
+details.fold summary .fold-meta{margin-left:auto;font:400 12px var(--mono);color:var(--muted)}
+details.fold .fold-in{padding:4px 4px 14px 18px}
+
+/* 3x5 Recall Flip Card (Zero auto-grading, Zero score bar) */
+.recall{
+  padding:13px 14px;border:1px solid var(--rule-2);border-top:3px double var(--accent);
+  border-radius:2px;background:var(--card);box-shadow:3px 3px 0 var(--tint);
+}
+.recall-label{font:600 11.5px var(--mono);color:var(--accent)}
+.recall-q{font:500 13.6px/1.6 var(--sans);color:var(--ink);margin:5px 0 10px}
+.recall-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-subtle{
+  border:1px solid var(--rule-2);background:transparent;color:var(--ink);
+  font:600 12px var(--hand);padding:4px 10px;border-radius:2px;cursor:pointer;
+}
+.btn-subtle:hover{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.recall-a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule-2);font-size:13px;line-height:1.62;color:var(--ink-2)}
+.recall.open .recall-a{display:block}
+.recall-got{display:none;font:600 12px var(--hand);color:var(--muted);cursor:pointer;border:0;background:none;padding:3px 5px}
+.recall.open .recall-got{display:inline-flex;align-items:center;gap:4px}
+.recall.memorized{border-color:var(--ok);background:var(--ok-soft)}
+.recall.memorized .recall-got{color:var(--ok)}
+
+/* Interactive Blueprint Stage */
+.stage{
+  margin:14px 0 6px;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  border-top:2px solid var(--accent);
+  border-bottom:1.5px solid var(--rule-2);
+  border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+  border-radius:2px;
+  padding:16px 18px 18px;
+}
+.stage-hd{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px dashed var(--rule-2);
+}
+.stage-title{font:600 16px var(--hand);color:var(--ink)}
+.stage-sub{font:500 12px var(--mono);color:var(--muted)}
+.stage-bar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;
+}
+.pill-btn{
+  border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-2);
+  font:600 12.5px var(--hand);padding:5px 11px;border-radius:2px;cursor:pointer;transition:all .14s;
+}
+.pill-btn:hover{border-color:var(--accent);color:var(--accent)}
+.pill-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill-btn.coral{border-color:var(--accent2);color:var(--accent2);background:var(--accent2-soft)}
+.pill-btn.coral:hover{background:var(--accent2);color:#fff}
+.ctrl-grid{
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+  gap:10px 16px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);
+}
+.ctrl-item{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.ctrl-item label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px}
+.ctrl-item label b{color:var(--accent)}
+.ctrl-item input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout-strip{
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));
+  gap:8px;margin-top:10px;padding:10px 12px;background:var(--tint);border-radius:2px;
+  font-family:var(--mono);font-size:12px;color:var(--ink-2);
+}
+.ro-box span{display:block;font-size:10.5px;color:var(--muted)}
+.ro-box b{font-size:13.5px;color:var(--ink)}
+.ro-box b.c-blue{color:var(--accent)}
+.ro-box b.c-coral{color:var(--accent2)}
+.ro-box b.c-teal{color:var(--ok)}
+.svg-wrap{width:100%;max-width:100%;overflow:hidden}
+.svg-wrap svg, .stage svg{display:block;max-width:100%;width:100%;height:auto;user-select:none}
+.mobile-rail-links{display:none}
+
+/* Checklist pad */
+.chk-pad{border-top:2px solid var(--accent);border-bottom:1px solid var(--rule-2);margin:14px 0}
+.chk-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 4px;border-bottom:1px dashed var(--rule-2);font:600 14.5px var(--hand);color:var(--ink);
+}
+.chk-hd span{font:600 12px var(--mono);color:var(--accent)}
+.chk-pad label{
+  display:flex;gap:10px;align-items:flex-start;padding:9px 4px;
+  border-bottom:1px dashed var(--rule);cursor:pointer;font-size:13.8px;color:var(--ink-2);
+}
+.chk-pad label:last-child{border-bottom:0}
+.chk-pad label input{margin-top:4px;accent-color:var(--accent);flex:none}
+.chk-pad label.done{color:var(--muted)}
+.chk-pad label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ==================== QUICK REFERENCE VIEW (DIATAXIS) ==================== */
+.ref-view{display:none;width:min(96vw, 1380px);margin:24px auto 80px}
+body.mode-ref .desk-spread{display:none}
+body.mode-ref .ref-view{display:block}
+.ref-board{
+  background-color:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border:1.5px solid var(--rule-2);border-radius:2px;
+  box-shadow:3px 3px 0 var(--paper), 4px 4px 0 var(--rule-2), 0 12px 32px rgba(0,0,0,.10);
+  padding:32px 36px 44px;
+}
+.ref-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;margin-top:20px}
+.ref-card{
+  position:relative;padding:22px 22px 18px;background:var(--card);
+  border:1px solid var(--rule-2);border-top:3px double var(--accent);border-radius:2px;box-shadow:3px 3px 0 var(--tint);
+}
+.ref-card::before{
+  content:"";position:absolute;top:-9px;left:22px;width:76px;height:16px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.10) 5px 6px);
+  transform:rotate(-1.4deg);
+}
+.ref-card.c2{border-top-color:var(--accent2)}
+.ref-card.c2::before{background:var(--accent2-tape);transform:rotate(1.4deg)}
+.ref-card h3{
+  font:600 17.5px var(--hand);margin:0 0 10px;padding-bottom:8px;border-bottom:1px dashed var(--rule);
+  display:flex;justify-content:space-between;align-items:baseline;color:var(--ink);
+}
+.ref-card h3 span{font:600 11.5px var(--mono);color:var(--accent)}
+.ref-card.c2 h3 span{color:var(--accent2)}
+.ref-card ul{margin:0;padding-left:18px;font-size:13.8px;color:var(--ink-2)}
+.ref-card li{margin:7px 0}
+
+/* ==================== DRAWER ==================== */
+.drawer-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(8,12,20,.50)}
+.drawer-backdrop.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(440px, 92vw);
+  background:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border-left:1.5px dashed var(--rule-2);padding:24px 26px 40px;overflow:auto;
+  transform:translateX(102%);transition:transform .22s ease;
+}
+.drawer.open{transform:none}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:14px;border-bottom:1.5px dashed var(--rule-2)}
+.drawer-hd h3{font:600 19px var(--hand);margin:0;color:var(--ink)}
+.drawer-list{list-style:none;margin:0;padding:0}
+.drawer-list li{
+  padding:12px 14px;margin-bottom:10px;background:var(--butter);
+  border:1px solid var(--butter-border);border-radius:1px;box-shadow:0 3px 10px rgba(0,0,0,.08);
+  font-size:13.8px;color:var(--ink-2);line-height:1.65;
+}
+.drawer-list li.urgent{background:var(--accent2-soft);border-color:color-mix(in srgb, var(--accent2) 38%, transparent)}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1180px){
+  .desk-spread, body.rail-collapsed .desk-spread{grid-template-columns:1fr;width:min(96vw, 980px)}
+  .rail-edge-tab{display:none !important}
+  .left-rail{
+    display:flex !important;
+    position:fixed;top:calc(52px + env(safe-area-inset-top, 0px));left:0;bottom:0;z-index:65;
+    width:min(300px, 84vw);max-height:none;padding:16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    background:var(--desk);border-right:1.5px dashed var(--rule-2);
+    transform:translateX(-105%);transition:transform .2s ease;
+  }
+  .left-rail.open{transform:none;box-shadow:8px 0 32px rgba(0,0,0,.32)}
+}
+@media (max-width: 900px){
+  .bp-titleblock, .ref-grid, .deriv-step, .clinic-grid, .note-band, .recall-deck{grid-template-columns:1fr}
+  .bp-tb-grid{border-left:0;border-top:1.5px solid var(--accent)}
+  .notebook, body.focus-mode .notebook{padding:24px 20px 54px}
+}
+@media (max-width: 768px){
+  html{scroll-padding-top:calc(62px + env(safe-area-inset-top, 0px))}
+  .topbar{
+    min-height:calc(50px + env(safe-area-inset-top, 0px));
+    padding:env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+    gap:6px;flex-wrap:nowrap;
+  }
+  .brand{gap:6px;min-width:0}
+  .brand-home-arrow{display:inline}
+  .brand-name, .brand-sub{display:none}
+  .brand-stamp{padding:6px 8px;font-size:12.5px;min-height:40px;display:inline-flex;align-items:center}
+  .util-btn{min-width:40px;min-height:40px;height:40px;padding:0 9px;justify-content:center}
+  .util-btn .u-txt, .util-btn .kbd-hint{display:none}
+  #btn-focus, #btn-md-top{display:none}
+  .mode-switch{padding:2px}
+  .mode-btn{min-height:36px;padding:4px 9px;font-size:12.5px}
+  .mobile-rail-links{
+    display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule-2);
+  }
+  .mobile-rail-links a, .mobile-rail-links button{
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+    border:1px dashed var(--rule-2);border-radius:2px;background:var(--card);color:var(--ink);
+    font:600 13.5px var(--hand);cursor:pointer;text-decoration:none;
+  }
+  .desk-spread, body.rail-collapsed .desk-spread, body.focus-mode .desk-spread{
+    width:100%;margin:0 0 44px;gap:0;
+  }
+  .ref-view{width:100%;margin:0 0 44px}
+  .notebook, body.focus-mode .notebook{
+    border-left:0;border-right:0;border-top:0;border-radius:0;box-shadow:none;
+    padding:20px 15px calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+  .notebook::before{display:none}
+  .ref-board{
+    border-left:0;border-right:0;border-top:0;border-radius:0;box-shadow:none;
+    padding:20px 15px calc(42px + env(safe-area-inset-bottom, 0px));
+  }
+  body{font-size:15.5px;line-height:1.78}
+  .beat-body p, .beat-body ul{line-height:1.8}
+  .bp-tb-main{padding:15px 14px 14px}
+  .bp-titleblock{margin-bottom:22px}
+  h1.chapter-title{font-size:23px;line-height:1.3}
+  .thesis-line{font-size:14.5px;line-height:1.7}
+  section.beat{margin-bottom:34px;padding-top:20px}
+  .beat-hd{flex-wrap:wrap;gap:8px}
+  .beat h2{font-size:19.5px}
+  .master-btn, .pill-btn, .pf-opt, .btn-subtle, .rail-chip{min-height:40px}
+  .toc-link{min-height:42px;padding:8px 10px}
+  .chk-pad label{padding:11px 4px}
+  .chk-pad label input{width:18px;height:18px}
+  .stage{padding:12px 11px 14px}
+  .stage-bar{gap:6px}
+  .stage-bar .spacer{display:none}
+  .pill-btn{padding:6px 10px;font-size:12.5px}
+  .ctrl-grid{grid-template-columns:1fr;gap:12px}
+  .ctrl-item input[type=range]{height:32px}
+  .readout-strip{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .tbl-wrap table{min-width:520px}
+  .focus-exit{top:calc(10px + env(safe-area-inset-top, 0px));right:10px;min-height:40px}
+}
+@media (max-width: 640px){
+  #btn-ddl{padding:0 7px}
+  .bp-tb-grid{grid-template-columns:1fr}
+  .bp-cell{border-right:0}
+  .ref-card{padding:18px 15px 15px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="util-btn" id="btn-rail" type="button" title="收起或展开左侧蓝图目录（快捷键 [）" aria-label="目录">☰ <span class="u-txt" id="rail-btn-txt">收起目录</span><span class="kbd-hint">[</span></button>
+  <a class="brand" href="./index.html" title="返回 2027 期末总览书桌">
+    <span class="brand-stamp"><span class="brand-home-arrow">← </span>PHYS-C</span>
+    <span class="brand-name">AP Physics C: Mechanics</span>
+    <span class="brand-sub">· PANTONE 19-4052 Classic Blue</span>
+  </a>
+  <div class="spacer"></div>
+  <a class="util-btn" id="btn-md-top" href="./reader.html?doc=08_AP_Physics_C_Mechanics_复习笔记.md" title="在线阅读精简 Markdown 完整笔记">📄 <span class="u-txt">Markdown 笔记</span></a>
+  <div class="mode-switch" role="tablist">
+    <button class="mode-btn active" id="btn-explain" type="button">精读</button>
+    <button class="mode-btn" id="btn-ref" type="button">速查</button>
+  </div>
+  <button class="util-btn" id="btn-focus" type="button" title="纯净专注阅读（隐藏侧栏与顶栏，按 Esc 退出）">◎ <span class="u-txt">专注阅读</span></button>
+  <button class="util-btn" id="btn-ddl" type="button" aria-label="DDL 与核对">📌 <span class="u-txt">DDL &amp; 核对</span><span class="dot-cnt">3</span></button>
+  <button class="util-btn" id="btn-theme" type="button" aria-label="切换日间蓝图与夜间晒图">☀</button>
+</header>
+
+<button class="rail-edge-tab" id="btn-rail-edge" type="button" title="展开蓝图目录（快捷键 [）">▸ 目录 [</button>
+<button class="focus-exit" id="btn-focus-exit" type="button" title="退出专注阅读（按 Esc）">✕ 退出专注 [Esc]</button>
+
+<div class="desk-spread">
+  <!-- LEFT RAIL -->
+  <aside class="left-rail" id="left-rail">
+    <div class="rail-card">
+      <div class="rail-hd">
+        <span>蓝图索引</span>
+        <span class="rail-hd-right">
+          <span class="mini-cnt" id="master-cnt">0/6 已盖章</span>
+          <button class="rail-hide-btn" id="btn-rail-inner" type="button" title="收起左侧目录">◂</button>
+        </span>
+      </div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link active" href="#s1" data-toc="s1"><span class="toc-num">01</span><span class="toc-txt">考纲坐标与公式表边界</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s2" data-toc="s2"><span class="toc-num">02</span><span class="toc-txt">动量冲量与质心碰撞 (U4)</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s3" data-toc="s3"><span class="toc-num">03</span><span class="toc-txt">变力做功与势能井 U(x) (U3)</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s4" data-toc="s4"><span class="toc-num">04</span><span class="toc-txt">阻力微分方程与弹簧 (U2)</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s5" data-toc="s5"><span class="toc-num">05</span><span class="toc-txt">运动学微积分与实验线性化</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s6" data-toc="s6"><span class="toc-num">06</span><span class="toc-txt">丢分诊所与 FRQ 自查单</span><span class="toc-stamp">✓</span></a></li>
+      </ul>
+      <div class="rail-filter">
+        <button class="rail-chip" id="btn-only-todo" type="button">只看未掌握</button>
+        <button class="rail-chip" id="btn-expand-all" type="button">展开折页</button>
+      </div>
+      <div class="mobile-rail-links">
+        <a href="./reader.html?doc=08_AP_Physics_C_Mechanics_复习笔记.md">📄 在线阅读 Markdown 完整笔记</a>
+        <a href="./index.html">← 返回 2027 期末总览书桌</a>
+      </div>
+    </div>
+
+    <div class="pocket-card">
+      <div class="pocket-title">随身微积分公式口袋 <span>CALC-5</span></div>
+      <ul class="pocket-list">
+        <li><b>保守力与势能互逆</b><span class="pocket-eq">$F_x = -\dfrac{dU}{dx},\ \Delta U = -\int F_x\,dx$</span></li>
+        <li><b>变力做功与动能定理</b><span class="pocket-eq">$W = \int \vec{F}\cdot d\vec{r} = \Delta K$</span></li>
+        <li><b>线性阻力微分方程</b><span class="pocket-eq">$m\dfrac{dv}{dt} = mg - bv,\ \tau=\dfrac{m}{b}$</span></li>
+        <li><b>冲量-动量积分</b><span class="pocket-eq">$\vec{J} = \int_{t_1}^{t_2}\vec{F}_{\text{net}}\,dt = \Delta\vec{p}$</span></li>
+        <li><b>系统质心速度</b><span class="pocket-eq">$\vec{v}_{\text{cm}} = \dfrac{\sum m_i\vec{v}_i}{\sum m_i} = \dfrac{\vec{p}_{\text{sys}}}{M}$</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN NOTEBOOK SHEET -->
+  <main class="notebook" id="notebook">
+    <!-- ENGINEERING TITLE BLOCK -->
+    <header class="bp-titleblock">
+      <div class="bp-tb-main">
+        <div class="bp-meta-row">
+          <span class="bp-code">DWG NO. APC-M-2027F</span>
+          <span class="bp-pantone">PANTONE 19-4052 Classic Blue · 5mm Blueprint · derivation</span>
+          <span class="doodle-wrap" aria-hidden="true">
+            <svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20 H31 M6 22 V3"/>
+              <path d="M8 17 C13 6, 19 6, 28 11" stroke-dasharray="2.5 2"/>
+              <path d="M18 9 L26 15 M23 15 L26 15 L25 12"/>
+            </svg>
+          </span>
+        </div>
+        <h1 class="chapter-title">AP Physics C: Mechanics 期末微积分建模蓝图</h1>
+        <p class="thesis-line">跳过 AP Physics 1 代数基础，聚焦本学期 Unit 1 至 Unit 4 专属微积分推导、势能井矢量直觉、碰撞质心守恒与实验线性化。</p>
+      </div>
+      <div class="bp-tb-grid">
+        <div class="bp-cell">
+          <span class="bp-lbl">Exam Date</span>
+          <span class="bp-val">2027-01-08 (周五)</span>
+        </div>
+        <div class="bp-cell">
+          <span class="bp-lbl">Time / Duration</span>
+          <span class="bp-val">09:00–10:30 · 90m</span>
+        </div>
+        <div class="bp-cell">
+          <span class="bp-lbl">Room Alert</span>
+          <span class="bp-val alert">Room 412 ⚠️ 原 413</span>
+        </div>
+        <div class="bp-cell">
+          <span class="bp-lbl">Invigilators</span>
+          <span class="bp-val">尹璐 / 吴元 (27人)</span>
+        </div>
+        <div class="bp-cell span2">
+          <span class="bp-lbl">Verified Scope</span>
+          <span class="bp-val ok">考 Unit 1–4 (重 U4/U3/U2.9) ｜ 不考 Unit 5–7</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 01: SCOPE ==================== -->
+    <section class="beat" id="s1" data-sec="s1">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">01.</span>
+          <h2>考纲坐标与公式表边界</h2>
+          <span class="prio-pill">SCOPE</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心范围锁定 Unit 1 至 Unit 4（重 Unit 4 动量与 Unit 3 能量），Unit 5 转动及 Unit 6–7 未教不考。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <p>按全学期 W1–W17 作业、3 次月考与期中卷、12/23 Energy Lab 及 <code>00_Introduction_for_G10_APC-M.pdf</code> 核实，本学期实际止步于 <strong>Unit 4 Linear Momentum</strong>，Final Exam 占总评 <strong>20%</strong>。</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>状态与优先级</th><th>单元</th><th>必攻微积分 / 建模核心</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong class="hl-2">P1 最高优先</strong></td><td>Unit 4 · Linear Momentum</td><td>冲量积分 $\int F(t)\,dt$（含指数广义积分）、$p(t)$ 凹凸性、$\vec{v}_{\text{cm}}$ 守恒、弹簧最大压缩共速、1D/2D 碰撞与弹道摆</td></tr>
+                <tr><td><strong class="hl-2">P1 极高优先</strong></td><td>Unit 3 · Work &amp; Energy</td><td>变力做功 $\int\vec{F}\cdot d\vec{r}$、$F_x=-dU/dx$（非线性弹簧）、$U(x)$ 平衡稳定性与折返点、斜面撞弹簧与系统边界</td></tr>
+                <tr><td><strong class="hl">P2 专项攻坚</strong></td><td>Unit 2 · Dynamics 进阶</td><td>线性阻力分离变量 ODE（下落/水平减速）、二次阻力 $v_T$、串并联与三次弹簧线性化、叠放双摩擦面</td></tr>
+                <tr><td><strong>P3 快速查漏</strong></td><td>Unit 1 · Kinematics 进阶</td><td>$x\leftrightarrow v\leftrightarrow a$ 微积分、路程 $\int|v|\,dt$、$a=v\frac{dv}{dx}$、曲线隐式求导、2D 相对速度与抛体线性化</td></tr>
+                <tr><td><strong>明确不考</strong></td><td>Unit 5 / 6 / 7</td><td><strong>转动运动学、力矩、转动惯量积分 $I=\int r^2 dm$、角动量、滚动、SHM 简谐振动本学期均未开讲</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-band">
+            <div class="eng-callout coral">
+              <div class="ec-hd"><span>⚠️ 12/27 20:00 硬截止与改错</span><span>WEEK 17</span></div>
+              <p><strong>Week 17 Momentum Review</strong> 是老师明示的 Final Review 第一部分。提交前务必修正本地 <code>w17 MCQ.pdf</code> <strong>Q4</strong>：当前选了 (A) 0，应改为 <strong>(C) 36 J</strong>（第一撞弹性零损，第二撞粘连由 72 J 降至 36 J），FRQ Q1(a) 补出梯形面积算式。</p>
+            </div>
+            <div class="eng-callout">
+              <div class="ec-hd"><span>考前向尹老师确认 2 件事</span><span>CHECK</span></div>
+              <p>1. 期末权重是 Unit 1–4 均衡，还是偏重 Unit 3–4？</p>
+              <p>2. 是否发官方 Equation Sheet，以及 $g$ 统一用 <code>9.8</code> 还是 <code>10</code>？</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>官方 Equation Sheet 给什么 vs 考场必须秒推的 5 条公式 <span class="fold-meta">CED p.204–206</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>公式表已给</strong>：SUVAT、$\Delta x=\int v\,dt$、$\Delta v=\int a\,dt$、$\vec{x}_{\text{cm}}$、$\vec{v}_{\text{cm}}$、$F_s=-k\Delta x$、$W=\int\vec{F}\cdot d\vec{r}$、$\Delta U=-\int\vec{F}_{\text{cf}}\cdot d\vec{r}$、$F_x=-dU/dx$、$\vec{J}=\int\vec{F}_{\text{net}}\,dt=\Delta\vec{p}$ 与基础微积分表。</li>
+                <li><strong>公式表没有（必须秒记或 2 行秒推）</strong>：① 线性阻力指数解 $v_T(1-e^{-t/\tau})$ 与 $v_0 e^{-t/\tau}$ ② $K=p^2/(2m)$ ③ 1D 弹性碰撞相对速度反向 $v_{1i}-v_{2i}=-(v_{1f}-v_{2f})$ ④ 串联弹簧 $1/k_{\text{eq}}=\sum 1/k_n$ ⑤ 灰区了解项：功率 $P=\vec{F}\cdot\vec{v}$、连续体质心 $x_{\text{cm}}=\frac{1}{M}\int x\,dm$ 与引力势能 $U_G=-GMm/r$（无独立作业）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: UNIT 4 MOMENTUM ==================== -->
+    <section class="beat" id="s2" data-sec="s2">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">02.</span>
+          <h2>动量微积分、冲量积分与质心碰撞</h2>
+          <span class="prio-pill hot">UNIT 4 · P1</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">无外合冲量则总动量与质心速度全程恒定，双体弹簧最大压缩瞬间共速 $v_{\text{cm}}$，1D 弹性碰撞用相对速度反向秒解。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <!-- Productive Failure Slip #1 -->
+          <div class="pf-hook" data-pf="pf1">
+            <div class="pf-tag">先猜一猜 · 10 秒物理直觉（无计分）</div>
+            <p class="pf-q">光滑水平面上，滑块 A（质量 $m_A$、初速 $v_0$）撞击静止滑块 B（质量 $m_B$，左侧装有轻弹簧）。在弹簧被压缩到<strong>最短瞬间</strong>，系统总动量与两物块速度满足什么关系？</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">总动量变小，因为动能转成了弹性势能</button>
+              <button class="pf-opt" type="button" data-truth="1">总动量仍为 $m_A v_0$，两物块瞬时共速 $v_{\text{cm}}$</button>
+              <button class="pf-opt" type="button">总动量不变，但此时滑块 A 速度瞬间归零</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal">
+              <strong>第一性原理</strong>：弹簧弹力是系统内力（$\vec{F}_{AB}=-\vec{F}_{BA}$），水平合外力为零，因此无论能量在 $K$ 与 $U_s$ 间怎么转换，总动量全程严格等于 $m_A v_0$。间距取极小值等价于相对速度为零，故 $v_A = v_B = v_{\text{cm}} = \frac{m_A v_0}{m_A + m_B}$。
+            </div>
+          </div>
+
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 1 · 动量导数与凹凸性</span>
+                $$\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt}, \qquad \frac{d^2 p}{dt^2} = \frac{dF_{\text{net}}}{dt}, \qquad K = \frac{p^2}{2m}$$
+              </div>
+              <div class="deriv-why">
+                <strong>直觉判据</strong>：即使 $F(t)$ 曲线自身下凹（增长变慢），只要 $F > 0$ 且仍在递增，$p(t)$ 的切线斜率就在增大，因此 $p(t)$ 图必为<strong>上凹（concave up）</strong>。等动量轻者动能大，等动能重者动量大。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 2 · 冲量积分与衰减广义积分</span>
+                $$\vec{J} = \Delta\vec{p} = \int_{t_1}^{t_2}\vec{F}_{\text{net}}(t)\,dt \xrightarrow{F_0 e^{-bt}} J_\infty = \int_0^{\infty} F_0 e^{-bt}\,dt = \frac{F_0}{b}$$
+              </div>
+              <div class="deriv-why">
+                <strong>假设与防错</strong>：冲量是 $F(t)$ 图像的有向面积，未知初速也能求 $\Delta p$。一维反弹必须设正方向带负号，$|\Delta p| = m(|v_f| + |v_i|)$。二维斜碰按 $x, y$ 分量独立积分。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 3 · 质心速度与弹簧最大弹性势能</span>
+                $$v_{\text{cm}} = \frac{m_1 v_{1i} + m_2 v_{2i}}{m_1 + m_2}, \qquad U_{s,\max} = K_i - \frac{1}{2}(m_1+m_2)v_{\text{cm}}^2$$
+              </div>
+              <div class="deriv-why">
+                <strong>能量差等价性</strong>：最大压缩瞬间存入弹簧的能量，恰好等于两物体发生完全非弹性粘连时的动能损失 $\frac{1}{2}\mu(v_{1i}-v_{2i})^2$（其中约化质量 $\mu=\frac{m_1 m_2}{m_1+m_2}$）。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 4 · 1D 弹性碰撞秒杀公式与极限检验</span>
+                $$v_{1i} - v_{2i} = -(v_{1f} - v_{2f}) \xrightarrow{v_{2i}=0} v_{1f}=\frac{m_1-m_2}{m_1+m_2}v_{1i},\ v_{2f}=\frac{2m_1}{m_1+m_2}v_{1i}$$
+              </div>
+              <div class="deriv-why">
+                <strong>三大极限检验</strong>：① $m_1=m_2$ 交换速度 ② $m_1\ll m_2$ 原速反弹 ③ $m_1\gg m_2$ 轻球获 $2v_{1i}$。用相对速度反向联立线性方程，彻底避开二次方程错算。
+              </div>
+            </div>
+          </div>
+
+          <div class="eng-callout">
+            <div class="ec-hd"><span>蓝图检验 · 符号不丢分</span><span>SIGN DISCIPLINE</span></div>
+            <p>1D 动量题动笔先写 <code>Right = +x</code>。W16 FRQ Q2 曾心算用了负号却在式子里写成 <code>+0.12</code>，AP FRQ 过程写错符号直接扣步骤分。</p>
+          </div>
+
+          <details class="fold">
+            <summary>弹道摆两段分界、2D 斜碰坐标与变质量喷水小车 <span class="fold-meta">W15–W17 综合模板</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>弹道摆 / 碰撞接斜面</strong>：阶段 1（瞬间碰撞）仅用动量守恒求共速，绝不写 $\frac{1}{2}m v_0^2 = (m+M)gh$。阶段 2（共同上摆或滑上光滑斜面）才用机械能守恒 $h = v_f^2/(2g)$。</li>
+                <li><strong>2D 斜碰书写纪律</strong>：沿初速度建 $+x$ 轴，列出 $m_1 v_0 = m_1 v_1'\cos\theta_1 + m_2 v_2'\cos\theta_2$ 与 $0 = m_1 v_1'\sin\theta_1 - m_2 v_2'\sin\theta_2$，纵分量务必全用 $\sin$（不可因为 $45^\circ$ 偷写 $\cos$）。</li>
+                <li><strong>变质量开放系统</strong>：恒速漏水/落沙小车 $p=mv$ 随系统质量增减。喷水推进小车每 $\Delta t$ 获相等推力冲量，因剩余质量减小，加速度 $a=F/m(t)$ 随时间递增。</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="recall-deck">
+            <div class="recall" data-rid="r1">
+              <span class="recall-label">RECALL · 01</span>
+              <div class="recall-q">物体由静止受合外力 $F(t) > 0$ 作用，且 $F(t)$ 随时间递增但斜率逐渐变小（图像下凹）。动量 $p(t)$ 曲线是上凹还是下凹？</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a"><strong>上凹（concave up）</strong>。因为 $dp/dt = F(t)$ 且 $d^2p/dt^2 = dF/dt > 0$，只要力在增大，$p(t)$ 的切线斜率就持续变陡。</div>
+            </div>
+            <div class="recall" data-rid="r2">
+              <span class="recall-label">RECALL · 02</span>
+              <div class="recall-q">三个相同的 4 kg 木块在光滑桌面排成一行，块 1 以 6 m/s 弹性撞块 2，随后块 2 撞击并粘连块 3。全程质心速度与总动能损失各是多少？</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">$v_{\text{cm}} = \frac{4\times 6}{12} = 2.0\text{ m/s}$ 全程不变。第一撞弹性不损能（块 2 得 6 m/s），第二撞粘连末速 3 m/s，动能从 72 J 变为 36 J，<strong>净损失 36 J</strong>。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE STAGE 1: COLLISION + CM + IMPULSE F(t) -->
+        <div class="stage" id="stage-col">
+            <div class="stage-hd">
+              <span class="stage-title">交互蓝图舞台 01 · 碰撞动量守恒、质心轨迹 $\vec{v}_{\text{cm}}$ 与冲量 $F(t)$</span>
+              <span class="stage-sub">拖动滑块改变质量与初速，观察质心菱形全程匀速运动与等大反向冲量面积</span>
+            </div>
+            <div class="stage-bar">
+              <button class="pill-btn active" type="button" data-colmode="elastic">弹性碰撞 (e = 1)</button>
+              <button class="pill-btn" type="button" data-colmode="inelastic">完全非弹性粘连 (e = 0)</button>
+              <button class="pill-btn" type="button" data-colmode="spring">双体-弹簧缓冲（共速峰值）</button>
+              <span class="spacer"></span>
+              <button class="pill-btn coral" type="button" id="col-play">▶ 播放</button>
+              <button class="pill-btn" type="button" id="col-mid">停在最大压缩瞬间</button>
+              <button class="pill-btn" type="button" id="col-reset">↺ 重置</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="svg-col" viewBox="0 0 920 315" role="img" aria-label="碰撞质心与冲量动态蓝图"></svg>
+            </div>
+            <div class="ctrl-grid">
+              <div class="ctrl-item"><label><span>滑块 1 质量 $m_1$</span><b id="val-m1">2.0 kg</b></label><input id="sl-m1" type="range" min="1" max="6" step="0.5" value="2"></div>
+              <div class="ctrl-item"><label><span>滑块 2 质量 $m_2$</span><b id="val-m2">4.0 kg</b></label><input id="sl-m2" type="range" min="1" max="6" step="0.5" value="4"></div>
+              <div class="ctrl-item"><label><span>初速 $v_{1i}$</span><b id="val-v1i">+6.0 m/s</b></label><input id="sl-v1i" type="range" min="1" max="8" step="0.5" value="6"></div>
+              <div class="ctrl-item"><label><span>初速 $v_{2i}$</span><b id="val-v2i">0.0 m/s</b></label><input id="sl-v2i" type="range" min="-4" max="3" step="0.5" value="0"></div>
+            </div>
+            <div class="readout-strip" id="col-readout">
+              <div class="ro-box"><span>质心速度 $v_{\text{cm}}$ (恒定)</span><b class="c-blue" id="ro-vcm">+2.00 m/s</b></div>
+              <div class="ro-box"><span>当前总动量 $p_{\text{sys}}$</span><b class="c-blue" id="ro-ptot">+12.0 kg·m/s</b></div>
+              <div class="ro-box"><span>实时速度 $v_1 \mid v_2$</span><b id="ro-vs">+6.00 | 0.00 m/s</b></div>
+              <div class="ro-box"><span>累计冲量 $|J_{12}| = |J_{21}|$</span><b class="c-coral" id="ro-imp">0.00 N·s</b></div>
+              <div class="ro-box"><span>动能 / 弹性或热耗能</span><b class="c-teal" id="ro-ene">K=36.0 J | Δ=0.0 J</b></div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: UNIT 3 WORK & U(x) ==================== -->
+    <section class="beat" id="s3" data-sec="s3">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">03.</span>
+          <h2>变力做功与势能井 $U(x)$ 微积分分析</h2>
+          <span class="prio-pill hot">UNIT 3 · P1</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">非线性势能必用 $F=-dU/dx$ 求力，平衡点看 $U'=0$、稳定看 $U''>0$，斜面撞弹簧最大动能位置在 $kx=mg\sin\theta$。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <!-- Productive Failure Slip #2 -->
+          <div class="pf-hook" data-pf="pf2">
+            <div class="pf-tag">先猜一猜 · Eason 3rd MT 前高频陷阱（无计分）</div>
+            <p class="pf-q">天花板悬挂一根非理想弹簧，势能满足 $U_s(\Delta y) = \frac{1}{2}k(\Delta y)^3$（$k = 100\text{ N/m}^2$）。下挂 $m = 0.6\text{ kg}$ 物块静止平衡时，伸长量 $\Delta y$ 约为多少？（取 $g = 10\text{ m/s}^2$）</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">0.06 m（套用 $k\Delta y = mg$）</button>
+              <button class="pf-opt" type="button" data-truth="1">0.20 m（先求导 $F_s = -\frac{3}{2}k(\Delta y)^2$）</button>
+              <button class="pf-opt" type="button">0.35 m（令 $\frac{1}{2}k(\Delta y)^3 = mg\Delta y$）</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal">
+              <strong>致命区分</strong>：非二次势能绝不能套线性胡克定律，也不能在<strong>静止平衡态</strong>套无阻尼能量守恒（阻尼耗散了能量，最低点才是 $\frac{1}{2}k(\Delta y)^3=mg\Delta y$）。必须求导得 $|F_s|=\frac{3}{2}k(\Delta y)^2 = mg \Rightarrow \Delta y = \sqrt{\frac{2(0.6)(10)}{3(100)}} = 0.20\text{ m}$。
+            </div>
+          </div>
+
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 1 · 动能定理 FRQ 标准微积分推导</span>
+                $$W_{\text{net}} = \int_{x_i}^{x_f} m\frac{dv}{dt}\,dx = \int_{v_i}^{v_f} m v\,dv = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2 = \Delta K$$
+              </div>
+              <div class="deriv-why">
+                <strong>适用范围</strong>：对任意恒力、变力、保守与非保守力均成立。只要不问时间只关联路程与速率，优先切入动能定理。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 2 · 路径点积与正交零功</span>
+                $$W = \int_{\vec{r}_i}^{\vec{r}_f} \vec{F}\cdot d\vec{r} = \int_{x_i}^{x_f} F_x\,dx + \int_{y_i}^{y_f} F_y\,dy$$
+              </div>
+              <div class="deriv-why">
+                <strong>审题防坑</strong>：若力仅沿 $\hat{i}$ 方向而位移沿 $y$ 轴，点积 $\vec{F}\cdot d\vec{r} = 0$，绝不能把 $y$ 的数值代进 $F_x(x)\,dx$ 积分。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 3 · 保守力与势能双向微积分</span>
+                $$F_x = -\frac{dU}{dx}, \qquad \Delta U = -W_c = -\int_{x_i}^{x_f} F_x(x)\,dx$$
+              </div>
+              <div class="deriv-why">
+                <strong>双负号核查</strong>：已知压缩非线性弹簧所需外力 $F_{\text{ext}}=e^{kx}$，弹簧保守力为 $-e^{kx}$，故 $\Delta U = -\int_0^D(-e^{kx})\,dx = \frac{1}{k}(e^{kD}-1) > 0$。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 4 · 势能曲线 $U(x)$ 稳定性与 $a(x)$ 映射</span>
+                $$U'(x_0)=0:\ \begin{cases} U''&gt;0\ (F'&lt;0) & \text{稳定平衡} \\ U''&lt;0\ (F'&gt;0) & \text{不稳定平衡} \end{cases}, \quad a_x(x) = -\frac{1}{m}\frac{dU}{dx}$$
+              </div>
+              <div class="deriv-why">
+                <strong>图像速读</strong>：水平能量线 $y=E$ 与 $U(x)$ 交点即折返点（$K=0$），$U>E$ 为禁区。允许区内 $U$ 越低，$K=E-U$ 与速率越大。
+              </div>
+            </div>
+          </div>
+
+          <div class="eng-callout teal">
+            <div class="ec-hd"><span>物理直觉 · 下坡法则</span><span>INTUITION</span></div>
+            <p>$F_x = -dU/dx$ 的几何意义极简单：保守力<strong>永远把粒子往势能更低的下坡方向推</strong>。斜率正处力向左，斜率负处力向右，最陡处受力最大。</p>
+          </div>
+
+          <details class="fold">
+            <summary>斜面撞弹簧最大动能位置 &amp; 系统边界不重复记账 <span class="fold-meta">Unit 3 高频辨析</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>斜面滑块撞弹簧</strong>：刚接触弹簧瞬间 $kx=0 &lt; mg\sin\theta$，合外力仍向下继续加速，直到压缩量满足 <strong>$kx = mg\sin\theta$（合力为零）</strong> 时动能才达极大值。</li>
+                <li><strong>系统边界防重复记账</strong>：选「物块」单系统时重力是外力写 $W_g + W_f = \Delta K$（无 $U_g$）。选「物块 + 地球」系统时重力是内力写 $K_i + U_{gi} + W_f = K_f + U_{gf}$，<strong>严禁同时出现 $W_g$ 和 $\Delta U_g$</strong>。</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="recall-deck">
+            <div class="recall" data-rid="r3">
+              <span class="recall-label">RECALL · 03</span>
+              <div class="recall-q">在仅受保守力的势能井 $U(x)$ 中释放一个静止粒子，它最终会停在势能极小值（谷底）处吗？斜坡上 $dU/dx \neq 0$ 的点算不算不稳定平衡？</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a"><strong>都不会</strong>。无非保守阻尼时机械能严格守恒，粒子经过谷底时动能最大，会在左右两个折返点（$U(x)=E$）之间永续往复振荡。所有平衡点都必须先满足 $dU/dx = 0$，斜坡点受力不为零，根本不是平衡点。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE STAGE 2: U(x) POTENTIAL WELL + TANGENT + FORCE VECTOR + LIVE OSCILLATOR -->
+        <div class="stage" id="stage-ux">
+            <div class="stage-hd">
+              <span class="stage-title">交互蓝图舞台 02 · 势能井 $U(x)$ 切线斜率、恢复力矢量 $\vec{F}=-dU/dx$ 与实时振荡</span>
+              <span class="stage-sub">拖动滑块或直接点击曲线移动粒子，调节总机械能 $E$ 观察折返点与自由振荡</span>
+            </div>
+            <div class="stage-bar">
+              <button class="pill-btn active" type="button" data-upreset="double">双势阱 (稳定 + 不稳定)</button>
+              <button class="pill-btn" type="button" data-upreset="cubic">三次势阱 ($x^3 - 3x$ 型)</button>
+              <button class="pill-btn" type="button" data-upreset="nonlin">非线性弹簧 ($\frac{1}{2}k|x|^3$)</button>
+              <span class="spacer"></span>
+              <button class="pill-btn coral" type="button" id="ux-play">▶ 释放振荡</button>
+              <button class="pill-btn" type="button" id="ux-reset">↺ 重置</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="svg-ux" viewBox="0 0 920 340" role="img" aria-label="势能曲线与恢复力矢量交互图" style="cursor:crosshair"></svg>
+            </div>
+            <div class="ctrl-grid">
+              <div class="ctrl-item"><label><span>粒子位置 $x$</span><b id="val-ux-x">-1.10 m</b></label><input id="sl-ux-x" type="range" min="-2.6" max="2.6" step="0.02" value="-1.10"></div>
+              <div class="ctrl-item"><label><span>总机械能水平线 $E$</span><b id="val-ux-e">3.40 J</b></label><input id="sl-ux-e" type="range" min="0.6" max="7.2" step="0.05" value="3.40"></div>
+            </div>
+            <div class="readout-strip">
+              <div class="ro-box"><span>势能 $U(x)$</span><b class="c-blue" id="ro-u">1.45 J</b></div>
+              <div class="ro-box"><span>动能 $K = E - U$</span><b class="c-teal" id="ro-k">1.95 J</b></div>
+              <div class="ro-box"><span>斜率 $dU/dx$</span><b id="ro-slope">+1.20 N</b></div>
+              <div class="ro-box"><span>保守力 $F_x = -dU/dx$</span><b class="c-coral" id="ro-force">-1.20 N (←)</b></div>
+              <div class="ro-box"><span>运动状态 ($m=1\text{ kg}$)</span><b id="ro-state">有界振荡 · v = 1.97 m/s</b></div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: UNIT 2 DRAG ODE & SPRINGS ==================== -->
+    <section class="beat" id="s4" data-sec="s4">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">04.</span>
+          <h2>线性阻力微分方程与动力学高阶模型</h2>
+          <span class="prio-pill">UNIT 2 · P2</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">线性阻力分离变量得下落 $v_T(1-e^{-t/\tau})$ 与水平减速 $v_0 e^{-t/\tau}$，时间常数 $\tau=m/b$，二次阻力上抛 $t_{\text{up}} &lt; t_{\text{down}}$。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 1 · 建微分方程与终末速度条件</span>
+                $$m\frac{dv}{dt} = mg - bv \xrightarrow{\sum F = 0} v_T = \frac{mg}{b},\quad \tau = \frac{m}{b}$$
+              </div>
+              <div class="deriv-why">
+                <strong>FRQ 必写得分点</strong>：求 $v_T$ 前必须显式写出「At terminal velocity, $\sum F = 0$（或 $a = 0$）」，选向下为正保证符号简洁。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 2 · 分离变量并带定积分上下限</span>
+                $$\int_0^v \frac{dv'}{v' - v_T} = -\int_0^t \frac{b}{m}\,dt' \implies \ln\left(\frac{v_T - v}{v_T}\right) = -\frac{t}{\tau}$$
+              </div>
+              <div class="deriv-why">
+                <strong>步骤完整要求</strong>：先写分离变量，再对 $v'\in[0, v]$ 与 $t'\in[0, t]$ 定积分（比不定积分凑 $C$ 更不易漏负号）。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 3 · 速度、加速度与位移全套解析解</span>
+                $$v(t) = v_T(1 - e^{-t/\tau}),\quad a(t) = g e^{-t/\tau},\quad y(t) = v_T\left[t - \tau(1 - e^{-t/\tau})\right]$$
+              </div>
+              <div class="deriv-why">
+                <strong>几何标志</strong>：$t=0$ 时初斜率 $a(0)=g$，切线恰好在 $t=\tau$ 交渐近线 $v_T$。$t=\tau$ 时速度达 $63.2\%\,v_T$，有限时间内永远不严格到达 $v_T$。
+              </div>
+            </div>
+
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">STEP 4 · 无重力水平线性减速对偶解</span>
+                $$m\frac{dv}{dt} = -bv \implies v(t) = v_0 e^{-t/\tau},\quad x_{\max} = \int_0^\infty v_0 e^{-t/\tau}\,dt = \frac{mv_0}{b}$$
+              </div>
+              <div class="deriv-why">
+                <strong>反直觉结论</strong>：速度只在 $t\to\infty$ 才归零，但总滑行路程收敛于有限值 $v_0\tau$。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Static Blueprint Diagram: Falling vs Horizontal v(t) -->
+        <div class="stage" style="padding:12px 16px">
+          <div class="stage-hd" style="margin-bottom:8px;padding-bottom:6px">
+            <span class="stage-title" style="font-size:14.5px">蓝图对照图 · 静止下落 $v_T(1-e^{-t/\tau})$ vs 水平减速 $v_0 e^{-t/\tau}$</span>
+            <span class="stage-sub">初切线与渐近线交点 = 时间常数 $\tau = m/b$</span>
+          </div>
+          <svg viewBox="0 0 820 190" role="img" aria-label="线性阻力两种指数速度曲线对照">
+            <!-- Left plot: Falling -->
+            <g transform="translate(24,14)">
+              <text x="0" y="10" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--accent)">A. 静止下落 (m dv/dt = mg - bv)</text>
+              <line x1="28" y1="145" x2="355" y2="145" stroke="var(--ink-2)" stroke-width="1.4"/>
+              <line x1="28" y1="145" x2="28" y2="26" stroke="var(--ink-2)" stroke-width="1.4"/>
+              <!-- Asymptote vT -->
+              <line x1="28" y1="45" x2="345" y2="45" stroke="var(--accent2)" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="6" y="49" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent2)">vT</text>
+              <!-- Initial tangent slope = g hitting vT at t=tau (x=108) -->
+              <line x1="28" y1="145" x2="108" y2="45" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="108" y1="45" x2="108" y2="145" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="108" cy="81.8" r="4" fill="var(--ok)"/>
+              <text x="103" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">τ</text>
+              <text x="115" y="96" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ok)">0.632 vT</text>
+              <text x="58" y="88" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">slope = g</text>
+              <!-- Curve: y = 145 - 100*(1 - exp(-(x-28)/80)) -->
+              <path d="M28,145 Q65,98 108,81.8 T220,54.1 T345,46.9" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+              <text x="348" y="159" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-2)">t</text>
+            </g>
+            <!-- Right plot: Horizontal -->
+            <g transform="translate(430,14)">
+              <text x="0" y="10" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--accent2)">B. 水平减速 (m dv/dt = -bv)</text>
+              <line x1="28" y1="145" x2="355" y2="145" stroke="var(--ink-2)" stroke-width="1.4"/>
+              <line x1="28" y1="145" x2="28" y2="26" stroke="var(--ink-2)" stroke-width="1.4"/>
+              <text x="6" y="49" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent2)">v0</text>
+              <!-- Shaded finite area x_max -->
+              <path d="M28,45 Q65,92 108,108.2 T220,135.9 T345,143.1 L345,145 L28,145 Z" fill="var(--accent2-soft)"/>
+              <line x1="28" y1="45" x2="108" y2="145" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="108" y1="108.2" x2="108" y2="145" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>
+              <circle cx="108" cy="108.2" r="4" fill="var(--accent2)"/>
+              <text x="103" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">τ</text>
+              <text x="115" y="106" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--accent2)">0.368 v0</text>
+              <text x="172" y="128" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-2)">面积 x_max = v0·τ</text>
+              <path d="M28,45 Q65,92 108,108.2 T220,135.9 T345,143.1" fill="none" stroke="var(--accent2)" stroke-width="2.5"/>
+              <text x="348" y="159" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-2)">t</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="prose-wrap">
+          <div class="note-band">
+            <div class="eng-callout">
+              <div class="ec-hd"><span>防混秒检 · 代入 $t=0$</span><span>SANITY CHECK</span></div>
+              <p>区分 $e^{-t/\tau}$ 与 $1-e^{-t/\tau}$ 最快的方法是直接代入 $t=0$：静止下落初速为 0 必取 $1-e^{-t/\tau}$，水平滑行初速为 $v_0$ 必取 $e^{-t/\tau}$。算 $[t_1, t_2]$ 速度差别漏减 $v(t_1)$。</p>
+            </div>
+            <div class="recall" data-rid="r4">
+              <span class="recall-label">RECALL · 04</span>
+              <div class="recall-q">存在空气阻力时，竖直上抛的上升时间 $t_{\text{up}}$ 与落回抛出点的下落时间 $t_{\text{down}}$ 谁更长？用力学加速度一句话解释。</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a"><strong>下落时间更长（$t_{\text{down}} &gt; t_{\text{up}}$）</strong>。上升时阻力与重力同向下（$|a_{\text{up}}| = g + f/m &gt; g$），下落时阻力向上抵消重力（$|a_{\text{down}}| = g - f/m &lt; g$），相同高度下上升段平均速率更大，耗时更短。</div>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>二次阻力 $v_T=\sqrt{mg/D}$、弹簧串并联与叠放双摩擦面速查 <span class="fold-meta">Unit 2 补遗</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>二次阻力 $F_r = -Dv^2$</strong>：终末速度 $v_T = \sqrt{mg/D}$，下落瞬时加速度 $a = g(1 - v^2/v_T^2)$。</li>
+                <li><strong>弹簧组合</strong>：串联受力同 $\frac{1}{k_{\text{eq}}}=\sum\frac{1}{k_n}$，并联形变同 $k_{\text{eq}}=\sum k_n$，均匀弹簧对半剪断后每半变为 $2k$。</li>
+                <li><strong>叠放双摩擦面（$m_1$ 在 $m_2$ 上）</strong>：下表面支持力 $N_2=(m_1+m_2)g$，$m_1$ 摩擦反作用力回传给 $m_2$，不打滑最大加速度 $a_{\max}=\mu_{s1}g$。斜推/拉时 $N=mg\mp F\sin\theta$。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: KINEMATICS & 5 LABS ==================== -->
+    <section class="beat" id="s5" data-sec="s5">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">05.</span>
+          <h2>运动学微积分补漏与全学期 5 大实验线性化</h2>
+          <span class="prio-pill">UNIT 1 &amp; LABS · P3</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">掌握 $a=v\frac{dv}{dx}$、分段路程 $\int|v|\,dt$、2D 相对速度，并背熟 5 个实验线性化纵横轴、斜率与单位换算。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">KIT 1 · 消时间链式法则</span>
+                $$a(x) = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} \implies \int_{v_0}^v v'\,dv' = \int_{x_0}^x a(x')\,dx'$$
+              </div>
+              <div class="deriv-why">
+                <strong>何时触发</strong>：题干给 $a(x)$ 或 $F(x)$ 而不给时间 $t$ 时立刻使用，物理本质等价于动能定理。
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div class="deriv-math">
+                <span class="deriv-step-tag">KIT 2 · 折返路程与曲线隐式求导</span>
+                $$\text{distance} = \int_{t_1}^{t_2}|v(t)|\,dt, \qquad y=f(x)\implies v_y=f'(x)v_x$$
+              </div>
+              <div class="deriv-why">
+                <strong>关键判据</strong>：求总路程必先解 $v=0$ 分段。求最大速率解 $a=0$ 后<strong>必须复查端点</strong>。恒速率曲线运动必有 $\vec{a}\cdot\vec{v}=0$。
+              </div>
+            </div>
+          </div>
+
+          <h3>全学期 5 大实验线性化模板（FRQ Q3 速查）</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>实验</th><th>纵轴 vs 横轴</th><th>斜率含义</th><th>截距 / 误差与单位要点</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Lab 1 气垫导轨测 $g$</strong></td><td>$a$ vs $\sin\theta$</td><td>$\text{slope} = g$</td><td>残余恒定摩擦产生负纵截距 $-c$</td></tr>
+                <tr><td><strong>平抛测初速 $v_0$</strong></td><td>$x^2$ vs $h$</td><td>$\text{slope} = 2v_0^2/g$</td><td>$v_0 = \sqrt{g\cdot\text{slope}/2}$，多高度重复取平均</td></tr>
+                <tr><td><strong>三次弹簧 (Lab Quiz 2)</strong></td><td>$(F-k_1\Delta x)$ vs $(\Delta x)^3$</td><td>$\text{slope} = k_3$</td><td><strong class="hl-2">横轴单位 $\text{m}^3$，斜率单位 $\text{N/m}^3$</strong></td></tr>
+                <tr><td><strong>Energy Lab 斜面滑车</strong></td><td>$v^2$ vs $\Delta h$</td><td>$\text{slope} = 2g$</td><td>质量 $m$ 约掉故测错质量不解释偏差，摩擦使实测 $g$ 偏小</td></tr>
+                <tr><td><strong>Energy Lab 弹簧测 $k$</strong></td><td>$mg$ vs $x$（或 $x_{\max}$）</td><td>静态 $=k$，动态 $=k/2$</td><td>静态胡克法更可靠（无空气阻力、内耗与抽帧误差）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="eng-callout coral">
+            <div class="ec-hd"><span>实验题两条铁律</span><span>LAB FRQ RULES</span></div>
+            <p>1. 算斜率<strong>严禁用原始数据点</strong>，必须在最佳拟合直线（line of best fit）上另取两点并在图上标注。</p>
+            <p>2. 问「质量测错能否解释误差」，先看目标公式里 $m$ 是否约掉，约掉就不能解释。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 06: PITFALL CLINIC & CHECKLIST ==================== -->
+    <section class="beat" id="s6" data-sec="s6">
+      <div class="beat-hd">
+        <div class="beat-title-wrap">
+          <span class="beat-idx">06.</span>
+          <h2>Eason 真实丢分诊所与 FRQ 撕页自查单</h2>
+          <span class="prio-pill hot">CLINIC</span>
+        </div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">避开非线性势能误套线性、多段碰撞漏损、$F(t)\to p(t)$ 凹凸误判与线性化单位错位，交卷过 8 步 FRQ 清单。</div>
+
+      <div class="beat-body">
+        <div class="prose-wrap">
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <div class="clinic-hd">非线性势能求平衡 <span>3.3 PE Quiz Q3</span></div>
+              <div class="clinic-row bad">❌ 见弹簧就套 $k\Delta y = mg$ 或误用无阻尼能量等式</div>
+              <div class="clinic-row good">✅ 始终由 $F_s = -dU_s/dy$ 求导得弹力，再令合力为零</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">两阶段碰撞算动能损失 <span>W17 MCQ Q4</span></div>
+              <div class="clinic-row bad">❌ 看到首撞「elastic」就顺手选总损失 0 J</div>
+              <div class="clinic-row good">✅ 逐阶段拆分，后续粘连（sticks together）必损失动能</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">$F(t)$ 曲线转画 $p(t)$ <span>W16 PC Q15</span></div>
+              <div class="clinic-row bad">❌ 把 $F(t)$ 自身的下凹形状直接照搬成 $p(t)$ 下凹</div>
+              <div class="clinic-row good">✅ $F = dp/dt$ 且 $F$ 递增 $\Rightarrow d^2p/dt^2 &gt; 0$，$p(t)$ 必上凹</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">线性化次方轴与符号书写 <span>Lab Q2 / W16 FRQ</span></div>
+              <div class="clinic-row bad">❌ 横轴画 $(\Delta x)^3$ 仍标 $\text{m}$，$v_f$ 向左却写成正号</div>
+              <div class="clinic-row good">✅ 坐标单位同步次方（$\text{m}^3, \text{N/m}^3$），FRQ 代入显式写负号</div>
+            </div>
+          </div>
+
+          <div class="chk-pad" id="frq-checklist">
+            <div class="chk-hd"><span>考场 FRQ 8 步撕页自查清单（点击勾选，自动保存）</span><span id="chk-cnt">0/8</span></div>
+            <label><input type="checkbox" data-cid="c1"><span><strong>定系统与正方向</strong>：首行标明 System 边界与 <code>+x</code> 方向，反弹速度显式带负号</span></label>
+            <label><input type="checkbox" data-cid="c2"><span><strong>从第一性原理出发</strong>：Derive / Justify 题先写 $\sum F=ma$、$F=-dU/dx$、$\sum p_i=\sum p_f$ 或 $\sum F=0$</span></label>
+            <label><input type="checkbox" data-cid="c3"><span><strong>核对允许符号集</strong>：符号结果不含中间未知量（如 $T, N, t$），仅保留题干给定字母</span></label>
+            <label><input type="checkbox" data-cid="c4"><span><strong>量纲 + 极限双验算</strong>：核查单位并代极限值（$m_1=m_2$、$\theta=0$、$\mu=0$、$t\to 0/\infty$）</span></label>
+            <label><input type="checkbox" data-cid="c5"><span><strong>FBD 零违规</strong>：只画真实外力，箭尾起于质点，不画 $ma$ 与分力，标明施力体</span></label>
+            <label><input type="checkbox" data-cid="c6"><span><strong>图像与面积步骤</strong>：$F(t)/F(x)$ 面积写出几何拆解，斜率取最佳拟合线上两点</span></label>
+            <label><input type="checkbox" data-cid="c7"><span><strong>不重复记账</strong>：重力功与 $\Delta U_g$ 二选一，分清「损失比例 $1-K_f/K_i$」vs「剩余比例」</span></label>
+            <label><input type="checkbox" data-cid="c8"><span><strong>收尾逐问核对</strong>：统一 $g$ 取值，检查能量耗散正负表述与是否漏答角度或第二问</span></label>
+          </div>
+
+          <div class="eng-callout teal">
+            <div class="ec-hd"><span>建议复习节奏</span><span>TOTAL ~4.5 H</span></div>
+            <p><strong>12/27 20:00 前 (20m)</strong>：改 W17 Q4 并提交 PDF ｜ <strong>1/2–1/3 (1.5h)</strong>：精读 U4+U3，操作两大蓝图舞台</p>
+            <p><strong>1/7 周四下午 (2.5h)</strong>：手推阻力 ODE + 限时 3 道 U3/U4 综合 FRQ + 过 5 实验 ｜ <strong>1/8 早 (30m)</strong>：切「考前速查」过红线，直奔 <strong>Room 412</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== QUICK REFERENCE VIEW (DIATAXIS) ==================== -->
+<section class="ref-view" id="ref-view">
+  <div class="ref-board">
+    <div style="font:600 18px var(--script);color:var(--accent)">Quick Reference · AP Physics C: Mechanics · Room 412 (原 413)</div>
+    <h1 class="chapter-title" style="font-size:27px;margin:4px 0 6px">考前 15 分钟极速速查卡</h1>
+    <p style="margin:0;color:var(--muted);font-size:13.8px">仅保留 Unit 1–4 高频微积分公式、判定条件、实验线性化与 9 条丢分红线（Unit 5–7 不考）。点击顶栏「精读手帐」随时切回交互舞台。</p>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>Unit 4 · 动量、冲量与碰撞 <span>P1 最高</span></h3>
+        <ul>
+          <li>$\vec{p}=m\frac{d\vec{r}}{dt}$，$K=\frac{p^2}{2m}$，$\vec{F}_{\text{net}}=\frac{d\vec{p}}{dt}$，$F&gt;0$ 递增 $\Rightarrow p(t)$ 上凹</li>
+          <li>$\vec{J}=\Delta\vec{p}=\int_{t_1}^{t_2}\vec{F}(t)\,dt$，指数衰减力 $\int_0^\infty F_0 e^{-bt}\,dt = F_0/b$</li>
+          <li>1D 反弹 $|\Delta p|=m(|v_f|+|v_i|)$，光滑地斜碰反弹 $J_y = 2mv\sin\theta$</li>
+          <li>$\sum\vec{F}_{\text{ext}}=0 \Rightarrow \vec{v}_{\text{cm}}=\frac{\sum m_i\vec{v}_i}{\sum m_i}$ 全程恒定（含碰撞与弹簧压缩）</li>
+          <li>双体弹簧最大压缩：$v_1=v_2=v_{\text{cm}}$，$U_{s,\max}=K_i-\frac{1}{2}(m_1+m_2)v_{\text{cm}}^2$</li>
+          <li>1D 弹性碰撞：$v_{1i}-v_{2i}=-(v_{1f}-v_{2f})$，$v_{2i}=0$ 时 $v_{1f}=\frac{m_1-m_2}{m_1+m_2}v_{1i}$、$v_{2f}=\frac{2m_1}{m_1+m_2}v_{1i}$</li>
+          <li>弹道摆严格分段：碰撞只用动量守恒，上摆才用机械能守恒</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>Unit 3 · 变力做功与势能曲线 $U(x)$ <span>P1 极高</span></h3>
+        <ul>
+          <li>动能定理推导：$W_{\text{net}}=\int m\frac{dv}{dt}\,dx=\int mv\,dv=\Delta K$</li>
+          <li>变力做功 $W=\int\vec{F}\cdot d\vec{r}$，力与位移垂直时做功严格为零</li>
+          <li>保守力互逆：$F_x=-\frac{dU}{dx}$，$\Delta U=-W_c=-\int F_x\,dx$（非线性势能必先求导）</li>
+          <li>$U(x)$ 平衡点：$U'=0$，谷底 $U''&gt;0$（$F'&lt;0$）稳定，峰顶 $U''&lt;0$（$F'&gt;0$）不稳定</li>
+          <li>折返点 $U(x)=E$（$K=0$），无阻尼粒子在两折返点间振荡不停谷底</li>
+          <li>斜面滑块撞弹簧最大动能位置：$kx = mg\sin\theta$（合力为零），非刚接触处</li>
+          <li>系统边界：选物块-地球系统时重力计入 $U_g$，严禁再额外加 $W_g$</li>
+        </ul>
+      </div>
+
+      <div class="ref-card">
+        <h3>Unit 2 &amp; Unit 1 · 阻力 ODE、弹簧与运动学 <span>P2 / P3</span></h3>
+        <ul>
+          <li>线性阻力下落：$v_T=\frac{mg}{b}$，$\tau=\frac{m}{b}$，$v(t)=v_T(1-e^{-t/\tau})$，$a(t)=g e^{-t/\tau}$</li>
+          <li>水平线性减速：$v(t)=v_0 e^{-t/\tau}$，$x_{\max}=\frac{mv_0}{b}$（无穷时间、有限距离）</li>
+          <li>二次阻力 $F_r=-Dv^2$：$v_T=\sqrt{mg/D}$，有阻力竖直上抛 $t_{\text{up}} &lt; t_{\text{down}}$</li>
+          <li>弹簧串联 $1/k_{\text{eq}}=\sum 1/k_n$，并联 $k_{\text{eq}}=\sum k_n$，截半变 $2k$</li>
+          <li>无时间运动学：$a=v\frac{dv}{dx}$，折返总路程 $\int|v|\,dt$，极值速度复查端点</li>
+          <li>5 大实验斜率：气垫 $a$–$\sin\theta$（$g$）、平抛 $x^2$–$h$（$2v_0^2/g$）、三次弹簧 $(\Delta x)^3$（$\text{N/m}^3$）、斜面 $v^2$–$\Delta h$（$2g$）、弹簧 $mg$–$x$（静 $k$ / 动 $k/2$）</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>考场 9 条丢分红线与提醒 <span>CRITICAL</span></h3>
+        <ul>
+          <li><strong>换考场</strong>：1/8（周五）09:00–10:30 在 <strong>Room 412（原 413）</strong></li>
+          <li><strong>非线性势能</strong>：切忌套 $kx=mg$，先算 $F=-dU/dx$</li>
+          <li><strong>多阶段碰撞</strong>：勿因第一撞弹性就漏算第二撞粘连损能</li>
+          <li><strong>$F(t)\to p(t)$ 凹凸</strong>：$F&gt;0$ 且递增必对应 $p(t)$ 上凹</li>
+          <li><strong>FRQ 符号书写</strong>：反弹必写负号，2D 纵分量全用 $\sin$</li>
+          <li><strong>阻力区间差</strong>：求 $[t_1, t_2]$ 速度差用 $v(t_2)-v(t_1)$，写 $v_T$ 先写 $\sum F=0$</li>
+          <li><strong>实验两点法</strong>：斜率必取拟合线上两点，次方轴单位同步次方</li>
+          <li><strong>审题字眼</strong>：区分损失比例 $1-K_f/K_i$ vs 剩余比例，耗散能写正值</li>
+          <li><strong>明确不考</strong>：Unit 5 转动（$I=\int r^2 dm$）、Unit 6 角动量、Unit 7 SHM 均不考</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DDL & SYLLABUS DRAWER ==================== -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer-ddl">
+  <div class="drawer-hd">
+    <h3>考前 DDL 与范围核对便签</h3>
+    <button class="util-btn" type="button" id="btn-close-ddl">合上</button>
+  </div>
+  <ul class="drawer-list">
+    <li class="urgent"><strong>⚠️ 明日硬截止：2026-12-27（周日）20:00</strong><br>ManageBac 提交 <code>Weekly check of coursework - Week 17</code>（Momentum MCQ 18 题 + FRQ Q1&amp;Q2，Q3 选做）。老师标注为 Final Review 第一部分，务必合并单份 PDF 上传。</li>
+    <li class="urgent"><strong>🔍 W17 交稿前必改 2 处（实查本地 PDF）</strong><br>① <code>w17 MCQ.pdf</code> <strong>Q4</strong> 当前选了 (A) 0，应修正为 <strong>(C) 36 J</strong>。<br>② <code>w17 FRQ.pdf</code> Q1(a) 补写梯形面积过程，Q1(d) 明确写 <code>153.6 J dissipated</code>。</li>
+    <li><strong>📍 考场变更警示</strong><br>2027-01-08（周五）09:00–10:30，考场 <strong>Room 412（平时教室 413 → 考场 412）</strong>，监考尹璐 / 吴元。</li>
+    <li><strong>❓ 考前向尹老师确认</strong><br>① 期末卷 Unit 1–4 权重分配 ② 是否发官方公式表及全卷 $g$ 统一取值（9.8 还是 10）。</li>
+  </ul>
+</aside>
+
+<script>
+(function(){
+  'use strict';
+
+  const STORE_KEY = 'phys-c-final-2027:v1';
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(v)); }catch(e){} }
+  };
+
+  function renderMath(root){
+    if(window.renderMathInElement){
+      renderMathInElement(root || document.body, {
+        delimiters:[
+          {left:'$$', right:'$$', display:true},
+          {left:'$', right:'$', display:false}
+        ],
+        throwOnError:false
+      });
+    }
+  }
+
+  /* ==================== THEME TOGGLE (BLUEPRINT LIGHT / CYANOTYPE DARK) ==================== */
+  const thBtn = document.getElementById('btn-theme');
+  function curTheme(){
+    return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function syncTheme(){
+    thBtn.textContent = curTheme() === 'dark' ? '☾' : '☀';
+  }
+  try{
+    const savedTh = localStorage.getItem('class-sum:theme');
+    if(savedTh) document.documentElement.dataset.theme = savedTh;
+  }catch(e){}
+  syncTheme();
+  thBtn.addEventListener('click', () => {
+    const nxt = curTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nxt;
+    try{ localStorage.setItem('class-sum:theme', nxt); }catch(e){}
+    syncTheme();
+  });
+
+  /* ==================== MODE SWITCH (EXPLAIN / QUICK REF) ==================== */
+  const btnExp = document.getElementById('btn-explain');
+  const btnRef = document.getElementById('btn-ref');
+  function setMode(m){
+    const isRef = m === 'ref';
+    document.body.classList.toggle('mode-ref', isRef);
+    btnExp.classList.toggle('active', !isRef);
+    btnRef.classList.toggle('active', isRef);
+    renderMath(document.body);
+  }
+  btnExp.addEventListener('click', () => setMode('explain'));
+  btnRef.addEventListener('click', () => setMode('ref'));
+
+  /* ==================== DRAWER, COLLAPSIBLE LEFT RAIL & FOCUS MODE ==================== */
+  const backdrop = document.getElementById('backdrop');
+  const drawerDdl = document.getElementById('drawer-ddl');
+  const leftRail = document.getElementById('left-rail');
+  const btnRail = document.getElementById('btn-rail');
+  const railBtnTxt = document.getElementById('rail-btn-txt');
+  const btnRailInner = document.getElementById('btn-rail-inner');
+  const btnRailEdge = document.getElementById('btn-rail-edge');
+  const btnFocus = document.getElementById('btn-focus');
+  const btnFocusExit = document.getElementById('btn-focus-exit');
+
+  const RAIL_KEY = 'phys-c-final:rail-collapsed';
+  const FOCUS_KEY = 'phys-c-final:focus-mode';
+
+  function isNarrow(){ return window.innerWidth <= 1180; }
+
+  function applyRailState(collapsed){
+    document.body.classList.toggle('rail-collapsed', collapsed);
+    if(railBtnTxt) railBtnTxt.textContent = collapsed ? '展开目录' : '收起目录';
+    btnRail.classList.toggle('active', !collapsed);
+  }
+  function setRailCollapsed(collapsed){
+    applyRailState(collapsed);
+    try{ localStorage.setItem(RAIL_KEY, collapsed ? '1' : '0'); }catch(e){}
+  }
+  function toggleRail(){
+    if(isNarrow()){
+      const opening = !leftRail.classList.contains('open');
+      drawerDdl.classList.remove('open');
+      leftRail.classList.toggle('open', opening);
+      backdrop.classList.toggle('open', opening);
+      return;
+    }
+    if(document.body.classList.contains('focus-mode')){
+      setFocusMode(false);
+      setRailCollapsed(false);
+      return;
+    }
+    setRailCollapsed(!document.body.classList.contains('rail-collapsed'));
+  }
+
+  function setFocusMode(on){
+    document.body.classList.toggle('focus-mode', on);
+    btnFocus.classList.toggle('active', on);
+    if(on){
+      document.body.classList.remove('mode-ref');
+      btnExp.classList.add('active');
+      btnRef.classList.remove('active');
+      leftRail.classList.remove('open');
+    }
+    try{ localStorage.setItem(FOCUS_KEY, on ? '1' : '0'); }catch(e){}
+  }
+
+  try{
+    applyRailState(localStorage.getItem(RAIL_KEY) === '1');
+    if(localStorage.getItem(FOCUS_KEY) === '1') setFocusMode(true);
+  }catch(e){
+    applyRailState(false);
+  }
+
+  function closeAll(){
+    backdrop.classList.remove('open');
+    drawerDdl.classList.remove('open');
+    leftRail.classList.remove('open');
+  }
+  document.getElementById('btn-ddl').addEventListener('click', () => {
+    leftRail.classList.remove('open');
+    backdrop.classList.add('open');
+    drawerDdl.classList.add('open');
+  });
+  document.getElementById('btn-close-ddl').addEventListener('click', closeAll);
+  backdrop.addEventListener('click', closeAll);
+  btnRail.addEventListener('click', toggleRail);
+  btnRailInner.addEventListener('click', () => {
+    if(isNarrow()) closeAll();
+    else setRailCollapsed(true);
+  });
+  btnRailEdge.addEventListener('click', () => setRailCollapsed(false));
+  btnFocus.addEventListener('click', () => setFocusMode(!document.body.classList.contains('focus-mode')));
+  btnFocusExit.addEventListener('click', () => setFocusMode(false));
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if(e.key === 'Escape'){
+      if(document.body.classList.contains('focus-mode')) setFocusMode(false);
+      closeAll();
+    } else if(e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+      toggleRail();
+    }
+  });
+
+  /* ==================== MASTERED STAMPS + TOC SCROLL SPY ==================== */
+  const secEls = [...document.querySelectorAll('section.beat')];
+  const tocEls = [...document.querySelectorAll('.toc-link')];
+  const masterCnt = document.getElementById('master-cnt');
+
+  function syncMaster(){
+    const s = store.get();
+    let cnt = 0;
+    secEls.forEach(sec => {
+      const id = sec.dataset.sec;
+      const done = !!s['m:' + id];
+      if(done) cnt++;
+      sec.classList.toggle('mastered', done);
+      sec.querySelector('.master-btn').textContent = done ? '✓ 已掌握（点此展开）' : '盖章 · 已掌握';
+      const lk = tocEls.find(a => a.dataset.toc === id);
+      if(lk) lk.classList.toggle('is-mastered', done);
+    });
+    masterCnt.textContent = cnt + '/' + secEls.length + ' 已盖章';
+  }
+  secEls.forEach(sec => {
+    sec.querySelector('.master-btn').addEventListener('click', () => {
+      const s = store.get();
+      s['m:' + sec.dataset.sec] = !s['m:' + sec.dataset.sec];
+      store.set(s);
+      syncMaster();
+    });
+  });
+  syncMaster();
+
+  const btnTodo = document.getElementById('btn-only-todo');
+  btnTodo.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-mastered');
+    btnTodo.classList.toggle('on', on);
+    btnTodo.textContent = on ? '显示全部节' : '只看未掌握';
+  });
+
+  let allFold = false;
+  const btnFold = document.getElementById('btn-expand-all');
+  btnFold.addEventListener('click', () => {
+    allFold = !allFold;
+    document.querySelectorAll('details.fold').forEach(d => { d.open = allFold; });
+    btnFold.classList.toggle('on', allFold);
+    btnFold.textContent = allFold ? '收起折页' : '展开折页';
+  });
+
+  function spy(){
+    let cur = secEls[0] && secEls[0].id;
+    for(const sec of secEls){
+      if(sec.getBoundingClientRect().top < 165) cur = sec.id;
+    }
+    tocEls.forEach(a => a.classList.toggle('active', a.dataset.toc === cur));
+  }
+  addEventListener('scroll', spy, {passive:true});
+  tocEls.forEach(a => a.addEventListener('click', () => closeAll()));
+
+  /* ==================== PRODUCTIVE FAILURE SLIPS ==================== */
+  document.querySelectorAll('.pf-hook').forEach(box => {
+    const opts = [...box.querySelectorAll('.pf-opt')];
+    function finish(picked){
+      box.classList.add('done');
+      opts.forEach(o => {
+        o.classList.toggle('picked', o === picked && !o.dataset.truth);
+        if(o.dataset.truth) o.classList.add('truth');
+      });
+      renderMath(box);
+    }
+    opts.forEach(o => o.addEventListener('click', () => finish(o)));
+    box.querySelector('.pf-skip').addEventListener('click', () => finish(null));
+  });
+
+  /* ==================== RECALL FLIP CARDS (NO AUTO-GRADING) ==================== */
+  const initSt = store.get();
+  document.querySelectorAll('.recall').forEach(card => {
+    const rid = card.dataset.rid;
+    const flip = card.querySelector('.recall-flip');
+    const got = card.querySelector('.recall-got');
+    if(initSt['r:' + rid]){
+      card.classList.add('open', 'memorized');
+      flip.textContent = '合上背面';
+    }
+    flip.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      flip.textContent = open ? '合上背面' : '翻看背面';
+      if(open) renderMath(card);
+    });
+    got.addEventListener('click', () => {
+      const s = store.get();
+      s['r:' + rid] = !s['r:' + rid];
+      store.set(s);
+      card.classList.toggle('memorized', !!s['r:' + rid]);
+    });
+  });
+
+  /* ==================== FRQ CHECKLIST ==================== */
+  const chkBoxes = [...document.querySelectorAll('#frq-checklist input[type=checkbox]')];
+  const chkCnt = document.getElementById('chk-cnt');
+  function syncChk(){
+    const done = chkBoxes.filter(b => b.checked).length;
+    chkCnt.textContent = done + '/' + chkBoxes.length;
+  }
+  chkBoxes.forEach(inp => {
+    const cid = 'chk:' + inp.dataset.cid;
+    const saved = !!initSt[cid];
+    inp.checked = saved;
+    inp.closest('label').classList.toggle('done', saved);
+    inp.addEventListener('change', () => {
+      const s = store.get();
+      s[cid] = inp.checked;
+      store.set(s);
+      inp.closest('label').classList.toggle('done', inp.checked);
+      syncChk();
+    });
+  });
+  syncChk();
+
+  /* ==================== HELPER: SVG ELEMENT BUILDER ==================== */
+  const NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, parent){
+    const e = document.createElementNS(NS, tag);
+    if(attrs){
+      Object.keys(attrs).forEach(k => e.setAttribute(k, String(attrs[k])));
+    }
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* ==================== STAGE 1: COLLISION + CM + IMPULSE F(t) ==================== */
+  (function initCollisionStage(){
+    const svg = document.getElementById('svg-col');
+    const slM1 = document.getElementById('sl-m1');
+    const slM2 = document.getElementById('sl-m2');
+    const slV1 = document.getElementById('sl-v1i');
+    const slV2 = document.getElementById('sl-v2i');
+    const btnPlay = document.getElementById('col-play');
+    const btnMid = document.getElementById('col-mid');
+    const btnReset = document.getElementById('col-reset');
+    const modeBtns = [...document.querySelectorAll('[data-colmode]')];
+
+    let mode = 'elastic';
+    let playing = false;
+    let tSim = 0;
+    const T_HIT = 1.0;
+    const T_DUR = 0.8;
+    const T_END = 2.9;
+    let lastTs = null;
+
+    function fmtSign(v){ return (v >= 0 ? '+' : '') + v.toFixed(2); }
+
+    function getParams(){
+      const m1 = parseFloat(slM1.value);
+      const m2 = parseFloat(slM2.value);
+      const v1i = parseFloat(slV1.value);
+      const v2i = parseFloat(slV2.value);
+      const M = m1 + m2;
+      const vcm = (m1 * v1i + m2 * v2i) / M;
+      const e = mode === 'inelastic' ? 0 : 1;
+      const v1f = vcm - e * (m2 / M) * (v1i - v2i);
+      const v2f = vcm + e * (m1 / M) * (v1i - v2i);
+      const Jtot = m2 * (v2f - v2i);
+      const Ki = 0.5 * m1 * v1i * v1i + 0.5 * m2 * v2i * v2i;
+      const Kcm = 0.5 * M * vcm * vcm;
+      const Kf = 0.5 * m1 * v1f * v1f + 0.5 * m2 * v2f * v2f;
+      return {m1, m2, M, v1i, v2i, vcm, v1f, v2f, Jtot, Ki, Kcm, Kf};
+    }
+
+    function stateAt(t){
+      const P = getParams();
+      const canCollide = P.v1i > P.v2i + 0.05;
+      const dur = mode === 'spring' ? 1.15 : T_DUR;
+      const tHit = T_HIT;
+      const tOut = tHit + dur;
+
+      // Choose initial separation so blocks meet exactly at tHit
+      const w1 = 36 + P.m1 * 5;
+      const w2 = 36 + P.m2 * 5;
+      const spLen = mode === 'spring' ? 56 : 0;
+      const xMeet = 350;
+      const pxPerM = 28;
+      const x1Hit = xMeet - w1 / 2 - spLen / 2;
+      const x2Hit = xMeet + w2 / 2 + spLen / 2;
+
+      let v1 = P.v1i, v2 = P.v2i, x1, x2, fracJ = 0, Fmag = 0;
+
+      if(!canCollide || t <= tHit){
+        x1 = x1Hit + P.v1i * pxPerM * (t - tHit);
+        x2 = x2Hit + P.v2i * pxPerM * (t - tHit);
+        fracJ = 0;
+        Fmag = 0;
+      } else if(t < tOut){
+        const u = (t - tHit) / dur; // 0..1
+        // Smooth half-sine force pulse: integral 0..u is 0.5*(1 - cos(pi*u))
+        fracJ = 0.5 * (1 - Math.cos(Math.PI * u));
+        const pulse = Math.sin(Math.PI * u);
+        Fmag = Math.abs(P.Jtot) * (Math.PI / (2 * dur)) * pulse;
+        v1 = P.v1i + (P.v1f - P.v1i) * fracJ;
+        v2 = P.v2i + (P.v2f - P.v2i) * fracJ;
+        // Analytical integral of velocity during pulse
+        const intFrac = 0.5 * u - Math.sin(Math.PI * u) / (2 * Math.PI);
+        const dx1 = (P.v1i * u + (P.v1f - P.v1i) * intFrac) * dur * pxPerM;
+        const dx2 = (P.v2i * u + (P.v2f - P.v2i) * intFrac) * dur * pxPerM;
+        x1 = x1Hit + dx1;
+        x2 = x2Hit + dx2;
+        if(mode === 'inelastic'){
+          // Keep blocks kissing once compressed
+          const mid = (P.m1 * x1 + P.m2 * x2) / P.M;
+          const sep = (w1 + w2) / 2;
+          x1 = mid - sep * (P.m2 / P.M);
+          x2 = mid + sep * (P.m1 / P.M);
+        }
+      } else {
+        const dtAfter = t - tOut;
+        const intEnd = 0.5;
+        const x1Out = x1Hit + (P.v1i + (P.v1f - P.v1i) * intEnd) * dur * pxPerM;
+        const x2Out = x2Hit + (P.v2i + (P.v2f - P.v2i) * intEnd) * dur * pxPerM;
+        v1 = P.v1f;
+        v2 = P.v2f;
+        fracJ = 1;
+        Fmag = 0;
+        if(mode === 'inelastic'){
+          const midOut = (P.m1 * x1Out + P.m2 * x2Out) / P.M + P.vcm * pxPerM * dtAfter;
+          const sep = (w1 + w2) / 2;
+          x1 = midOut - sep * (P.m2 / P.M);
+          x2 = midOut + sep * (P.m1 / P.M);
+        } else {
+          x1 = x1Out + P.v1f * pxPerM * dtAfter;
+          x2 = x2Out + P.v2f * pxPerM * dtAfter;
+        }
+      }
+
+      const xcm = (P.m1 * x1 + P.m2 * x2) / P.M;
+      const K1 = 0.5 * P.m1 * v1 * v1;
+      const K2 = 0.5 * P.m2 * v2 * v2;
+      const Kcur = K1 + K2;
+      const Eother = Math.max(0, P.Ki - Kcur);
+      const Jcur = Math.abs(P.Jtot) * fracJ;
+      return {P, canCollide, dur, tHit, tOut, w1, w2, x1, x2, xcm, v1, v2, K1, K2, Kcur, Eother, Jcur, Fmag};
+    }
+
+    function drawArrow(parent, x, y, vx, color, label){
+      if(Math.abs(vx) < 0.08) return;
+      const len = vx * 12;
+      const x2 = x + len;
+      const dir = vx > 0 ? 1 : -1;
+      svgEl('line', {x1:x, y1:y, x2:x2, y2:y, stroke:color, 'stroke-width':2.4}, parent);
+      svgEl('polygon', {
+        points:`${x2},${y} ${x2 - dir*7},${y - 4.2} ${x2 - dir*7},${y + 4.2}`,
+        fill:color
+      }, parent);
+      const tx = svgEl('text', {
+        x: x + len * 0.5, y: y - 7, 'text-anchor':'middle',
+        'font-family':'JetBrains Mono, monospace', 'font-size':'11', 'font-weight':'600', fill:color
+      }, parent);
+      tx.textContent = label;
+    }
+
+    function renderCol(){
+      const S = stateAt(tSim);
+      const P = S.P;
+
+      document.getElementById('val-m1').textContent = P.m1.toFixed(1) + ' kg';
+      document.getElementById('val-m2').textContent = P.m2.toFixed(1) + ' kg';
+      document.getElementById('val-v1i').textContent = fmtSign(P.v1i) + ' m/s';
+      document.getElementById('val-v2i').textContent = fmtSign(P.v2i) + ' m/s';
+
+      document.getElementById('ro-vcm').textContent = fmtSign(P.vcm) + ' m/s';
+      document.getElementById('ro-ptot').textContent = fmtSign(P.M * P.vcm) + ' kg·m/s';
+      document.getElementById('ro-vs').textContent = fmtSign(S.v1) + ' | ' + fmtSign(S.v2) + ' m/s';
+      document.getElementById('ro-imp').textContent = S.Jcur.toFixed(2) + ' N·s';
+      const elbl = mode === 'inelastic' ? '热耗' : 'Us';
+      document.getElementById('ro-ene').textContent = 'K=' + S.Kcur.toFixed(1) + ' J | ' + elbl + '=' + S.Eother.toFixed(1) + ' J';
+
+      svg.innerHTML = '';
+
+      // 1. TOP TRACK AREA (y: 12..145)
+      svgEl('rect', {x:12, y:10, width:896, height:130, rx:2, fill:'var(--paper)', stroke:'var(--rule-2)', 'stroke-width':1}, svg);
+      // Track surface
+      svgEl('line', {x1:26, y1:112, x2:894, y2:112, stroke:'var(--ink-2)', 'stroke-width':1.8}, svg);
+      for(let hx=34; hx<890; hx+=18){
+        svgEl('line', {x1:hx, y1:112, x2:hx-7, y2:120, stroke:'var(--rule-2)', 'stroke-width':1}, svg);
+      }
+      // Track label
+      const trkLbl = svgEl('text', {x:26, y:28, 'font-family':'JetBrains Mono, monospace', 'font-size':'11', fill:'var(--muted)'}, svg);
+      trkLbl.textContent = S.canCollide ? ('FRICTIONLESS TRACK · t = ' + tSim.toFixed(2) + ' s' + (tSim >= S.tHit && tSim <= S.tOut ? ' [INTERACTING]' : '')) : '提示：增大 v1i 或减小 v2i 使两滑块相撞';
+
+      // Center of mass track dashed line
+      svgEl('line', {x1:26, y1:128, x2:894, y2:128, stroke:'var(--accent)', 'stroke-width':1, 'stroke-dasharray':'4 4', opacity:0.55}, svg);
+
+      // Clip blocks to track bounds
+      const clampX = x => Math.max(46, Math.min(874, x));
+      const bx1 = clampX(S.x1);
+      const bx2 = clampX(S.x2);
+      const bcm = clampX(S.xcm);
+
+      // Draw spring coil in spring mode
+      if(mode === 'spring'){
+        const spLeft = bx1 + S.w1 / 2;
+        const spRight = bx2 - S.w2 / 2;
+        const spStart = Math.max(spLeft, spRight - 58);
+        if(spRight > spStart + 6){
+          let d = `M ${spStart} 86`;
+          const coils = 7;
+          const step = (spRight - spStart) / coils;
+          for(let i=0; i<coils; i++){
+            const mx = spStart + step * (i + 0.5);
+            const ex = spStart + step * (i + 1);
+            const amp = (i % 2 === 0 ? -9 : 9);
+            d += ` L ${mx.toFixed(1)} ${(86 + amp).toFixed(1)} L ${ex.toFixed(1)} 86`;
+          }
+          svgEl('path', {d, fill:'none', stroke:'var(--accent2)', 'stroke-width':2.2, 'stroke-linejoin':'round'}, svg);
+        }
+      }
+
+      // Block 1 (Classic Blue)
+      svgEl('rect', {
+        x: bx1 - S.w1/2, y: 64, width: S.w1, height: 48, rx:2,
+        fill:'var(--accent-soft)', stroke:'var(--accent)', 'stroke-width':2
+      }, svg);
+      const t1 = svgEl('text', {x:bx1, y:92, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace', 'font-size':'12', 'font-weight':'600', fill:'var(--accent)'}, svg);
+      t1.textContent = P.m1.toFixed(1) + 'kg';
+      drawArrow(svg, bx1, 52, S.v1, 'var(--accent)', 'v1=' + fmtSign(S.v1));
+
+      // Block 2 (Coral)
+      svgEl('rect', {
+        x: bx2 - S.w2/2, y: 64, width: S.w2, height: 48, rx:2,
+        fill:'var(--accent2-soft)', stroke:'var(--accent2)', 'stroke-width':2
+      }, svg);
+      const t2 = svgEl('text', {x:bx2, y:92, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace', 'font-size':'12', 'font-weight':'600', fill:'var(--accent2)'}, svg);
+      t2.textContent = P.m2.toFixed(1) + 'kg';
+      drawArrow(svg, bx2, 52, S.v2, 'var(--accent2)', 'v2=' + fmtSign(S.v2));
+
+      // Center of Mass Diamond Marker
+      svgEl('polygon', {
+        points:`${bcm},120 ${bcm+7},128 ${bcm},136 ${bcm-7},128`,
+        fill:'var(--ok)', stroke:'var(--paper)', 'stroke-width':1.5
+      }, svg);
+      const tcm = svgEl('text', {x:bcm + 12, y:132, 'font-family':'JetBrains Mono, monospace', 'font-size':'11', 'font-weight':'600', fill:'var(--ok)'}, svg);
+      tcm.textContent = 'CM (v=' + fmtSign(P.vcm) + ')';
+
+      // 2. BOTTOM LEFT: IMPULSE F(t) GRAPH (x: 12..445, y: 155..305)
+      const gF = svgEl('g', {transform:'translate(12,155)'}, svg);
+      svgEl('rect', {x:0, y:0, width:435, height:150, rx:2, fill:'var(--paper)', stroke:'var(--rule-2)', 'stroke-width':1}, gF);
+      const fh = svgEl('text', {x:14, y:20, 'font-family':'JetBrains Mono, monospace', 'font-size':'11.5', 'font-weight':'600', fill:'var(--ink)'}, gF);
+      fh.textContent = '牛三内力冲量 F(t) 对称面积：J(1→2) = -J(2→1)';
+      const midY = 86;
+      svgEl('line', {x1:38, y1:midY, x2:415, y2:midY, stroke:'var(--ink-2)', 'stroke-width':1.3}, gF);
+      svgEl('line', {x1:38, y1:30, x2:38, y2:138, stroke:'var(--ink-2)', 'stroke-width':1.3}, gF);
+      const tToX = tt => 38 + (tt / T_END) * 365;
+      const peakH = 44;
+
+      if(S.canCollide){
+        const xStart = tToX(S.tHit);
+        const xEnd = tToX(S.tOut);
+        const xNow = tToX(Math.min(tSim, T_END));
+
+        // Full outline positive (on m2) and negative (on m1)
+        let dPos = `M ${xStart.toFixed(1)} ${midY}`, dNeg = `M ${xStart.toFixed(1)} ${midY}`;
+        let dPosFill = `M ${xStart.toFixed(1)} ${midY}`, dNegFill = `M ${xStart.toFixed(1)} ${midY}`;
+        const steps = 40;
+        for(let i=0; i<=steps; i++){
+          const u = i / steps;
+          const tx = xStart + u * (xEnd - xStart);
+          const h = peakH * Math.sin(Math.PI * u);
+          dPos += ` L ${tx.toFixed(1)} ${(midY - h).toFixed(1)}`;
+          dNeg += ` L ${tx.toFixed(1)} ${(midY + h).toFixed(1)}`;
+        }
+        if(tSim > S.tHit){
+          const uMax = Math.min(1, (tSim - S.tHit) / S.dur);
+          const fSteps = Math.max(2, Math.round(steps * uMax));
+          for(let i=0; i<=fSteps; i++){
+            const u = (i / fSteps) * uMax;
+            const tx = xStart + u * (xEnd - xStart);
+            const h = peakH * Math.sin(Math.PI * u);
+            dPosFill += ` L ${tx.toFixed(1)} ${(midY - h).toFixed(1)}`;
+            dNegFill += ` L ${tx.toFixed(1)} ${(midY + h).toFixed(1)}`;
+          }
+          const xCurEnd = xStart + uMax * (xEnd - xStart);
+          dPosFill += ` L ${xCurEnd.toFixed(1)} ${midY} Z`;
+          dNegFill += ` L ${xCurEnd.toFixed(1)} ${midY} Z`;
+          svgEl('path', {d:dPosFill, fill:'var(--accent2-soft)'}, gF);
+          svgEl('path', {d:dNegFill, fill:'var(--accent-soft)'}, gF);
+        }
+        svgEl('path', {d:dPos, fill:'none', stroke:'var(--accent2)', 'stroke-width':2}, gF);
+        svgEl('path', {d:dNeg, fill:'none', stroke:'var(--accent)', 'stroke-width':2}, gF);
+        // Live playhead
+        svgEl('line', {x1:xNow, y1:32, x2:xNow, y2:136, stroke:'var(--ok)', 'stroke-width':1.5, 'stroke-dasharray':'3 2'}, gF);
+
+        const lp = svgEl('text', {x:xEnd + 8, y:56, 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:'var(--accent2)'}, gF);
+        lp.textContent = '+F on m2 (J=' + S.Jcur.toFixed(1) + ')';
+        const ln = svgEl('text', {x:xEnd + 8, y:118, 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:'var(--accent)'}, gF);
+        ln.textContent = '-F on m1 (J=-' + S.Jcur.toFixed(1) + ')';
+      }
+
+      // 3. BOTTOM RIGHT: MOMENTUM & ENERGY CONSERVATION BARS (x: 463..908, y: 155..305)
+      const gB = svgEl('g', {transform:'translate(463,155)'}, svg);
+      svgEl('rect', {x:0, y:0, width:445, height:150, rx:2, fill:'var(--paper)', stroke:'var(--rule-2)', 'stroke-width':1}, gB);
+      const bh = svgEl('text', {x:14, y:20, 'font-family':'JetBrains Mono, monospace', 'font-size':'11.5', 'font-weight':'600', fill:'var(--ink)'}, gB);
+      bh.textContent = '动量全程守恒 vs 动能 / 势能(热耗)分配';
+
+      // Momentum bars (left sub-panel)
+      const pMax = Math.max(10, Math.abs(P.m1*P.v1i) + Math.abs(P.m2*P.v2i) + 4);
+      const pZero = 115;
+      const pScale = 78 / pMax;
+      const pRows = [
+        {lbl:'p1', val:P.m1*S.v1, col:'var(--accent)', y:42},
+        {lbl:'p2', val:P.m2*S.v2, col:'var(--accent2)', y:68},
+        {lbl:'p_tot', val:P.M*P.vcm, col:'var(--ok)', y:98}
+      ];
+      svgEl('line', {x1:pZero, y1:34, x2:pZero, y2:122, stroke:'var(--muted)', 'stroke-width':1}, gB);
+      pRows.forEach(r => {
+        const tl = svgEl('text', {x:14, y:r.y+12, 'font-family':'JetBrains Mono, monospace', 'font-size':'11', fill:'var(--ink-2)'}, gB);
+        tl.textContent = r.lbl;
+        const w = Math.abs(r.val) * pScale;
+        const rx = r.val >= 0 ? pZero : pZero - w;
+        svgEl('rect', {x:rx, y:r.y, width:Math.max(2, w), height:16, rx:1, fill:r.col, opacity:0.85}, gB);
+        const tv = svgEl('text', {x:r.val >= 0 ? rx + w + 5 : rx - 5, y:r.y+12, 'text-anchor':r.val >= 0 ? 'start' : 'end', 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:r.col}, gB);
+        tv.textContent = r.val.toFixed(1);
+      });
+
+      // Energy stacked bar (right sub-panel)
+      const ex = 265, ey = 42, ew = 155;
+      const Emax = Math.max(1, P.Ki);
+      const wK1 = (S.K1 / Emax) * ew;
+      const wK2 = (S.K2 / Emax) * ew;
+      const wOth = (S.Eother / Emax) * ew;
+      const te1 = svgEl('text', {x:ex, y:36, 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:'var(--muted)'}, gB);
+      te1.textContent = '初始总动能 Ki = ' + P.Ki.toFixed(1) + ' J';
+      svgEl('rect', {x:ex, y:ey, width:ew, height:22, rx:2, fill:'var(--tint)', stroke:'var(--rule-2)'}, gB);
+      svgEl('rect', {x:ex, y:ey, width:wK1, height:22, fill:'var(--accent)'}, gB);
+      svgEl('rect', {x:ex+wK1, y:ey, width:wK2, height:22, fill:'var(--accent2)'}, gB);
+      svgEl('rect', {x:ex+wK1+wK2, y:ey, width:wOth, height:22, fill:'var(--ok)', opacity:0.65}, gB);
+
+      const leg = [
+        {c:'var(--accent)', t:'K1 = ' + S.K1.toFixed(1) + ' J', y:84},
+        {c:'var(--accent2)', t:'K2 = ' + S.K2.toFixed(1) + ' J', y:102},
+        {c:'var(--ok)', t:(mode==='inelastic' ? '热耗散 ΔE = ' : '弹性势能 Us = ') + S.Eother.toFixed(1) + ' J', y:120}
+      ];
+      leg.forEach(item => {
+        svgEl('rect', {x:ex, y:item.y-9, width:10, height:10, rx:1, fill:item.c}, gB);
+        const tt = svgEl('text', {x:ex+16, y:item.y, 'font-family':'JetBrains Mono, monospace', 'font-size':'11', fill:'var(--ink-2)'}, gB);
+        tt.textContent = item.t;
+      });
+    }
+
+    function tick(ts){
+      if(!playing){ lastTs = null; return; }
+      if(lastTs === null) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      tSim += dt * 0.9;
+      if(tSim >= T_END){
+        tSim = T_END;
+        playing = false;
+        btnPlay.textContent = '▶ 重播';
+      }
+      renderCol();
+      if(playing) requestAnimationFrame(tick);
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if(playing){
+        playing = false;
+        btnPlay.textContent = '▶ 继续';
+      } else {
+        if(tSim >= T_END - 0.02) tSim = 0;
+        playing = true;
+        btnPlay.textContent = '❚❚ 暂停';
+        requestAnimationFrame(tick);
+      }
+    });
+    btnMid.addEventListener('click', () => {
+      playing = false;
+      btnPlay.textContent = '▶ 继续';
+      const dur = mode === 'spring' ? 1.15 : T_DUR;
+      tSim = T_HIT + dur * (mode === 'inelastic' ? 1.0 : 0.5);
+      renderCol();
+    });
+    btnReset.addEventListener('click', () => {
+      playing = false;
+      tSim = 0;
+      btnPlay.textContent = '▶ 播放';
+      renderCol();
+    });
+    modeBtns.forEach(b => b.addEventListener('click', () => {
+      modeBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      mode = b.dataset.colmode;
+      playing = false;
+      tSim = 0;
+      btnPlay.textContent = '▶ 播放';
+      renderCol();
+    }));
+    [slM1, slM2, slV1, slV2].forEach(sl => sl.addEventListener('input', () => {
+      playing = false;
+      tSim = 0;
+      btnPlay.textContent = '▶ 播放';
+      renderCol();
+    }));
+
+    renderCol();
+  })();
+
+  /* ==================== STAGE 2: U(x) POTENTIAL WELL + TANGENT + FORCE VECTOR ==================== */
+  (function initPotentialStage(){
+    const svg = document.getElementById('svg-ux');
+    const slX = document.getElementById('sl-ux-x');
+    const slE = document.getElementById('sl-ux-e');
+    const btnPlay = document.getElementById('ux-play');
+    const btnReset = document.getElementById('ux-reset');
+    const presetBtns = [...document.querySelectorAll('[data-upreset]')];
+
+    const PRESETS = {
+      double: {
+        name: '双势阱',
+        U: x => 0.36 * Math.pow(x, 4) - 2.15 * x * x + 0.38 * x + 4.35,
+        dU: x => 1.44 * Math.pow(x, 3) - 4.30 * x + 0.38,
+        d2U: x => 4.32 * x * x - 4.30,
+        eqs: [
+          {x:-1.77, stable:true},
+          {x:0.09, stable:false},
+          {x:1.68, stable:true}
+        ],
+        defX: -1.10, defE: 3.40
+      },
+      cubic: {
+        name: '三次势阱',
+        U: x => 0.32 * Math.pow(x, 3) - 1.65 * x + 3.40,
+        dU: x => 0.96 * x * x - 1.65,
+        d2U: x => 1.92 * x,
+        eqs: [
+          {x:-1.31, stable:false},
+          {x:1.31, stable:true}
+        ],
+        defX: 0.45, defE: 3.60
+      },
+      nonlin: {
+        name: '非线性弹簧',
+        U: x => 0.45 * Math.pow(Math.abs(x), 3) + 0.90,
+        dU: x => 1.35 * x * Math.abs(x),
+        d2U: x => 2.70 * Math.abs(x),
+        eqs: [
+          {x:0.0, stable:true}
+        ],
+        defX: -1.45, defE: 3.80
+      }
+    };
+
+    let presetKey = 'double';
+    let xPos = PRESETS.double.defX;
+    let vPos = 0;
+    let playing = false;
+    let lastTs = null;
+
+    const XMIN = -2.6, XMAX = 2.6;
+    const UMIN = 0, UMAX = 7.6;
+    const GX = 60, GY = 24, GW = 620, GH = 276;
+
+    const toSvgX = x => GX + ((x - XMIN) / (XMAX - XMIN)) * GW;
+    const toSvgY = u => GY + GH - ((u - UMIN) / (UMAX - UMIN)) * GH;
+    const fromSvgX = sx => XMIN + ((sx - GX) / GW) * (XMAX - XMIN);
+
+    function findTurningPoints(fnU, E){
+      const pts = [];
+      const N = 260;
+      let prevX = XMIN, prevD = fnU(XMIN) - E;
+      for(let i=1; i<=N; i++){
+        const cx = XMIN + (i / N) * (XMAX - XMIN);
+        const curD = fnU(cx) - E;
+        if(prevD === 0) pts.push(prevX);
+        else if(prevD * curD < 0){
+          const frac = Math.abs(prevD) / (Math.abs(prevD) + Math.abs(curD));
+          pts.push(prevX + frac * (cx - prevX));
+        }
+        prevX = cx;
+        prevD = curD;
+      }
+      return pts;
+    }
+
+    function renderUx(){
+      const P = PRESETS[presetKey];
+      const E = parseFloat(slE.value);
+      const uVal = P.U(xPos);
+      const slope = P.dU(xPos);
+      const force = -slope;
+      const kVal = E - uVal;
+      const allowed = kVal >= -0.01;
+      const speed = allowed ? Math.sqrt(Math.max(0, 2 * kVal)) : 0;
+
+      document.getElementById('val-ux-x').textContent = (xPos>=0?'+':'') + xPos.toFixed(2) + ' m';
+      document.getElementById('val-ux-e').textContent = E.toFixed(2) + ' J';
+      document.getElementById('ro-u').textContent = uVal.toFixed(2) + ' J';
+      document.getElementById('ro-k').textContent = allowed ? (Math.max(0, kVal).toFixed(2) + ' J') : '禁区 (U > E)';
+      document.getElementById('ro-slope').textContent = (slope>=0?'+':'') + slope.toFixed(2) + ' N';
+      const dirTxt = Math.abs(force) < 0.08 ? ' (平衡点)' : (force > 0 ? ' (→ +x)' : ' (← -x)');
+      document.getElementById('ro-force').textContent = (force>=0?'+':'') + force.toFixed(2) + ' N' + dirTxt;
+      document.getElementById('ro-state').textContent = allowed
+        ? ('允许区 · |v| = ' + speed.toFixed(2) + ' m/s')
+        : '经典禁区（调高 E 或移入阱内）';
+
+      svg.innerHTML = '';
+
+      // Defs for forbidden hatch
+      const defs = svgEl('defs', {}, svg);
+      const pat = svgEl('pattern', {id:'forb-hatch', width:8, height:8, patternUnits:'userSpaceOnUse', patternTransform:'rotate(45)'}, defs);
+      svgEl('line', {x1:0, y1:0, x2:0, y2:8, stroke:'var(--accent2)', 'stroke-width':1.3, opacity:0.32}, pat);
+
+      // Plot frame
+      svgEl('rect', {x:GX, y:GY, width:GW, height:GH, fill:'var(--paper)', stroke:'var(--rule-2)', 'stroke-width':1}, svg);
+
+      // Grid lines
+      for(let u=1; u<=7; u++){
+        const yy = toSvgY(u);
+        svgEl('line', {x1:GX, y1:yy, x2:GX+GW, y2:yy, stroke:'var(--rule)', 'stroke-width':1}, svg);
+        const tl = svgEl('text', {x:GX-8, y:yy+4, 'text-anchor':'end', 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:'var(--muted)'}, svg);
+        tl.textContent = u + 'J';
+      }
+      for(let gx=-2; gx<=2; gx++){
+        const xx = toSvgX(gx);
+        svgEl('line', {x1:xx, y1:GY, x2:xx, y2:GY+GH, stroke:'var(--rule)', 'stroke-width':gx===0?1.3:1}, svg);
+        const tx = svgEl('text', {x:xx, y:GY+GH+16, 'text-anchor':'middle', 'font-family':'JetBrains Mono, monospace', 'font-size':'10.5', fill:'var(--muted)'}, svg);
+        tx.textContent = gx + 'm';
+      }
+
+      // Shade forbidden regions where U(x) > E
+      const yE = toSvgY(E);
+      const samples = 180;
+      let pathCurve = '';
+      let inForb = false, forbStart = GX;
+      for(let i=0; i<=samples; i++){
+        const x = XMIN + (i / samples) * (XMAX - XMIN);
+        const u = P.U(x);
+        const sx = toSvgX(x);
+        const sy = Math.max(GY, Math.min(GY + GH, toSvgY(u)));
+        pathCurve += (i === 0 ? 'M' : 'L') + sx.toFixed(1) + ',' + sy.toFixed(1) + ' ';
+        const isF = u > E;
+        if(isF && !inForb){ inForb = true; forbStart = sx; }
+        else if((!isF || i === samples) && inForb){
+          inForb = false;
+          svgEl('rect', {x:forbStart, y:GY, width:Math.max(1, sx - forbStart), height:GH, fill:'url(#forb-hatch)'}, svg);
+        }
+      }
+
+      // Energy horizontal line E
+      svgEl('line', {x1:GX, y1:yE, x2:GX+GW, y2:yE, stroke:'var(--ok)', 'stroke-width':1.8, 'stroke-dasharray':'6 4'}, svg);
+      const eLbl = svgEl('text', {x:GX+GW-6, y:yE-6, 'text-anchor':'end', 'font-family':'JetBrains Mono, monospace', 'font-size':'11', 'font-weight':'600', fill:'var(--ok)'}, svg);
+      eLbl.textContent = 'Total E = ' + E.toFixed(2) + ' J';
+
+      // U(x) curve
+      svgEl('path', {d:pathCurve, fill:'none', stroke:'var(--accent)', 'stroke-width':2.8}, svg);
+
+      // Equilibrium markers
+      P.eqs.forEach(eq => {
+        const ex = toSvgX(eq.x);
+        const ey = toSvgY(P.U(eq.x));
+        if(ey >= GY && ey <= GY + GH){
+          svgEl('circle', {
+            cx:ex, cy:ey, r:5,
+            fill: eq.stable ? 'var(--ok)' : 'var(--paper)',
+            stroke: eq.stable ? 'var(--ok)' : 'var(--accent2)',
+            'stroke-width':2
+          }, svg);
+          const el = svgEl('text', {
+            x:ex, y:eq.stable ? ey + 17 : ey - 10, 'text-anchor':'middle',
+            'font-family':'JetBrains Mono, monospace', 'font-size':'10', fill:eq.stable ? 'var(--ok)' : 'var(--accent2)'
+          }, svg);
+          el.textContent = eq.stable ? '稳定平衡' : '不稳定平衡';
+        }
+      });
+
+      // Turning points where U(x) = E
+      const tps = findTurningPoints(P.U, E);
+      tps.forEach(tx => {
+        const sx = toSvgX(tx);
+        svgEl('polygon', {
+          points:`${sx},${yE-6} ${sx+6},${yE} ${sx},${yE+6} ${sx-6},${yE}`,
+          fill:'var(--ok)', stroke:'var(--paper)', 'stroke-width':1.3
+        }, svg);
+      });
+
+      // Particle position (px, py)
+      const px = toSvgX(xPos);
+      const py = Math.max(GY + 4, Math.min(GY + GH - 4, toSvgY(uVal)));
+
+      // Vertical K = E - U segment if allowed
+      if(allowed && uVal < E){
+        svgEl('line', {x1:px, y1:py, x2:px, y2:yE, stroke:'var(--ok)', 'stroke-width':4, opacity:0.65}, svg);
+      }
+
+      // Tangent line at (xPos, uVal)
+      const dxT = 0.55;
+      const xA = Math.max(XMIN, xPos - dxT), xB = Math.min(XMAX, xPos + dxT);
+      const yA = uVal + slope * (xA - xPos);
+      const yB = uVal + slope * (xB - xPos);
+      svgEl('line', {
+        x1:toSvgX(xA), y1:Math.max(GY, Math.min(GY+GH, toSvgY(yA))),
+        x2:toSvgX(xB), y2:Math.max(GY, Math.min(GY+GH, toSvgY(yB))),
+        stroke:'var(--muted)', 'stroke-width':1.5, 'stroke-dasharray':'4 3'
+      }, svg);
+
+      // Force vector F = -dU/dx arrow anchored at particle
+      if(Math.abs(force) >= 0.08){
+        const fLen = Math.max(-110, Math.min(110, force * 24));
+        const fx2 = Math.max(GX + 10, Math.min(GX + GW - 10, px + fLen));
+        const dir = fLen > 0 ? 1 : -1;
+        svgEl('line', {x1:px, y1:py, x2:fx2, y2:py, stroke:'var(--accent2)', 'stroke-width':3.2}, svg);
+        svgEl('polygon', {
+          points:`${fx2},${py} ${fx2 - dir*9},${py - 5.5} ${fx2 - dir*9},${py + 5.5}`,
+          fill:'var(--accent2)'
+        }, svg);
+        const fl = svgEl('text', {
+          x:(px + fx2)/2, y:py - 11, 'text-anchor':'middle',
+          'font-family':'JetBrains Mono, monospace', 'font-size':'11', 'font-weight':'600', fill:'var(--accent2)'
+        }, svg);
+        fl.textContent = 'F=' + (force>=0?'+':'') + force.toFixed(1) + 'N';
+      }
+
+      // Particle dot
+      svgEl('circle', {cx:px, cy:py, r:7.5, fill:allowed ? 'var(--accent)' : 'var(--accent2)', stroke:'var(--paper)', 'stroke-width':2}, svg);
+
+      // RIGHT PANEL: LIVE ENERGY PARTITION METER (x: 705..905)
+      const gM = svgEl('g', {transform:'translate(705,24)'}, svg);
+      svgEl('rect', {x:0, y:0, width:200, height:GH, rx:2, fill:'var(--paper)', stroke:'var(--rule-2)', 'stroke-width':1}, gM);
+      const mh = svgEl('text', {x:14, y:22, 'font-family':'JetBrains Mono, monospace', 'font-size':'11.5', 'font-weight':'600', fill:'var(--ink)'}, gM);
+      mh.textContent = '实时能量柱 (E = K + U)';
+
+      const barX = 36, barW = 48, barBot = 240, barH = 190;
+      const toH = val => Math.max(0, Math.min(barH, (val / UMAX) * barH));
+      svgEl('rect', {x:barX, y:barBot - barH, width:barW, height:barH, fill:'var(--tint)', stroke:'var(--rule-2)'}, gM);
+
+      const hU = toH(uVal);
+      svgEl('rect', {x:barX, y:barBot - hU, width:barW, height:hU, fill:'var(--accent)'}, gM);
+      if(allowed){
+        const hK = toH(Math.max(0, kVal));
+        svgEl('rect', {x:barX, y:barBot - hU - hK, width:barW, height:hK, fill:'var(--ok)'}, gM);
+      }
+      const yELine = barBot - toH(E);
+      svgEl('line', {x1:barX - 8, y1:yELine, x2:barX + barW + 8, y2:yELine, stroke:'var(--ok)', 'stroke-width':2, 'stroke-dasharray':'4 2'}, gM);
+
+      // Labels beside bar
+      const lbls = [
+        {y:76, c:'var(--ok)', t:'E = ' + E.toFixed(2) + ' J'},
+        {y:106, c:'var(--ok)', t:'K = ' + (allowed ? Math.max(0, kVal).toFixed(2) : '0.00') + ' J'},
+        {y:136, c:'var(--accent)', t:'U = ' + uVal.toFixed(2) + ' J'},
+        {y:176, c:'var(--accent2)', t:'a = ' + (force>=0?'+':'') + force.toFixed(2) + ' m/s²'},
+        {y:206, c:'var(--muted)', t:'折返点数: ' + tps.length}
+      ];
+      lbls.forEach(it => {
+        const tx = svgEl('text', {x:100, y:it.y, 'font-family':'JetBrains Mono, monospace', 'font-size':'11', 'font-weight':'600', fill:it.c}, gM);
+        tx.textContent = it.t;
+      });
+    }
+
+    function stepPhysics(ts){
+      if(!playing){ lastTs = null; return; }
+      if(lastTs === null) lastTs = ts;
+      const dt = Math.min(0.035, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const P = PRESETS[presetKey];
+      const E = parseFloat(slE.value);
+      // Sub-stepped velocity Verlet for clean energy conservation
+      const sub = 6;
+      const h = dt / sub;
+      for(let i=0; i<sub; i++){
+        const a1 = -P.dU(xPos);
+        xPos += vPos * h + 0.5 * a1 * h * h;
+        const a2 = -P.dU(xPos);
+        vPos += 0.5 * (a1 + a2) * h;
+        // Softly keep speed locked to exact E - U(x) against numerical drift
+        const kExact = E - P.U(xPos);
+        if(kExact < 0){
+          vPos = -vPos * 0.99;
+          xPos += (vPos >= 0 ? 0.004 : -0.004);
+        }
+        if(xPos < XMIN){ xPos = XMIN; vPos = Math.abs(vPos); }
+        if(xPos > XMAX){ xPos = XMAX; vPos = -Math.abs(vPos); }
+      }
+      slX.value = xPos.toFixed(2);
+      renderUx();
+      requestAnimationFrame(stepPhysics);
+    }
+
+    // Drag/click directly on SVG curve
+    let dragging = false;
+    function moveFromPointer(evt){
+      const rect = svg.getBoundingClientRect();
+      const sx = ((evt.clientX - rect.left) / rect.width) * 920;
+      if(sx >= GX && sx <= GX + GW){
+        playing = false;
+        btnPlay.textContent = '▶ 释放振荡';
+        xPos = Math.max(XMIN, Math.min(XMAX, fromSvgX(sx)));
+        slX.value = xPos.toFixed(2);
+        vPos = 0;
+        renderUx();
+      }
+    }
+    svg.addEventListener('pointerdown', e => { dragging = true; moveFromPointer(e); });
+    window.addEventListener('pointermove', e => { if(dragging) moveFromPointer(e); });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    slX.addEventListener('input', () => {
+      playing = false;
+      btnPlay.textContent = '▶ 释放振荡';
+      xPos = parseFloat(slX.value);
+      vPos = 0;
+      renderUx();
+    });
+    slE.addEventListener('input', () => {
+      const P = PRESETS[presetKey];
+      const E = parseFloat(slE.value);
+      const k = E - P.U(xPos);
+      if(k >= 0 && playing){
+        vPos = (vPos >= 0 ? 1 : -1) * Math.sqrt(2 * k);
+      }
+      renderUx();
+    });
+
+    btnPlay.addEventListener('click', () => {
+      const P = PRESETS[presetKey];
+      const E = parseFloat(slE.value);
+      if(playing){
+        playing = false;
+        btnPlay.textContent = '▶ 继续振荡';
+      } else {
+        if(P.U(xPos) > E){
+          // Auto raise E slightly above U(xPos) so motion starts immediately
+          const newE = Math.min(7.2, P.U(xPos) + 0.6);
+          slE.value = newE.toFixed(2);
+        }
+        const k = Math.max(0, parseFloat(slE.value) - P.U(xPos));
+        vPos = Math.sqrt(2 * k) * (P.dU(xPos) > 0 ? -1 : 1);
+        playing = true;
+        btnPlay.textContent = '❚❚ 暂停';
+        requestAnimationFrame(stepPhysics);
+      }
+    });
+
+    btnReset.addEventListener('click', () => {
+      playing = false;
+      btnPlay.textContent = '▶ 释放振荡';
+      const P = PRESETS[presetKey];
+      xPos = P.defX;
+      vPos = 0;
+      slX.value = xPos.toFixed(2);
+      slE.value = P.defE.toFixed(2);
+      renderUx();
+    });
+
+    presetBtns.forEach(b => b.addEventListener('click', () => {
+      presetBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      presetKey = b.dataset.upreset;
+      playing = false;
+      btnPlay.textContent = '▶ 释放振荡';
+      const P = PRESETS[presetKey];
+      xPos = P.defX;
+      vPos = 0;
+      slX.value = xPos.toFixed(2);
+      slE.value = P.defE.toFixed(2);
+      renderUx();
+    }));
+
+    renderUx();
+  })();
+
+  /* ==================== INITIAL KATEX RENDER ==================== */
+  if(document.readyState === 'loading'){
+    window.addEventListener('DOMContentLoaded', () => renderMath(document.body));
+  } else {
+    renderMath(document.body);
+  }
+  window.addEventListener('load', () => renderMath(document.body));
+})();
+</script>
+</body>
+</html>

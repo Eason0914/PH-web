@@ -1,0 +1,2269 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>01 · AP Calculus BC 期末复习手帐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ==================== AP Calculus BC · Pantone 2017 Greenery Millimeter Graph Pad ==================== */
+:root{
+  --desk:#e3ebe0;
+  --paper:#f7faf5;
+  --card:#fcfef9;
+  --tint:#ebf2e7;
+  --ink:#1b281d;
+  --ink-2:#394c3d;
+  --muted:#677b6a;
+  --faint:#99ad9b;
+  --rule:#d4e1cf;
+  --rule-2:#b6cab0;
+
+  /* Pantone 2017 Greenery + Warm Amber */
+  --greenery:#88B04B;
+  --accent:#3F6B36;
+  --accent-bright:#88B04B;
+  --accent-soft:#e8f2df;
+  --accent-tape:rgba(136,176,75,.38);
+
+  --accent2:#C47D2B;
+  --accent2-soft:#faeedd;
+  --accent2-tape:rgba(196,125,43,.34);
+
+  --ok:#3F6B36;
+  --ok-soft:#e5f1e1;
+  --ok-tape:rgba(63,107,54,.28);
+
+  --bad:#b24234;
+  --bad-soft:#fbece9;
+  --bad-line:#ebc3bc;
+
+  --butter:#fdf7df;
+  --butter-border:#e2d39c;
+
+  --hl-1:rgba(136,176,75,.30);
+  --hl-2:rgba(196,125,43,.28);
+
+  /* Millimeter Graph Pad: 25px major + 5px minor */
+  --grid-major:rgba(63,107,54,.10);
+  --grid-minor:rgba(136,176,75,.055);
+  --paper-bg-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  --paper-bg-size:25px 25px, 25px 25px, 5px 5px, 5px 5px;
+
+  --hand:"Klee One", "LXGW WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --script:"Caveat", "Klee One", cursive;
+  --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+  --sans:system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ==================== Forest Blackboard Dark Theme (#0e1511) ==================== */
+:root[data-theme="dark"]{
+  --desk:#080d0a;
+  --paper:#0e1511;
+  --card:#141f19;
+  --tint:#1a2820;
+  --ink:#ebf3ec;
+  --ink-2:#bfd0c2;
+  --muted:#809684;
+  --faint:#4d6251;
+  --rule:#213327;
+  --rule-2:#314939;
+
+  --greenery:#9ec95e;
+  --accent:#9ec95e;
+  --accent-bright:#b4dc78;
+  --accent-soft:rgba(158,201,94,.14);
+  --accent-tape:rgba(158,201,94,.26);
+
+  --accent2:#e4a752;
+  --accent2-soft:rgba(228,167,82,.14);
+  --accent2-tape:rgba(228,167,82,.26);
+
+  --ok:#87cf7c;
+  --ok-soft:rgba(135,207,124,.14);
+  --ok-tape:rgba(135,207,124,.24);
+
+  --bad:#ef8a7e;
+  --bad-soft:rgba(239,138,126,.13);
+  --bad-line:rgba(239,138,126,.32);
+
+  --butter:#1e2318;
+  --butter-border:#424c32;
+
+  --hl-1:rgba(158,201,94,.24);
+  --hl-2:rgba(228,167,82,.24);
+
+  --grid-major:rgba(158,201,94,.085);
+  --grid-minor:rgba(158,201,94,.03);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;overflow-x:clip}
+body{
+  margin:0;
+  overflow-x:clip;
+  background:var(--desk);
+  color:var(--ink);
+  font:15.5px/1.85 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  transition:background .22s ease, color .22s ease;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ==================== Top Navigation Bar ==================== */
+.topbar{
+  position:sticky;top:0;z-index:50;min-height:54px;
+  display:flex;align-items:center;gap:9px;padding:6px 20px;flex-wrap:wrap;
+  background:color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px dashed var(--rule-2);
+  transition:opacity .22s ease, background .22s ease;
+}
+.nav-back{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;
+  border:1px solid var(--rule-2);border-radius:2px;
+  font:600 12.5px var(--hand);color:var(--ink-2);background:var(--card);
+}
+.nav-back:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px;font:600 15px var(--hand);color:var(--ink)}
+.brand-stamp{
+  font:700 14px/1 var(--script);padding:4px 9px 3px;letter-spacing:.04em;
+  border:1.5px solid var(--accent);border-radius:2px;color:var(--accent);
+  background:var(--accent-soft);transform:rotate(-2deg);
+}
+.brand-sub{color:var(--muted);font:500 11.8px var(--mono)}
+.spacer{flex:1}
+.mode-switch{
+  display:inline-flex;padding:3px;background:var(--tint);
+  border:1px solid var(--rule-2);border-radius:2px;
+}
+.mode-btn{
+  border:0;background:transparent;color:var(--muted);
+  font:600 13px var(--hand);padding:4px 12px;border-radius:2px;cursor:pointer;
+}
+.mode-btn.active{
+  background:var(--card);color:var(--accent);
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.util-btn{
+  display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 10px;
+  border:1px dashed var(--rule-2);border-radius:2px;background:transparent;
+  color:var(--ink-2);font:500 12.5px var(--sans);cursor:pointer;text-decoration:none;
+  transition:all .15s ease;
+}
+.util-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--tint);text-decoration:none}
+.util-btn.active{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.util-btn.warn-pill{border-color:var(--accent2);color:var(--accent2);background:var(--accent2-soft);font-weight:600}
+.util-btn kbd{
+  font:600 10.5px var(--mono);padding:0 4px;border-radius:2px;
+  border:1px solid var(--rule-2);color:var(--muted);background:var(--card);
+}
+
+/* Edge floating reopen tab when left rail is collapsed */
+.rail-reopen-tab{
+  position:fixed;left:0;top:116px;z-index:45;
+  display:none;align-items:center;gap:5px;
+  padding:8px 10px 8px 8px;
+  background:var(--paper);
+  border:1px solid var(--rule-2);border-left:0;
+  border-radius:0 3px 3px 0;
+  box-shadow:3px 4px 14px rgba(0,0,0,.11);
+  color:var(--accent);font:600 12.5px var(--hand);
+  cursor:pointer;transition:transform .16s ease, background .16s ease;
+}
+.rail-reopen-tab:hover{background:var(--accent-soft);transform:translateX(2px)}
+body.rail-collapsed .rail-reopen-tab{display:inline-flex}
+body.mode-ref .rail-reopen-tab{display:none}
+
+/* Focus Mode: Pure Paper + Minimal Distraction */
+body.focus-mode .topbar{
+  opacity:.32;background:color-mix(in srgb, var(--paper) 75%, transparent);
+}
+body.focus-mode .topbar:hover, body.focus-mode .topbar:focus-within{
+  opacity:1;background:color-mix(in srgb, var(--paper) 96%, transparent);
+}
+body.focus-mode .brand-sub,
+body.focus-mode .pad-spec,
+body.focus-mode .warn-pill{
+  opacity:.35;
+}
+body.focus-mode .desk-spread{
+  margin-top:14px;
+}
+
+/* ==================== Adaptive Reading Spread (Collapsible Left Rail + Centered Sheet) ==================== */
+.desk-spread{
+  width:min(96vw, 1280px);
+  margin:22px auto 88px;
+  display:grid;
+  grid-template-columns:242px minmax(0, 1fr);
+  gap:24px;
+  align-items:start;
+  transition:width .24s ease;
+}
+body.rail-collapsed .desk-spread{
+  display:block;
+  width:min(94vw, 960px);
+}
+body.rail-collapsed .left-rail{
+  display:none;
+}
+
+.left-rail{
+  position:sticky;top:72px;display:flex;flex-direction:column;gap:16px;
+  max-height:calc(100vh - 88px);overflow:auto;padding-right:2px;
+}
+.rail-card{
+  background:var(--paper);
+  background-image:var(--paper-bg-image);
+  background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-radius:2px;padding:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.rail-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font:600 14px var(--hand);color:var(--ink);
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--rule-2);
+}
+.rail-hd .mini-cnt{font:600 11.2px var(--mono);color:var(--accent)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:2px;
+  font:500 12.8px/1.35 var(--sans);color:var(--ink-2);transition:all .14s;
+}
+.toc-link:hover{background:var(--tint);text-decoration:none;color:var(--ink)}
+.toc-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc-num{font:700 13.5px var(--script);color:var(--accent2);width:18px;flex:none}
+.toc-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-stamp{font:700 11px var(--mono);color:var(--ok);opacity:0}
+.toc-link.is-mastered .toc-stamp{opacity:1}
+.toc-link.is-mastered .toc-txt{color:var(--muted)}
+.rail-filter{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;gap:6px}
+.rail-chip{
+  flex:1;border:1px solid var(--rule-2);background:var(--card);color:var(--ink-2);
+  font:600 12px var(--hand);padding:5px 6px;border-radius:2px;cursor:pointer;
+}
+.rail-chip:hover{border-color:var(--accent);color:var(--accent)}
+.rail-chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* Pocket Formula Sticky Note */
+.pocket-card{
+  position:relative;background:var(--butter);border:1px solid var(--butter-border);
+  border-radius:1px;padding:15px 13px 13px;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);transform:rotate(-.4deg);
+}
+.pocket-card::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(1.4deg);
+  width:56px;height:14px;background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+}
+.pocket-card::after{
+  content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 60%, var(--butter)) 48%, var(--desk) 50%);
+  pointer-events:none;
+}
+.pocket-title{font:600 13.5px var(--hand);color:var(--accent);margin-bottom:8px}
+.pocket-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--ink-2)}
+.pocket-list li{padding-bottom:6px;border-bottom:1px dashed var(--butter-border)}
+.pocket-list li:last-child{border-bottom:0;padding-bottom:0}
+.pocket-list b{display:block;font:600 11.8px var(--hand);color:var(--accent2);margin-bottom:2px}
+
+/* ==================== Millimeter Engineering Pad Sheet (Centered Single-Flow Reading) ==================== */
+.notebook{
+  position:relative;
+  background-color:var(--paper);
+  background-image:var(--paper-bg-image);
+  background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);
+  border-top:4px solid var(--accent);
+  border-radius:2px;
+  box-shadow:3px 3px 0 0 var(--paper), 4px 4px 0 0 var(--rule-2), 0 18px 42px rgba(0,0,0,.10);
+  padding:0 52px 84px;
+}
+.sheet-inner{
+  max-width:852px;
+  margin:0 auto;
+}
+
+/* Perforation Tear-Off Strip & Binder Holes */
+.pad-header-strip{
+  margin:0 -52px 30px;
+  padding:11px 52px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:color-mix(in srgb, var(--tint) 75%, var(--paper));
+  border-bottom:2px dashed var(--rule-2);
+}
+.pad-holes{display:flex;align-items:center;gap:28px}
+.pad-hole{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--desk);border:1px solid var(--rule-2);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18);
+}
+.pad-spec{
+  font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  transition:opacity .2s ease;
+}
+.pad-swatch{display:inline-flex;align-items:center;gap:5px}
+.swatch-chip{
+  display:inline-block;width:11px;height:11px;border-radius:1px;
+  background:var(--greenery);border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.swatch-chip.amber{background:var(--accent2)}
+
+/* Hero Block (Balanced Top Header + Compact Exam Strip) */
+.hero-header{
+  padding-bottom:24px;margin-bottom:28px;border-bottom:1.5px solid var(--rule-2);
+}
+.date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.date-script{font:700 19.5px/1 var(--script);color:var(--accent2);letter-spacing:.02em}
+.tag-pill{
+  font:600 11.5px var(--mono);padding:2px 8px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.doodle-wrap{display:inline-flex;align-items:center;color:var(--accent);opacity:.92}
+h1.chapter-title{font:600 32px/1.28 var(--hand);margin:0 0 10px;color:var(--ink)}
+.thesis-line{font:400 15.6px/1.82 var(--serif);color:var(--ink-2);margin:0 0 14px}
+.coord-note{
+  font:500 12px var(--mono);color:var(--muted);
+  display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px;
+}
+.hero-alert-bar{
+  display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px;
+  padding:13px 16px;
+  background:color-mix(in srgb, var(--butter) 88%, var(--paper));
+  border-top:2px solid var(--accent2);
+  border-bottom:1px dashed var(--butter-border);
+  font-size:13px;line-height:1.62;color:var(--ink-2);
+}
+.hero-alert-bar b{display:block;font:600 12.6px var(--hand);color:var(--accent2);margin-bottom:2px}
+.hero-alert-more{
+  border:0;background:none;padding:0;margin-left:6px;
+  font:600 12px var(--hand);color:var(--accent);cursor:pointer;text-decoration:underline;
+}
+
+/* ==================== Integral Decision Tree (Organizer) ==================== */
+.decision-tree{
+  margin:0 0 38px;padding:16px 0 14px;
+  border-top:2px solid var(--accent);border-bottom:1.5px dashed var(--rule-2);
+}
+.dt-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+.dt-title{font:600 16.5px var(--hand);color:var(--ink)}
+.dt-hint{font:400 12.2px var(--mono);color:var(--muted)}
+.dt-flow{
+  display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px;
+}
+.dt-node{
+  text-align:left;padding:10px 10px 9px;
+  border:1px dashed var(--rule-2);border-radius:2px;
+  background:color-mix(in srgb, var(--card) 75%, transparent);
+  color:var(--ink);cursor:pointer;transition:all .16s;
+}
+.dt-node:hover{border-color:var(--accent);background:var(--accent-soft)}
+.dt-node.active{
+  border:1.5px solid var(--accent);background:var(--accent-soft);
+  box-shadow:2px 2px 0 var(--rule-2);
+}
+.dt-num{font:700 11px var(--mono);color:var(--accent2);display:block;margin-bottom:2px}
+.dt-name{font:600 13.6px/1.3 var(--hand);color:var(--ink);display:block}
+.dt-sub{font:400 11.4px/1.3 var(--sans);color:var(--muted);display:block;margin-top:2px}
+.dt-readout{
+  margin-top:12px;padding:10px 12px;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  border-top:1px dashed var(--rule-2);border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:13.6px;color:var(--ink-2);
+}
+.dt-readout .dt-formula{
+  font:500 12.6px var(--mono);color:var(--accent);
+  background:var(--accent-soft);padding:3px 9px;border-radius:2px;
+}
+
+/* ==================== Sections (Clean Single-Flow Reading, Zero Empty Right Column) ==================== */
+section.beat{margin:0 0 46px;padding-top:26px;border-top:1.5px dashed var(--rule-2)}
+.beat-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.beat-title-wrap{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+.beat-idx{font:700 24px/1 var(--script);color:var(--accent2);flex:none}
+.beat h2{font:600 24px/1.32 var(--hand);margin:0;color:var(--ink)}
+.bc-badge{
+  font:600 11px var(--mono);padding:2px 7px;border-radius:2px;
+  background:var(--accent2-soft);color:var(--accent2);
+  border:1px solid color-mix(in srgb, var(--accent2) 32%, transparent);
+}
+.master-btn{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:2px;
+  border:1.5px dashed var(--rule-2);background:transparent;color:var(--muted);
+  font:600 12.5px var(--hand);cursor:pointer;transition:all .16s;
+}
+.master-btn:hover{border-color:var(--ok);color:var(--ok)}
+section.beat.mastered{margin-bottom:16px;padding-top:14px}
+section.beat.mastered .beat-body{display:none}
+section.beat.mastered .master-btn{
+  background:var(--ok-soft);border:1.5px solid var(--ok);color:var(--ok);transform:rotate(-2deg);
+}
+.master-summary{
+  display:none;font-size:13.8px;color:var(--muted);margin:4px 0 0 34px;
+  padding:6px 0;border-bottom:1px dashed var(--rule);
+}
+section.beat.mastered .master-summary{display:block}
+body.hide-mastered section.beat.mastered{display:none}
+
+/* Typography */
+.beat-body p{margin:0 0 14px;color:var(--ink-2)}
+.beat-body strong{color:var(--ink);font-weight:600}
+.beat-body h3{font:600 17.5px/1.4 var(--hand);color:var(--ink);margin:22px 0 9px}
+.beat-body ul, .beat-body ol{margin:0 0 14px;padding-left:20px;color:var(--ink-2)}
+.beat-body li{margin:5px 0}
+code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
+.hl{background:linear-gradient(transparent 54%, var(--hl-1) 54%, var(--hl-1) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.hl-amber{background:linear-gradient(transparent 54%, var(--hl-2) 54%, var(--hl-2) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.katex-display{
+  margin:12px 0;padding:8px 12px;
+  max-width:100%;
+  background:color-mix(in srgb, var(--accent-soft) 36%, transparent);
+  border-radius:2px;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+}
+pre, pre code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Inline Margin-Note Strip (Replaces Tall Empty Right Column) */
+.note-strip{
+  margin:16px 0 18px;
+  padding:12px 16px;
+  background:color-mix(in srgb, var(--butter) 82%, var(--paper));
+  border-top:1.5px dashed var(--butter-border);
+  border-bottom:1.5px dashed var(--butter-border);
+  display:grid;grid-template-columns:156px minmax(0, 1fr);gap:14px;align-items:baseline;
+  font:400 13.8px/1.72 var(--hand);color:var(--ink-2);
+}
+.note-strip.amber{
+  background:color-mix(in srgb, var(--accent2-soft) 72%, var(--paper));
+  border-color:color-mix(in srgb, var(--accent2) 34%, transparent);
+}
+.note-strip.green{
+  background:color-mix(in srgb, var(--ok-soft) 72%, var(--paper));
+  border-color:color-mix(in srgb, var(--ok) 32%, transparent);
+}
+.note-strip-k{
+  font:600 13px/1.4 var(--hand);color:var(--accent2);
+  letter-spacing:.01em;
+}
+.note-strip.green .note-strip-k{color:var(--accent)}
+.note-strip-body p{margin:0 0 4px}
+.note-strip-body p:last-child{margin-bottom:0}
+
+/* De-boxed Academic Tables */
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:15px 0 19px}
+table{width:100%;max-width:100%;border-collapse:collapse;font-size:14.2px;background:transparent}
+th{
+  text-align:left;font:600 13.8px var(--hand);color:var(--ink);padding:9px 11px;
+  border-top:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+}
+td{padding:9px 11px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:1.5px solid var(--rule-2)}
+
+/* Symmetric Derivation Flow (Left Math + Right Intuition, Genuine 2-Col Equivalence) */
+.deriv-list{display:flex;flex-direction:column;margin:10px 0 18px}
+.deriv-step{
+  display:grid;grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);gap:28px;align-items:center;
+  padding:15px 4px 17px;border-bottom:1px dashed var(--rule-2);
+}
+.deriv-step:last-child{border-bottom:0}
+.deriv-tag{
+  font:600 11.5px var(--mono);color:var(--accent);padding:1px 7px;
+  background:var(--accent-soft);border-radius:2px;display:inline-block;margin-bottom:6px;
+}
+.deriv-why{font:400 14.2px/1.75 var(--hand);color:var(--ink-2)}
+
+/* Error Clinic (2x2 Balanced Grid, Monthly Test Deductions) */
+.clinic-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:22px;margin:14px 0 18px}
+.clinic-card{border-top:2px solid var(--accent2);padding-top:10px}
+.clinic-hd{font:600 15.2px var(--hand);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;gap:8px}
+.clinic-hd span{font:600 11px var(--mono);color:var(--accent2);flex:none}
+.clinic-row{margin:6px 0;padding:7px 11px;border-radius:2px;font-size:13.6px;line-height:1.64;color:var(--ink-2)}
+.clinic-row.bad{background:var(--bad-soft);border:1px dashed var(--bad-line)}
+.clinic-row.good{background:var(--ok-soft);border:1px solid color-mix(in srgb, var(--ok) 28%, transparent)}
+
+/* Collapsible Folds (Progressive Disclosure) */
+details.fold{margin:14px 0 16px;border-top:1px dashed var(--rule-2);border-bottom:1px dashed var(--rule-2);padding:0 2px}
+details.fold summary{
+  list-style:none;cursor:pointer;padding:10px 2px;font:600 14.4px var(--hand);color:var(--ink);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"▸";font-size:12px;color:var(--accent);transition:transform .15s}
+details.fold[open] summary::before{transform:rotate(90deg)}
+details.fold summary .fold-meta{margin-left:auto;font:500 11.5px var(--mono);color:var(--muted)}
+details.fold .fold-in{padding:4px 4px 15px 18px}
+
+/* Productive Failure Slip (Non-scored 10s intuition hook) */
+.pf-hook{
+  position:relative;margin:0 0 20px;padding:15px 18px 16px;
+  background:var(--butter);border:1px solid var(--butter-border);
+  border-top:3px solid var(--accent2);border-radius:1px;
+  box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+.pf-hook::before{
+  content:"";position:absolute;top:-8px;right:24px;width:62px;height:14px;
+  background:var(--accent2-tape);transform:rotate(2deg);
+}
+.pf-tag{font:600 13px var(--hand);color:var(--accent2);margin-bottom:4px}
+.pf-q{font:500 14.8px/1.68 var(--sans);color:var(--ink);margin:0 0 11px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf-opt{
+  border:1px solid var(--butter-border);background:var(--card);color:var(--ink-2);
+  font:400 13.4px var(--sans);padding:6px 12px;border-radius:2px;cursor:pointer;transition:all .15s;
+}
+.pf-opt:hover{border-color:var(--accent);color:var(--ink)}
+.pf-opt.picked{border-color:var(--accent2);background:var(--accent2-soft);color:var(--ink)}
+.pf-opt.truth{border-color:var(--ok);background:var(--ok-soft);color:var(--ink);font-weight:600}
+.pf-reveal{
+  display:none;margin-top:11px;padding-top:11px;
+  border-top:1.5px dashed var(--butter-border);font-size:13.8px;line-height:1.68;color:var(--ink-2);
+}
+.pf-hook.done .pf-reveal{display:block}
+.pf-skip{
+  margin-left:auto;border:0;background:none;font:400 12.4px var(--hand);
+  color:var(--muted);cursor:pointer;text-decoration:underline;
+}
+
+/* ==================== Horizontal Recall Card Deck (Zero Right-Column Blanks, Zero Auto-Grading) ==================== */
+.recall-deck-section{
+  margin:42px 0 36px;padding-top:24px;border-top:2px solid var(--accent);
+}
+.recall-deck-hd{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+}
+.recall-deck-hd h3{font:600 19px var(--hand);margin:0;color:var(--ink)}
+.recall-deck-hd span{font:500 12px var(--mono);color:var(--muted)}
+.recall-deck{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:18px;
+}
+.recall{
+  padding:15px 16px;border:1px solid var(--rule-2);border-top:3px double var(--accent);
+  border-radius:2px;background:var(--card);box-shadow:3px 3px 0 var(--tint);
+  display:flex;flex-direction:column;
+}
+.recall-label{font:600 11.6px var(--mono);color:var(--accent2)}
+.recall-q{font:500 14px/1.64 var(--sans);color:var(--ink);margin:6px 0 12px;flex:1}
+.recall-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-subtle{
+  border:1px solid var(--rule-2);background:transparent;color:var(--ink);
+  font:600 12.2px var(--hand);padding:4px 11px;border-radius:2px;cursor:pointer;
+}
+.btn-subtle:hover{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.recall-a{
+  display:none;margin-top:11px;padding-top:11px;
+  border-top:1px dashed var(--rule-2);font-size:13.3px;line-height:1.66;color:var(--ink-2);
+}
+.recall.open .recall-a{display:block}
+.recall-a p{margin:0 0 6px}
+.recall-a p:last-child{margin-bottom:0}
+.recall-got{
+  display:none;font:600 12px var(--hand);color:var(--muted);cursor:pointer;
+  border:0;background:none;padding:3px 5px;
+}
+.recall.open .recall-got{display:inline-flex;align-items:center;gap:4px}
+.recall.memorized{border-color:var(--ok);background:var(--ok-soft)}
+.recall.memorized .recall-got{color:var(--ok)}
+
+/* ==================== Interactive Visual Stages (Explorable SVG Labs) ==================== */
+.stage{
+  margin:20px 0 8px;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  border-top:2px solid var(--accent);
+  border-bottom:1.5px solid var(--rule-2);
+  border-left:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+  border-radius:2px;
+  padding:16px 18px 14px;
+}
+.stage-hd{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--rule);
+}
+.stage-title{font:600 16px var(--hand);color:var(--ink)}
+.stage-sub{font:500 11.8px var(--mono);color:var(--muted)}
+.stage-controls{
+  display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px;
+}
+.pill-group{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--tint);padding:3px;border-radius:2px;border:1px solid var(--rule)}
+.stage-pill{
+  border:0;background:transparent;color:var(--ink-2);
+  font:600 12px var(--hand);padding:4px 9px;border-radius:2px;cursor:pointer;
+}
+.stage-pill:hover{color:var(--accent)}
+.stage-pill.active{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.stage-pill.amber.active{color:var(--accent2)}
+.slider-wrap{
+  display:inline-flex;align-items:center;gap:8px;font:500 12.5px var(--mono);color:var(--ink-2);
+}
+.slider-wrap input[type="range"]{accent-color:var(--accent);width:150px;cursor:pointer}
+.stage-svg-wrap{
+  width:100%;background:var(--paper);
+  background-image:var(--paper-bg-image);background-size:20px 20px, 20px 20px, 4px 4px, 4px 4px;
+  border:1px solid var(--rule);border-radius:2px;overflow:hidden;touch-action:none;
+}
+.stage-svg-wrap svg{display:block;width:100%;height:auto}
+.stage-metrics{
+  margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit, minmax(155px, 1fr));gap:10px;
+}
+.metric-item{
+  padding:7px 10px;background:var(--tint);border-radius:2px;border-bottom:2px solid var(--rule-2);
+}
+.metric-item.g{border-bottom-color:var(--accent)}
+.metric-item.a{border-bottom-color:var(--accent2)}
+.metric-k{display:block;font:500 11px var(--mono);color:var(--muted)}
+.metric-v{display:block;font:600 13.5px var(--mono);color:var(--ink);margin-top:2px}
+.stage-caption{
+  margin-top:9px;font:400 13.4px/1.64 var(--hand);color:var(--ink-2);
+}
+
+/* Checklist Pad */
+.chk-pad{border-top:2px solid var(--accent);border-bottom:1px solid var(--rule-2);margin:18px 0 6px}
+.chk-hd{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 4px;border-bottom:1px dashed var(--rule-2);
+  font:600 15px var(--hand);color:var(--ink);
+}
+.chk-hd span{font:500 12px var(--mono);color:var(--accent2)}
+.chk-pad label{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 4px;
+  border-bottom:1px dashed var(--rule);cursor:pointer;font-size:14px;color:var(--ink-2);
+}
+.chk-pad label:last-child{border-bottom:0}
+.chk-pad label input{margin-top:4px;accent-color:var(--accent);flex:none}
+.chk-pad label.done{color:var(--muted)}
+.chk-pad label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ==================== Reference View (Diátaxis Quick Sheet) ==================== */
+.ref-view{display:none;width:min(96vw, 1280px);margin:22px auto 80px}
+body.mode-ref .desk-spread{display:none}
+body.mode-ref .ref-view{display:block}
+.ref-board{
+  background-color:var(--paper);
+  background-image:var(--paper-bg-image);
+  background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-top:4px solid var(--accent);border-radius:2px;
+  box-shadow:3px 3px 0 var(--paper), 4px 4px 0 var(--rule-2), 0 12px 32px rgba(0,0,0,.10);
+  padding:32px 38px 46px;
+}
+.ref-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;margin-top:20px}
+.ref-card{
+  position:relative;padding:20px 20px 16px;background:var(--card);
+  border:1px solid var(--rule-2);border-top:3px double var(--accent);
+  border-radius:2px;box-shadow:3px 3px 0 var(--tint);
+}
+.ref-card::before{
+  content:"";position:absolute;top:-9px;left:22px;width:74px;height:15px;
+  background:var(--accent-tape);transform:rotate(-1.5deg);
+}
+.ref-card.c2{border-top-color:var(--accent2)}
+.ref-card.c2::before{background:var(--accent2-tape);transform:rotate(1.4deg)}
+.ref-card h3{
+  font:600 17px var(--hand);margin:0 0 10px;padding-bottom:7px;
+  border-bottom:1px dashed var(--rule);
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.ref-card h3 span{font:600 11px var(--mono);color:var(--accent2)}
+.ref-card ul{margin:0;padding-left:18px;font-size:13.8px;line-height:1.72;color:var(--ink-2)}
+.ref-card li{margin:5px 0}
+
+/* ==================== Exam Info Drawer ==================== */
+.drawer-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(8,12,9,.48)}
+.drawer-backdrop.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(420px, 92vw);
+  background:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border-left:1.5px dashed var(--rule-2);padding:22px 24px 38px;overflow:auto;
+  transform:translateX(102%);transition:transform .22s ease;
+}
+.drawer.open{transform:none}
+.drawer-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:1.5px dashed var(--rule-2);
+}
+.drawer-hd h3{font:600 19px var(--hand);margin:0}
+.drawer-list{list-style:none;margin:0;padding:0}
+.drawer-list li{
+  padding:11px 13px;margin-bottom:10px;background:var(--butter);
+  border:1px solid var(--butter-border);border-radius:1px;
+  font-size:13.6px;color:var(--ink-2);line-height:1.65;
+}
+
+/* Mobile drawer extra links (shown inside left-rail on mobile < 768px) */
+.rail-mobile-tools{display:none}
+.rail-mobile-tools .rail-tool-row{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule)}
+.rail-mobile-tools .rail-tool-link{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:40px;padding:6px 8px;border:1px dashed var(--rule-2);border-radius:2px;
+  background:var(--card);color:var(--ink-2);font:600 12.5px var(--hand);text-decoration:none;cursor:pointer;
+}
+.rail-mobile-tools .rail-tool-link.amber{border-color:var(--accent2);color:var(--accent2);background:var(--accent2-soft)}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1120px){
+  .desk-spread{display:block;width:min(96vw, 960px)}
+  .left-rail{
+    display:flex;
+    position:fixed;top:calc(54px + env(safe-area-inset-top));left:0;bottom:0;z-index:65;width:276px;max-height:none;padding:16px 16px calc(24px + env(safe-area-inset-bottom));
+    background:var(--desk);border-right:1.5px dashed var(--rule-2);
+    transform:translateX(-105%);transition:transform .2s ease;
+  }
+  body.rail-collapsed .left-rail{display:flex;transform:translateX(-105%)}
+  .left-rail.mobile-open{display:flex;transform:none;box-shadow:8px 0 32px rgba(0,0,0,.28)}
+  body.rail-collapsed .rail-reopen-tab{display:none}
+  .notebook{padding:0 30px 64px}
+  .pad-header-strip{margin:0 -30px 24px;padding:10px 30px}
+}
+@media (max-width: 860px){
+  .hero-alert-bar, .ref-grid, .deriv-step, .clinic-grid, .recall-deck{grid-template-columns:1fr}
+  .dt-flow{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .note-strip{grid-template-columns:1fr;gap:4px}
+  .notebook{padding:0 20px 54px}
+  .pad-header-strip{margin:0 -20px 20px;padding:10px 20px}
+}
+@media (max-width: 768px){
+  html{scroll-padding-top:calc(58px + env(safe-area-inset-top))}
+  body{font-size:15.5px;line-height:1.78}
+  .topbar{
+    flex-wrap:nowrap;
+    min-height:calc(50px + env(safe-area-inset-top));
+    padding:calc(5px + env(safe-area-inset-top)) 10px 5px;
+    gap:6px;
+  }
+  .brand, #btn-focus, #btn-exam, .util-btn kbd{display:none}
+  .nav-back, .util-btn{
+    min-height:40px;height:40px;padding:0 10px;
+    font-size:13px;white-space:nowrap;flex:none;
+  }
+  .util-btn .u-txt{display:none}
+  #btn-rail .u-txt{display:inline}
+  .mode-switch{padding:2px;flex:none}
+  .mode-btn{min-height:36px;padding:4px 10px;font-size:13px;white-space:nowrap}
+  .left-rail{top:calc(50px + env(safe-area-inset-top))}
+  .rail-mobile-tools{display:block}
+  .toc-link{min-height:40px;padding:8px 10px;font-size:14px}
+  .rail-chip{min-height:40px;font-size:13px}
+
+  .desk-spread, body.rail-collapsed .desk-spread{
+    width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom));
+  }
+  .notebook{
+    border-left:0;border-right:0;border-radius:0;box-shadow:none;
+    padding:0 15px 48px;
+  }
+  .pad-header-strip{
+    margin:0 -15px 18px;padding:9px 15px;
+  }
+  .pad-holes{gap:16px}
+  .pad-spec{font-size:10.5px;gap:8px}
+  .sheet-inner{max-width:100%}
+  h1.chapter-title{font-size:25px;line-height:1.28}
+  .thesis-line{font-size:15.5px;line-height:1.78}
+  .beat{margin:0 0 34px;padding-top:20px}
+  .beat-hd{flex-wrap:wrap;gap:8px}
+  .beat h2{font-size:20.5px}
+  .master-btn{min-height:40px;padding:6px 12px;font-size:13px}
+  .dt-flow{grid-template-columns:1fr;gap:8px}
+  .dt-node{min-height:46px;padding:10px 12px}
+  .stage{padding:13px 12px 12px;margin:16px 0 6px}
+  .stage-controls{gap:8px}
+  .stage-pill{min-height:40px;padding:6px 11px;font-size:13px}
+  .slider-wrap{width:100%;justify-content:space-between;padding:4px 0}
+  .slider-wrap input[type="range"]{flex:1;max-width:none;height:32px}
+  .stage-svg-wrap svg{max-width:100%;height:auto}
+  .pf-opt, .btn-subtle{min-height:40px;padding:7px 12px;font-size:13.5px}
+  .chk-pad label{padding:11px 4px;font-size:15px}
+  .chk-pad label input{width:18px;height:18px;margin-top:4px}
+  .ref-view{width:100%;margin:0 0 calc(40px + env(safe-area-inset-bottom))}
+  .ref-board{border-left:0;border-right:0;border-radius:0;box-shadow:none;padding:20px 15px 36px}
+  .ref-grid{gap:16px}
+  .ref-card{padding:18px 15px 14px}
+}
+@media (max-width: 430px){
+  .topbar{padding:calc(4px + env(safe-area-inset-top)) 8px 4px;gap:4px}
+  .nav-back, .util-btn{padding:0 8px;font-size:12.5px}
+  .mode-btn{padding:4px 8px;font-size:12.5px}
+  #btn-note-link{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="util-btn" id="btn-rail" type="button" title="收起或展开左侧目录 (快捷键 [)">☰ <span class="u-txt" id="rail-btn-txt">收起目录</span> <kbd>[</kbd></button>
+  <a class="nav-back" href="./index.html" title="返回期末复习总入口">← 首页</a>
+  <div class="brand">
+    <span class="brand-stamp">CALC BC</span>
+    <span>AP Calculus BC</span>
+    <span class="brand-sub">· PANTONE 15-0343 Greenery</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="mode-switch" role="tablist" aria-label="视图切换">
+    <button class="mode-btn active" id="btn-explain" type="button">精读</button>
+    <button class="mode-btn" id="btn-ref" type="button">速查</button>
+  </div>
+  <button class="util-btn" id="btn-focus" type="button" title="一键专注阅读（收起侧栏并弱化顶栏）">◎ <span class="u-txt" id="focus-btn-txt">专注阅读</span></button>
+  <a class="util-btn" id="btn-note-link" href="./reader.html?doc=01_AP_Calculus_BC_复习笔记.md" title="在在线阅读器中打开 Markdown 复习笔记">📄 <span class="u-txt">笔记 MD</span></a>
+  <button class="util-btn warn-pill" id="btn-exam" type="button">考场 417</button>
+  <button class="util-btn" id="btn-theme" type="button" aria-label="切换毫米坐标纸与森林黑板模式">☀</button>
+</header>
+
+<button class="rail-reopen-tab" id="btn-reopen-rail" type="button" title="展开左侧目录 (快捷键 [)">▸ 目录</button>
+
+<div class="desk-spread" id="desk-spread">
+  <!-- ==================== LEFT RAIL (COLLAPSIBLE) ==================== -->
+  <aside class="left-rail" id="left-rail">
+    <div class="rail-card">
+      <div class="rail-hd">
+        <span>手帐索引</span>
+        <span class="mini-cnt" id="master-cnt">0/6 已盖章</span>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#s1" data-toc="s1"><span class="toc-num">01</span><span class="toc-txt">分部积分 IBP</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s2" data-toc="s2"><span class="toc-num">02</span><span class="toc-txt">部分分式与长除法</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s3" data-toc="s3"><span class="toc-num">03</span><span class="toc-txt">定积分、FTC 与近似</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s4" data-toc="s4"><span class="toc-num">04</span><span class="toc-txt">f, f', f'' 与凹凸拐点</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s5" data-toc="s5"><span class="toc-num">05</span><span class="toc-txt">最优化、相关率与洛必达</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s6" data-toc="s6"><span class="toc-num">06</span><span class="toc-txt">期中前高危与考前清单</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#recall-deck" data-toc="recall-deck"><span class="toc-num">✦</span><span class="toc-txt">翻面回忆卡阵</span><span class="toc-stamp">✓</span></a></li>
+      </ul>
+      <div class="rail-filter">
+        <button class="rail-chip" id="btn-only-todo" type="button">只看未掌握</button>
+        <button class="rail-chip" id="btn-expand-all" type="button">展开折页</button>
+      </div>
+      <div class="rail-mobile-tools">
+        <div class="rail-tool-row">
+          <a class="rail-tool-link" href="./reader.html?doc=01_AP_Calculus_BC_复习笔记.md">📄 精排笔记</a>
+          <button class="rail-tool-link amber" id="btn-mobile-exam" type="button">考场 417</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pocket-card">
+      <div class="pocket-title">随身微积分口袋</div>
+      <ul class="pocket-list">
+        <li><b>分部积分 IBP</b><span>$\int u\,dv = uv - \int v\,du$（选 $u$：LIATE）</span></li>
+        <li><b>线性部分分式</b><span>$\int\frac{A}{ax+b}\,dx = \frac{A}{a}\ln|ax+b|+C$</span></li>
+        <li><b>FTC Part 1 双变限</b><span>$\frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt = f(v)v' - f(u)u'$</span></li>
+        <li><b>平均值 (CED 8.1)</b><span>$\text{av}(f) = \frac{1}{b-a}\int_a^b f(x)\,dx$</span></li>
+        <li><b>反函数导数</b><span>$(f^{-1})'(a) = \frac{1}{f'(b)}$，先解 $f(b)=a$</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN MILLIMETER GRAPH PAD (CENTERED SINGLE-FLOW) ==================== -->
+  <main class="notebook" id="notebook">
+    <div class="pad-header-strip">
+      <div class="pad-holes" aria-hidden="true">
+        <span class="pad-hole"></span>
+        <span class="pad-hole"></span>
+        <span class="pad-hole"></span>
+      </div>
+      <div class="pad-spec">
+        <span>MILLIMETER GRAPH PAD · 5mm/25mm</span>
+        <span class="pad-swatch"><i class="swatch-chip"></i>Greenery #88B04B</span>
+        <span class="pad-swatch"><i class="swatch-chip amber"></i>Amber #C47D2B</span>
+        <span>SEM 1 FINAL · UNITS 1–6</span>
+      </div>
+    </div>
+
+    <div class="sheet-inner">
+      <!-- Hero Header -->
+      <header class="hero-header">
+        <div class="date-row">
+          <span class="date-script">2027-01-04 Mon · 09:00–10:30 (90 min)</span>
+          <span class="tag-pill">Derivation + Decision Tree</span>
+          <span class="doodle-wrap" title="积分微元与切线涂鸦">
+            <svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4c-2.2 0-3 2-3.5 8s-1.3 8-3.5 8"/>
+              <path d="M12 19c2.5-1 5-9 8.5-11 2.2-1.2 4-.5 5.5 1"/>
+              <line x1="14" y1="15" x2="24" y2="5" stroke="#C47D2B" stroke-dasharray="2 2"/>
+            </svg>
+          </span>
+        </div>
+        <h1 class="chapter-title">AP Calculus BC 期末精读手帐</h1>
+        <p class="thesis-line">按 12/25 最新课堂进度直击核心：主攻分部积分、部分分式长除法与定积分 FTC 综合，定向清零月考过程扣分点与复合极限红线。</p>
+        <div class="coord-note">
+          <span>考场：Room 417（原 412 换场）</span>
+          <span>监考：杨九如 / 彭艳东</span>
+          <span>期末权重：25%</span>
+          <span>不考：反常积分与 Units 7–10</span>
+        </div>
+
+        <div class="hero-alert-bar">
+          <div>
+            <b>① 首场换考场 + 计算器</b>
+            1/4 早 09:00 前去 <strong>Room 417</strong>（非 412），TI-Nspire 充满电并锁死 <code>RAD</code> 弧度制。
+          </div>
+          <div>
+            <b>② [UNVERIFIED] 找杨老师确认</b>
+            是否含 Units 1–3、是否考三角代换/重根与二次部分分式、计算器与小数位数。
+          </div>
+          <div>
+            <b>③ 稳保满分节奏 <button class="hero-alert-more" type="button" id="hero-open-exam">详情</button></b>
+            期中与小测均 100，本次重点防过程漏写、新单元系数漏除与零点分段失误。
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive Integral Technique Decision Tree -->
+      <div class="decision-tree" id="decision-tree">
+        <div class="dt-head">
+          <span class="dt-title">积分技巧五步决策树（Unit 6B + 6C 通用分流）</span>
+          <span class="dt-hint">点击或悬停节点查看触发特征与避坑动作</span>
+        </div>
+        <div class="dt-flow" id="dt-flow">
+          <button class="dt-node active" type="button" data-idx="0">
+            <span class="dt-num">STEP 01</span>
+            <span class="dt-name">代数拆项 / 基本公式</span>
+            <span class="dt-sub">单项式分母与标准反导数</span>
+          </button>
+          <button class="dt-node" type="button" data-idx="1">
+            <span class="dt-num">STEP 02</span>
+            <span class="dt-name">假分式先长除法</span>
+            <span class="dt-sub">分子次数 ≥ 分母次数</span>
+          </button>
+          <button class="dt-node" type="button" data-idx="2">
+            <span class="dt-num">STEP 03</span>
+            <span class="dt-name">u-Sub / 三角技巧</span>
+            <span class="dt-sub">外层匹配内层导数</span>
+          </button>
+          <button class="dt-node" type="button" data-idx="3">
+            <span class="dt-num">STEP 04</span>
+            <span class="dt-name">分部积分 IBP [BC]</span>
+            <span class="dt-sub">异类相乘 / 单 ln 与反三角</span>
+          </button>
+          <button class="dt-node" type="button" data-idx="4">
+            <span class="dt-num">STEP 05</span>
+            <span class="dt-name">部分分式 [BC]</span>
+            <span class="dt-sub">真分式且分母可分解</span>
+          </button>
+        </div>
+        <div class="dt-readout" id="dt-readout"></div>
+      </div>
+
+      <!-- ==================== SECTION 01: Integration by Parts ==================== -->
+      <section class="beat" id="s1" data-sec="s1">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">01.</span>
+            <h2>分部积分 Integration by Parts</h2>
+            <span class="bc-badge">BC ONLY · 12/25 最新</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：由乘积法则反推 $\int u\,dv = uv - \int v\,du$，按 LIATE 选 $u$，多次用 Tabular 列表法，指数乘三角用二次循环移项。</div>
+
+        <div class="beat-body">
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">DERIVATION · 乘积法则逆向</span>
+                $$\frac{d}{dx}[uv] = u\,v' + v\,u' \implies \int u\,dv = uv - \int v\,du$$
+              </div>
+              <div class="deriv-why">
+                分部积分不是凭空背的公式，而是把难算的 $\int u\,dv$ 转移成更容易算的 $\int v\,du$。<span class="hl">选 $u$ 的唯一标准是求导后变简单，且 $dv$ 容易积分。</span>
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">DECISION · 选 u 优先级 LIATE</span>
+                $$\mathbf{L}\text{og} \succ \mathbf{I}\text{nv.Trig} \succ \mathbf{A}\text{lgebraic} \succ \mathbf{T}\text{rig} \succ \mathbf{E}\text{xp}$$
+              </div>
+              <div class="deriv-why">
+                对数与反三角求导立刻变成代数分式（最优先作 $u$），$e^x$ 与 $\sin x/\cos x$ 怎么积都不变难（最优先放进 $dv$）。
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">TABULAR · 列表法（多项式 × 指数/三角）</span>
+                $$\int x^2 e^x\,dx = (+)x^2 e^x - 2x e^x + 2e^x + C$$
+              </div>
+              <div class="deriv-why">
+                课件第 20 页标准做法：左列对 $x^n$ 连续求导直到 $0$，右列对 $e^{ax}$ 或 $\sin(ax)$ 连续积分，错位斜乘并交替取 $+, -, +, -$。
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">CYCLIC · 循环回旋镖型</span>
+                $$I = \int e^{-x}\sin x\,dx = -e^{-x}\cos x - e^{-x}\sin x - I$$
+                $$\implies I = -\frac{e^{-x}(\sin x + \cos x)}{2} + C$$
+              </div>
+              <div class="deriv-why">
+                做两次分部积分时<span class="hl-amber">必须保持同类别函数作 $u$</span>（都取指数或都取三角），中途换阵营会直接退化成 $I = I$ 死循环。
+              </div>
+            </div>
+          </div>
+
+          <div class="note-strip amber">
+            <span class="note-strip-k">师 · 课件红笔大叉反例</span>
+            <div class="note-strip-body">
+              <p>求 $\int x e^x\,dx$ 时若误选 $u=e^x, dv=x\,dx$，新积分变成 $\int \frac{x^2}{2}e^x\,dx$，次数不降反升。发现新积分变复杂时，立刻调换 $u$ 与 $dv$。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>折页推导 · 隐式 $dv = dx$ 三巨头（$\ln x, \arctan x, \arcsin x$）<span class="fold-meta">课件 S28–30</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>$\int \ln x\,dx$</strong>：令 $u=\ln x, dv=dx$，得 $x\ln x - \int x\cdot\frac{1}{x}\,dx = x\ln x - x + C$。</li>
+                <li><strong>$\int \arctan x\,dx$</strong>：令 $u=\arctan x, dv=dx$，得 $x\arctan x - \int\frac{x}{1+x^2}\,dx = x\arctan x - \frac{1}{2}\ln(1+x^2)+C$。</li>
+                <li><strong>$\int \arcsin x\,dx$</strong>：令 $u=\arcsin x, dv=dx$，后项用 $w=1-x^2$ 换元，得 $x\arcsin x + \sqrt{1-x^2}+C$。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary>折页真题 · 定积分 IBP 结合 FTC（AP 2008 #5c 课件原例）<span class="fold-meta">课件 S32–33</span></summary>
+            <div class="fold-in">
+              <p>已知 $f'(x) = (x-3)e^x$ 与 $f(1)=7$，求 $f(3)$。由 FTC Part 2 得 $f(3) = f(1) + \int_1^3 (x-3)e^x\,dx$。</p>
+              <p>设 $u=x-3, dv=e^x dx$，则 $du=dx, v=e^x$：</p>
+              $$\int_1^3 (x-3)e^x\,dx = \Big[(x-3)e^x\Big]_1^3 - \int_1^3 e^x\,dx = (0 - (-2e)) - (e^3 - e) = 3e - e^3$$
+              <p>回代得 $f(3) = 7 + 3e - e^3$。定积分 IBP 切记 $uv$ 与后项积分都要带上下限。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 02: Partial Fractions ==================== -->
+      <section class="beat" id="s2" data-sec="s2">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">02.</span>
+            <h2>部分分式与多项式长除法</h2>
+            <span class="bc-badge">BC ONLY + 拓展 · 12/24</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：分子次数不小于分母时必先长除法，互异线性因式用赋值法秒算系数，积分 $\frac{A}{ax+b}$ 切勿漏除 $a$。</div>
+
+        <div class="beat-body">
+          <!-- Productive Failure #1 -->
+          <div class="pf-hook" id="pf1">
+            <div class="pf-tag">10 秒直觉纸条 · 作业 7.4 高频坑</div>
+            <p class="pf-q">遇到有理函数积分 $\int \frac{2x^3}{x^2-4}\,dx$，最先动笔的一步应该是？</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">直接设 $\frac{A}{x-2} + \frac{B}{x+2}$ 通分求 $A, B$</button>
+              <button class="pf-opt" type="button" data-truth="1">先做多项式长除法化成 $2x + \frac{8x}{x^2-4}$</button>
+              <button class="pf-opt" type="button">设 $u = x^2-4$ 强行把 $x^3$ 换掉</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal">
+              <strong>揭晓：必须先做长除法（或拆分子 $2x(x^2-4)+8x$）！</strong>分子 3 次高于分母 2 次，属假分式，直接待定 $\frac{A}{x-2}+\frac{B}{x+2}$ 永远配不出 $x^3$ 项。化成 $2x + \frac{8x}{x^2-4}$ 后甚至无需再拆部分分式，后项直接 $u$-sub 得 $x^2 + 4\ln|x^2-4| + C$。
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>分母因式类型</th>
+                  <th>真分式拆解模板</th>
+                  <th>积分关键动作</th>
+                  <th>考纲定位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 互异线性因式</strong><br>$(a_1x+b_1)(a_2x+b_2)$</td>
+                  <td>$\frac{A}{a_1x+b_1} + \frac{B}{a_2x+b_2}$</td>
+                  <td>通分代零点秒算 $A,B$，积分必除以首项系数 $a_i$</td>
+                  <td><strong>AP BC 必考</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>2. 重线性因式</strong><br>$(x-a)^k$</td>
+                  <td>$\frac{A_1}{x-a} + \frac{A_2}{(x-a)^2} + \dots + \frac{A_k}{(x-a)^k}$</td>
+                  <td>一次项得 $\ln|x-a|$，二次及以上改写负幂积分</td>
+                  <td>校内拓展</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 不可约二次因式</strong><br>$(x-a)(x^2+px+q)$</td>
+                  <td>$\frac{A}{x-a} + \frac{mx+n}{x^2+px+q}$</td>
+                  <td>二次分子先配分母导数凑 $\ln$，余常数配方凑 $\arctan$</td>
+                  <td>校内拓展</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-strip amber">
+            <span class="note-strip-k">师 · 课件红笔重圈陷阱</span>
+            <div class="note-strip-body">
+              <p>课件 S39 拆出 $\int\left(\frac{5}{2x-1}-\frac{2}{x-3}\right)dx$ 后，老师专门画红圈强调第一项结果是 $\mathbf{\frac{5}{2}}\ln|2x-1|$，而非 $5\ln|2x-1|$。凡是线性分母 $ax+b$，脑中自动补 $\cdot\frac{1}{a}$。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>折页真题 · AP 2015 BC #5d 赋值法拆解与对数合并<span class="fold-meta">课件 S44–45</span></summary>
+            <div class="fold-in">
+              <p>求 $\int \frac{1}{x^2-6x}\,dx$：分解分母 $x(x-6)$，设 $\frac{1}{x(x-6)} = \frac{A}{x} + \frac{B}{x-6}$，得恒等式 $1 = A(x-6) + Bx$。</p>
+              <ul>
+                <li>令 $x=0$：$1 = -6A \implies A = -\frac{1}{6}$</li>
+                <li>令 $x=6$：$1 = 6B \implies B = \frac{1}{6}$</li>
+              </ul>
+              $$\int \frac{1}{x^2-6x}\,dx = -\frac{1}{6}\ln|x| + \frac{1}{6}\ln|x-6| + C = \frac{1}{6}\ln\left|\frac{x-6}{x}\right| + C$$
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary>折页拓展 · 重线性因式示例（课件 S41 原题）<span class="fold-meta">校内已讲</span></summary>
+            <div class="fold-in">
+              $$\int \frac{2x+4}{(x-1)^2}\,dx = \int \left(\frac{2}{x-1} + \frac{6}{(x-1)^2}\right)dx = 2\ln|x-1| - \frac{6}{x-1} + C$$
+              <p>注意第二项 $(x-1)^{-2}$ 积分是 $-(x-1)^{-1}$，不是对数。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 03: Definite Integrals, FTC & Riemann Lab ==================== -->
+      <section class="beat" id="s3" data-sec="s3">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">03.</span>
+            <h2>定积分、FTC 与黎曼/梯形近似</h2>
+            <span class="bc-badge">UNIT 6A + 6B 换元</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：单调性定 LRAM/RRAM 高低估，凹凸性定 Trapezoid 高低估，求 Total Area 必解零点分段，定积分换元同步换上下限。</div>
+
+        <div class="beat-body">
+          <div class="deriv-list">
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">RIEMANN LIMIT · 极限与定积分互转</span>
+                $$\lim_{n\to\infty}\sum_{k=1}^n f\!\left(a+k\frac{b-a}{n}\right)\frac{b-a}{n} = \int_a^b f(x)\,dx$$
+              </div>
+              <div class="deriv-why">
+                先认 $\Delta x = \frac{b-a}{n}$ 确定区间长度，再看采样点 $x_k$ 的起点 $a$。注意同一极限可有多种平移等价写法，选答案时核对区间端点值。
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">FTC PART 1 · 变限求导完全体</span>
+                $$\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f(v(x))v'(x) - f(u(x))u'(x)$$
+              </div>
+              <div class="deriv-why">
+                下限为变量必添负号，复合限必乘导数，上下限都含 $x$ 时在中间插入常数 $c$ 拆成两段。
+              </div>
+            </div>
+            <div class="deriv-step">
+              <div>
+                <span class="deriv-tag">DEFINITE U-SUB · 换元同步换限</span>
+                $$\int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$$
+              </div>
+              <div class="deriv-why">
+                换元后直接把 $x=a, b$ 代入 $u=g(x)$ 换掉上下限，既省回代计算量，又是 AP MCQ 考查等价定积分的直接考点。
+              </div>
+            </div>
+          </div>
+
+          <div class="note-strip amber">
+            <span class="note-strip-k">红线 · Net vs Total Area</span>
+            <div class="note-strip-body">
+              <p>定积分算的是<strong>有向净面积</strong> $A_{\text{上}} - A_{\text{下}}$。题目只要问 <strong>Total Area</strong>，第一步必解 $f(x)=0$ 找零点，把 $x$ 轴下方区间取反后相加。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>折页速查 · 校内已讲三角代换与不等宽梯形和<span class="fold-meta">Unit 6A/6B 拓展</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>不等宽表格梯形和</strong>：禁止套等宽系数 $(1,2,\dots,2,1)$，逐块写 $\sum \frac{y_{k-1}+y_k}{2}\Delta x_k$。</li>
+                <li><strong>三角代换 [超 AP CED，课件 S43–47 有板书]</strong>：$\sqrt{a^2-x^2} \Rightarrow x=a\sin\theta$，$\sqrt{x^2+a^2}$ 或 $x^2+a^2 \Rightarrow x=a\tan\theta$，$\sqrt{x^2-a^2} \Rightarrow x=a\sec\theta$，末步画直角三角形将 $\theta$ 换回 $x$。</li>
+                <li><strong>特殊三角积分</strong>：$\sin^2 x = \frac{1-\cos 2x}{2}$，$\cos^2 x = \frac{1+\cos 2x}{2}$，$\int\sec x\,dx = \ln|\sec x+\tan x|+C$。</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- INTERACTIVE VISUAL STAGE #1: Riemann Sums & Trapezoid Lab -->
+          <div class="stage" id="stage-riemann">
+            <div class="stage-hd">
+              <span class="stage-title">交互坐标舞台 01 · 黎曼和与梯形法则高低估 + 跨轴总面积动态实验室</span>
+              <span class="stage-sub">拖动分段数 n 观察误差楔形与零点分段</span>
+            </div>
+            <div class="stage-controls">
+              <div class="pill-group" id="rm-fn-group" role="group" aria-label="选择函数">
+                <button class="stage-pill active" type="button" data-fn="x2">递增凹上 x² [0,2]</button>
+                <button class="stage-pill" type="button" data-fn="inv">递减凹上 4/(x+1) [0,3]</button>
+                <button class="stage-pill" type="button" data-fn="sqrt">递增凹下 √x [0,4]</button>
+                <button class="stage-pill amber" type="button" data-fn="cross">跨轴 4−x² [0,3] (课件S91)</button>
+              </div>
+              <div class="pill-group" id="rm-method-group" role="group" aria-label="选择近似方法">
+                <button class="stage-pill active" type="button" data-m="LRAM">LRAM</button>
+                <button class="stage-pill" type="button" data-m="RRAM">RRAM</button>
+                <button class="stage-pill" type="button" data-m="MRAM">MRAM</button>
+                <button class="stage-pill" type="button" data-m="TRAP">Trapezoid</button>
+              </div>
+              <label class="slider-wrap">
+                <span>n = <strong id="rm-n-val">6</strong></span>
+                <input type="range" id="rm-n" min="2" max="24" step="1" value="6">
+              </label>
+            </div>
+            <div class="stage-svg-wrap">
+              <svg id="rm-svg" viewBox="0 0 820 300" aria-label="黎曼和与梯形法则几何图示"></svg>
+            </div>
+            <div class="stage-metrics" id="rm-metrics"></div>
+            <div class="stage-caption" id="rm-caption"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 04: f, f', f'' & Accumulation Lab ==================== -->
+      <section class="beat" id="s4" data-sec="s4">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">04.</span>
+            <h2>导数分析、存在性定理与 $f / f' / f''$ 图像联动</h2>
+            <span class="bc-badge">UNIT 5 + FTC 图像</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：Critical point 含 $f'$ 不存在处，极值看 $f'$ 变号，拐点看 $f''$ 变号，累积函数 $F(x)=\int_a^x f(t)\,dt$ 首行先写 $F'=f$。</div>
+
+        <div class="beat-body">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>存在性定理</th>
+                  <th>FRQ 必写前提（漏写必扣分）</th>
+                  <th>标准结论与操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>IVT</strong> 介值定理</td>
+                  <td>$f$ 在闭区间 $[a,b]$ <strong>连续</strong>，且 $k$ 介于 $f(a), f(b)$ 之间</td>
+                  <td>$\exists\, c\in(a,b)$ 使 $f(c)=k$</td>
+                </tr>
+                <tr>
+                  <td><strong>EVT</strong> 极值定理</td>
+                  <td>$f$ 在闭区间 $[a,b]$ <strong>连续</strong></td>
+                  <td>绝对最值必在临界点或端点取得（Candidates Test 全比）</td>
+                </tr>
+                <tr>
+                  <td><strong>MVT</strong> 中值定理</td>
+                  <td>$f$ 在 $[a,b]$ <strong>连续</strong> 且在 $(a,b)$ <strong>可导</strong></td>
+                  <td>$\exists\, c\in(a,b)$ 使 $f'(c)=\frac{f(b)-f(a)}{b-a}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>概念辨析</strong>：<span class="hl">Critical Point</span> 是定义域内点满足 $f'(c)=0$ 或 $f'(c)$ 不存在（如尖角 $|x|$），而 <span class="hl-amber">Stationary Point</span> 仅指 $f'(c)=0$。读 $f'$ 图像时严防串行：正负决定 $f$ 增减，过轴变号决定 $f$ 极值，升降决定 $f$ 凹凸，峰谷决定 $f$ 拐点。</p>
+
+          <div class="note-strip green">
+            <span class="note-strip-k">FRQ 理由模板</span>
+            <div class="note-strip-body">
+              <p>判极大极小禁止只写「$f'=0$」，须写明「$f'$ changes from positive to negative at $x=c$」。若二阶导检验遇到 $f''(c)=0$，结论是<strong>失效（inconclusive）</strong>，立刻转一阶符号图。</p>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE VISUAL STAGE #2: f / f' / f'' & Accumulation Function Lab -->
+          <div class="stage" id="stage-deriv">
+            <div class="stage-hd">
+              <span class="stage-title">交互坐标舞台 02 · $f, f', f''$ 凹凸拐点与累积函数 $F(x)=\int_0^x f(t)\,dt$ 联动图解</span>
+              <span class="stage-sub">拖动滑块或在坐标画布上直接左右拖拽切点 x₀</span>
+            </div>
+            <div class="stage-controls">
+              <div class="pill-group" id="dv-mode-group" role="group" aria-label="选择函数场景">
+                <button class="stage-pill active" type="button" data-mode="cubic">经典三次 y = x³ − 3x</button>
+                <button class="stage-pill amber" type="button" data-mode="even">偶次重根陷阱 f'(x)=(x−2)²(x+1)</button>
+                <button class="stage-pill" type="button" data-mode="accum">累积函数 F(x)=∫₀ˣ f(t)dt (AP FRQ)</button>
+              </div>
+              <label class="slider-wrap">
+                <span>x₀ = <strong id="dv-x-val">0.80</strong></span>
+                <input type="range" id="dv-x" min="-2.4" max="2.4" step="0.05" value="0.8">
+              </label>
+            </div>
+            <div class="stage-svg-wrap" id="dv-svg-wrap" style="cursor:ew-resize">
+              <svg id="dv-svg" viewBox="0 0 820 350" aria-label="函数与导数或累积函数双图联动"></svg>
+            </div>
+            <div class="stage-metrics" id="dv-metrics"></div>
+            <div class="stage-caption" id="dv-caption"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 05: Optimization, Related Rates, L'Hopital ==================== -->
+      <section class="beat" id="s5" data-sec="s5">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">05.</span>
+            <h2>最优化、相关变化率与洛必达法则</h2>
+            <span class="bc-badge">UNIT 4 · 月考丢分诊所</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：Optimization 强制三件套（一元式+Domain+最值证明），Related Rates 先消元求导后代数，L'Hôpital 严禁写 =0/0。</div>
+
+        <div class="beat-body">
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <div class="clinic-hd">Optimization 过程漏项<span>月考实测丢分</span></div>
+              <div class="clinic-row bad"><strong>病灶</strong>：求 $y=\sqrt{x}$ 到 $(3/2,0)$ 最近距离或槽角 $\theta$ 最大体积时，解出 $f'=0$ 直接写答案。</div>
+              <div class="clinic-row good"><strong>处方</strong>：强制写齐三件套：① 消元成单变量函数 ② 明确 <strong>Domain</strong>（如 $0<\theta<\frac{\pi}{2}$）③ 用 sign chart / 二阶导 / 端点比较<strong>证明</strong>全局最值。</div>
+            </div>
+
+            <div class="clinic-card">
+              <div class="clinic-hd">三角槽求导与单位混用<span>月考实测丢分</span></div>
+              <div class="clinic-row bad"><strong>病灶</strong>：对 $\sin\theta$ 求导误写成 $\sin\theta\cdot\frac{d\theta}{dt}$，$800\text{ cm}^3/\text{s}$ 与米混算，15 ft 槽未消宽且写错单位。</div>
+              <div class="clinic-row good"><strong>处方</strong>：$\frac{d}{dt}(\sin\theta)=\cos\theta\cdot\theta'$，动笔前统一 $\text{m}$ 与 $\text{cm}$，锥/槽先用相似消元再求导，水深速率单位是 $\text{ft/min}$。</div>
+            </div>
+
+            <div class="clinic-card">
+              <div class="clinic-hd">半球碗符号与半径率<span>月考实测丢分</span></div>
+              <div class="clinic-row bad"><strong>病灶</strong>：流出速率漏负号，水面半径 $r$ 的变化率关系未建立导致卡壳。</div>
+              <div class="clinic-row good"><strong>处方</strong>：流出/缩短必带负号 $dV/dt = -6$，展开 $V=\pi Ry^2-\frac{\pi}{3}y^3$ 求 $y'$，再对 $r^2=2Ry-y^2$ 隐式求导得 $r'$。</div>
+            </div>
+
+            <div class="clinic-card">
+              <div class="clinic-hd">L'Hôpital 书写红线<span>FRQ 高频扣分</span></div>
+              <div class="clinic-row bad"><strong>病灶</strong>：直接连等写 $\lim \frac{f}{g} = \frac{0}{0} = \lim \frac{f'}{g'}$，或脱离未定式仍继续求导。</div>
+              <div class="clinic-row good"><strong>处方</strong>：分行写 $\lim f(x)=0$ 与 $\lim g(x)=0$，每次重复应用前重新验证，一旦分母或分子非 $0$ 立即停止。</div>
+            </div>
+          </div>
+
+          <div class="note-strip">
+            <span class="note-strip-k">Related Rates 铁律</span>
+            <div class="note-strip-body">
+              <p><strong>先求导，后代数。</strong>只在某一瞬间成立的数值（如 $x=6, h=2$）严禁在求导前代入，否则变量变常数、导数直接归零。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>折页拓展 · 洛必达超纲未定式、经济学最优化与直线运动<span class="fold-meta">作业 9.2 + PPT</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>洛必达拓展型（作业 9.2 已练）</strong>：$0\cdot\infty$ 改写为 $\frac{f}{1/g}$，$\infty-\infty$ 通分合并，$1^\infty, 0^0, \infty^0$ 取对数算 $L=\lim\ln y$ 后还原 $e^L$。</li>
+                <li><strong>经济学最优化</strong>：利润 $p=r-c$ 最大满足 $r'(x)=c'(x)$（边际收益等于边际成本），平均成本 $c(x)/x$ 最小满足 $c'(x)=c(x)/x$。</li>
+                <li><strong>直线运动与线性近似</strong>：变向须 $v(t)$ 变号，加速须 $v(t)$ 与 $a(t)$ 同号，减速异号。线性近似 $L(x)=f(a)+f'(a)(x-a)$，凹上低估、凹下高估。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 06: Units 1-3 High-Risk & Checklist ==================== -->
+      <section class="beat" id="s6" data-sec="s6">
+        <div class="beat-hd">
+          <div class="beat-title-wrap">
+            <span class="beat-idx">06.</span>
+            <h2>期中前高危回查（Units 1–3）与考前撕页清单</h2>
+            <span class="bc-badge">综合考备用</span>
+          </div>
+          <button class="master-btn" type="button">盖章 · 已掌握</button>
+        </div>
+        <div class="master-summary">核心：复合函数极限看内层逼近方向，隐函数二阶导必代回 y'，反函数求导先换坐标 f(b)=a。</div>
+
+        <div class="beat-body">
+          <!-- Productive Failure #2: Eason's #1 Personal Pitfall -->
+          <div class="pf-hook" id="pf2">
+            <div class="pf-tag">10 秒直觉纸条 · 个人档案 1 号高频坑</div>
+            <p class="pf-q">看图求 $\lim_{x\to 2} f(g(x))$：已知 $x\to 2$ 时 $g(x)$ 从两侧都<strong>严格小于 $3$ 地逼近 $3$</strong>（即 $g(x)\to 3^-$），而 $f$ 在 $x=3$ 处有跳跃间断，满足 $\lim_{u\to 3^-} f(u) = 5$、$\lim_{u\to 3^+} f(u) = 1$。该复合极限等于？</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">DNE（因为 $f$ 在 $3$ 处左右极限不等）</button>
+              <button class="pf-opt" type="button" data-truth="1">等于 $5$（只需查 $f$ 的左侧极限）</button>
+              <button class="pf-opt" type="button">等于 $f(3)$ 的实心点纵坐标</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal">
+              <strong>揭晓：等于 $5$！</strong>外层自变量 $u=g(x)$ 根本没有从右侧逼近 $3$，它始终只从下方逼近 $3^-$，所以只需要取 $\lim_{u\to 3^-} f(u) = 5$，千万不要看到 $f$ 在 $3$ 处跳跃就直接写 DNE。
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>期中前高危考点</th>
+                  <th>一秒排查动作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>渐近线与 Hole</strong></td>
+                  <td>找 VA 前先因式分解约分（约掉的是 hole），含 $e^x$ 找 HA 必分算 $x\to+\infty$ 与 $x\to-\infty$</td>
+                </tr>
+                <tr>
+                  <td><strong>分段可导求参数</strong></td>
+                  <td>列两方程：衔接点函数值相等（连续）+ 左右导数值相等（光滑）</td>
+                </tr>
+                <tr>
+                  <td><strong>隐函数二阶导与切线</strong></td>
+                  <td>含 $xy$ 用 Product Rule，算 $d^2y/dx^2$ 必代回 $y'$，水平/竖直切线点须代回原方程验在曲线上</td>
+                </tr>
+                <tr>
+                  <td><strong>反函数导数 $(f^{-1})'(a)$</strong></td>
+                  <td>先在 $f(x)$ 行解出 $f(b)=a$，再算 $\frac{1}{f'(b)}$，绝不直接算 $\frac{1}{f'(a)}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tear-off Exam Checklist -->
+          <div class="chk-pad" id="exam-checklist">
+            <div class="chk-hd">
+              <span>考前撕页自检清单（勾选自动保存）</span>
+              <span id="chk-cnt">0/5</span>
+            </div>
+            <label><input type="checkbox" data-cid="c1"><span>找杨老师确认 3 件事：是否含 Units 1–3 综合、是否考三角代换/重根与二次部分分式/拓展洛必达、计算器规则与小数位数</span></label>
+            <label><input type="checkbox" data-cid="c2"><span>1/4（周一）09:00 前提前抵达 <strong>Room 417</strong>（原教室 412 换场）</span></label>
+            <label><input type="checkbox" data-cid="c3"><span>TI-Nspire CX II CAS 充满电，锁死 <code>RAD</code> 弧度制，确认 <code>menu → 4 Calculus</code> 数值积分与求导</span></label>
+            <label><input type="checkbox" data-cid="c4"><span>刷完 <code>7.4</code> 全部 12 题（练长除法与 $\frac{1}{a}$ 系数补偿）及 <code>Indefinite Integral2(1)</code> 的 Tabular/循环 IBP</span></label>
+            <label><input type="checkbox" data-cid="c5"><span>每道不定积分末步心算求导回验原式，检查 <code>+C</code>、<code>ln|·|</code> 绝对值、Optimization 三件套与 Related Rates 单位负号</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HORIZONTAL 2x2 RECALL DECK (ZERO RIGHT-COLUMN WASTE) ==================== -->
+      <section class="recall-deck-section" id="recall-deck">
+        <div class="recall-deck-hd">
+          <h3>考前四张轻翻面回忆卡</h3>
+          <span>口头复述后点击翻面核对 · 纯自检无判分</span>
+        </div>
+        <div class="recall-deck">
+          <div class="recall" data-rid="r1">
+            <span class="recall-label">RECALL 01 · 分部积分 IBP</span>
+            <div class="recall-q">计算 $\int e^{2x}\cos x\,dx$ 做第二次 IBP 时，为什么要坚持第一次选 $u$ 的类型？写出 $\int \arctan x\,dx$ 的 $u, dv$ 选法。</div>
+            <div class="recall-actions">
+              <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+              <button class="recall-got" type="button">✓ 记住了</button>
+            </div>
+            <div class="recall-a">
+              <p>1. 若第二次把 $u$ 和 $dv$ 的函数类别互换，会原路抵消回到 $I = I$ 恒等式，无法移项解出 $I$。</p>
+              <p>2. $\int \arctan x\,dx$ 按 LIATE 令 $u = \arctan x$、$dv = dx$，余项 $\int \frac{x}{1+x^2}\,dx$ 直接 $u$-sub 解决。</p>
+            </div>
+          </div>
+
+          <div class="recall" data-rid="r2">
+            <span class="recall-label">RECALL 02 · 部分分式与长除法</span>
+            <div class="recall-q">化简并口算两步关键结果：$\int \frac{x^2-6}{x^2-9}\,dx$ 的第一步是什么？$\int \frac{7}{3x-2}\,dx$ 等于什么？</div>
+            <div class="recall-actions">
+              <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+              <button class="recall-got" type="button">✓ 记住了</button>
+            </div>
+            <div class="recall-a">
+              <p>1. 分子分母同为 2 次，先拆成 $1 + \frac{3}{(x-3)(x+3)}$，再把真分式裂项为 $\frac{1}{2}\left(\frac{1}{x-3}-\frac{1}{x+3}\right)$。</p>
+              <p>2. $\frac{7}{3}\ln|3x-2| + C$（必除以 $3$ 且带绝对值与 $+C$）。</p>
+            </div>
+          </div>
+
+          <div class="recall" data-rid="r3">
+            <span class="recall-label">RECALL 03 · 平均值与近似高低估</span>
+            <div class="recall-q">说出 Average Value 与 Average Rate of Change 的公式区别，并写出函数递增且凹上时 LRAM、RRAM、Trapezoid 的高低估。</div>
+            <div class="recall-actions">
+              <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+              <button class="recall-got" type="button">✓ 记住了</button>
+            </div>
+            <div class="recall-a">
+              <p>1. $\text{av}(f) = \frac{1}{b-a}\int_a^b f(x)\,dx$（平均高度），$\text{AROC} = \frac{f(b)-f(a)}{b-a}$（割线斜率）。</p>
+              <p>2. 递增凹上：<strong>LRAM 低估</strong>，<strong>RRAM 高估</strong>，<strong>Trapezoid 高估</strong>（割线弦在凹上曲线上方）。</p>
+            </div>
+          </div>
+
+          <div class="recall" data-rid="r4">
+            <span class="recall-label">RECALL 04 · 隐函数横竖切线</span>
+            <div class="recall-q">若隐曲线满足 $y' = \frac{-2xy}{x^2+3y^2}$，找水平切线和竖直切线后为什么必须多做一步？</div>
+            <div class="recall-actions">
+              <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+              <button class="recall-got" type="button">✓ 记住了</button>
+            </div>
+            <div class="recall-a">
+              <p>令分子 $=0$（且分母 $\neq 0$）或分母 $=0$（且分子 $\neq 0$）得到的坐标关系，<strong>必须代回原曲线方程</strong>验证是否存在实数解点（如 $x^2+3y^2=0$ 仅得 $(0,0)$，若不在曲线 $x^2y+y^3=10$ 上则无竖直切线）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== QUICK REFERENCE VIEW (DIATAXIS ISOLATED) ==================== -->
+<section class="ref-view" id="ref-view">
+  <div class="ref-board">
+    <div class="date-script">Quick Reference · AP Calculus BC Final (2027-01-04 · Room 417)</div>
+    <h1 class="chapter-title" style="font-size:27px;margin:4px 0 6px">考前速查卡片板</h1>
+    <p style="margin:0;color:var(--muted);font-size:13.6px">仅保留公式、判定矩阵、FRQ 得分句式与个人红线。点击顶栏「精读手帐」随时切回交互推演视图。</p>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>1. 积分技巧与核心公式<span>UNIT 6B + 6C</span></h3>
+        <ul>
+          <li><strong>IBP [BC]</strong>：$\int u\,dv = uv - \int v\,du$，选 $u$ 按 <strong>LIATE</strong>。多项式乘 $e^x/\sin x$ 用 Tabular 列表法，指数乘三角两次同类别循环移项。</li>
+          <li><strong>隐式 $dv=dx$</strong>：$\int\ln x\,dx = x\ln x - x + C$，求 $\arcsin x, \arctan x$ 同理。</li>
+          <li><strong>Partial Fractions [BC]</strong>：先查次数，假分式必先<strong>长除法</strong>。互异线性 $\frac{A}{ax+b}$ 积出 $\frac{A}{a}\ln|ax+b|$（别漏除 $a$）。校内拓展含重线性 $(x-a)^k$ 与不可约二次 $\frac{mx+n}{x^2+px+q}$。</li>
+          <li><strong>定积分换元</strong>：令 $u=g(x)$ 同步把上下限换成 $g(a), g(b)$。</li>
+          <li><strong>三角代换 [超 CED]</strong>：$\sqrt{a^2-x^2}\to a\sin\theta$，$x^2+a^2\to a\tan\theta$，$\sqrt{x^2-a^2}\to a\sec\theta$。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>2. 定积分、FTC 与近似判定<span>UNIT 6A</span></h3>
+        <ul>
+          <li><strong>黎曼极限互转</strong>：$\lim_{n\to\infty}\sum_{k=1}^n f(a+k\Delta x)\Delta x = \int_a^b f(x)\,dx$，$\Delta x=\frac{b-a}{n}$。</li>
+          <li><strong>LRAM / RRAM</strong>：递增时 LRAM 低估、RRAM 高估（递减相反）。</li>
+          <li><strong>Trapezoid</strong>：凹上（$f''>0$）高估，凹下（$f''<0$）低估。不等宽表格逐块算 $\frac{y_{k-1}+y_k}{2}\Delta x_k$。</li>
+          <li><strong>FTC Part 1</strong>：$\frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt = f(v)v' - f(u)u'$。</li>
+          <li><strong>Total Area vs Average Value</strong>：总面积必先找零点分段算 $\int|f|$。平均值 $\text{av}(f)=\frac{1}{b-a}\int_a^b f(x)\,dx$（区分 AROC）。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>3. 存在性定理与 FRQ 得分句式<span>UNITS 1–5</span></h3>
+        <ul>
+          <li><strong>IVT</strong>：写「$f$ continuous on $[a,b]$」与「$f(a) < k < f(b)$」。</li>
+          <li><strong>MVT</strong>：写「$f$ continuous on $[a,b]$ and differentiable on $(a,b)$」。若题给 differentiable，先补一句 differentiable $\Rightarrow$ continuous。</li>
+          <li><strong>L'Hôpital</strong>：严禁写 <code>= 0/0</code>，须分两行写分子极限与分母极限同为 $0$ 或 $\pm\infty$，多次应用每次重检。</li>
+          <li><strong>极值与拐点</strong>：必须写「$f'$ changes from $+$ to $-$（或 $-$ to $+$）」与「$f''$ changes sign」。</li>
+          <li><strong>Optimization</strong>：单变量目标函数 + 明确 Domain + 证明全局最值，缺一扣分。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card">
+        <h3>4. $f / f' / f''$ 与累积函数读图<span>GRAPHING</span></h3>
+        <ul>
+          <li>给 <strong>$f'$ 图</strong>：$f'$ 在轴上/下 $\Rightarrow$ $f$ 增/减，$f'$ 穿轴变号 $\Rightarrow$ $f$ 极值，$f'$ 上升/下降 $\Rightarrow$ $f$ 凹上/凹下，$f'$ 峰/谷 $\Rightarrow$ $f$ 拐点。</li>
+          <li>给 <strong>$F(x)=\int_a^x f(t)\,dt$</strong>：首行写「由 FTC 得 $F'=f, F''=f'$」，直接把 $f$ 当导函数读图。</li>
+          <li><strong>Critical vs Stationary</strong>：Critical point 包含 $f'=0$ 与 $f'$ 不存在，Stationary point 仅含 $f'=0$。</li>
+          <li><strong>二阶导失效</strong>：$f''(c)=0$ 不能判极值，立刻改用一阶符号图。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card">
+        <h3>5. Eason 个人易错红线<span>PERSONAL TRAPS</span></h3>
+        <ul>
+          <li><strong>复合极限看图</strong>：$g(x)$ 单侧逼近 $b^-$ 时只查 $f$ 在 $b^-$ 的单侧极限，别直接写 DNE。</li>
+          <li><strong>Total Area</strong>：用 FTC 前先找被积函数零点，负区段取反相加。</li>
+          <li><strong>Related Rates</strong>：$\frac{d}{dt}(\sin\theta)=\cos\theta\cdot\theta'$，先相似消元再求导，单位先统一，流出带负号，半球碗用 $r^2=2Ry-y^2$。</li>
+          <li><strong>反函数与隐函数</strong>：$(f^{-1})'(a)=1/f'(b)$ 先解 $f(b)=a$，隐函数二阶导必代回 $y'$。</li>
+        </ul>
+      </div>
+
+      <div class="ref-card c2">
+        <h3>6. 考纲边界与考前待确认<span>SCOPE CHECK</span></h3>
+        <ul>
+          <li><strong>明确已讲（核心）</strong>：Units 4–6（含 IBP、长除法、Partial Fractions、定积分与 FTC、Average Value）。</li>
+          <li><strong>[UNVERIFIED] 找杨老师确认</strong>：是否综合考 Units 1–3、是否考三角代换/重根与二次部分分式/拓展洛必达、计算器规则与小数位数。</li>
+          <li><strong>明确不考</strong>：反常积分（6.13）、Unit 7 微分方程/斜率场/Euler/Logistic、Unit 8 面积体积弧长（8.2–8.13）、Units 9–10 参数极坐标向量与无穷级数。</li>
+          <li><strong>考试安排</strong>：2027-01-04（周一）09:00–10:30，<strong>Room 417（换考场）</strong>，期末占 25%。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXAM REMINDER DRAWER ==================== -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer-exam">
+  <div class="drawer-hd">
+    <h3>考场与考纲确认清单</h3>
+    <button class="util-btn" type="button" id="close-drawer">合上</button>
+  </div>
+  <ul class="drawer-list">
+    <li><strong>时间与考场</strong>：2027-01-04（周一）09:00–10:30（90 分钟，第 1 场），<strong>Room 417</strong>（原 412 教室换考场），监考杨九如 / 彭艳东。</li>
+    <li><strong>权重与基线</strong>：Final Exam 占总评 25%（课件 S3 核实）。期中、1st Assessment、Test 均满分，本场重在稳守细节。</li>
+    <li><strong>待向杨老师确认 [UNVERIFIED]</strong>：① 范围是否含 Units 1–3 ② 三角代换、重根/不可约二次部分分式、拓展洛必达是否入卷 ③ 计算器允许范围与小数位数。</li>
+    <li><strong>建议复习分配（3.5–4h）</strong>：Unit 6B/6C 积分技巧 1.5h → Unit 6A 定积分与 FTC 1h → Units 4–5 月考错点 1h → Units 1–3 高危点 0.5h。</li>
+  </ul>
+</aside>
+
+<script>
+(function(){
+  const STORE_KEY = 'final-2027:calc-bc:v1';
+  const RAIL_KEY = 'final-2027:calc-bc:rail-collapsed';
+  const FOCUS_KEY = 'final-2027:calc-bc:focus-mode';
+  const loadState = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } };
+  const saveState = s => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e){} };
+
+  /* ==================== 1. Theme Toggle (Millimeter Paper <-> Forest Blackboard) ==================== */
+  const thBtn = document.getElementById('btn-theme');
+  function applyTheme(t){
+    document.documentElement.dataset.theme = t;
+    thBtn.textContent = t === 'dark' ? '☾' : '☀';
+    try { localStorage.setItem('final-2027:calc-bc:theme', t); } catch(e){}
+  }
+  const savedTh = (() => { try { return localStorage.getItem('final-2027:calc-bc:theme'); } catch(e){ return null; } })();
+  applyTheme(savedTh || 'light');
+  thBtn.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    if (window.__redrawCalcStages) window.__redrawCalcStages();
+  });
+
+  /* ==================== 2. Collapsible Left Rail ([ shortcut) & Focus Reading Mode ==================== */
+  const rail = document.getElementById('left-rail');
+  const btnRail = document.getElementById('btn-rail');
+  const railBtnTxt = document.getElementById('rail-btn-txt');
+  const btnReopen = document.getElementById('btn-reopen-rail');
+  const btnFocus = document.getElementById('btn-focus');
+  const focusBtnTxt = document.getElementById('focus-btn-txt');
+
+  const isNarrow = () => window.innerWidth <= 1120;
+  const backdrop = document.getElementById('backdrop');
+  const dExam = document.getElementById('drawer-exam');
+
+  function setRailCollapsed(collapsed, persist){
+    if(isNarrow()){
+      const opening = !collapsed;
+      rail.classList.toggle('mobile-open', opening);
+      backdrop.classList.toggle('open', opening || dExam.classList.contains('open'));
+      btnRail.classList.toggle('active', opening);
+      railBtnTxt.textContent = opening ? '收起' : '目录';
+      return;
+    }
+    document.body.classList.toggle('rail-collapsed', collapsed);
+    btnRail.classList.toggle('active', !collapsed);
+    railBtnTxt.textContent = collapsed ? '展开目录' : '收起目录';
+    if(persist){
+      try { localStorage.setItem(RAIL_KEY, collapsed ? '1' : '0'); } catch(e){}
+    }
+  }
+
+  function setFocusMode(on, persist){
+    document.body.classList.toggle('focus-mode', on);
+    btnFocus.classList.toggle('active', on);
+    focusBtnTxt.textContent = on ? '退出专注' : '专注阅读';
+    if(on){
+      setRailCollapsed(true, false);
+    } else if(!isNarrow()){
+      const savedRail = (() => { try { return localStorage.getItem(RAIL_KEY) === '1'; } catch(e){ return false; } })();
+      setRailCollapsed(savedRail, false);
+    }
+    if(persist){
+      try { localStorage.setItem(FOCUS_KEY, on ? '1' : '0'); } catch(e){}
+    }
+  }
+
+  const initRailCollapsed = (() => { try { return localStorage.getItem(RAIL_KEY) === '1'; } catch(e){ return false; } })();
+  const initFocus = (() => { try { return localStorage.getItem(FOCUS_KEY) === '1'; } catch(e){ return false; } })();
+  setRailCollapsed(isNarrow() ? true : initRailCollapsed, false);
+  if(initFocus) setFocusMode(true, false);
+
+  btnRail.addEventListener('click', () => {
+    if(isNarrow()){
+      const openNow = rail.classList.contains('mobile-open');
+      setRailCollapsed(openNow, false);
+    } else {
+      const next = !document.body.classList.contains('rail-collapsed');
+      setRailCollapsed(next, true);
+    }
+  });
+  btnReopen.addEventListener('click', () => {
+    if(document.body.classList.contains('focus-mode')) setFocusMode(false, true);
+    setRailCollapsed(false, true);
+  });
+  btnFocus.addEventListener('click', () => {
+    setFocusMode(!document.body.classList.contains('focus-mode'), true);
+  });
+
+  /* ==================== 3. Mode Switcher (Study Notes <-> Quick Reference) ==================== */
+  const btnExp = document.getElementById('btn-explain');
+  const btnRef = document.getElementById('btn-ref');
+  function setMode(m){
+    const isRef = m === 'ref';
+    document.body.classList.toggle('mode-ref', isRef);
+    btnExp.classList.toggle('active', !isRef);
+    btnRef.classList.toggle('active', isRef);
+    renderKaTeX(document.body);
+  }
+  btnExp.addEventListener('click', () => setMode('explain'));
+  btnRef.addEventListener('click', () => setMode('ref'));
+
+  /* ==================== 4. Drawer & Keyboard Shortcuts ==================== */
+  function closeOverlays(){
+    backdrop.classList.remove('open');
+    dExam.classList.remove('open');
+    rail.classList.remove('mobile-open');
+    if(isNarrow()){
+      btnRail.classList.remove('active');
+      railBtnTxt.textContent = '目录';
+    }
+  }
+  function openDrawer(){
+    closeOverlays();
+    backdrop.classList.add('open');
+    dExam.classList.add('open');
+  }
+  document.getElementById('btn-exam').addEventListener('click', openDrawer);
+  document.getElementById('btn-mobile-exam').addEventListener('click', openDrawer);
+  document.getElementById('hero-open-exam').addEventListener('click', openDrawer);
+  document.getElementById('close-drawer').addEventListener('click', closeOverlays);
+  backdrop.addEventListener('click', closeOverlays);
+  document.addEventListener('keydown', e => {
+    if(e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if(e.key === 'Escape'){
+      closeOverlays();
+    } else if(e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+      if(isNarrow()){
+        setRailCollapsed(rail.classList.contains('mobile-open'), false);
+      } else {
+        setRailCollapsed(!document.body.classList.contains('rail-collapsed'), true);
+      }
+    }
+  });
+
+  /* ==================== 5. Integral Decision Tree ==================== */
+  const DT_ITEMS = [
+    {
+      desc: '<strong>先看能否直接化简</strong>：单项式分母先拆项成幂函数之和，核查是否匹配幂、指数、六三角或反三角标准表。',
+      formula: '∫ xⁿ dx = xⁿ⁺¹/(n+1) + C (n≠-1), ∫ (1/x) dx = ln|x| + C'
+    },
+    {
+      desc: '<strong>有理分式先比次数</strong>：只要分子次数 ≥ 分母次数，必须先做多项式长除法写成「多项式 + 真分式」，严禁直接设部分分式。',
+      formula: '2x³/(x²-4) = 2x + 8x/(x²-4)'
+    },
+    {
+      desc: '<strong>复合结构配导数</strong>：找内层 u=g(x) 且外层匹配 g\'(x)dx。定积分同步换上下限。偶次 sin²/cos² 用降幂，奇次拆 1 次凑微分。',
+      formula: '∫ f(g(x))g\'(x) dx = ∫ f(u) du'
+    },
+    {
+      desc: '<strong>异类乘积或单对数/反三角 [BC]</strong>：按 LIATE 选 u。多项式配 eˣ/sin x 用 Tabular 列表法，eˣ 配 sin x/cos x 做两次循环移项。',
+      formula: '∫ u dv = uv - ∫ v du'
+    },
+    {
+      desc: '<strong>真分式分母可分解 [BC]</strong>：互异线性用赋值法秒算 A, B，积分 ax+b 必除以 a。若遇重线性或不可约二次按拓展模板拆分。',
+      formula: 'A/(ax+b) → (A/a) ln|ax+b| + C'
+    }
+  ];
+  const dtNodes = [...document.querySelectorAll('#dt-flow .dt-node')];
+  const dtOut = document.getElementById('dt-readout');
+  function showDT(idx){
+    dtNodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+    const it = DT_ITEMS[idx];
+    dtOut.innerHTML = '<span>' + it.desc + '</span><span class="dt-formula">' + it.formula + '</span>';
+  }
+  dtNodes.forEach((n, i) => {
+    n.addEventListener('click', () => showDT(i));
+    n.addEventListener('mouseenter', () => showDT(i));
+  });
+  showDT(0);
+
+  /* ==================== 6. Mastered Stamping, Folds, TOC Spy ==================== */
+  const secEls = [...document.querySelectorAll('section.beat')];
+  const spyTargets = [...secEls, document.getElementById('recall-deck')].filter(Boolean);
+  const tocEls = [...document.querySelectorAll('.toc-link')];
+  const masterCnt = document.getElementById('master-cnt');
+
+  function syncMaster(){
+    const st = loadState();
+    let cnt = 0;
+    secEls.forEach(sec => {
+      const id = sec.dataset.sec;
+      const done = !!st['m:' + id];
+      if(done) cnt++;
+      sec.classList.toggle('mastered', done);
+      sec.querySelector('.master-btn').textContent = done ? '✓ 已掌握（点此展开）' : '盖章 · 已掌握';
+      const lk = tocEls.find(a => a.dataset.toc === id);
+      if(lk) lk.classList.toggle('is-mastered', done);
+    });
+    masterCnt.textContent = cnt + '/' + secEls.length + ' 已盖章';
+  }
+  secEls.forEach(sec => {
+    sec.querySelector('.master-btn').addEventListener('click', () => {
+      const st = loadState();
+      const k = 'm:' + sec.dataset.sec;
+      st[k] = !st[k];
+      saveState(st);
+      syncMaster();
+    });
+  });
+  syncMaster();
+
+  const btnTodo = document.getElementById('btn-only-todo');
+  btnTodo.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-mastered');
+    btnTodo.classList.toggle('on', on);
+    btnTodo.textContent = on ? '显示全部节' : '只看未掌握';
+  });
+
+  let foldsOpen = false;
+  const btnFold = document.getElementById('btn-expand-all');
+  btnFold.addEventListener('click', () => {
+    foldsOpen = !foldsOpen;
+    document.querySelectorAll('details.fold').forEach(d => d.open = foldsOpen);
+    btnFold.classList.toggle('on', foldsOpen);
+    btnFold.textContent = foldsOpen ? '收起折页' : '展开折页';
+  });
+
+  function spy(){
+    let cur = spyTargets[0] && spyTargets[0].id;
+    for(const sec of spyTargets){
+      if(sec.getBoundingClientRect().top < 165) cur = sec.id;
+    }
+    tocEls.forEach(a => a.classList.toggle('active', a.dataset.toc === cur));
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  tocEls.forEach(a => a.addEventListener('click', () => { if(isNarrow()) closeOverlays(); }));
+  spy();
+
+  /* ==================== 7. Productive Failure & Recall Flip Cards ==================== */
+  document.querySelectorAll('.pf-hook').forEach(box => {
+    const opts = [...box.querySelectorAll('.pf-opt')];
+    const finish = picked => {
+      box.classList.add('done');
+      opts.forEach(o => {
+        o.classList.toggle('picked', o === picked && !o.dataset.truth);
+        if(o.dataset.truth) o.classList.add('truth');
+      });
+      renderKaTeX(box);
+    };
+    opts.forEach(o => o.addEventListener('click', () => finish(o)));
+    const sk = box.querySelector('.pf-skip');
+    if(sk) sk.addEventListener('click', () => finish(null));
+  });
+
+  const initSt = loadState();
+  document.querySelectorAll('.recall').forEach(card => {
+    const rid = card.dataset.rid;
+    const flip = card.querySelector('.recall-flip');
+    const got = card.querySelector('.recall-got');
+    if(initSt['r:' + rid]){
+      card.classList.add('open', 'memorized');
+      flip.textContent = '合上背面';
+    }
+    flip.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      flip.textContent = open ? '合上背面' : '翻看背面';
+      if(open) renderKaTeX(card);
+    });
+    got.addEventListener('click', () => {
+      const st = loadState();
+      st['r:' + rid] = !st['r:' + rid];
+      saveState(st);
+      card.classList.toggle('memorized', !!st['r:' + rid]);
+    });
+  });
+
+  /* ==================== 8. Exam Tear-off Checklist ==================== */
+  const chkInputs = [...document.querySelectorAll('#exam-checklist input[type="checkbox"]')];
+  const chkCnt = document.getElementById('chk-cnt');
+  function syncChk(){
+    const done = chkInputs.filter(b => b.checked).length;
+    chkCnt.textContent = done + '/' + chkInputs.length;
+  }
+  chkInputs.forEach(inp => {
+    const cid = 'chk:' + inp.dataset.cid;
+    inp.checked = !!initSt[cid];
+    inp.closest('label').classList.toggle('done', inp.checked);
+    inp.addEventListener('change', () => {
+      const st = loadState();
+      st[cid] = inp.checked;
+      saveState(st);
+      inp.closest('label').classList.toggle('done', inp.checked);
+      syncChk();
+    });
+  });
+  syncChk();
+
+  /* ==================== 9. INTERACTIVE STAGE 1: Riemann Sums & Trapezoid Lab ==================== */
+  const RM_FUNCS = {
+    x2: {
+      label: 'f(x) = x²', a: 0, b: 2, yMin: -0.4, yMax: 4.5,
+      f: x => x * x,
+      exactNet: 8 / 3, exactTotal: 8 / 3,
+      mono: '单调递增 (f\' > 0)', conc: '凹上 (f\'\' > 0)',
+      verdict: { LRAM: '严格低估（矩形全在曲线下方）', RRAM: '严格高估（矩形上檐超出曲线）', MRAM: '略微低估（凹上中点切线在下方）', TRAP: '严格高估（梯形弦在凹上曲线上方）' }
+    },
+    inv: {
+      label: 'f(x) = 4/(x+1)', a: 0, b: 3, yMin: -0.4, yMax: 4.5,
+      f: x => 4 / (x + 1),
+      exactNet: 4 * Math.log(4), exactTotal: 4 * Math.log(4),
+      mono: '单调递减 (f\' < 0)', conc: '凹上 (f\'\' > 0)',
+      verdict: { LRAM: '严格高估（递减时左端最高）', RRAM: '严格低估（递减时右端最低）', MRAM: '略微低估（凹上中点切线在下方）', TRAP: '严格高估（梯形弦在凹上曲线上方）' }
+    },
+    sqrt: {
+      label: 'f(x) = √x', a: 0, b: 4, yMin: -0.25, yMax: 2.35,
+      f: x => Math.sqrt(Math.max(0, x)),
+      exactNet: 16 / 3, exactTotal: 16 / 3,
+      mono: '单调递增 (f\' > 0)', conc: '凹下 (f\'\' < 0)',
+      verdict: { LRAM: '严格低估（递增时左端最低）', RRAM: '严格高估（递增时右端最高）', MRAM: '略微高估（凹下中点切线在上方）', TRAP: '严格低估（梯形弦在凹下曲线下方）' }
+    },
+    cross: {
+      label: 'f(x) = 4 − x²', a: 0, b: 3, yMin: -5.6, yMax: 4.8,
+      f: x => 4 - x * x,
+      exactNet: 3.0, exactTotal: 23 / 3,
+      mono: '在 [0,3] 递减且于 x=2 穿轴', conc: '凹下 (f\'\' = -2 < 0)',
+      verdict: {
+        LRAM: '跨轴演示：x=2 前正面积 + 后负面积抵消。算 Total Area 必须拆成 ∫₀²(4−x²)dx − ∫₂³(4−x²)dx = 23/3',
+        RRAM: '跨轴演示：净定积分仅 3.00，但几何总面积是 23/3 ≈ 7.67，正负区间绝对不能合并直算',
+        MRAM: '跨轴演示：中点法迅速逼近净积分 3.00，注意下方琥珀块对定积分贡献负值',
+        TRAP: '跨轴演示：因 f\'\' = -2 < 0 凹下，梯形有向和略低于精确净积分 3.00'
+      }
+    }
+  };
+  let rmFnKey = 'x2', rmMethod = 'LRAM', rmN = 6;
+  const rmSvg = document.getElementById('rm-svg');
+  const rmMetrics = document.getElementById('rm-metrics');
+  const rmCaption = document.getElementById('rm-caption');
+
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function drawRiemann(){
+    const cfg = RM_FUNCS[rmFnKey];
+    const W = 820, H = 300, padL = 56, padR = 26, padT = 22, padB = 34;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const x2px = x => padL + ((x - cfg.a) / (cfg.b - cfg.a)) * pw;
+    const y2px = y => padT + ((cfg.yMax - y) / (cfg.yMax - cfg.yMin)) * ph;
+    const y0 = y2px(0);
+
+    const cAccent = cssVar('--accent');
+    const cBright = cssVar('--accent-bright');
+    const cAmber = cssVar('--accent2');
+    const cInk = cssVar('--ink');
+    const cMuted = cssVar('--muted');
+    const cRule = cssVar('--rule-2');
+
+    let svg = '';
+    const xSteps = Math.max(4, Math.round(cfg.b - cfg.a) * 2);
+    for(let i = 0; i <= xSteps; i++){
+      const xv = cfg.a + (cfg.b - cfg.a) * i / xSteps;
+      const px = x2px(xv);
+      svg += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${H-padB}" stroke="${cRule}" stroke-dasharray="3 3" opacity="0.55"/>`;
+      svg += `<text x="${px.toFixed(1)}" y="${H-12}" fill="${cMuted}" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">${xv.toFixed(1).replace(/\.0$/,'')}</text>`;
+    }
+    svg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W-padR}" y2="${y0.toFixed(1)}" stroke="${cInk}" stroke-width="1.3" opacity="0.75"/>`;
+    svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="${cInk}" stroke-width="1.3" opacity="0.75"/>`;
+
+    const dx = (cfg.b - cfg.a) / rmN;
+    let approx = 0;
+    for(let k = 0; k < rmN; k++){
+      const xL = cfg.a + k * dx;
+      const xR = xL + dx;
+      const pxL = x2px(xL), pxR = x2px(xR);
+      if(rmMethod === 'TRAP'){
+        const yL = cfg.f(xL), yR = cfg.f(xR);
+        approx += 0.5 * (yL + yR) * dx;
+        const pyL = y2px(yL), pyR = y2px(yR);
+        const isNeg = (yL + yR) < 0;
+        const fill = isNeg ? cAmber : cBright;
+        const stroke = isNeg ? cAmber : cAccent;
+        svg += `<polygon points="${pxL.toFixed(1)},${y0.toFixed(1)} ${pxL.toFixed(1)},${pyL.toFixed(1)} ${pxR.toFixed(1)},${pyR.toFixed(1)} ${pxR.toFixed(1)},${y0.toFixed(1)}" fill="${fill}" fill-opacity="0.26" stroke="${stroke}" stroke-width="1.3"/>`;
+      } else {
+        const xs = rmMethod === 'LRAM' ? xL : (rmMethod === 'RRAM' ? xR : (xL + xR) / 2);
+        const yv = cfg.f(xs);
+        approx += yv * dx;
+        const py = y2px(yv);
+        const top = Math.min(py, y0), h = Math.abs(y0 - py);
+        const isNeg = yv < 0;
+        const fill = isNeg ? cAmber : cBright;
+        const stroke = isNeg ? cAmber : cAccent;
+        svg += `<rect x="${pxL.toFixed(1)}" y="${top.toFixed(1)}" width="${(pxR-pxL).toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" fill-opacity="0.26" stroke="${stroke}" stroke-width="1.25"/>`;
+        svg += `<circle cx="${x2px(xs).toFixed(1)}" cy="${py.toFixed(1)}" r="2.7" fill="${stroke}"/>`;
+      }
+    }
+
+    let pathD = '';
+    const samples = 180;
+    for(let i = 0; i <= samples; i++){
+      const xv = cfg.a + (cfg.b - cfg.a) * i / samples;
+      const px = x2px(xv), py = y2px(cfg.f(xv));
+      pathD += (i === 0 ? 'M' : 'L') + px.toFixed(1) + ',' + py.toFixed(1) + ' ';
+    }
+    svg += `<path d="${pathD}" fill="none" stroke="${cAccent}" stroke-width="2.6"/>`;
+
+    if(rmFnKey === 'cross'){
+      const zpx = x2px(2);
+      svg += `<circle cx="${zpx.toFixed(1)}" cy="${y0.toFixed(1)}" r="5" fill="${cAmber}" stroke="${cInk}" stroke-width="1.5"/>`;
+      svg += `<text x="${(zpx+8).toFixed(1)}" y="${(y0-10).toFixed(1)}" fill="${cAmber}" font-size="11.5" font-weight="600" font-family="JetBrains Mono,monospace">零点 x=2 (必须分段!)</text>`;
+    }
+
+    svg += `<text x="${W-padR-6}" y="${padT+14}" fill="${cAccent}" font-size="13" font-weight="600" font-family="JetBrains Mono,monospace" text-anchor="end">${cfg.label} · ${rmMethod} (n=${rmN})</text>`;
+    rmSvg.innerHTML = svg;
+
+    const err = approx - cfg.exactNet;
+    const errTag = Math.abs(err) < 0.0005 ? '极接近' : (err > 0 ? '高估 (+' + err.toFixed(3) + ')' : '低估 (' + err.toFixed(3) + ')');
+    let mHtml = `
+      <div class="metric-item g"><span class="metric-k">${rmMethod} 近似值</span><span class="metric-v">${approx.toFixed(4)}</span></div>
+      <div class="metric-item"><span class="metric-k">精确有向积分 ∫f</span><span class="metric-v">${cfg.exactNet.toFixed(4)}</span></div>
+      <div class="metric-item a"><span class="metric-k">误差状态</span><span class="metric-v">${errTag}</span></div>`;
+    if(rmFnKey === 'cross'){
+      mHtml += `<div class="metric-item a"><span class="metric-k">Total Area ∫|f|</span><span class="metric-v">${cfg.exactTotal.toFixed(4)} (23/3)</span></div>`;
+    } else {
+      mHtml += `<div class="metric-item"><span class="metric-k">曲线性质</span><span class="metric-v">${cfg.mono.split(' ')[0]} · ${cfg.conc.split(' ')[0]}</span></div>`;
+    }
+    rmMetrics.innerHTML = mHtml;
+    rmCaption.innerHTML = `<strong>几何直觉</strong>：${cfg.mono}，${cfg.conc}。当前结论：${cfg.verdict[rmMethod]}。`;
+  }
+
+  document.querySelectorAll('#rm-fn-group .stage-pill').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#rm-fn-group .stage-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      rmFnKey = b.dataset.fn;
+      drawRiemann();
+    });
+  });
+  document.querySelectorAll('#rm-method-group .stage-pill').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#rm-method-group .stage-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      rmMethod = b.dataset.m;
+      drawRiemann();
+    });
+  });
+  const rmSlider = document.getElementById('rm-n');
+  rmSlider.addEventListener('input', () => {
+    rmN = +rmSlider.value;
+    document.getElementById('rm-n-val').textContent = rmN;
+    drawRiemann();
+  });
+
+  /* ==================== 10. INTERACTIVE STAGE 2: f / f' / f'' & Accumulation Lab ==================== */
+  let dvMode = 'cubic';
+  let dvX = 0.8;
+  const dvSvg = document.getElementById('dv-svg');
+  const dvWrap = document.getElementById('dv-svg-wrap');
+  const dvSlider = document.getElementById('dv-x');
+  const dvXVal = document.getElementById('dv-x-val');
+  const dvMetrics = document.getElementById('dv-metrics');
+  const dvCaption = document.getElementById('dv-caption');
+
+  function accumIntegrand(t){
+    if(t < 0) return t + 2;
+    if(t <= 2) return 2 - t;
+    if(t <= 6){
+      const u = t - 4;
+      return -Math.sqrt(Math.max(0, 4 - u * u));
+    }
+    return 0;
+  }
+  function accumIntegral(x){
+    if(x <= 0){
+      return 0.5 * x * x + 2 * x;
+    }
+    if(x <= 2){
+      return 2 * x - 0.5 * x * x;
+    }
+    const u = Math.min(2, x - 4);
+    const semi = 0.5 * u * Math.sqrt(Math.max(0, 4 - u * u)) + 2 * Math.asin(Math.max(-1, Math.min(1, u / 2))) + Math.PI;
+    return 2 - semi;
+  }
+
+  const DV_MODES = {
+    cubic: {
+      xMin: -2.4, xMax: 2.4, init: 0.8,
+      topTitle: '原函数 f(x) = x³ − 3x（绿=凹上，琥珀=凹下，虚线=切线 L(x)）',
+      botTitle: '导函数 f\'(x) = 3x² − 3（穿轴处 ±1 为极值，谷底 x=0 为拐点）',
+      yTop: [-4.5, 4.5], yBot: [-4.5, 8.5],
+      f: x => x * x * x - 3 * x,
+      df: x => 3 * x * x - 3,
+      d2f: x => 6 * x
+    },
+    even: {
+      xMin: -2.0, xMax: 3.4, init: 2.0,
+      topTitle: '原函数 f(x) = ¼x⁴ − x³ + 4x（x=2 水平切线但无极值！）',
+      botTitle: '导函数 f\'(x) = (x−2)²(x+1)（x=2 擦轴不变号，实为拐点）',
+      yTop: [-4.0, 5.5], yBot: [-4.0, 6.5],
+      f: x => 0.25 * Math.pow(x, 4) - Math.pow(x, 3) + 4 * x,
+      df: x => (x - 2) * (x - 2) * (x + 1),
+      d2f: x => 3 * x * (x - 2)
+    },
+    accum: {
+      xMin: -2.0, xMax: 6.0, init: 3.0,
+      topTitle: '被积函数 f(t) = F\'(t)（绿=正面积，琥珀=负面积，区间 [0, x₀]）',
+      botTitle: '累积函数 F(x) = ∫₀ˣ f(t) dt（x=2 达极大值 2，x=4 为拐点）',
+      yTop: [-2.6, 2.8], yBot: [-5.2, 3.2],
+      f: accumIntegrand,
+      F: accumIntegral
+    }
+  };
+
+  function drawDerivLab(){
+    const cfg = DV_MODES[dvMode];
+    const W = 820, H = 350, padL = 54, padR = 24;
+    const pw = W - padL - padR;
+    const topT = 24, topB = 166, botT = 198, botB = 326;
+    const x2px = x => padL + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * pw;
+    const yTopPx = y => topT + ((cfg.yTop[1] - y) / (cfg.yTop[1] - cfg.yTop[0])) * (topB - topT);
+    const yBotPx = y => botT + ((cfg.yBot[1] - y) / (cfg.yBot[1] - cfg.yBot[0])) * (botB - botT);
+
+    const cAccent = cssVar('--accent');
+    const cBright = cssVar('--accent-bright');
+    const cAmber = cssVar('--accent2');
+    const cInk = cssVar('--ink');
+    const cMuted = cssVar('--muted');
+    const cRule = cssVar('--rule-2');
+
+    let svg = '';
+    const y0Top = yTopPx(0), y0Bot = yBotPx(0);
+    svg += `<text x="${padL+4}" y="15" fill="${cMuted}" font-size="11.5" font-family="Klee One,sans-serif">${cfg.topTitle}</text>`;
+    svg += `<text x="${padL+4}" y="189" fill="${cMuted}" font-size="11.5" font-family="Klee One,sans-serif">${cfg.botTitle}</text>`;
+    svg += `<line x1="${padL}" y1="${topB+12}" x2="${W-padR}" y2="${topB+12}" stroke="${cRule}" stroke-dasharray="4 4"/>`;
+
+    for(let xi = Math.ceil(cfg.xMin); xi <= Math.floor(cfg.xMax); xi++){
+      const px = x2px(xi);
+      svg += `<line x1="${px.toFixed(1)}" y1="${topT}" x2="${px.toFixed(1)}" y2="${botB}" stroke="${cRule}" stroke-dasharray="2 3" opacity="0.5"/>`;
+      svg += `<text x="${px.toFixed(1)}" y="${H-6}" fill="${cMuted}" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="middle">${xi}</text>`;
+    }
+    svg += `<line x1="${padL}" y1="${y0Top.toFixed(1)}" x2="${W-padR}" y2="${y0Top.toFixed(1)}" stroke="${cInk}" stroke-width="1.1" opacity="0.65"/>`;
+    svg += `<line x1="${padL}" y1="${y0Bot.toFixed(1)}" x2="${W-padR}" y2="${y0Bot.toFixed(1)}" stroke="${cInk}" stroke-width="1.1" opacity="0.65"/>`;
+
+    const N = 220;
+    if(dvMode !== 'accum'){
+      for(let i = 0; i < N; i++){
+        const x1 = cfg.xMin + (cfg.xMax - cfg.xMin) * i / N;
+        const x2 = cfg.xMin + (cfg.xMax - cfg.xMin) * (i + 1) / N;
+        const y1 = cfg.f(x1), y2 = cfg.f(x2);
+        if(y1 < cfg.yTop[0]-2 || y1 > cfg.yTop[1]+2) continue;
+        const col = cfg.d2f((x1+x2)/2) >= 0 ? cAccent : cAmber;
+        svg += `<line x1="${x2px(x1).toFixed(1)}" y1="${yTopPx(y1).toFixed(1)}" x2="${x2px(x2).toFixed(1)}" y2="${yTopPx(y2).toFixed(1)}" stroke="${col}" stroke-width="2.6"/>`;
+      }
+      let pBot = '';
+      for(let i = 0; i <= N; i++){
+        const x = cfg.xMin + (cfg.xMax - cfg.xMin) * i / N;
+        const y = Math.max(cfg.yBot[0], Math.min(cfg.yBot[1], cfg.df(x)));
+        pBot += (i === 0 ? 'M' : 'L') + x2px(x).toFixed(1) + ',' + yBotPx(y).toFixed(1) + ' ';
+      }
+      svg += `<path d="${pBot}" fill="none" stroke="${cAccent}" stroke-width="2.2"/>`;
+
+      const fx = cfg.f(dvX), dfx = cfg.df(dvX), d2fx = cfg.d2f(dvX);
+      const tSpan = 0.85;
+      const tx1 = dvX - tSpan, ty1 = fx + dfx * (-tSpan);
+      const tx2 = dvX + tSpan, ty2 = fx + dfx * (tSpan);
+      svg += `<line x1="${x2px(tx1).toFixed(1)}" y1="${yTopPx(ty1).toFixed(1)}" x2="${x2px(tx2).toFixed(1)}" y2="${yTopPx(ty2).toFixed(1)}" stroke="${cAmber}" stroke-width="2" stroke-dasharray="5 3"/>`;
+
+      const px0 = x2px(dvX);
+      svg += `<line x1="${px0.toFixed(1)}" y1="${topT}" x2="${px0.toFixed(1)}" y2="${botB}" stroke="${cAmber}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      svg += `<circle cx="${px0.toFixed(1)}" cy="${yTopPx(fx).toFixed(1)}" r="5" fill="${cAmber}" stroke="${cInk}" stroke-width="1.3"/>`;
+      svg += `<circle cx="${px0.toFixed(1)}" cy="${yBotPx(Math.max(cfg.yBot[0], Math.min(cfg.yBot[1], dfx))).toFixed(1)}" r="5" fill="${cAccent}" stroke="${cInk}" stroke-width="1.3"/>`;
+
+      const monoTxt = Math.abs(dfx) < 0.06 ? '水平切线 (f\' ≈ 0)' : (dfx > 0 ? '递增 (f\' > 0)' : '递减 (f\' < 0)');
+      const concTxt = Math.abs(d2fx) < 0.08 ? '凹凸切换 / 拐点附近' : (d2fx > 0 ? '凹上 (切线低估)' : '凹下 (切线高估)');
+      dvMetrics.innerHTML = `
+        <div class="metric-item"><span class="metric-k">f(${dvX.toFixed(2)})</span><span class="metric-v">${fx.toFixed(3)}</span></div>
+        <div class="metric-item g"><span class="metric-k">斜率 f'(${dvX.toFixed(2)})</span><span class="metric-v">${dfx.toFixed(3)}</span></div>
+        <div class="metric-item a"><span class="metric-k">凹凸 f''(${dvX.toFixed(2)})</span><span class="metric-v">${d2fx.toFixed(3)}</span></div>
+        <div class="metric-item"><span class="metric-k">几何状态</span><span class="metric-v">${monoTxt}</span></div>`;
+      if(dvMode === 'even'){
+        dvCaption.innerHTML = `<strong>高频陷阱观察</strong>：${concTxt}。把滑块拖到 <strong>x₀ = 2.00</strong>：此时 f'(2) = 0，但两侧 f' 均为正（不穿轴变号），因此 f 在 x=2 <strong>无极值</strong>，反而因为 f'' = 3x(x−2) 变号而形成<strong>拐点</strong>！`;
+      } else {
+        dvCaption.innerHTML = `<strong>联动直觉</strong>：${concTxt}。注意下方 f'(x) 在 x = ±1 穿轴变号对应上方极值，而在 x = 0 取谷底对应上方拐点（绿色凹上与琥珀凹下交界）。`;
+      }
+    } else {
+      const xStart = Math.min(0, dvX), xEnd = Math.max(0, dvX);
+      const signFlip = dvX < 0 ? -1 : 1;
+      const sliceN = 100;
+      const step = (xEnd - xStart) / sliceN;
+      if(step > 0.0001){
+        for(let i = 0; i < sliceN; i++){
+          const t1 = xStart + i * step, t2 = t1 + step;
+          const v = cfg.f((t1 + t2) / 2);
+          const contrib = v * signFlip;
+          const col = contrib >= 0 ? cBright : cAmber;
+          const py1 = yTopPx(cfg.f(t1)), py2 = yTopPx(cfg.f(t2));
+          svg += `<polygon points="${x2px(t1).toFixed(1)},${y0Top.toFixed(1)} ${x2px(t1).toFixed(1)},${py1.toFixed(1)} ${x2px(t2).toFixed(1)},${py2.toFixed(1)} ${x2px(t2).toFixed(1)},${y0Top.toFixed(1)}" fill="${col}" fill-opacity="0.34"/>`;
+        }
+      }
+      let pTop = '';
+      for(let i = 0; i <= N; i++){
+        const t = cfg.xMin + (cfg.xMax - cfg.xMin) * i / N;
+        pTop += (i === 0 ? 'M' : 'L') + x2px(t).toFixed(1) + ',' + yTopPx(cfg.f(t)).toFixed(1) + ' ';
+      }
+      svg += `<path d="${pTop}" fill="none" stroke="${cAccent}" stroke-width="2.4"/>`;
+
+      let pBot = '';
+      for(let i = 0; i <= N; i++){
+        const x = cfg.xMin + (cfg.xMax - cfg.xMin) * i / N;
+        pBot += (i === 0 ? 'M' : 'L') + x2px(x).toFixed(1) + ',' + yBotPx(cfg.F(x)).toFixed(1) + ' ';
+      }
+      svg += `<path d="${pBot}" fill="none" stroke="${cAmber}" stroke-width="2.5"/>`;
+
+      const px0 = x2px(dvX);
+      const valF = cfg.F(dvX), valf = cfg.f(dvX);
+      const tSpan = 0.7;
+      svg += `<line x1="${px0.toFixed(1)}" y1="${topT}" x2="${px0.toFixed(1)}" y2="${botB}" stroke="${cAmber}" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+      svg += `<line x1="${x2px(dvX-tSpan).toFixed(1)}" y1="${yBotPx(valF-valf*tSpan).toFixed(1)}" x2="${x2px(dvX+tSpan).toFixed(1)}" y2="${yBotPx(valF+valf*tSpan).toFixed(1)}" stroke="${cAccent}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      svg += `<circle cx="${px0.toFixed(1)}" cy="${yTopPx(valf).toFixed(1)}" r="5" fill="${cAccent}" stroke="${cInk}" stroke-width="1.3"/>`;
+      svg += `<circle cx="${px0.toFixed(1)}" cy="${yBotPx(valF).toFixed(1)}" r="5" fill="${cAmber}" stroke="${cInk}" stroke-width="1.3"/>`;
+
+      dvMetrics.innerHTML = `
+        <div class="metric-item a"><span class="metric-k">累积值 F(${dvX.toFixed(2)}) = ∫₀ˣ f</span><span class="metric-v">${valF.toFixed(3)}</span></div>
+        <div class="metric-item g"><span class="metric-k">F'(${dvX.toFixed(2)}) = f(x₀)</span><span class="metric-v">${valf.toFixed(3)}</span></div>
+        <div class="metric-item"><span class="metric-k">x₀ &lt; 0 反向积分</span><span class="metric-v">${dvX < 0 ? '上限小于下限，面积取负' : '正向累积'}</span></div>
+        <div class="metric-item"><span class="metric-k">关键节点</span><span class="metric-v">x=2 极大 · x=4 拐点</span></div>`;
+      dvCaption.innerHTML = `<strong>FTC Part 1 图像透视</strong>：上图被积函数 <i>f</i>(<i>t</i>) 的纵坐标正是下图 <i>F</i>(<i>x</i>) 的切线斜率！拖到 <strong>x₀ = 2</strong> 见 <i>f</i> 由正变负，故 <i>F</i> 达极大值 2。拖到 <strong>x₀ = 6</strong> 可见半圆面积 −2π 拉低净值至 2 − 2π ≈ −4.28。`;
+    }
+    dvSvg.innerHTML = svg;
+  }
+
+  document.querySelectorAll('#dv-mode-group .stage-pill').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#dv-mode-group .stage-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      dvMode = b.dataset.mode;
+      const cfg = DV_MODES[dvMode];
+      dvSlider.min = cfg.xMin;
+      dvSlider.max = cfg.xMax;
+      dvX = cfg.init;
+      dvSlider.value = dvX;
+      dvXVal.textContent = dvX.toFixed(2);
+      drawDerivLab();
+    });
+  });
+  dvSlider.addEventListener('input', () => {
+    dvX = +dvSlider.value;
+    dvXVal.textContent = dvX.toFixed(2);
+    drawDerivLab();
+  });
+
+  let dragging = false;
+  function scrubFromClientX(clientX){
+    const rect = dvSvg.getBoundingClientRect();
+    const cfg = DV_MODES[dvMode];
+    const ratio = (clientX - rect.left) / rect.width;
+    const padRatioL = 54 / 820, padRatioR = 24 / 820;
+    const norm = Math.max(0, Math.min(1, (ratio - padRatioL) / (1 - padRatioL - padRatioR)));
+    dvX = cfg.xMin + norm * (cfg.xMax - cfg.xMin);
+    dvSlider.value = dvX;
+    dvXVal.textContent = dvX.toFixed(2);
+    drawDerivLab();
+  }
+  dvWrap.addEventListener('pointerdown', e => { dragging = true; dvWrap.setPointerCapture(e.pointerId); scrubFromClientX(e.clientX); });
+  dvWrap.addEventListener('pointermove', e => { if(dragging) scrubFromClientX(e.clientX); });
+  dvWrap.addEventListener('pointerup', () => { dragging = false; });
+  dvWrap.addEventListener('pointercancel', () => { dragging = false; });
+
+  window.__redrawCalcStages = () => { drawRiemann(); drawDerivLab(); };
+  drawRiemann();
+  drawDerivLab();
+
+  /* ==================== 11. KaTeX Auto-Render ==================== */
+  function renderKaTeX(root){
+    if(window.renderMathInElement){
+      window.renderMathInElement(root, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '$', right: '$', display: false}
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg'],
+        throwOnError: false
+      });
+    }
+  }
+  window.addEventListener('load', () => renderKaTeX(document.body));
+  setTimeout(() => renderKaTeX(document.body), 400);
+})();
+</script>
+</body>
+</html>

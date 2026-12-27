@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="zh-CN" data-kit="lab-dot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>05 · AP Chemistry 期末实验手帐（2027 冬季统考）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Klee+One:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ==================== Pantone 2024 Peach Fuzz · Dot-Grid Lab Journal ==================== */
+:root{
+  --desk:#ece3d3; --paper:#fcf8ef; --card:#fffdf8; --tint:#f4ecdc;
+  --ink:#342c26; --ink-2:#564b42; --muted:#877a6e; --faint:#b2a495;
+  --rule:#e6dac6; --rule-2:#d5c4aa;
+  --peach:#ffbe98;
+  --accent:#c25c3c; --accent-soft:#fceddf; --accent-tape:rgba(255,190,152,.58);
+  --accent2:#0f4c81; --accent2-soft:#e8f0f8; --accent2-tape:rgba(15,76,129,.24);
+  --ok:#497856; --ok-soft:#ebf4ed; --ok-tape:rgba(116,164,126,.34);
+  --bad:#b83a2d; --bad-soft:#fbeceb; --bad-line:#f0c7c2;
+  --warn:#9a5b13; --warn-soft:#fbf3e2; --warn-line:#edd7a8;
+  --butter:#fff6d6; --butter-border:#ead79e;
+  --hl-1:rgba(255,190,152,.44); --hl-2:rgba(246,217,120,.46);
+  --rose:#be4979;
+  --paper-bg-image:radial-gradient(rgba(146,120,90,.24) 1.15px, transparent 1.15px);
+  --paper-bg-size:22px 22px;
+  --hand:"Klee One", "LXGW WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --script:"Caveat", "Klee One", cursive;
+  --serif:"Noto Serif SC", Georgia, "Songti SC", serif;
+  --sans:system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="dark"]{
+  --desk:#100f0e; --paper:#181614; --card:#211e1b; --tint:#292521;
+  --ink:#f2ede6; --ink-2:#cbc3b8; --muted:#8f877d; --faint:#5f584f;
+  --rule:#2c2823; --rule-2:#403a32;
+  --peach:#ffbe98;
+  --accent:#f5a982; --accent-soft:rgba(245,169,130,.14); --accent-tape:rgba(255,190,152,.28);
+  --accent2:#78b3ea; --accent2-soft:rgba(120,179,234,.14); --accent2-tape:rgba(120,179,234,.24);
+  --ok:#6fcf97; --ok-soft:rgba(111,207,151,.12); --ok-tape:rgba(111,207,151,.24);
+  --bad:#f28b82; --bad-soft:rgba(242,139,130,.12); --bad-line:rgba(242,139,130,.30);
+  --warn:#e3b05c; --warn-soft:rgba(227,176,92,.12); --warn-line:rgba(227,176,92,.30);
+  --butter:#241f18; --butter-border:#4e402d;
+  --hl-1:rgba(255,190,152,.22); --hl-2:rgba(246,217,120,.20);
+  --rose:#f084ad;
+  --paper-bg-image:radial-gradient(rgba(255,214,180,.11) 1.1px, transparent 1.1px);
+  --paper-bg-size:22px 22px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.85 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Top bar */
+.topbar{
+  position:sticky;top:0;z-index:45;min-height:54px;
+  display:flex;align-items:center;gap:9px;
+  padding:env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  background:color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter:blur(10px);border-bottom:1px dashed var(--rule-2);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.brand{display:flex;align-items:center;gap:9px;font:600 15px var(--hand);color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none;opacity:.86}
+.brand-stamp{
+  font:600 15px/1 var(--script);padding:4px 9px 3px;
+  border:1.5px solid var(--accent);border-radius:2px;color:var(--accent);transform:rotate(-2deg);
+}
+.brand-sub{color:var(--muted);font:400 12.5px var(--sans)}
+.nav-link{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+  border:1px solid var(--rule);border-radius:2px;background:var(--card);color:var(--ink-2);
+  font:500 12.5px var(--sans);text-decoration:none;
+}
+.nav-link:hover{border-color:var(--accent2);color:var(--accent2);text-decoration:none;background:var(--accent2-soft)}
+.spacer{flex:1}
+.mode-switch{display:inline-flex;padding:3px;background:var(--tint);border:1px solid var(--rule);border-radius:3px}
+.mode-btn{border:0;background:transparent;color:var(--muted);font:600 13px var(--hand);padding:4px 12px;border-radius:2px;cursor:pointer}
+.mode-btn.active{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.util-btn{
+  display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 10px;
+  border:1px dashed var(--rule-2);border-radius:2px;background:transparent;color:var(--ink-2);
+  font:500 12.5px var(--sans);cursor:pointer;transition:all .15s;
+}
+.util-btn:hover{border-color:var(--accent);color:var(--ink);background:var(--tint)}
+.util-btn.active{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.util-btn .dot-cnt{font:600 11.5px var(--mono);color:var(--accent)}
+.kbd-hint{font:600 11px var(--mono);padding:1px 5px;border:1px solid var(--rule-2);border-radius:2px;color:var(--muted);background:var(--card)}
+.rail-toggle{display:inline-flex}
+
+/* Edge Floating Controls (Rail Collapsed / Focus Mode) */
+.rail-fab{
+  display:none;position:fixed;left:14px;top:70px;z-index:44;
+  align-items:center;gap:6px;padding:7px 11px;
+  background:color-mix(in srgb, var(--paper) 94%, transparent);
+  border:1px solid var(--rule-2);border-radius:2px;color:var(--ink);
+  font:600 12.5px var(--hand);cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);backdrop-filter:blur(8px);
+}
+.rail-fab:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+body.rail-collapsed:not(.focus-mode):not(.mode-ref) .rail-fab{display:inline-flex}
+
+.focus-exit-fab{
+  display:none;position:fixed;right:18px;top:16px;z-index:80;
+  align-items:center;gap:8px;padding:7px 14px;
+  background:color-mix(in srgb, var(--paper) 95%, transparent);
+  border:1.5px solid var(--accent);border-radius:2px;color:var(--accent);
+  font:600 13px var(--hand);cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);backdrop-filter:blur(8px);
+}
+.focus-exit-fab:hover{background:var(--accent);color:#fff}
+body.focus-mode .focus-exit-fab{display:inline-flex}
+body.focus-mode .topbar{display:none}
+body.focus-mode .left-rail{display:none}
+body.focus-mode .desk-spread{grid-template-columns:minmax(0, 1fr);width:min(96vw, 960px);margin:28px auto 96px}
+body.focus-mode .notebook{box-shadow:0 14px 40px rgba(0,0,0,.09);padding:46px 56px 88px}
+
+/* Collapsible Desk Spread */
+.desk-spread{
+  width:min(96vw, 1280px);margin:22px auto 84px;
+  display:grid;grid-template-columns:246px minmax(0, 1fr);gap:24px;align-items:start;
+  transition:width .2s ease;
+}
+body.rail-collapsed .desk-spread{
+  grid-template-columns:minmax(0, 1fr);
+  width:min(96vw, 980px);
+}
+body.rail-collapsed .left-rail{display:none}
+
+.left-rail{
+  position:sticky;top:72px;display:flex;flex-direction:column;gap:16px;
+  max-height:calc(100vh - 88px);overflow:auto;padding-right:2px;
+}
+.rail-card{
+  background:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-radius:2px;padding:15px 14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.07);
+}
+.rail-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font:600 14px var(--hand);color:var(--ink);
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--rule);
+}
+.rail-hd-r{display:flex;align-items:center;gap:6px}
+.rail-hd .mini-cnt{font:500 11.5px var(--mono);color:var(--ok)}
+.rail-close{
+  border:1px dashed var(--rule-2);background:transparent;color:var(--muted);
+  font:600 11.5px var(--mono);padding:1px 6px;border-radius:2px;cursor:pointer;line-height:1.4;
+}
+.rail-close:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-link{
+  display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:2px;
+  font:500 13px/1.35 var(--sans);color:var(--ink-2);transition:all .14s;
+}
+.toc-link:hover{background:var(--tint);text-decoration:none;color:var(--ink)}
+.toc-link.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc-num{font:600 13px var(--script);color:var(--accent);width:18px;flex:none}
+.toc-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-stamp{font:700 11px var(--mono);color:var(--ok);opacity:0}
+.toc-link.is-mastered .toc-stamp{opacity:1}
+.toc-link.is-mastered .toc-txt{color:var(--muted)}
+.rail-filter{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);display:flex;gap:6px}
+.rail-chip{
+  flex:1;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);
+  font:600 12px var(--hand);padding:5px 6px;border-radius:2px;cursor:pointer;
+}
+.rail-chip:hover{border-color:var(--accent);color:var(--accent)}
+.rail-chip.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+
+/* Pocket Formula Card */
+.pocket-card{
+  position:relative;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  padding:15px 14px 14px;box-shadow:0 4px 14px rgba(0,0,0,.10);transform:rotate(-.55deg);
+}
+.pocket-card::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(1.5deg);
+  width:56px;height:14px;background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+}
+.pocket-card::after{
+  content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 55%, var(--butter)) 48%, var(--desk) 50%);
+  pointer-events:none;
+}
+.pocket-title{font:600 13.5px var(--hand);color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.pocket-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:12.4px;color:var(--ink-2)}
+.pocket-list li{padding-bottom:6px;border-bottom:1px dashed var(--butter-border)}
+.pocket-list li:last-child{border-bottom:0;padding-bottom:0}
+.pocket-list b{display:block;font:600 12px var(--hand);color:var(--accent);margin-bottom:1px}
+.pocket-eq{font:500 12px var(--mono);color:var(--ink)}
+
+/* Main Lab Journal Sheet: Centered Editorial Reading Flow */
+.notebook{
+  position:relative;background-color:var(--paper);
+  background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-radius:2px;
+  box-shadow:3px 3px 0 0 var(--paper), 4px 4px 0 0 var(--rule-2), 0 18px 42px rgba(0,0,0,.11);
+  padding:40px 52px 84px;
+  max-width:980px;width:100%;margin:0 auto;
+}
+.notebook::before{
+  content:"";position:absolute;top:-10px;left:52px;width:118px;height:20px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+  border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  transform:rotate(-1.5deg);pointer-events:none;
+}
+
+/* Hero split */
+.hero-split{
+  display:grid;grid-template-columns:minmax(0, 1fr) 304px;gap:28px;align-items:start;
+  padding-bottom:24px;margin-bottom:26px;border-bottom:1.5px solid var(--rule);
+}
+.date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.date-script{font:600 19px/1 var(--script);color:var(--accent);letter-spacing:.02em}
+.tag-pill{
+  font:500 12px var(--hand);padding:2px 9px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.tag-pill.cobalt{background:var(--accent2-soft);color:var(--accent2);border-color:color-mix(in srgb, var(--accent2) 28%, transparent)}
+.doodle-wrap{display:inline-flex;align-items:center;margin-left:2px;color:var(--accent);opacity:.9}
+h1.chapter-title{font:600 31px/1.26 var(--hand);margin:0 0 10px;color:var(--ink)}
+.thesis-line{font:400 15.2px/1.78 var(--serif);color:var(--ink-2);margin:0}
+
+/* Top-right sticky memo */
+.hero-memo{
+  position:relative;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  padding:15px 16px 14px;box-shadow:0 5px 16px rgba(0,0,0,.10);transform:rotate(.75deg);
+}
+.hero-memo::before{
+  content:"";position:absolute;top:-8px;right:26px;width:62px;height:15px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+  transform:rotate(-2deg);
+}
+.hero-memo::after{
+  content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 55%, var(--butter)) 48%, var(--paper) 50%);
+  pointer-events:none;
+}
+.hero-memo-hd{display:flex;align-items:center;justify-content:space-between;font:600 13.5px var(--hand);color:var(--accent);margin-bottom:6px}
+.hero-memo ul{margin:0;padding-left:16px;font-size:12.8px;line-height:1.62;color:var(--ink-2)}
+.hero-memo li{margin:4px 0}
+.hero-memo-more{border:0;background:none;padding:0;font:600 12px var(--hand);color:var(--accent2);cursor:pointer;text-decoration:underline}
+
+/* Organizer & Mechanism Decision Flow */
+.organizer{margin:0 0 36px;padding:16px 0 16px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule-2)}
+.org-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.org-label{font:600 16px var(--hand);color:var(--ink)}
+.org-hint{font-size:12.5px;color:var(--muted)}
+.cup-grid{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
+.cup-node{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;
+  border:1px dashed transparent;border-radius:2px;background:transparent;color:var(--ink);
+  cursor:pointer;transition:all .16s;text-align:center;text-decoration:none;
+}
+.cup-node:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.cup-node.active{border:1px solid var(--accent);background:var(--accent-soft)}
+.cup-icon{width:34px;height:34px;display:block}
+.cup-num{font:600 11px var(--mono);color:var(--muted)}
+.cup-node.active .cup-num{color:var(--accent)}
+.cup-name{font:600 13.5px/1.25 var(--hand)}
+.cup-sub{font:400 11.2px/1.2 var(--sans);color:var(--muted)}
+.org-readout{
+  margin-top:12px;padding:10px 0 10px;border-top:1px dashed var(--rule);
+  font-size:13.8px;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.org-readout code{font:500 12.2px var(--mono);color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:2px}
+
+.flow-strip{
+  margin-top:10px;padding-top:12px;border-top:1px dashed var(--rule);
+  display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;
+}
+.flow-step{
+  padding:8px 10px;background:color-mix(in srgb, var(--card) 75%, transparent);
+  border-top:2px solid var(--accent2);border-radius:2px;font-size:12.6px;line-height:1.55;color:var(--ink-2);
+}
+.flow-step.peach{border-top-color:var(--accent)}
+.flow-step b{display:block;font:600 12.5px var(--hand);color:var(--ink);margin-bottom:2px}
+
+/* Sections */
+section.beat{margin:0 0 46px;padding-top:24px;border-top:1px dashed var(--rule-2)}
+.beat-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.beat-title-wrap{display:flex;align-items:baseline;gap:10px;min-width:0}
+.beat-idx{font:600 22px/1 var(--script);color:var(--accent);flex:none}
+.beat h2{font:600 23px/1.3 var(--hand);margin:0;color:var(--ink)}
+.master-btn{
+  flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:2px;
+  border:1.5px dashed var(--rule-2);background:transparent;color:var(--muted);
+  font:600 12.5px var(--hand);cursor:pointer;transition:all .16s;
+}
+.master-btn:hover{border-color:var(--ok);color:var(--ok)}
+section.beat.mastered{margin-bottom:16px;padding-top:14px}
+section.beat.mastered .beat-body{display:none}
+section.beat.mastered .master-btn{background:var(--ok-soft);border:1.5px solid var(--ok);color:var(--ok);transform:rotate(-2deg)}
+.master-summary{display:none;font-size:14px;color:var(--muted);margin:4px 0 0 30px;padding:6px 0;border-bottom:1px dashed var(--rule)}
+section.beat.mastered .master-summary{display:block}
+body.hide-mastered section.beat.mastered{display:none}
+
+/* Centered Single-Column Editorial Body (zero dead right margin!) */
+.beat-body{display:flex;flex-direction:column;gap:0}
+.prose-col{max-width:860px;width:100%;margin:0 auto}
+.stage-band{width:100%;margin:18px 0 6px}
+
+/* Typography */
+.prose-col p{margin:0 0 14px;color:var(--ink-2)}
+.prose-col strong{color:var(--ink);font-weight:600}
+.prose-col h3{font:600 17.5px/1.42 var(--hand);color:var(--ink);margin:24px 0 9px}
+.prose-col ul, .prose-col ol{margin:0 0 15px;padding-left:20px;color:var(--ink-2)}
+.prose-col li{margin:6px 0}
+code{font:0.86em var(--mono);background:var(--tint);padding:1px 6px;border-radius:2px;color:var(--ink)}
+.hl{background:linear-gradient(transparent 52%, var(--hl-1) 52%, var(--hl-1) 92%, transparent 92%);padding:0 3px;color:var(--ink);font-weight:600}
+.katex-display{
+  margin:14px 0;padding:9px 14px;max-width:100%;
+  background:color-mix(in srgb, var(--accent-soft) 34%, transparent);
+  border-radius:2px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+}
+pre, pre code{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.viz svg, .stage-band svg{max-width:100%;height:auto}
+.rail-mobile-tools{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);flex-direction:column;gap:8px}
+.rail-mobile-tools a, .rail-mobile-tools button{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 10px;
+  border:1px solid var(--rule-2);border-radius:2px;background:var(--card);color:var(--ink);
+  font:600 13px var(--hand);cursor:pointer;text-decoration:none;width:100%;
+}
+.rail-mobile-tools a:hover, .rail-mobile-tools button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* Contextual Lab Annotation Strips (replaces dead right-margin stickies) */
+.lab-notes-band{
+  display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:14px;margin:18px 0 16px;
+}
+.lab-note{
+  position:relative;padding:12px 15px 12px 16px;
+  background:var(--butter);border:1px solid var(--butter-border);
+  border-top:2.5px solid var(--accent);border-radius:2px;
+  font:400 13.6px/1.68 var(--hand);color:var(--ink-2);
+}
+.lab-note.blue{background:var(--accent2-soft);border-color:color-mix(in srgb, var(--accent2) 28%, transparent);border-top-color:var(--accent2)}
+.lab-note.green{background:var(--ok-soft);border-color:color-mix(in srgb, var(--ok) 28%, transparent);border-top-color:var(--ok)}
+.lab-note .sn-k{display:block;font:600 13.2px var(--hand);color:var(--accent);margin-bottom:4px}
+.lab-note.blue .sn-k{color:var(--accent2)}
+.lab-note.green .sn-k{color:var(--ok)}
+.lab-note p{margin:0 0 6px}
+.lab-note p:last-child{margin-bottom:0}
+
+/* 2x2 Recall Card Deck (horizontal grid, zero grading/score bars) */
+.recall-deck-hd{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:24px 0 12px;padding-bottom:6px;border-bottom:1px dashed var(--rule-2);
+}
+.recall-deck-hd h3{margin:0;font:600 17.5px var(--hand);color:var(--ink)}
+.recall-deck-hd span{font:500 12px var(--sans);color:var(--muted)}
+.recall-grid{
+  display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:16px;margin:0 0 22px;align-items:start;
+}
+
+/* De-boxed Tables */
+.tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13.8px;background:transparent}
+th{
+  text-align:left;font:600 13.5px var(--hand);color:var(--ink);padding:8px 9px;
+  border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+}
+td{padding:8px 9px;border-bottom:1px dashed var(--rule-2);color:var(--ink-2);vertical-align:top}
+tr:last-child td{border-bottom:1px solid var(--rule-2)}
+
+/* Contrast spread */
+.contrast-spread{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:14px 0 20px}
+.contrast-pane{padding:12px 4px 10px;border-top:2px solid var(--accent)}
+.contrast-pane.b{border-top-color:var(--accent2)}
+.contrast-pane h3{
+  margin:0 0 9px;font:600 17.5px var(--hand);color:var(--accent);
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:6px;border-bottom:1px dashed var(--rule);
+}
+.contrast-pane.b h3{color:var(--accent2)}
+.contrast-pane h3 small{font:500 11.2px var(--mono);color:var(--muted)}
+.contrast-pane ul{margin:0;padding-left:18px;font-size:13.8px;color:var(--ink-2)}
+
+/* Error Clinic */
+.clinic-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;margin:14px 0 20px}
+.clinic-card{border-top:2px solid var(--accent);padding-top:10px}
+.clinic-hd{font:600 15px var(--hand);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.clinic-hd span{font:600 11px var(--mono);color:var(--accent)}
+.clinic-row{margin:7px 0;padding:6px 10px;border-radius:2px;font-size:13.5px;color:var(--ink-2)}
+.clinic-row.bad{background:color-mix(in srgb, var(--bad-soft) 72%, transparent)}
+.clinic-row.good{background:color-mix(in srgb, var(--ok-soft) 72%, transparent)}
+
+/* Sticky Notes */
+.sticky{
+  position:relative;padding:14px 16px;background:var(--butter);border:1px solid var(--butter-border);border-radius:1px;
+  box-shadow:0 4px 14px rgba(0,0,0,.09);font:400 13.2px/1.64 var(--hand);color:var(--ink-2);transform:rotate(.55deg);
+}
+.sticky::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:50px;height:14px;background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+}
+.sticky::after{
+  content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--butter-border) 55%, var(--butter)) 48%, var(--paper) 50%);
+  pointer-events:none;
+}
+.sticky.blue{background:var(--accent2-soft);border-color:color-mix(in srgb, var(--accent2) 30%, transparent);transform:rotate(-.55deg)}
+.sticky.blue::before{background:var(--accent2-tape);transform:translateX(-50%) rotate(2deg)}
+.sticky.blue::after{background:linear-gradient(135deg, color-mix(in srgb, var(--accent2) 24%, var(--accent2-soft)) 48%, var(--paper) 50%)}
+.sticky.green{background:var(--ok-soft);border-color:color-mix(in srgb, var(--ok) 30%, transparent);transform:rotate(.38deg)}
+.sticky.green::before{background:var(--ok-tape);transform:translateX(-50%) rotate(-1.5deg)}
+.sticky.green::after{background:linear-gradient(135deg, color-mix(in srgb, var(--ok) 24%, var(--ok-soft)) 48%, var(--paper) 50%)}
+.sticky .sn-k{display:block;font:600 13px var(--hand);color:var(--accent);margin-bottom:4px}
+.sticky.blue .sn-k{color:var(--accent2)}
+.sticky.green .sn-k{color:var(--ok)}
+.sticky p{margin:0 0 6px}
+.sticky p:last-child{margin-bottom:0}
+
+/* Productive Failure Slip */
+.pf-hook{
+  position:relative;margin:0 0 20px;padding:15px 18px 16px;background:var(--butter);
+  border:1px solid var(--butter-border);border-top:3px solid color-mix(in srgb, var(--accent) 55%, var(--butter-border));
+  border-radius:1px;box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+.pf-hook::before{
+  content:"";position:absolute;top:-9px;right:24px;width:66px;height:15px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+  transform:rotate(2deg);
+}
+.pf-tag{font:600 13px var(--hand);color:var(--accent);margin-bottom:4px}
+.pf-q{font:500 14.5px/1.65 var(--sans);color:var(--ink);margin:0 0 11px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pf-opt{
+  border:1px solid var(--butter-border);background:var(--card);color:var(--ink-2);
+  font:400 13.2px var(--sans);padding:6px 12px;border-radius:2px;cursor:pointer;transition:all .15s;text-align:left;
+}
+.pf-opt:hover{border-color:var(--accent);color:var(--ink)}
+.pf-opt.picked{border-color:var(--accent2);background:var(--accent2-soft);color:var(--ink);font-weight:500}
+.pf-opt.truth{border-color:var(--ok);background:var(--ok-soft);color:var(--ink);font-weight:600}
+.pf-reveal{display:none;margin-top:11px;padding-top:11px;border-top:1.5px dashed var(--butter-border);font-size:13.6px;color:var(--ink-2)}
+.pf-hook.done .pf-reveal{display:block}
+.pf-skip{margin-left:auto;border:0;background:none;font:400 12.5px var(--hand);color:var(--muted);cursor:pointer;padding:4px;text-decoration:underline}
+
+/* Collapsible folds */
+details.fold{margin:14px 0 16px;border-top:1px dashed var(--rule-2);border-bottom:1px dashed var(--rule-2);padding:0 2px}
+details.fold summary{
+  list-style:none;cursor:pointer;padding:10px 2px;font:600 14.2px var(--hand);color:var(--ink);
+  display:flex;align-items:center;gap:9px;user-select:none;
+}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::before{content:"▸";font-size:12px;color:var(--accent);transition:transform .15s}
+details.fold[open] summary::before{transform:rotate(90deg)}
+details.fold summary .fold-meta{margin-left:auto;font:400 12px var(--sans);color:var(--muted)}
+details.fold .fold-in{padding:4px 4px 14px 18px;font-size:14px;color:var(--ink-2)}
+
+/* Interactive Visual Stage */
+.viz{
+  margin:14px 0 10px;
+  background:color-mix(in srgb, var(--card) 90%, transparent);
+  border-top:2px solid var(--accent);border-bottom:1.5px solid var(--rule-2);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+  border-radius:2px;padding:16px 18px;overflow:hidden;
+}
+.viz input[type=range]{accent-color:var(--accent)}
+.btn{height:30px;padding:0 11px;border-radius:2px;font:500 12.8px var(--sans);cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:opacity .15s}
+.btn.cobalt{border-color:var(--accent2);background:var(--accent2);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--rule-2)}
+.btn:hover{opacity:.88}
+
+/* 3x5 Recall Flip Card (NO auto-grading, NO score bars) */
+.recall{
+  padding:13px 14px;border:1px solid var(--rule-2);border-top:3px double var(--accent);
+  border-radius:2px;background:var(--card);box-shadow:3px 3px 0 var(--tint);
+}
+.recall-label{font:600 12px var(--hand);color:var(--accent)}
+.recall-q{font:500 13.6px/1.62 var(--sans);color:var(--ink);margin:5px 0 10px}
+.recall-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-subtle{
+  border:1px solid var(--rule-2);background:transparent;color:var(--ink);
+  font:600 12px var(--hand);padding:4px 10px;border-radius:2px;cursor:pointer;
+}
+.btn-subtle:hover{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.recall-a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule-2);font-size:13.2px;line-height:1.62;color:var(--ink-2)}
+.recall.open .recall-a{display:block}
+.recall-got{display:none;font:600 12px var(--hand);color:var(--muted);cursor:pointer;border:0;background:none;padding:3px 5px}
+.recall.open .recall-got{display:inline-flex;align-items:center;gap:4px}
+.recall.memorized{border-color:var(--ok);background:var(--ok-soft)}
+.recall.memorized .recall-got{color:var(--ok)}
+
+/* Checklist pad */
+.chk-pad{border-top:2px solid var(--accent2);border-bottom:1px solid var(--rule-2);margin:14px 0}
+.chk-hd{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px dashed var(--rule-2);font:600 14.5px var(--hand);color:var(--ink)}
+.chk-hd span{font:500 12px var(--mono);color:var(--muted)}
+.chk-pad label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--rule);cursor:pointer;font-size:13.6px;color:var(--ink-2)}
+.chk-pad label:last-child{border-bottom:0}
+.chk-pad label input{margin-top:4px;accent-color:var(--accent2);flex:none}
+.chk-pad label.done{color:var(--muted)}
+.chk-pad label.done span{text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* Quick Reference Mode */
+.ref-view{display:none;width:min(96vw, 1380px);margin:24px auto 80px}
+body.mode-ref .desk-spread{display:none}
+body.mode-ref .ref-view{display:block}
+.ref-board{
+  background-color:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border:1px solid var(--rule-2);border-radius:2px;
+  box-shadow:3px 3px 0 var(--paper), 4px 4px 0 var(--rule-2), 0 12px 32px rgba(0,0,0,.10);
+  padding:34px 38px 46px;
+}
+.ref-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:26px;margin-top:22px}
+.ref-card{
+  position:relative;padding:22px 22px 18px;background:var(--card);
+  border:1px solid var(--rule-2);border-top:3px double var(--rule-2);border-radius:2px;box-shadow:3px 3px 0 var(--tint);
+}
+.ref-card::before{
+  content:"";position:absolute;top:-9px;left:22px;width:76px;height:16px;
+  background:var(--accent-tape);
+  background-image:repeating-linear-gradient(45deg, transparent 0 5px, rgba(255,255,255,.12) 5px 6px);
+  transform:rotate(-1.5deg);
+}
+.ref-card.c2::before{background:var(--accent2-tape);transform:rotate(1.4deg)}
+.ref-card h3{
+  font:600 17.5px var(--hand);margin:0 0 10px;padding-bottom:8px;border-bottom:1px dashed var(--rule);
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.ref-card h3 span{font:500 11.5px var(--mono);color:var(--accent)}
+.ref-card.c2 h3 span{color:var(--accent2)}
+.ref-card ul{margin:0;padding-left:18px;font-size:13.8px;color:var(--ink-2)}
+.ref-card li{margin:6px 0}
+
+/* Drawer */
+.drawer-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(8,10,14,.46)}
+.drawer-backdrop.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(440px, 92vw);
+  background:var(--paper);background-image:var(--paper-bg-image);background-size:var(--paper-bg-size);
+  border-left:1.5px dashed var(--rule-2);padding:24px 26px 40px;overflow:auto;
+  transform:translateX(102%);transition:transform .22s ease;
+}
+.drawer.open{transform:none}
+.drawer-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:14px;border-bottom:1.5px dashed var(--rule-2)}
+.drawer-hd h3{font:600 20px var(--hand);margin:0}
+.drawer-list{list-style:none;margin:0;padding:0}
+.drawer-list li{
+  padding:11px 14px;margin-bottom:10px;background:var(--butter);
+  border:1px solid var(--butter-border);border-radius:1px;box-shadow:0 3px 10px rgba(0,0,0,.08);
+  font-size:13.6px;color:var(--ink-2);line-height:1.62;
+}
+.drawer-list li.excl{background:var(--accent2-soft);border-color:color-mix(in srgb, var(--accent2) 28%, transparent)}
+
+@media (max-width: 1180px){
+  .desk-spread{grid-template-columns:minmax(0, 1fr);width:min(96vw, 980px)}
+  .left-rail{
+    display:flex;position:fixed;top:calc(52px + env(safe-area-inset-top, 0px));left:0;bottom:0;z-index:65;
+    width:min(290px, 84vw);max-height:none;padding:16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    background:var(--desk);border-right:1.5px dashed var(--rule-2);
+    transform:translateX(-105%);transition:transform .2s ease;
+  }
+  .left-rail.open{transform:none;box-shadow:8px 0 32px rgba(0,0,0,.28)}
+  body.rail-collapsed .left-rail{display:flex;transform:translateX(-105%)}
+  body.rail-collapsed .left-rail.open{transform:none}
+  .rail-fab{display:none !important}
+}
+@media (max-width: 900px){
+  .hero-split, .ref-grid, .contrast-spread, .clinic-grid, .flow-strip, .recall-grid{grid-template-columns:1fr}
+  .cup-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .hero-memo{transform:none}
+  .notebook, body.focus-mode .notebook{padding:26px 20px 54px}
+}
+@media (max-width: 768px){
+  html{scroll-padding-top:calc(62px + env(safe-area-inset-top, 0px))}
+  body{font-size:15.5px;line-height:1.78}
+  .topbar{
+    min-height:50px;gap:6px;flex-wrap:nowrap;overflow:hidden;
+    padding:env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+  }
+  .brand{display:none}
+  .brand-sub, .kbd-hint, #btn-focus, #btn-scope, #link-md-top{display:none}
+  .nav-link, .util-btn{
+    min-height:40px;min-width:40px;padding:0 10px;justify-content:center;
+    white-space:nowrap;flex:none;
+  }
+  .nav-link .u-txt{display:inline;font-size:12.5px}
+  .mode-switch{padding:2px;flex:none}
+  .mode-btn{min-height:36px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+  .rail-mobile-tools{display:flex}
+  .desk-spread, body.rail-collapsed .desk-spread, body.focus-mode .desk-spread{
+    width:100%;margin:0 auto 56px;
+  }
+  .notebook, body.focus-mode .notebook{
+    max-width:100%;border-left:0;border-right:0;border-radius:0;box-shadow:none;
+    padding:20px 15px 48px;
+  }
+  .notebook::before{left:16px;width:92px;height:16px;top:-8px}
+  .ref-view{width:100%;margin:0 auto 56px}
+  .ref-board{border-left:0;border-right:0;border-radius:0;box-shadow:none;padding:20px 15px 40px}
+  .ref-card{padding:18px 15px 15px}
+  .prose-col{max-width:100%}
+  .beat-hd{flex-wrap:wrap;gap:8px}
+  .master-btn{min-height:40px;padding:6px 12px}
+  .viz{padding:12px 10px;margin:12px 0 8px}
+  .btn, .btn-subtle, .pf-opt, .rail-chip, .rail-close{min-height:40px;padding:6px 11px;font-size:13px}
+  .viz input[type=range]{height:32px}
+  .toc-link{min-height:42px;padding:8px 10px}
+  .chk-pad label{padding:11px 4px;min-height:44px}
+  .chk-pad label input{width:18px;height:18px;margin-top:3px}
+  .lab-notes-band{grid-template-columns:1fr;gap:10px}
+  .focus-exit-fab{top:calc(12px + env(safe-area-inset-top, 0px));right:12px;min-height:40px}
+}
+@media (max-width: 600px){
+  .cup-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  h1.chapter-title{font-size:24px}
+  .beat h2{font-size:19.5px}
+  .date-script{font-size:16.5px}
+  table{font-size:13px}
+  th, td{padding:7px 7px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="nav-link" id="link-home-top" href="./index.html" title="返回全科手帐首页">← <span class="u-txt">首页</span></a>
+  <button class="util-btn rail-toggle" id="btn-rail" type="button" title="收起或展开左侧实验索引（快捷键 [）"><span id="rail-toggle-txt">收起目录</span><span class="kbd-hint">[</span></button>
+  <a class="brand" href="./index.html" title="返回 2027 期末复习总览">
+    <span class="brand-stamp">CHEM · 05</span>
+    <span>AP Chemistry</span>
+    <span class="brand-sub">· PANTONE 13-1023 Peach Fuzz</span>
+  </a>
+  <a class="nav-link" id="link-md-top" href="./reader.html?doc=05_AP_Chemistry_复习笔记.md" title="打开在线精排笔记阅读器">MD <span class="u-txt">复习笔记</span></a>
+  <div class="spacer"></div>
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btn-explain" type="button">精读</button>
+    <button class="mode-btn" id="btn-ref" type="button">速查</button>
+  </div>
+  <button class="util-btn" id="btn-focus" type="button" title="进入或退出专注阅读模式（Esc 退出）"><span class="u-txt">专注阅读</span></button>
+  <button class="util-btn" id="btn-scope" type="button"><span class="u-txt">考纲与排雷</span><span class="dot-cnt">1/6</span></button>
+  <button class="util-btn" id="btn-theme" type="button" aria-label="切换日间与夜间主题">☀</button>
+</header>
+
+<button class="rail-fab" id="btn-rail-fab" type="button" title="展开左侧目录（快捷键 [）">☰ 展开目录 <span class="kbd-hint">[</span></button>
+<button class="focus-exit-fab" id="btn-focus-exit" type="button" title="退出专注阅读（Esc）">✕ 退出专注阅读 <span class="kbd-hint">Esc</span></button>
+
+<div class="desk-spread">
+  <!-- LEFT RAIL: TOC + Pocket Formula Card -->
+  <aside class="left-rail" id="left-rail">
+    <div class="rail-card">
+      <div class="rail-hd">
+        <span>实验手帐索引</span>
+        <div class="rail-hd-r">
+          <span class="mini-cnt" id="master-cnt">0/5 已盖章</span>
+          <button class="rail-close" id="btn-rail-close" type="button" title="收起目录（快捷键 [）">«</button>
+        </div>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#s1" data-toc="s1"><span class="toc-num">01</span><span class="toc-txt">Ch15 化学平衡与勒夏特列</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s2" data-toc="s2"><span class="toc-num">02</span><span class="toc-txt">Ch16 酸碱平衡与含氮碱水解</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s3" data-toc="s3"><span class="toc-num">03</span><span class="toc-txt">Ch17 同离子、缓冲器与配制</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s4" data-toc="s4"><span class="toc-num">04</span><span class="toc-txt">Ch17.4–6 溶度积与分步沉淀</span><span class="toc-stamp">✓</span></a></li>
+        <li><a class="toc-link" href="#s5" data-toc="s5"><span class="toc-num">05</span><span class="toc-txt">Eason 红线诊所与自检清单</span><span class="toc-stamp">✓</span></a></li>
+      </ul>
+      <div class="rail-filter">
+        <button class="rail-chip" id="btn-only-todo" type="button">只看未掌握</button>
+        <button class="rail-chip" id="btn-expand-all" type="button">展开折页</button>
+      </div>
+      <div class="rail-mobile-tools">
+        <a href="./reader.html?doc=05_AP_Chemistry_复习笔记.md">MD · 打开在线精排笔记</a>
+        <button type="button" id="btn-scope-mobile">考纲范围与排雷（1/6）</button>
+        <button type="button" id="btn-focus-mobile">进入专注阅读模式</button>
+      </div>
+    </div>
+
+    <div class="pocket-card">
+      <div class="pocket-title">
+        <span>随身常数 / 公式口袋</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>
+          <path d="M8 15h8"/>
+        </svg>
+      </div>
+      <ul class="pocket-list">
+        <li><b>HH 方程（考场不发表必背）</b><span class="pocket-eq">$\mathrm{pH}=\mathrm{p}K_a+\log\frac{[\text{base}]}{[\text{acid}]}$</span></li>
+        <li><b>共轭酸碱换算（25 °C）</b><span class="pocket-eq">$K_a\cdot K_b=1.0\times 10^{-14}$ · $\mathrm{p}K_a+\mathrm{p}K_b=14$</span></li>
+        <li><b>$K_{sp}$ 常见计量比</b><span class="pocket-eq">$S^2\ \cdot\ 4S^3\ \cdot\ 27S^4\ \cdot\ 108S^5$</span></li>
+        <li><b>pH 有效数字红线</b><span class="pocket-eq">原浓度总有效位 = pH 小数点后位数</span></li>
+        <li><b>校内原子量统一标准</b><span class="pocket-eq">保留 1 位小数（$\mathrm{Br}=80.0, \mathrm{H_2}=2.0$）</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN DOT-GRID LAB JOURNAL -->
+  <main class="notebook" id="notebook">
+    <!-- Hero Header -->
+    <header class="hero-split">
+      <div>
+        <div class="date-row">
+          <span class="date-script">2027-01-06 Wed · 09:00–10:30 · Room 412</span>
+          <span class="tag-pill">Peach Fuzz 点阵实验本</span>
+          <span class="tag-pill cobalt">Ch15–17 实考核实版</span>
+          <span class="doodle-wrap" title="滴定管与锥形瓶手绘">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3v13l1.5 2L9 16V3M5 7h5M7.5 19v2"/>
+              <path d="M16 5h6M17 5v5l-4.5 9a2 2 0 0 0 1.8 2.8h9.4a2 2 0 0 0 1.8-2.8L21 10V5"/>
+              <path d="M14.5 16.5h9"/>
+            </svg>
+          </span>
+        </div>
+        <h1 class="chapter-title">AP Chemistry 期末复习实验手帐</h1>
+        <p class="thesis-line">围绕周昭老师（Jady）真实期末考纲 <strong>Ch15、Ch16、Ch17</strong>，把密闭气相平衡、水溶液四个杯子、缓冲器配制以及 $K_{sp}$ 缓冲控溶与分步沉淀收束进同一套决策流，跳过已掌握基础，直接扫雷高分 FRQ 与高频陷阱。</p>
+      </div>
+      <div class="hero-memo">
+        <div class="hero-memo-hd">
+          <span>考前硬节点与范围</span>
+          <button class="hero-memo-more" type="button" id="hero-open-scope">完整不考清单</button>
+        </div>
+        <ul>
+          <li><strong>12/28（周一）08:00</strong>：交 <code>期末复习卷</code>（44 MCQ 涂卡 + FRQ）</li>
+          <li><strong>01/06（周三）09:00</strong>：Room 412，90m，<strong>纯裸分不 curve</strong></li>
+          <li><strong>精确排雷</strong>：Ch17.3 滴定曲线、Lewis、16.14/16.19、$K_c/K_p$ 换算<strong>均不考</strong></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Advance Organizer + Mechanism Decision Flow -->
+    <div class="organizer">
+      <div class="org-head">
+        <span class="org-label">全景概念地图 · 6 节点直达考纲主轴</span>
+        <span class="org-hint">悬停预览核心判据，点击跳转对应章节</span>
+      </div>
+      <div class="cup-grid" id="org-grid">
+        <a class="cup-node active" href="#s1" data-oi="0">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="6" y="8" width="24" height="20" rx="3" stroke="var(--accent)" stroke-width="1.6"/><circle cx="13" cy="18" r="3" fill="var(--accent)"/><circle cx="23" cy="15" r="2.5" fill="var(--accent2)"/><circle cx="21" cy="23" r="2.5" fill="var(--ok)"/></svg></span>
+          <span class="cup-num">Ch15 · 1</span>
+          <span class="cup-name">平衡常数与 Q</span>
+          <span class="cup-sub">粒子图 · ICE</span>
+        </a>
+        <a class="cup-node" href="#s1" data-oi="1">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M6 26H30M8 26V8" stroke="var(--muted)" stroke-width="1.4"/><path d="M9 12L17 17H21L29 22" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round"/><path d="M9 24L17 19H21L29 14" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="cup-num">Ch15 · 2</span>
+          <span class="cup-name">勒夏特列</span>
+          <span class="cup-sub">惰气 · kf/kr</span>
+        </a>
+        <a class="cup-node" href="#s2" data-oi="2">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M9 7h18M11 7v19a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V7" stroke="var(--accent)" stroke-width="1.6"/><path d="M12 18h12v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8z" fill="var(--accent-soft)"/><text x="18" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent)">H⁺</text></svg></span>
+          <span class="cup-num">Ch16</span>
+          <span class="cup-name">1/2 号杯与水解</span>
+          <span class="cup-sub">HF · 含氮碱</span>
+        </a>
+        <a class="cup-node" href="#s3" data-oi="3">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M9 7h18M11 7v19a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V7" stroke="var(--accent2)" stroke-width="1.6"/><path d="M12 17h6v11h-4a2 2 0 0 1-2-2v-9z" fill="var(--accent-soft)"/><path d="M18 17h6v9a2 2 0 0 1-2 2h-4V17z" fill="var(--accent2-soft)"/></svg></span>
+          <span class="cup-num">Ch17 · 1–2</span>
+          <span class="cup-name">3/4 号杯缓冲</span>
+          <span class="cup-sub">HH 5% · 半中和</span>
+        </a>
+        <a class="cup-node" href="#s4" data-oi="4">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M9 7h18M11 7v19a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V7" stroke="var(--ok)" stroke-width="1.6"/><rect x="13" y="23" width="10" height="5" rx="1.5" fill="var(--ok-tape)" stroke="var(--ok)" stroke-width="1.2"/><circle cx="16" cy="17" r="1.6" fill="var(--accent)"/><circle cx="21" cy="15" r="1.6" fill="var(--accent2)"/></svg></span>
+          <span class="cup-num">Ch17 · 4–6</span>
+          <span class="cup-name">Ksp 与沉淀</span>
+          <span class="cup-sub">pH控溶 · 分步</span>
+        </a>
+        <a class="cup-node" href="#s5" data-oi="5">
+          <span class="cup-icon"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" stroke="var(--bad)" stroke-width="1.6"/><path d="M14 14l8 8M22 14l-8 8" stroke="var(--bad)" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="cup-num">诊所</span>
+          <span class="cup-name">红线与 Lab 2</span>
+          <span class="cup-sub">避坑 · 自检</span>
+        </a>
+      </div>
+      <div class="org-readout" id="org-readout">
+        <span>密闭可逆体系先剔除纯固液，算 $Q$ 判方向再列 $\mathrm{mol/L}$ ICE 表，粒子图必须逐个数球计算。</span>
+        <code>Q &lt; K 右移 · Q &gt; K 左移</code>
+      </div>
+      <div class="flow-strip">
+        <div class="flow-step peach"><b>步骤 1 · 密闭气相 / 异相</b>写 $K_c$ 或 $K_p$（省 <code>(s)/(l)</code>），先算 $Q$ 再设 C 行 $\pm nx$，定性扰动走 Le Chatelier。</div>
+        <div class="flow-step"><b>步骤 2 · 单一溶质进水</b>强酸/强碱进 1 号杯直算，弱酸/含氮弱碱/弱酸根盐进 2 号杯解二次方程（碱转 $14-\mathrm{pOH}$）。</div>
+        <div class="flow-step peach"><b>步骤 3 · 双溶质混合</b>同类不反应走 3/4 号杯（同离子或 Buffer），酸碱相遇先走 Ch3 单箭头 BCA 表（用 mol）。</div>
+        <div class="flow-step"><b>步骤 4 · 难溶盐体系</b>纯水换算 $K_{sp}$ 与 $S$，缓冲固定 pH 钉死 $[\mathrm{OH^-}]$ 禁套 $4S^3$，混合阴离子比临界 $[\mathrm{Ag^+}]_{\min}$。</div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 01: Ch15 ==================== -->
+    <section class="beat" id="s1" data-sec="s1">
+      <div class="beat-hd">
+        <div class="beat-title-wrap"><span class="beat-idx">01.</span><h2>Ch15 化学平衡、反应商 $Q$ 与勒夏特列原理</h2></div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心：剔除纯固液写 $K_c/K_p$，ICE 必换算 $\mathrm{mol/L}$ 且先算 $Q$ 判向，恒容惰气与催化剂无影响，升温使 $k_f, k_r$ 同增。</div>
+
+      <div class="beat-body">
+        <div class="prose-col">
+          <p>平衡态微观正逆速率相等，宏观浓度走平（<code>level out</code>）且反应物不清零。封闭系统是前提，只有<strong>燃烧、敞口产气、沉淀、强酸强碱中和</strong>画单箭头 $\to$，含弱酸或弱碱中和必画 $\rightleftharpoons$。曲线中仅有变化量 $|\Delta c|$ 严格按配平系数比。</p>
+
+          <h3>平衡常数 $K$、方程变换与有效数字铁律</h3>
+          <ul>
+            <li><strong>状态过滤</strong>：只写入 $(g)$ 与 $(aq)$，纯固 $(s)$ 与纯液 $(l)$ 视为 $1$ 省略。$K_c$ 用中括号，$K_p$ 用分压 $P$，无单位，仅随温度 $T$ 变。$K_a, K_b, K_w, K_{sp}$ 全部归属 $K_c$。</li>
+            <li><strong>方程变换</strong>：逆写取 $1/K$，乘 $n$ 取 $K^n$，两式相加取 $K_1\cdot K_2$，相减取 $K_1/K_2$。</li>
+            <li><strong>大小速判（Q45–48）</strong>：问平衡哪边更多一律直接比 $K$ 与 $1$。单箭头完全反应对应 <span class="hl">$K > 10^{10}$（极大，绝非趋近 0）</span>。</li>
+            <li><strong>有效数字三红线（12/16 讲评）</strong>：① 常数 $K$ 与查表值<strong>不限有效数字</strong>（仅无测量数据时参考 $K$）② <code>1000</code> 仅 1 位有效，<code>1000.0</code> 为 5 位 ③ 加减法对齐小数位会改变有效位数（如 $0.220-0.202=0.018$ 变 2 位，$0.250-2(0.124)=0.002\text{ M}$ 留 3 位小数）。</li>
+          </ul>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>外界扰动</th><th>平衡移动</th><th>$K$</th><th>底层判据与易错点</th></tr></thead>
+              <tbody>
+                <tr><td>加 / 减物种</td><td>向 <code>consume</code> / <code>produce</code> 侧</td><td>不变</td><td>纯固液无影响。添加物种平衡后净浓度仍<strong>高于</strong>添加前</td></tr>
+                <tr><td>恒温压缩体积</td><td>向气体总摩尔数少侧</td><td>不变</td><td>$\Delta n_{\text{gas}}=0$ 时 $Q_p=K_p$，<strong><code>no effect</code></strong></td></tr>
+                <tr><td>恒容充惰气</td><td><strong><code>no effect</code></strong></td><td>不变</td><td>总压升，但各反应气体 $n_i, V, T$ 不变，分压与 $Q_p$ 不变</td></tr>
+                <tr><td>催化剂</td><td><strong><code>no effect</code></strong></td><td>不变</td><td>同幅降 $E_a$，仅加快达平衡，不改各组分平衡量</td></tr>
+                <tr><td>升温</td><td>向吸热侧</td><td><strong>吸增放减</strong></td><td>$K_c=k_f/k_r$：<strong>$k_f, k_r$ 同时增大</strong>，放热因 $E_{a,r}>E_{a,f}$ 致 $k_r$ 增幅更大</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lab-notes-band">
+            <div class="lab-note">
+              <span class="sn-k">师 · Ch15 FRQ 必背原话模板</span>
+              <p><code>According to Le Chatelier's principle, if a system at equilibrium is disturbed by [disturbance], the system will shift its equilibrium position [to the right / to the left] so as to counteract the effect of the disturbance [by consuming / producing X].</code></p>
+              <p>严禁用口语 <code>decreasing</code> 代替 <code>consume</code>，正式方程严禁写 <code>heat</code>。</p>
+            </div>
+            <div class="lab-note blue">
+              <span class="sn-k">注 · Ch15 考纲边界</span>
+              <p>12/16 课堂明确：本次考试<strong>不考 $K_p=K_c(RT)^{\Delta n}$ 换算</strong>。$K$ 决定平衡偏向、速率常数 $k$ 决定快慢，二者切勿混淆。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>Ch15 作业高错题拆解折页（Q34 / Q39 / Q44b / Q57 / Q65 / Q68）<span class="fold-meta">6 道经典陷阱</span></summary>
+            <div class="fold-in">
+              <ul>
+                <li><strong>Q34 粒子图判平衡</strong>：选一种颜色数球，不再变化后的<strong>全部后续图</strong>（图 4 与图 5）都处于平衡，少写一个扣分。</li>
+                <li><strong>Q35 / Q37 数球算 $K$</strong>：禁止肉眼估 $K>1$ 或 $K<1$，必须数清颗粒代入计算（Q37 第二组 $K=3/(3\times 3)=1/3$）。</li>
+                <li><strong>Q39 非均相体积效应</strong>：$\mathrm{PbO_2(s)\rightleftharpoons PbO(s)+O_2(g)}$ 同温 $K_c=[\mathrm{O_2}]$ 相同，大容器 B 需更多摩尔 $\mathrm{O_2}$，故消耗更多、剩余更少 $\mathrm{PbO_2(s)}$。</li>
+                <li><strong>Q44(b) $T\text{–}P$ 曲线</strong>：任取固定温度画竖直辅助线，$[\mathrm{AB}]$ 更高的一条压强更大。</li>
+                <li><strong>Q57 / Q65 / Q68 ICE 细节</strong>：代入 $K_c$ 前必先除以体积化为 $\mathrm{mol/L}$。Q65 求单原子 $\mathrm{Br}$ 质量需乘 $80.0\text{ g/mol}$ 而非 $\mathrm{Br_2}$ 的 $160.0$。Q68 解出 $x$ 后必须代回第三行。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- VISUAL STAGE 1: Le Chatelier Particle Cylinder & Dual-Equilibrium Tracker -->
+        <div class="stage-band">
+          <div class="viz" id="stage-lechat">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+              <strong style="font-family:var(--hand);font-size:15.5px">实验舞台 1 · 勒夏特列动态平衡粒子气缸 & 浓度时间双平衡追踪</strong>
+              <div style="display:flex;gap:5px;flex-wrap:wrap" id="lc-rxns">
+                <button type="button" class="btn" data-rxn="so3">2 SO₂ + O₂ ⇌ 2 SO₃ (Δn = -1, 放热)</button>
+                <button type="button" class="btn ghost" data-rxn="co">CO + H₂O(g) ⇌ CO₂ + H₂ (Δn = 0, 放热)</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px" id="lc-acts">
+              <button type="button" class="btn cobalt" data-act="base">基准平衡 1</button>
+              <button type="button" class="btn ghost" data-act="addO2">+ 加入反应物</button>
+              <button type="button" class="btn ghost" data-act="remP">- 抽走产物</button>
+              <button type="button" class="btn ghost" data-act="comp">恒温压缩 V/2</button>
+              <button type="button" class="btn ghost" data-act="he">恒容充惰气 He</button>
+              <button type="button" class="btn ghost" data-act="heat">升温 (ΔH &lt; 0)</button>
+              <button type="button" class="btn ghost" data-act="cat">加入催化剂</button>
+            </div>
+            <svg id="lc-svg" viewBox="0 0 880 264" style="width:100%;height:auto;display:block"></svg>
+            <div id="lc-frq" style="margin-top:10px;padding:9px 12px;border-top:1px dashed var(--rule);background:var(--accent-soft);border-radius:2px;font-size:13.2px;line-height:1.62;color:var(--ink-2)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 02: Ch16 ==================== -->
+    <section class="beat" id="s2" data-sec="s2">
+      <div class="beat-hd">
+        <div class="beat-title-wrap"><span class="beat-idx">02.</span><h2>Ch16 酸碱平衡、含氮弱碱家族与微观诊所</h2></div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心：吸热 $K_w$ 升温中性 $\mathrm{pH}<7$，例 16.13 解二次方程与含氮弱碱水解必考，指示剂相对自身 $\mathrm{p}K_a$ 而非 7。</div>
+
+      <div class="beat-body">
+        <div class="prose-col">
+          <!-- Predict Slip 1 -->
+          <div class="pf-hook">
+            <div class="pf-tag">先猜一猜 · Q52 指示剂相对基准陷阱</div>
+            <p class="pf-q">甲基橙（变色点约 $\mathrm{pH}\ 4.5$，酸红碱黄）滴入溶液 B 后显黄色。能否据此判断“溶液 B 的 $\mathrm{pH}$ 一定大于 $7.00$”？</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">True，显碱色就代表溶液呈碱性（pH &gt; 7）</button>
+              <button class="pf-opt" type="button" data-truth="1">False，只说明高于甲基橙自身变色点（&gt; 4.5），可能仍在 5–6 呈酸性</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal"><strong>选 False</strong>。指示剂变色对比的是<strong>自身 $\mathrm{p}K_a$ 而非 7</strong>。甲基橙显红必 $&lt;7$，显黄不一定 $&gt;7$（但黄溶液 $\mathrm{pH}$ 必高于红溶液）。同理酚酞（变色点 $\approx 8.2$）显粉必 $&gt;7$，无色却不一定 $&lt;7$。</div>
+          </div>
+
+          <h3>对数有效数字、吸热 $K_w$ 与两张函数图</h3>
+          <ul>
+            <li><strong>无计算器口算</strong>：$-\log(A\times 10^{-B})=B-\log A$（$\log 2\approx 0.3, \log 3\approx 0.5, \log 5\approx 0.7, \log 7\approx 0.85$）。<strong>原浓度总有效位数 = $\mathrm{pH}$ 小数点后位数</strong>（$0.18\text{ M}\Rightarrow \mathrm{pH}=0.74$）。</li>
+            <li><strong>吸热自偶电离（Q69 / Q71）</strong>：$\mathrm{H_2O(l)\rightleftharpoons H^+(aq)+OH^-(aq)}$（$\Delta H>0$）。$100^\circ\text{C}$ 时 $K_w=5.6\times 10^{-13}$，中性纯水 $\mathrm{pH}=6.13<7$，但 $[\mathrm{H^+}]=[\mathrm{OH^-}]$ 仍为<strong>中性</strong>。$\mathrm{pH}+\mathrm{pOH}=14$ 仅在 $25^\circ\text{C}$ 成立。</li>
+            <li><strong>Q55（$[\mathrm{H^+}]$ vs $C$）与 Q56（电离率 vs $C$）</strong>：仅强酸 $[\mathrm{H^+}]$ 对 $C$ 呈直线（一元斜率 1，二元斜率 2，<strong>不过原点</strong>），弱酸为下弯曲线。弱酸电离率 $\%=x/a\approx\sqrt{K_a/a}$ 随浓度升高而单调下降（<code>inversely proportional</code>），但 <strong>$K_a$ 与浓度完全独立</strong>。</li>
+          </ul>
+
+          <h3>含氮弱碱家族（Appendix D）与盐类水解</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>体系类别</th><th>典型代表</th><th>平衡方程与考场红线</th></tr></thead>
+              <tbody>
+                <tr><td><strong>强酸 / 强碱</strong>（1 号杯）</td><td>$\mathrm{HCl, HBr, HI, HNO_3, H_2SO_4, HClO_4, HClO_3}$ · IA 及 $\mathrm{Ca/Sr/Ba(OH)_2}$</td><td>100% 电离直算。强酸酸根碱性为 <code>negligible</code>。$\mathrm{Mg(OH)_2, Be(OH)_2}$ 难溶非强碱</td></tr>
+                <tr><td><strong>含氮弱碱</strong>（Appendix D）</td><td>$\mathrm{NH_3}$、苯胺 $\mathrm{C_6H_5NH_2}$、吡啶 $\mathrm{C_5H_5N}$、乙胺、二甲胺</td><td>只查得到 $K_b$，水给 N 一个 $\mathrm{H^+}$ 生成阳离子 + $\mathrm{OH^-}$，<strong>卷面禁写 $\mathrm{NH_4OH}$</strong></td></tr>
+                <tr><td><strong>碱性盐</strong>（弱酸根）</td><td>$\mathrm{NaAc, NaHCO_3, NaClO, NaF, Na_2CO_3}$</td><td>省旁观阳离子，写 $\mathrm{A^-+H_2O\rightleftharpoons HA+OH^-}$，<strong>必标下标 $K_b=K_w/K_a$</strong></td></tr>
+                <tr><td><strong>酸性盐</strong>（弱碱酸 / 高价金属）</td><td>$\mathrm{NH_4Cl, NH_4Br, CH_3NH_3Br, FeCl_3, Al(ClO_4)_3}$</td><td>$\mathrm{NH_4^+}$ 电离或 $\mathrm{Fe^{3+}/Al^{3+}}$ 水解产 $\mathrm{H^+}$，$\mathrm{pH}<7$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Brønsted-Lowry 质子传递与微观图铁律</h3>
+          <p>共轭对永远<strong>只差 1 个 $\mathrm{H^+}$</strong>（$\mathrm{H_2S\to HS^-}$，禁写 $\mathrm{S^{2-}}$）。质子传递 FRQ 按三步走：① 写完整方程 ② 标四角色（<code>acid / base / conjugate base / conjugate acid</code>）③ 比两端强弱，<strong>强酸（碱）制弱酸（碱）占主导（$K>1$）</strong>。若题干含 <code>toward water</code>（Q65），酸电离必须写出 $\mathrm{H_2O(l)}$ 与 $\mathrm{H_3O^+(aq)}$ 并标全物态。</p>
+
+          <div class="lab-notes-band">
+            <div class="lab-note">
+              <span class="sn-k">师 · 期末两处明牌必考</span>
+              <p>① <strong>例 16.13（$\mathrm{HF}$ 二次方程）</strong>：FRQ 必出此类解二次方程题，别赌 $5\%$ 近似。</p>
+              <p>② <strong>Appendix D 含氮弱碱</strong>（如苯胺 $\mathrm{C_6H_5NH_2}$）：期末卷子会抽一种让你写水解方程并列 $K_b$ 表达式。</p>
+            </div>
+            <div class="lab-note green">
+              <span class="sn-k">排雷 · Ch16 明确不考</span>
+              <p>Lewis 酸碱（16.9）、多元酸分步定量（Sample 16.14）、两性盐定量比 $K_a/K_b$（Sample 16.19）均已明确排除。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>Ch16 必考计算与微观图折页（例 16.13 HF + 碱性盐五步法 + Q59 NaF + Q57）<span class="fold-meta">期末高概率原题</span></summary>
+            <div class="fold-in">
+              <p><strong>1. 例 16.13（期末必考 FRQ）</strong>：$0.10\text{ M}\;\mathrm{HF}$（$K_a=6.8\times 10^{-4}$）。检验近似超 $5\%$ 禁止省略 $-x$，解 $x^2+6.8\times 10^{-4}x-6.8\times 10^{-5}=0$ 得 $x=7.9\times 10^{-3}\text{ M}$，<strong>$\mathrm{pH}=2.10$</strong>，电离率 $7.9\%$。</p>
+              <p><strong>2. 碱性盐 FRQ 五步满分示范（$0.10\text{ M}\;\mathrm{NaHCO_3}$）</strong>：① 写水解式 $\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons H_2CO_3(aq)+OH^-(aq)}$ ② 找准共轭酸 $\mathrm{H_2CO_3}$ 算 $K_b=K_w/K_{a1}=2.3\times 10^{-8}$（缺下标零分）③ 列 ICE 解 $x=[\mathrm{OH^-}]$ ④ $\mathrm{pOH}=4.32$ ⑤ $\mathrm{pH}=14.00-4.32=\mathbf{9.68}$。未知钠盐 Q16.100（$0.10\text{ M}, \mathrm{pH}=8.08$）逆算得 $K_a=6.9\times 10^{-4}$，锁定 $\mathrm{NaF}$。</p>
+              <p><strong>3. Q59 $\mathrm{NaF(aq)}$ 微观图</strong>：必须同时含旁观 $\mathrm{Na^+}$、剩余 $\mathrm{F^-}$ 及 <strong>1:1 生成的 $\mathrm{HF}$ 分子与 $\mathrm{OH^-}$</strong>（漏画 $\mathrm{HF}$ 错）。</p>
+              <p><strong>4. Q57 球棍有机结构</strong>：白=H、红=O、黑=C、蓝=N。现阶段有机酸只认完整羧基 $-\mathrm{COOH}$（普通醇羟基 $-\mathrm{OH}$ 非酸），有机碱认蓝球 N 中心。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 03: Ch17 Buffers ==================== -->
+    <section class="beat" id="s3" data-sec="s3">
+      <div class="beat-hd">
+        <div class="beat-title-wrap"><span class="beat-idx">03.</span><h2>Ch17 同离子效应、缓冲溶液与配制策略</h2></div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心：3 号杯 $[\mathrm{H^+}]=C_{\text{强酸}}+x$ 禁拆算，4 号杯 HH 方程无表自背且受 $5\%$ 红线约束，半中和走 Ch3 单箭头 BCA 表。</div>
+
+      <div class="beat-body">
+        <div class="prose-col">
+          <!-- Predict Slip 2 -->
+          <div class="pf-hook">
+            <div class="pf-tag">先猜一猜 · 例 17.4 的 FRQ 5% 失效红线</div>
+            <p class="pf-q">极稀缓冲液 $1.00\times 10^{-3}\text{ M}\;\mathrm{CH_3COOH} + 1.00\times 10^{-4}\text{ M}\;\mathrm{CH_3COONa}$（$\mathrm{p}K_a=4.74$），套 HH 方程算得 $\mathrm{pH}=4.74+\log(0.1)=3.74$。精确解二次方程真实 $\mathrm{pH}$ 是多少？</p>
+            <div class="pf-opts">
+              <button class="pf-opt" type="button">几乎相同，约 3.74</button>
+              <button class="pf-opt" type="button">略偏高，约 3.80</button>
+              <button class="pf-opt" type="button" data-truth="1">偏差 0.32 个单位，真实是 4.06</button>
+              <button class="pf-skip" type="button">直接翻开</button>
+            </div>
+            <div class="pf-reveal"><strong>真实 $\mathrm{pH}=4.06$</strong>。溶液过稀导致 $x=8.76\times 10^{-5}\text{ M}$，占 $[\mathrm{Ac^-}]$ 的 $87.6\%$，远超 $5\%$ 红线。HH 只适用于 MCQ 或题干明写 <code>use the Henderson-Hasselbalch equation</code> 的 FRQ。</div>
+          </div>
+
+          <div class="contrast-spread">
+            <div class="contrast-pane">
+              <h3>3 号杯 · 同离子效应 <small>Common-Ion</small></h3>
+              <ul>
+                <li><strong>组成</strong>：强酸（$c$）+ 弱酸 $\mathrm{HA}$（$a$）共存不反应，强酸 $\mathrm{H^+}$ 压回弱酸电离（Q17.60 电离率从 $4.2\%$ 砸到 $0.020\%$）。</li>
+                <li><strong>ICE 初始行</strong>：$a,\ c,\ 0$，平衡行 $a-x,\ c+x,\ x$。</li>
+                <li><strong>红线</strong>：严禁 1 号杯与 2 号杯分开算再相加，最终 <strong>$[\mathrm{H^+}]=c+x$</strong>。复杂有机酸先写声明 <code>Let HA represent ...</code>。</li>
+              </ul>
+            </div>
+            <div class="contrast-pane b">
+              <h3>4 号杯 · 缓冲溶液 <small>Buffer</small></h3>
+              <ul>
+                <li><strong>双门槛</strong>：同一共轭对（差 1 个 $\mathrm{H^+}$）+ 弱电解质。$\mathrm{HNO_3+NaNO_3}$ 与 $\mathrm{HAc+NH_3}$ 均非 Buffer。</li>
+                <li><strong>HH 公式</strong>：$\mathrm{pH}=\mathrm{p}K_a+\log\frac{[\text{base}]}{[\text{acid}]}$（全加号，一律用酸的 $\mathrm{p}K_a$，有效窗 $\mathrm{p}K_a\pm 1$）。</li>
+                <li><strong>配制两路</strong>：直接法挑 $\mathrm{p}K_a\approx$ 目标 pH（$1:1$），间接法用弱 + 强 <strong>50% 半中和（Ch3 单箭头 BCA 表，强强永无效）</strong>。</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>缓冲抗酸抗碱反应式（画单箭头 $\to$，区分 Net vs Complete Ionic！）</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>外加扰动</th><th>净离子式（Net Ionic）</th><th>完整离子式（Complete Ionic · Q17.63 必防）</th></tr></thead>
+              <tbody>
+                <tr><td>加少量强酸（$\mathrm{HNO_3}$）</td><td>$\mathrm{Ac^-(aq)+H^+(aq)\to HAc(aq)}$</td><td>$\mathrm{H^+(aq)+NO_3^-(aq)+Na^+(aq)+Ac^-(aq)\to HAc(aq)+Na^+(aq)+NO_3^-(aq)}$</td></tr>
+                <tr><td>加少量强碱（$\mathrm{KOH}$）</td><td>$\mathrm{HAc(aq)+OH^-(aq)\to Ac^-(aq)+H_2O(l)}$</td><td>$\mathrm{K^+(aq)+OH^-(aq)+HAc(aq)\to K^+(aq)+Ac^-(aq)+H_2O(l)}$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lab-notes-band">
+            <div class="lab-note">
+              <span class="sn-k">师 · 17.3 考纲关键纠偏</span>
+              <p><code>Ch17.pdf</code> 第 3 页老师红笔明写：<strong>Section 17.3 酸碱滴定曲线校内不考，AP 考</strong>（下学期 Workshop 专讲）。考前别把宝贵时间耗在 17.3 复杂滴定算题上，只复习 Lab 2 强酸强碱 $C_aV_a=C_bV_b$ 与指示剂误差即可。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>Ch17.2 配制与多元酸对号例题折页（例 17.5 氨缓冲 + Q17.9 vs Q17.66 + Q17.67）<span class="fold-meta">3 道必会计算</span></summary>
+            <div class="fold-in">
+              <p><strong>1. 例 17.5（碱性 Buffer 专坑）</strong>：向 $2.0\text{ L}\;0.10\text{ M}\;\mathrm{NH_3}$ 加入多少 $\mathrm{mol}\;\mathrm{NH_4Cl}$ 配成 $\mathrm{pH}=9.00$？查表得 $K_b(\mathrm{NH_3})=1.8\times 10^{-5}\Rightarrow K_a(\mathrm{NH_4^+})=5.6\times 10^{-10}\Rightarrow \mathrm{p}K_a=9.25$。代入 $9.00=9.25+\log(0.10/x)\Rightarrow x=0.18\text{ M}$，别忘乘 $2.0\text{ L}$ 得 <strong>$0.36\text{ mol}$</strong>。</p>
+              <p><strong>2. 多元酸共轭对别查错行（Q17.9 vs Q17.66）</strong>：$\mathrm{NaHCO_3 + Na_2CO_3}$ 对应第二步 $K_{a2}=5.6\times 10^{-11}$（$\mathrm{p}K_{a2}=10.25$），而人体血液 $\mathrm{H_2CO_3 / HCO_3^-}$ 对应第一步 $K_{a1}=4.3\times 10^{-7}$（$\mathrm{p}K_{a1}=6.37$）。</p>
+              <p><strong>3. Q17.67 选酸配 $2.0\text{ L}\;\mathrm{pH}=2.50$ Buffer</strong>：比较 $\mathrm{p}K_a$，仅 $\mathrm{H_3PO_4/KH_2PO_4}$（$\mathrm{p}K_{a1}=2.125$）落在 $2.50\pm 1$ 内。由 $V_{\text{base}}/V_{\text{acid}}=10^{0.375}=2.37$ 解得 $0.59\text{ L}\;\mathrm{H_3PO_4} + 1.41\text{ L}\;\mathrm{KH_2PO_4}$。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 04: Ch17.4-17.6 Ksp ==================== -->
+    <section class="beat" id="s4" data-sec="s4">
+      <div class="beat-hd">
+        <div class="beat-title-wrap"><span class="beat-idx">04.</span><h2>Ch17.4–17.6 溶度积 $K_{sp}$、pH 控溶与选择性沉淀</h2></div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心：必标 <code>(s)/(aq)</code> 无分母，不同计量比禁直接比 $K_{sp}$，缓冲 pH 控溶禁套 $4S^3$，分步沉淀算最小临界 $[\mathrm{Ag^+}]_{\min}$。</div>
+
+      <div class="beat-body">
+        <div class="prose-col">
+          <p>$K_{sp}$（<code>solubility product constant</code>）归属 $K_c$，写平衡式必须标全 <code>(s)</code> 与 <code>(aq)</code>，纯固体不入分母。$K_{sp}$ 无单位，溶解度 $S$ 必带单位 $\text{M}$ 或 $\text{mol/L}$（注意与 $\text{g/L}$ 互换）。</p>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>计量型</th><th>典型盐与平衡式</th><th>$K_{sp}$ 与 $S$ 换算</th><th>防错要点</th></tr></thead>
+              <tbody>
+                <tr><td>$AB$</td><td>$\mathrm{AgCl(s)\rightleftharpoons Ag^+(aq)+Cl^-(aq)}$</td><td>$S^2$</td><td>$[\mathrm{Ag^+}]=S$</td></tr>
+                <tr><td>$AB_2 / A_2B$</td><td>$\mathrm{CaF_2(s)\rightleftharpoons Ca^{2+}(aq)+2F^-(aq)}$</td><td><strong>$4S^3$</strong></td><td>$(2S)^2=4S^2$，开立方前先除以 4</td></tr>
+                <tr><td>$AB_3 / A_3B$</td><td>$\mathrm{Ag_3PO_4(s)\rightleftharpoons 3Ag^+(aq)+PO_4^{3-}(aq)}$</td><td><strong>$27S^4$</strong></td><td>$[\mathrm{Ag^+}]=3S$，不要把 $3S$ 当成 $S$</td></tr>
+                <tr><td>$A_3B_2$</td><td>$\mathrm{Ca_3(PO_4)_2(s)\rightleftharpoons 3Ca^{2+}(aq)+2PO_4^{3-}(aq)}$</td><td><strong>$108S^5$</strong></td><td>$(3S)^3(2S)^2=108S^5$，最高频多坑题</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>作业实考两大高难压轴变式（Q17.82 & Q17.89）</h3>
+          <ul>
+            <li><strong>变式 A · 缓冲固定 pH 控溶（Q17.82 $\mathrm{Mn(OH)_2}$）</strong>：溶液被缓冲在固定 pH 时，$[\mathrm{OH^-}]=10^{-(14-\mathrm{pH})}$ 由缓冲液钉死为常数，<strong>绝不是 $2S$，严禁套 $4S^3$</strong>。直接用 $S=[\mathrm{Mn^{2+}}]=\dfrac{K_{sp}}{[\mathrm{OH^-}]^2}$ 求解再乘 $89.0\text{ g/mol}$ 转 $\text{g/L}$。</li>
+            <li><strong>变式 B · 选择性分步沉淀（Q17.89 混合阴离子滴加 $\mathrm{AgNO_3}$）</strong>：$Q_{sp}>K_{sp}$ 时析出沉淀。计量比与阴离子浓度各不相同，<strong>严禁直接比 $K_{sp}$</strong>，必须分别令 $Q_{sp}=K_{sp}$ 算出所需临界 $[\mathrm{Ag^+}]_{\min}$，<strong>数值最小者最先沉淀</strong>。</li>
+          </ul>
+
+          <div class="lab-notes-band">
+            <div class="lab-note">
+              <span class="sn-k">师 · Ksp 四连扣分坑</span>
+              <p>① 漏标 <code>(s)/(aq)</code> 或把固体写进分母 ② 不会翻英文写化学式（<code>calcium phosphate</code> $\mathrm{Ca_3(PO_4)_2}$）③ 忘把系数一起幂次（$(3S)^3=27S^3$）④ 溶解度 $S$ 忘带单位 <code>M</code>，或不同计量比直接比 $K_{sp}$。</p>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>Ksp 作业压轴数值核对折页（Q17.78 + Q17.82 + Q17.89 + Lab 2 误差表）<span class="fold-meta">完整演算核对</span></summary>
+            <div class="fold-in">
+              <p><strong>1. Q17.82（$\mathrm{Mn(OH)_2}$，$K_{sp}=1.6\times 10^{-13}$，$M=89.0\text{ g/mol}$）</strong>：pH 7.0（$[\mathrm{OH^-}]=10^{-7}$）得 $S=16\text{ M}\to 1.4\times 10^3\text{ g/L}$｜pH 9.5（$[\mathrm{OH^-}]=3.16\times 10^{-5}$）得 $1.6\times 10^{-4}\text{ M}\to 0.014\text{ g/L}$｜pH 11.8（$[\mathrm{OH^-}]=6.31\times 10^{-3}$）得 $4.0\times 10^{-9}\text{ M}\to 3.6\times 10^{-7}\text{ g/L}$。</p>
+              <p><strong>2. Q17.89 分步沉淀</strong>：$\mathrm{AgCl}$ 需 $[\mathrm{Ag^+}]=1.8\times 10^{-10}/0.010=\mathbf{1.8\times 10^{-8}\text{ M}}$（最先）｜$\mathrm{Ag_2CrO_4}$ 需 $\sqrt{1.2\times 10^{-12}/0.20}=2.4\times 10^{-6}\text{ M}$（其次）｜$\mathrm{Ag_2CO_3}$ 需 $\sqrt{8.1\times 10^{-12}/0.10}=9.0\times 10^{-6}\text{ M}$（最后）。</p>
+              <p><strong>3. Lab 2 强酸强碱滴定误差（$C_aV_a=C_bV_b$）</strong>：<code>burette</code> 装已知 $\mathrm{NaOH}$，<code>pipette</code> 移取酸液进 <code>Erlenmeyer flask</code>。酚酞变色晚于 7（$\approx 8.2$）导致读出 $V(\mathrm{NaOH})$ 偏大、反算酸浓度<strong>偏高</strong>，选用原因是无色变浅粉（半分钟不褪）对比最明显。甲基橙/红（$&lt;7$）提前停滴致 $V$ 偏小、酸浓度<strong>偏低</strong>。BTB（$\approx 7$）贵且黄绿蓝难分辨。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- VISUAL STAGE 2: Qsp vs Ksp Precipitation & Buffered pH Lab -->
+        <div class="stage-band">
+          <div class="viz" id="stage-ksp">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+              <strong style="font-family:var(--hand);font-size:15.5px">实验舞台 2 · 溶解平衡 $Q_{sp}$ vs $K_{sp}$ 沉淀烧杯（Q17.89 分步沉淀 × Q17.82 缓冲 pH 控溶）</strong>
+              <div style="display:flex;gap:5px;flex-wrap:wrap" id="ksp-modes">
+                <button type="button" class="btn" data-km="frac">模式 A · Q17.89 选择性分步沉淀</button>
+                <button type="button" class="btn ghost" data-km="ph">模式 B · Q17.82 缓冲 pH 控溶 Mn(OH)₂</button>
+              </div>
+            </div>
+            <div id="ksp-ctrl" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"></div>
+            <svg id="ksp-svg" viewBox="0 0 880 264" style="width:100%;height:auto;display:block"></svg>
+            <div id="ksp-foot" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:13.3px;line-height:1.65;color:var(--ink-2)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 05: Error Clinic & Checklist ==================== -->
+    <section class="beat" id="s5" data-sec="s5">
+      <div class="beat-hd">
+        <div class="beat-title-wrap"><span class="beat-idx">05.</span><h2>Eason 个人易错红线诊所 & 考前撕页自检</h2></div>
+        <button class="master-btn" type="button">盖章 · 已掌握</button>
+      </div>
+      <div class="master-summary">核心：守住物态下标、算碱转 pH、Casio 求正根与有效数字、以及 17.82/17.89 两条防误套公式底线。</div>
+
+      <div class="beat-body">
+        <div class="prose-col">
+          <div class="clinic-grid">
+            <div class="clinic-card">
+              <div class="clinic-hd">病灶 1 · 常数写法与物态红线<span>Ch15–17 全域</span></div>
+              <div class="clinic-row bad">把纯固体/纯水写入 $K$，或遗漏 <code>(aq)</code> 浓度，或只写 $K$ 不写下标 $a/b/sp$，气体题把 $K_p$ 顺手写成 $K_c$</div>
+              <div class="clinic-row good">仅 <code>(s)</code> 与纯 <code>(l)</code> 省略，<code>(aq)</code> 必写浓度。水解必标 $K_b$，沉淀式必标 <code>(s)/(aq)</code> 且无分母</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">病灶 2 · 算碱忘转 pH & 3 号杯忘加初浓<span>Ch16–17 高频</span></div>
+              <div class="clinic-row bad">解出 $x=[\mathrm{OH^-}]$ 后把 $\mathrm{pOH}$ 当最终答案，或 3 号杯只代 $x$ 漏加 $C_{\text{强酸}}$，或配 Buffer 忘乘总体积 $V$</div>
+              <div class="clinic-row good">碱题收尾必查 $\mathrm{pH}=14-\mathrm{pOH}\in(7,12)$，3 号杯必算 $[\mathrm{H^+}]=C_{\text{强酸}}+x$，问 mol/g 必乘 $V$</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">病灶 3 · Casio 解方程与有效数字<span>计算器收尾</span></div>
+              <div class="clinic-row bad">FRQ 赌 $5\%$ 近似失分，或解二次方程选错负根/超界根，或拿常数 $K$ 限制有效位数，或忘对齐加减小数位</div>
+              <div class="clinic-row good">FRQ 用 fx-999CN CW 直接求精确正根并代回检验。常数不限有效位，pH 小数位 = 原浓度有效位数</div>
+            </div>
+            <div class="clinic-card">
+              <div class="clinic-hd">病灶 4 · 净离子拆分与 Ksp 公式误套<span>Ch16–17 压轴</span></div>
+              <div class="clinic-row bad">写 $\mathrm{NH_4OH}$、拆弱酸、把 $\mathrm{Mg(OH)_2}$ 当强碱、对 Q17.82 缓冲控溶套 $4S^3$、对 Q17.89 直接比 $K_{sp}$</div>
+              <div class="clinic-row good">弱电解质永不拆，氨水写 $\mathrm{NH_3}$。缓冲控溶用 $K_{sp}/[\mathrm{OH^-}]^2$，分步沉淀算临界 $[\mathrm{Ag^+}]_{\min}$</div>
+            </div>
+          </div>
+
+          <div class="recall-deck-hd">
+            <h3>考前四联轻翻面回忆卡阵（2 × 2）</h3>
+            <span>自检不计分，点开核对思路并勾选记住了</span>
+          </div>
+          <div class="recall-grid">
+            <div class="recall" data-rid="r1">
+              <span class="recall-label">回忆便签 1 / 4 · Ch15 动力学联动</span>
+              <div class="recall-q">判断正误（Q15.80）：放热反应升温时，正反应速率常数 $k_f$ 减小，导致平衡常数 $K_c$ 减小。</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a"><strong>False</strong>。升温使 $k_f$ 与 $k_r$ <strong>同时增大</strong>。放热反应逆向活化能 $E_{a,r} > E_{a,f}$，因此 $k_r$ 增幅更大，导致 $K_c = k_f/k_r$ 减小且平衡左移。</div>
+            </div>
+
+            <div class="recall" data-rid="r2">
+              <span class="recall-label">回忆便签 2 / 4 · Ch16 必考反应式</span>
+              <div class="recall-q">写出 $\mathrm{HCO_3^-}$ 作为酸 <code>toward water</code> 的反应式，以及苯胺 $\mathrm{C_6H_5NH_2}$ 的水解式与 $K_b$。</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">
+                <p>$\mathrm{HCO_3^-(aq)+H_2O(l)\rightleftharpoons CO_3^{2-}(aq)+H_3O^+(aq)}$</p>
+                <p>$\mathrm{C_6H_5NH_2(aq)+H_2O(l)\rightleftharpoons C_6H_5NH_3^+(aq)+OH^-(aq)}$，$K_b=\dfrac{[\mathrm{C_6H_5NH_3^+}][\mathrm{OH^-}]}{[\mathrm{C_6H_5NH_2}]}$（水不入分母）。</p>
+              </div>
+            </div>
+
+            <div class="recall" data-rid="r3">
+              <span class="recall-label">回忆便签 3 / 4 · Ch17 碱性 Buffer 配制</span>
+              <div class="recall-q">配制 $\mathrm{pH}=9.25$ 的氨缓冲液，直接法与间接法（半中和）各用什么原料？为什么间接法不是 ICE 平衡表？</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">直接法：$\mathrm{NH_3 + NH_4Cl}$ 按 $1:1$ 混合。间接法：$\mathrm{NH_3}$ + <strong>强酸（如 $\mathrm{HCl}$）</strong> $50\%$ 半中和（切勿加 $\mathrm{NaOH}$）。因为弱碱与强酸发生完全中和（单箭头，限量反应物归零），属 Ch3 摩尔 BCA 表，中和后剩下的 $1:1$ 共轭对才构成 4 号杯 Buffer。</div>
+            </div>
+
+            <div class="recall" data-rid="r4">
+              <span class="recall-label">回忆便签 4 / 4 · Ch17.6 选择性沉淀</span>
+              <div class="recall-q">Q17.89 中 $\mathrm{AgCl}$ 的 $K_{sp}=1.8\times 10^{-10}$ 是三种银盐里最大的，为何滴加 $\mathrm{AgNO_3}$ 时它反而最先沉淀？</div>
+              <div class="recall-actions">
+                <button class="btn-subtle recall-flip" type="button">翻看背面</button>
+                <button class="recall-got" type="button">✓ 记住了</button>
+              </div>
+              <div class="recall-a">因为 $\mathrm{AgCl}$ 是 $1:1$ 型，不需要对 $K_{sp}/[\text{阴离子}]$ 开平方根。反算起始沉淀临界值：$[\mathrm{Ag^+}]_{\mathrm{AgCl}}=1.8\times 10^{-8}\text{ M}$，远小于需开方后的 $\mathrm{Ag_2CrO_4}$（$2.4\times 10^{-6}\text{ M}$）与 $\mathrm{Ag_2CO_3}$（$9.0\times 10^{-6}\text{ M}$）。</div>
+            </div>
+          </div>
+
+          <div class="lab-notes-band">
+            <div class="lab-note blue">
+              <span class="sn-k">策略 · 4.5–5.5h 精准复习配比</span>
+              <p>历史均分领先 15–25 分，无需从头刷基础：<strong>Ch16（1.8h）</strong>修补 9/10 细节与含氮碱微观诊所 · <strong>Ch17（1.8h）</strong>攻克 17.82/17.89 与配 Buffer · <strong>Ch15（1.2h）</strong>稳拿粒子图、有效位与 FRQ 模板。</p>
+            </div>
+          </div>
+
+          <div class="chk-pad" id="chk-pad">
+            <div class="chk-hd"><span>考前撕页自检清单（自动本地存档）</span><span id="chk-cnt">0/8</span></div>
+            <label><input type="checkbox" data-cid="c1"><span><strong>12/28 08:00 前</strong>：完成 <code>期末复习卷</code> 全部 44 道 MCQ（涂好 ZipGrade 答题卡）与 FRQ</span></label>
+            <label><input type="checkbox" data-cid="c2"><span>回查 Ch16（9/10）与 Ch17（9.5/10）作业扣分点，确认 Q52、Q59、Q17.82、Q17.89 全通</span></label>
+            <label><input type="checkbox" data-cid="c3"><span>12/29 复习卷讲评后，逐道重做错题并标注错因（概念 / 公式 / 有效数字）</span></label>
+            <label><input type="checkbox" data-cid="c4"><span>默写一遍：Le Chatelier P651 原话、苯胺水解式与 $K_b$、$\mathrm{HCO_3^-}$ <code>toward water</code> 两式</span></label>
+            <label><input type="checkbox" data-cid="c5"><span>默写一遍：HH 方程、Buffer 抗酸抗碱 <code>net ionic</code> 与 <code>complete ionic</code> 单箭头反应式</span></label>
+            <label><input type="checkbox" data-cid="c6"><span>用 Casio fx-999CN CW 实操跑通例 16.13（$\mathrm{HF}$）与例 17.4（稀 Buffer）二次方程求根</span></label>
+            <label><input type="checkbox" data-cid="c7"><span>复核 Lab 2 仪器英文（<code>burette / pipette / Erlenmeyer flask</code>）与酚酞/甲基橙体积误差方向</span></label>
+            <label><input type="checkbox" data-cid="c8"><span><strong>01/06 09:00 考前</strong>：带计算器、2B 铅笔、橡皮、黑笔赴 <strong>Room 412</strong>（裸分 95+ 冲刺）</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== QUICK REFERENCE VIEW (DIATAXIS) ==================== -->
+<section class="ref-view" id="ref-view">
+  <div class="ref-board">
+    <div class="date-script">Quick Reference · AP Chemistry Final (2027-01-06 · Room 412)</div>
+    <h1 class="chapter-title" style="font-size:28px;margin:4px 0">考前 5 分钟速查总板（Ch15–17 实考精粹）</h1>
+    <p style="margin:0;color:var(--muted);font-size:14px">只保留裸分考场核心公式、FRQ 踩分模板与失分红线，点击顶栏「精读手帐」随时切回完整交互模式。</p>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h3>Ch15 化学平衡 & 勒夏特列 <span>约 30%</span></h3>
+        <ul>
+          <li>$K_c/K_p$ 仅写 $(g),(aq)$，纯固 $(s)$ 与纯液 $(l)$ 省略。$K$ 无单位且只随 $T$ 变。不考 $K_c/K_p$ 换算。</li>
+          <li>方程变换：逆写 $1/K$，乘 $n$ 取 $K^n$，相加取 $K_1K_2$。单箭头完全反应 $K>10^{10}$。</li>
+          <li>ICE 表必先除体积化为 $\mathrm{mol/L}$，先算 $Q$ 判方向（$Q &lt; K$ 右移，$Q &gt; K$ 左移）。</li>
+          <li>恒容惰气与催化剂 <strong><code>no effect</code></strong>，$\Delta n_{\text{gas}}=0$ 压缩 <strong><code>no effect</code></strong>。升温使 $k_f, k_r$ 同增。</li>
+          <li>有效数字：常数不限有效位，加减对齐小数位，校内原子量取 1 位小数。</li>
+        </ul>
+      </div>
+      <div class="ref-card c2">
+        <h3>Ch16 酸碱、含氮碱水解与微观 <span>约 35%</span></h3>
+        <ul>
+          <li>$-\log(A\times 10^{-B})=B-\log A$，<strong>原浓度有效位数 = pH 小数点后位数</strong>。吸热 $K_w$ 升温中性 $\mathrm{pH}<7$。</li>
+          <li>Q55 仅强酸 $[\mathrm{H^+}]$ vs $C$ 为直线（不过原点）。Q56 电离率反比于 $C$，<strong>$K_a$ 独立于浓度</strong>。</li>
+          <li><strong>必考预警</strong>：例 16.13（$0.10\text{ M HF}$ 解二次方程）+ Appendix D 含氮弱碱（苯胺/吡啶）写水解与 $K_b$。</li>
+          <li>$K_a\cdot K_b=K_w=10^{-14}$，必标下标 $K_a/K_b$，禁写 $\mathrm{NH_4OH}$，强酸酸根为 <code>negligible</code>。</li>
+          <li><code>toward water</code> 必写 $\mathrm{H_2O(l)}$ 与 $\mathrm{H_3O^+(aq)}$。Q59 $\mathrm{NaF}$ 画 1:1 $\mathrm{HF+OH^-}$。Q52 指示剂相对自身 $\mathrm{p}K_a$。</li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h3>Ch17.1–2 同离子、Buffer 与配制 <span>约 20%</span></h3>
+        <ul>
+          <li><strong>3 号杯（同离子）</strong>：强酸 + 弱酸不反应，平衡 $[\mathrm{H^+}]=C_{\text{强酸}}+x$，严禁分开相加。</li>
+          <li><strong>4 号杯（HH 方程自背）</strong>：$\mathrm{pH}=\mathrm{p}K_a+\log\frac{[\text{base}]}{[\text{acid}]}$，全加号、一律用酸的 $\mathrm{p}K_a$。</li>
+          <li><strong>5% 红线</strong>：例 17.4 极稀液 HH 失真（$3.74$ vs 精确 $4.06$），FRQ 未指定 HH 必解二次方程。</li>
+          <li>抗酸 $\mathrm{A^-+H^+\to HA}$，抗碱 $\mathrm{HA+OH^-\to A^-+H_2O}$（单箭头，审题区分 net vs complete ionic）。</li>
+          <li>配制：直接法选 $\mathrm{p}K_a\approx\text{pH}$，$1:1$ 最优。半中和走 Ch3 单箭头 BCA 表（强强永无效），碱性 Buffer 先 $\mathrm{p}K_a=14-\mathrm{p}K_b$。</li>
+        </ul>
+      </div>
+      <div class="ref-card c2">
+        <h3>Ch17.4–6 溶度积、Lab 2 与排雷 <span>约 15%</span></h3>
+        <ul>
+          <li>$K_{sp}$ 属 $K_c$，必标 <code>(s)/(aq)</code> 无分母，$S$ 带单位 <code>M</code>：$S^2 \cdot 4S^3 \cdot 27S^4 \cdot 108S^5$。</li>
+          <li><strong>Q17.82 缓冲控溶</strong>：$[\mathrm{OH^-}]$ 钉死为常数，禁套 $4S^3$，直接算 $S=K_{sp}/[\mathrm{OH^-}]^2$。</li>
+          <li><strong>Q17.89 分步沉淀</strong>：禁直接比 $K_{sp}$，反算临界 $[\mathrm{Ag^+}]_{\min}$ 最小者先沉（$\mathrm{AgCl}$ 最先）。</li>
+          <li><strong>Lab 2</strong>：$C_aV_a=C_bV_b$，酚酞（~8.2）过晚变色致酸浓度偏高，甲基橙/红（&lt;7）偏低。</li>
+          <li><strong>明确不考</strong>：Ch17.3 复杂滴定曲线、Lewis 酸碱、16.14、16.19、$K_c/K_p$ 换算、$K_f$ 络合。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide-out Drawer: Exam Scope & Exclusions -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer-scope">
+  <div class="drawer-hd">
+    <h3>考纲边界与时间线</h3>
+    <button class="util-btn" type="button" id="btn-close-drawer">合上</button>
+  </div>
+  <ul class="drawer-list">
+    <li><strong>考前硬截止 · 12/28（周一）08:00</strong><br>提交 <code>期末复习卷</code>（44 道 MCQ 必涂 ZipGrade 卡 + 平行 FRQ）。12/28 讲作业，12/29 讲复习卷，12/30 答疑。</li>
+    <li><strong>真实统考 · 01/06（周三）09:00–10:30</strong><br>考场 <strong>Room 412</strong>，监考周昭 / 王雨笑，90 分钟，<strong>纯裸分不 curve</strong>，不发公式表，相对原子量取 1 位小数（ManageBac 1/4 为旧占位）。</li>
+    <li class="excl"><strong>明确不考 ① · Ch15 $K_c/K_p$ 换算</strong><br>12/16 课堂明确不考 $K_p=K_c(RT)^{\Delta n}$ 换算。</li>
+    <li class="excl"><strong>明确不考 ② · Ch16 四项排除</strong><br>Lewis 酸碱（16.9）已删，Sample 16.14 多元酸计算不考，Sample 16.19 两性盐定量比较不考，16.8 结构定量规律未布置。</li>
+    <li class="excl"><strong>明确不考 ③ · Ch17.3 复杂滴定曲线</strong><br><code>Ch17.pdf</code> 第 3 页黄底批注明写「section 17.3 校内不考，AP 考」，移入下学期 Workshop（本次仅联动 Lab 2 强强滴定基础与指示剂误差）。此外 $K_f$ 络合离子与 17.7 阳离子分组亦不考。</li>
+    <li class="excl"><strong>明确不考 ④ · 旧章与 Workshop</strong><br>Ch2–9 不再单独命题，Ch14 / Ch19 / Ch20 不入本次统考。</li>
+  </ul>
+</aside>
+
+<script>
+(function(){
+  const STORE_KEY = 'final-2027:ap-chemistry:journal';
+  const store = {
+    get(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } },
+    set(v){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(v)); }catch(e){} }
+  };
+
+  function renderMath(root){
+    if(window.renderMathInElement){
+      renderMathInElement(root, {
+        delimiters:[
+          {left:'$$',right:'$$',display:true},
+          {left:'\\[',right:'\\]',display:true},
+          {left:'\\(',right:'\\)',display:false},
+          {left:'$',right:'$',display:false}
+        ],
+        throwOnError:false
+      });
+    }
+  }
+
+  /* 1. Theme toggle */
+  const thBtn = document.getElementById('btn-theme');
+  function syncTheme(){
+    const c = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    thBtn.textContent = c === 'dark' ? '☾' : '☀';
+  }
+  try{
+    const savedTh = localStorage.getItem('class-sum:theme');
+    if(savedTh) document.documentElement.dataset.theme = savedTh;
+  }catch(e){}
+  syncTheme();
+  thBtn.addEventListener('click', () => {
+    const c = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nxt = c === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nxt;
+    try{ localStorage.setItem('class-sum:theme', nxt); }catch(e){}
+    syncTheme();
+  });
+
+  /* 2. Mode switch (Explain vs Ref) */
+  const btnExp = document.getElementById('btn-explain');
+  const btnRef = document.getElementById('btn-ref');
+  function setMode(m){
+    const isRef = m === 'ref';
+    document.body.classList.toggle('mode-ref', isRef);
+    btnExp.classList.toggle('active', !isRef);
+    btnRef.classList.toggle('active', isRef);
+    renderMath(document.body);
+  }
+  btnExp.addEventListener('click', () => setMode('explain'));
+  btnRef.addEventListener('click', () => setMode('ref'));
+
+  /* 3. Scope Drawer, Collapsible Left Rail (with `[` shortcut), & Focus Mode */
+  const backdrop = document.getElementById('backdrop');
+  const drawer = document.getElementById('drawer-scope');
+  const rail = document.getElementById('left-rail');
+  const btnRail = document.getElementById('btn-rail');
+  const railToggleTxt = document.getElementById('rail-toggle-txt');
+  const btnRailFab = document.getElementById('btn-rail-fab');
+  const btnRailClose = document.getElementById('btn-rail-close');
+  const btnFocus = document.getElementById('btn-focus');
+  const btnFocusExit = document.getElementById('btn-focus-exit');
+
+  function closeAllOverlays(){
+    backdrop.classList.remove('open');
+    drawer.classList.remove('open');
+    rail.classList.remove('open');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    if(!rail.classList.contains('open')) backdrop.classList.remove('open');
+  }
+  function openDrawer(){
+    rail.classList.remove('open');
+    backdrop.classList.add('open');
+    drawer.classList.add('open');
+  }
+  function closeMobileRail(){
+    rail.classList.remove('open');
+    if(!drawer.classList.contains('open')) backdrop.classList.remove('open');
+  }
+  document.getElementById('btn-scope').addEventListener('click', openDrawer);
+  document.getElementById('hero-open-scope').addEventListener('click', openDrawer);
+  const btnScopeMobile = document.getElementById('btn-scope-mobile');
+  if(btnScopeMobile) btnScopeMobile.addEventListener('click', openDrawer);
+  document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeAllOverlays);
+
+  function syncRailUI(){
+    const isMobile = window.innerWidth <= 768;
+    const collapsed = document.body.classList.contains('rail-collapsed');
+    if(isMobile){
+      railToggleTxt.textContent = '目录';
+      btnRail.classList.toggle('active', rail.classList.contains('open'));
+    } else {
+      railToggleTxt.textContent = collapsed ? '展开目录' : '收起目录';
+      btnRail.classList.toggle('active', !collapsed);
+    }
+  }
+  function setRailCollapsed(collapsed, save){
+    document.body.classList.toggle('rail-collapsed', collapsed);
+    if(collapsed) closeMobileRail();
+    if(save){
+      const s = store.get();
+      s['ui:railCollapsed'] = collapsed;
+      store.set(s);
+    }
+    syncRailUI();
+  }
+  function toggleRail(){
+    if(window.innerWidth <= 1180){
+      const willOpen = !rail.classList.contains('open');
+      drawer.classList.remove('open');
+      rail.classList.toggle('open', willOpen);
+      backdrop.classList.toggle('open', willOpen);
+      syncRailUI();
+    } else {
+      setRailCollapsed(!document.body.classList.contains('rail-collapsed'), true);
+    }
+  }
+  btnRail.addEventListener('click', toggleRail);
+  btnRailFab.addEventListener('click', () => setRailCollapsed(false, true));
+  btnRailClose.addEventListener('click', () => {
+    if(window.innerWidth <= 1180) closeMobileRail();
+    else setRailCollapsed(true, true);
+  });
+  addEventListener('resize', syncRailUI, {passive:true});
+
+  function setFocusMode(on, save){
+    document.body.classList.toggle('focus-mode', on);
+    btnFocus.classList.toggle('active', on);
+    if(on){ closeAllOverlays(); }
+    if(save){
+      const s = store.get();
+      s['ui:focus'] = on;
+      store.set(s);
+    }
+  }
+  btnFocus.addEventListener('click', () => setFocusMode(!document.body.classList.contains('focus-mode'), true));
+  const btnFocusMobile = document.getElementById('btn-focus-mobile');
+  if(btnFocusMobile) btnFocusMobile.addEventListener('click', () => setFocusMode(true, true));
+  btnFocusExit.addEventListener('click', () => setFocusMode(false, true));
+
+  const initUi = store.get();
+  if(initUi['ui:railCollapsed']) setRailCollapsed(true, false);
+  else syncRailUI();
+  if(initUi['ui:focus']) setFocusMode(true, false);
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if(e.key === 'Escape'){
+      if(document.body.classList.contains('focus-mode')) setFocusMode(false, true);
+      closeAllOverlays();
+      syncRailUI();
+    } else if(e.key === '[' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){
+      e.preventDefault();
+      if(document.body.classList.contains('focus-mode')) setFocusMode(false, true);
+      toggleRail();
+    }
+  });
+
+  /* 4. Organizer hover/click readout */
+  const ORG_DATA = [
+    ['密闭可逆体系先剔除纯固液，算 $Q$ 判方向再列 $\\mathrm{mol/L}$ ICE 表，粒子图必须逐个数球计算。', 'Q < K 右移 · Q > K 左移'],
+    ['扰动后系统朝抵消方向移动，恒容惰气与催化剂无影响，升温使 $k_f, k_r$ 同时增大。', 'Kc = kf / kr · 仅 T 改 K'],
+    ['1 号杯强酸强碱直算，2 号杯弱酸/含氮弱碱/碱性盐解 ICE 二次方程，例 16.13 与苯胺水解必考。', 'Ka · Kb = Kw = 10⁻¹⁴'],
+    ['3 号杯 $[\\mathrm{H^+}]=C_{\\text{强酸}}+x$，4 号杯 HH 方程无表自背且受 $5\\%$ 红线限制，半中和走 BCA 单箭头。', 'pH = pKa + log([base]/[acid])'],
+    ['$K_{sp}$ 必标 (s)/(aq) 无分母，缓冲固定 pH 禁套 $4S^3$，分步沉淀反算临界 $[\\mathrm{Ag^+}]_{\\min}$ 取最小者。', 'Qsp > Ksp 沉淀 · 4S³ / 27S⁴ / 108S⁵'],
+    ['聚焦个人薄弱点与 Lab 2 误差：物态下标、算碱转 pH、Casio 求正根、有效数字小数位对齐。', '90 min · 纯裸分不 curve']
+  ];
+  const orgBtns = [...document.querySelectorAll('#org-grid .cup-node')];
+  const orgOut = document.getElementById('org-readout');
+  function showOrg(i){
+    orgBtns.forEach((b, k) => b.classList.toggle('active', k === i));
+    orgOut.innerHTML = '<span>' + ORG_DATA[i][0] + '</span><code>' + ORG_DATA[i][1] + '</code>';
+    renderMath(orgOut);
+  }
+  orgBtns.forEach((b, i) => {
+    b.addEventListener('mouseenter', () => showOrg(i));
+    b.addEventListener('click', () => showOrg(i));
+  });
+
+  /* 5. Master stamp & TOC spy & filters */
+  const secEls = [...document.querySelectorAll('section.beat')];
+  const tocEls = [...document.querySelectorAll('.toc-link')];
+  const masterCnt = document.getElementById('master-cnt');
+  function syncMaster(){
+    const s = store.get();
+    let cnt = 0;
+    secEls.forEach(sec => {
+      const id = sec.dataset.sec, done = !!s['m:'+id];
+      if(done) cnt++;
+      sec.classList.toggle('mastered', done);
+      sec.querySelector('.master-btn').textContent = done ? '✓ 已掌握（点此展开）' : '盖章 · 已掌握';
+      const lk = tocEls.find(a => a.dataset.toc === id);
+      if(lk) lk.classList.toggle('is-mastered', done);
+    });
+    masterCnt.textContent = cnt + '/' + secEls.length + ' 已盖章';
+  }
+  secEls.forEach(sec => {
+    sec.querySelector('.master-btn').addEventListener('click', () => {
+      const s = store.get();
+      s['m:'+sec.dataset.sec] = !s['m:'+sec.dataset.sec];
+      store.set(s);
+      syncMaster();
+    });
+  });
+  syncMaster();
+
+  const btnTodo = document.getElementById('btn-only-todo');
+  btnTodo.addEventListener('click', () => {
+    const on = document.body.classList.toggle('hide-mastered');
+    btnTodo.classList.toggle('on', on);
+    btnTodo.textContent = on ? '显示全部节' : '只看未掌握';
+  });
+  let allFold = false;
+  const btnFold = document.getElementById('btn-expand-all');
+  btnFold.addEventListener('click', () => {
+    allFold = !allFold;
+    document.querySelectorAll('details.fold').forEach(d => d.open = allFold);
+    btnFold.classList.toggle('on', allFold);
+    btnFold.textContent = allFold ? '收起折页' : '展开折页';
+  });
+  function spy(){
+    let cur = secEls[0] && secEls[0].id;
+    for(const sec of secEls){ if(sec.getBoundingClientRect().top < 170) cur = sec.id; }
+    tocEls.forEach(a => a.classList.toggle('active', a.dataset.toc === cur));
+  }
+  addEventListener('scroll', spy, {passive:true});
+  spy();
+  tocEls.forEach(a => a.addEventListener('click', () => { closeMobileRail(); syncRailUI(); }));
+
+  /* 6. Productive Failure slips */
+  document.querySelectorAll('.pf-hook').forEach(box => {
+    const opts = [...box.querySelectorAll('.pf-opt')];
+    function finish(picked){
+      box.classList.add('done');
+      opts.forEach(o => {
+        o.classList.toggle('picked', o === picked && !o.dataset.truth);
+        if(o.dataset.truth) o.classList.add('truth');
+      });
+      renderMath(box);
+    }
+    opts.forEach(o => o.addEventListener('click', () => finish(o)));
+    box.querySelector('.pf-skip').addEventListener('click', () => finish(null));
+  });
+
+  /* 7. Recall flip cards (non-punitive) */
+  const initSt = store.get();
+  document.querySelectorAll('.recall').forEach(card => {
+    const rid = card.dataset.rid;
+    const flip = card.querySelector('.recall-flip');
+    const got = card.querySelector('.recall-got');
+    if(initSt['r:'+rid]){ card.classList.add('open','memorized'); flip.textContent = '合上背面'; }
+    flip.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      flip.textContent = open ? '合上背面' : '翻看背面';
+      if(open) renderMath(card);
+    });
+    got.addEventListener('click', () => {
+      const s = store.get();
+      s['r:'+rid] = !s['r:'+rid];
+      store.set(s);
+      card.classList.toggle('memorized', !!s['r:'+rid]);
+    });
+  });
+
+  /* 8. Checklist persistence */
+  const chkBoxes = [...document.querySelectorAll('#chk-pad input[type="checkbox"]')];
+  const chkCnt = document.getElementById('chk-cnt');
+  function updChk(){ chkCnt.textContent = chkBoxes.filter(b => b.checked).length + '/' + chkBoxes.length; }
+  chkBoxes.forEach(inp => {
+    const k = 'chk:' + inp.dataset.cid;
+    const saved = !!initSt[k];
+    inp.checked = saved;
+    inp.closest('label').classList.toggle('done', saved);
+    inp.addEventListener('change', () => {
+      const s = store.get();
+      s[k] = inp.checked;
+      store.set(s);
+      inp.closest('label').classList.toggle('done', inp.checked);
+      updChk();
+    });
+  });
+  updChk();
+
+  /* ==================== STAGE 1: Le Chatelier Particle Cylinder & Dual-Equilibrium ==================== */
+  (function initLeChat(){
+    const rxnBtns = [...document.querySelectorAll('#lc-rxns button')];
+    const actBtns = [...document.querySelectorAll('#lc-acts button')];
+    const svg = document.getElementById('lc-svg');
+    const frq = document.getElementById('lc-frq');
+    let rxn = 'so3', act = 'base';
+
+    const SPEC = {
+      so3: {
+        eq: '2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g) · ΔH < 0',
+        labels: ['SO₂', 'O₂', 'SO₃'],
+        molNote: '左 3 mol 气 vs 右 2 mol 气',
+        base: {r1:1.0, r2:0.6, p:1.2},
+        states: {
+          base: {piston:48, temp:0.35, he:0, shift:'平衡 1', qk:'Q = K', kf:52, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.6,0.6,0.6],[1.2,1.2,1.2]], counts:[6,4,7],
+            frq:'<strong>基准态（Equilibrium 1）</strong>：正逆速率相等（$r_f = r_r$），各气体浓度保持水平走平（<code>level out</code>），反应并未停止。'},
+          addO2:{piston:48, temp:0.35, he:0, shift:'向右移动 →', qk:'瞬间 Q < K', kf:76, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,0.72],[0.6,1.35,1.21],[1.2,1.2,1.48]], counts:[4,8,9],
+            frq:'<strong>FRQ 满分句式</strong>：<code>According to Le Chatelier\'s principle, if the system is disturbed by adding O₂, the system will shift its equilibrium position to the right so as to counteract the disturbance by consuming O₂.</code>（注意最终 $[\\mathrm{O_2}]$ 仍高于加入前！）'},
+          remP: {piston:48, temp:0.35, he:0, shift:'向右移动 →', qk:'瞬间 Q < K', kf:52, kr:24, kTxt:'K 不变',
+            pts:[[1.0,1.0,0.68],[0.6,0.6,0.44],[1.2,0.55,0.87]], counts:[4,3,5],
+            frq:'<strong>FRQ 满分句式</strong>：<code>Disturbed by removing SO₃, the system will shift to the right so as to counteract the disturbance by producing more SO₃.</code>（变化量按 $2:1:2$ 比例同步变化）'},
+          comp: {piston:108, temp:0.35, he:0, shift:'向右移动 →', qk:'压缩瞬间 Qp < Kp', kf:82, kr:64, kTxt:'K 不变',
+            pts:[[1.0,1.65,1.35],[0.6,1.05,0.90],[1.2,1.80,2.10]], counts:[4,3,9],
+            frq:'<strong>FRQ 满分句式</strong>：<code>At constant temperature, reducing the volume increases total pressure. The system shifts to the right, the side with fewer moles of gas (3 mol → 2 mol), to counteract the pressure increase.</code>'},
+          he:   {piston:48, temp:0.35, he:7, shift:'不移动 (No Effect)', qk:'分压不变 Qp = Kp', kf:52, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.6,0.6,0.6],[1.2,1.2,1.2]], counts:[6,4,7],
+            frq:'<strong>高频避坑</strong>：恒容充入惰性气体 $\\mathrm{He}$ 仅升高总压，因各反应气体 $n_i, V, T$ 均不变，分压 $P_i$ 与 $Q_p$ 全不变，平衡 <strong><code>no effect / does not shift</code></strong>。'},
+          heat: {piston:48, temp:0.86, he:0, shift:'向左移动 ←', qk:'K 变小 · Q > K\'', kf:76, kr:96, kTxt:'K 减小',
+            pts:[[1.0,1.0,1.36],[0.6,0.6,0.78],[1.2,1.2,0.84]], counts:[8,6,5],
+            frq:'<strong>动力学联动（Q15.80）</strong>：放热反应升温平衡向左（吸热方向）移动，$K_c$ 减小。注意右侧速率条：<strong>$k_f$ 与 $k_r$ 同时增大</strong>，但逆向 $k_r$ 增幅更大！'},
+          cat:  {piston:48, temp:0.35, he:0, shift:'不移动 (No Effect)', qk:'Q = K（更快走平）', kf:88, kr:88, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.6,0.6,0.6],[1.2,1.2,1.2]], counts:[6,4,7],
+            frq:'<strong>催化剂判据</strong>：催化剂同幅降低正逆活化能 $E_a$，使 $k_f, k_r$ 同倍加快、更快达到平衡，但对平衡位置与平衡浓度 <strong><code>no effect</code></strong>。'}
+        }
+      },
+      co: {
+        eq: 'CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g) · ΔH = -41 kJ',
+        labels: ['CO', 'H₂O', 'H₂'],
+        molNote: '左 2 mol 气 = 右 2 mol 气 (Δn = 0)',
+        base: {r1:1.0, r2:0.8, p:1.1},
+        states: {
+          base: {piston:48, temp:0.35, he:0, shift:'平衡 1', qk:'Q = K', kf:52, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.8,0.8,0.8],[1.1,1.1,1.1]], counts:[6,5,6],
+            frq:'<strong>等摩尔气体基准态</strong>：水煤气变换反应两侧均为 $2\\text{ mol}$ 气体（$\\Delta n_{\\text{gas}} = 0$），观察压缩体积与升温的鲜明区别。'},
+          addO2:{piston:48, temp:0.35, he:0, shift:'向右移动 →', qk:'瞬间 Q < K', kf:76, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,0.74],[0.8,1.45,1.19],[1.1,1.1,1.36]], counts:[4,7,8],
+            frq:'<strong>FRQ 满分句式</strong>：加入水蒸气 $\\mathrm{H_2O(g)}$ 后 $Q &lt; K$，平衡右移以 <code>consume H₂O(g)</code>，提高产物 $\\mathrm{H_2}$ 平衡产率。'},
+          remP: {piston:48, temp:0.35, he:0, shift:'向右移动 →', qk:'瞬间 Q < K', kf:52, kr:26, kTxt:'K 不变',
+            pts:[[1.0,1.0,0.72],[0.8,0.8,0.52],[1.1,0.50,0.78]], counts:[4,3,5],
+            frq:'<strong>FRQ 满分句式</strong>：移走产物 $\\mathrm{H_2}$ 后，系统右移以 <code>produce more H₂</code>，反应物按 $1:1$ 等量消耗。'},
+          comp: {piston:108, temp:0.35, he:0, shift:'不移动 (Δn = 0 !)', qk:'2×/2× 约掉 · Qp = Kp', kf:78, kr:78, kTxt:'K 不变',
+            pts:[[1.0,1.8,1.8],[0.8,1.45,1.45],[1.1,1.98,1.98]], counts:[6,5,6],
+            frq:'<strong>等摩尔特例必背</strong>：两侧气体摩尔数均为 $2\\text{ mol}$（$\\Delta n_{\\text{gas}} = 0$），体积减半使分子分母分压同步翻倍约掉，$Q_p = K_p$，<strong>不能通过控压提高产率（<code>no effect</code>）</strong>！'},
+          he:   {piston:48, temp:0.35, he:7, shift:'不移动 (No Effect)', qk:'分压不变 Qp = Kp', kf:52, kr:52, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.8,0.8,0.8],[1.1,1.1,1.1]], counts:[6,5,6],
+            frq:'<strong>恒容惰气</strong>：不改变任何反应气体分压，$Q_p = K_p$，平衡完全不移动。'},
+          heat: {piston:48, temp:0.86, he:0, shift:'向左移动 ←', qk:'K 变小 · Q > K\'', kf:76, kr:96, kTxt:'K 减小',
+            pts:[[1.0,1.0,1.32],[0.8,0.8,1.12],[1.1,1.1,0.78]], counts:[8,7,4],
+            frq:'<strong>控温提产率</strong>：放热反应（$\\Delta H = -41\\text{ kJ}$）升温左移降低 $\\mathrm{H_2}$ 产率，若要提高产率应<strong>降低温度</strong>。升温仍使 $k_f, k_r$ 同增，但 $k_r$ 增幅更大。'},
+          cat:  {piston:48, temp:0.35, he:0, shift:'不移动 (No Effect)', qk:'Q = K（更快走平）', kf:88, kr:88, kTxt:'K 不变',
+            pts:[[1.0,1.0,1.0],[0.8,0.8,0.8],[1.1,1.1,1.1]], counts:[6,5,6],
+            frq:'<strong>催化剂</strong>：缩短达到平衡所需时间，但对最终 $\\mathrm{H_2}$ 产率与平衡常数均无影响。'}
+        }
+      }
+    };
+
+    function seedPos(idx, topY){
+      const x = 44 + ((idx * 37 + 19) % 162);
+      const h = Math.max(46, 212 - topY - 16);
+      const y = topY + 12 + ((idx * 29 + 11) % h);
+      return [x, y];
+    }
+
+    function render(){
+      const sp = SPEC[rxn], st = sp.states[act];
+      const py = st.piston;
+      let s = '';
+      // Left Cylinder Panel
+      s += '<text x="128" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">密闭活塞粒子池 · '+sp.molNote+'</text>';
+      // Cylinder walls
+      s += '<rect x="30" y="34" width="194" height="190" rx="4" fill="var(--paper)" stroke="var(--rule-2)" stroke-width="1.8"/>';
+      // Piston rod & plate
+      s += '<rect x="119" y="24" width="16" height="'+(py-20)+'" fill="var(--muted)" opacity="0.55"/>';
+      s += '<rect x="32" y="'+py+'" width="190" height="10" rx="2" fill="var(--accent)" opacity="0.85"/>';
+      // Gas chamber tint
+      s += '<rect x="32" y="'+(py+10)+'" width="190" height="'+(212-py)+'" fill="'+(act==='heat'?'var(--accent-soft)':'var(--tint)')+'" opacity="0.45"/>';
+      // Particles
+      let pidx = 0;
+      const cols = ['var(--accent)', 'var(--accent2)', 'var(--ok)'];
+      const rads = [7.5, 6.5, 8.5];
+      st.counts.forEach((cnt, ci) => {
+        for(let k=0;k<cnt;k++){
+          const [cx, cy] = seedPos(pidx++, py+12);
+          s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+rads[ci]+'" fill="'+cols[ci]+'" opacity="0.9"/><text x="'+cx+'" y="'+(cy+3)+'" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--card)">'+sp.labels[ci]+'</text>';
+        }
+      });
+      for(let k=0;k<st.he;k++){
+        const [cx, cy] = seedPos(pidx++ + 50, py+12);
+        s += '<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="var(--warn)" stroke="var(--card)" stroke-width="1.2"/><text x="'+cx+'" y="'+(cy+2.6)+'" text-anchor="middle" font-size="6.5" font-weight="700" fill="var(--card)">He</text>';
+      }
+      // Thermometer beside cylinder
+      s += '<rect x="236" y="42" width="10" height="164" rx="5" fill="var(--tint)" stroke="var(--rule-2)"/>';
+      const th = Math.round(st.temp * 140);
+      s += '<rect x="238" y="'+(204-th)+'" width="6" height="'+th+'" rx="3" fill="'+(act==='heat'?'var(--bad)':'var(--accent)')+'"/>';
+      s += '<circle cx="241" cy="212" r="9" fill="'+(act==='heat'?'var(--bad)':'var(--accent)')+'"/>';
+      s += '<text x="241" y="34" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">T</text>';
+      // Legend under cylinder
+      s += '<text x="128" y="246" text-anchor="middle" font-size="11" fill="var(--ink-2)">橘='+sp.labels[0]+' · 蓝='+sp.labels[1]+' · 绿='+sp.labels[2]+(st.he?' · 金=惰气 He':'')+'</text>';
+
+      // Middle: Concentration vs Time dual-equilibrium plot
+      const x0=294, x1=670, y0=216, y1=36;
+      const sx = t => x0 + t*(x1-x0);
+      const sy = c => y0 - (Math.min(2.3, c)/2.3)*(y0-y1);
+      s += '<text x="482" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">浓度–时间双平衡曲线（'+sp.eq+'）</text>';
+      s += '<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="var(--ink-2)" stroke-width="1.4"/>';
+      s += '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="var(--ink-2)" stroke-width="1.4"/>';
+      // Vertical disturbance line at t = 0.36
+      const tx = sx(0.36);
+      s += '<line x1="'+tx.toFixed(1)+'" y1="'+y1+'" x2="'+tx.toFixed(1)+'" y2="'+y0+'" stroke="var(--accent)" stroke-dasharray="4 3"/>';
+      s += '<text x="'+tx.toFixed(1)+'" y="'+(y1-5)+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">t₁ 施加扰动</text>';
+      s += '<text x="'+sx(0.18).toFixed(1)+'" y="'+(y0+16)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">平衡 1</text>';
+      s += '<text x="'+sx(0.76).toFixed(1)+'" y="'+(y0+16)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">新平衡 2 (level out)</text>';
+      s += '<text x="'+(x0-8)+'" y="'+(y1+10)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">[M]</text>';
+
+      // Draw 3 species curves
+      const tau = act === 'cat' ? 0.08 : 0.24;
+      st.pts.forEach((arr, ci) => {
+        const [c0, cj, c2] = arr;
+        let d = 'M'+sx(0).toFixed(1)+','+sy(c0).toFixed(1)+' L'+tx.toFixed(1)+','+sy(c0).toFixed(1);
+        if(Math.abs(cj - c0) > 0.01) d += ' L'+tx.toFixed(1)+','+sy(cj).toFixed(1);
+        for(let i=1;i<=30;i++){
+          const f = i/30;
+          const t = 0.36 + f*0.62;
+          const cv = c2 + (cj - c2)*Math.exp(-f*3.6*(0.24/tau));
+          d += ' L'+sx(t).toFixed(1)+','+sy(cv).toFixed(1);
+        }
+        s += '<path d="'+d+'" fill="none" stroke="'+cols[ci]+'" stroke-width="2.5" stroke-linecap="round"/>';
+        s += '<text x="'+(x1+6)+'" y="'+(sy(c2)+4).toFixed(1)+'" font-size="11" font-weight="700" fill="'+cols[ci]+'">'+sp.labels[ci]+'</text>';
+      });
+
+      // Right Panel: Status Card + kf/kr Rate Bars
+      const rx = 716;
+      s += '<rect x="'+rx+'" y="32" width="152" height="192" rx="3" fill="var(--paper)" stroke="var(--rule-2)" stroke-dasharray="4 3"/>';
+      s += '<text x="'+(rx+76)+'" y="54" text-anchor="middle" font-size="11" fill="var(--muted)">平衡响应状态</text>';
+      s += '<text x="'+(rx+76)+'" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">'+st.shift+'</text>';
+      s += '<text x="'+(rx+76)+'" y="96" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent2)">'+st.qk+'</text>';
+      s += '<text x="'+(rx+76)+'" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="'+(act==='heat'?'var(--bad)':'var(--ok)')+'">'+st.kTxt+'</text>';
+      s += '<line x1="'+(rx+14)+'" y1="128" x2="'+(rx+138)+'" y2="128" stroke="var(--rule)"/>';
+      s += '<text x="'+(rx+76)+'" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">速率常数瞬间对比</text>';
+      // kf bar
+      s += '<text x="'+(rx+14)+'" y="168" font-size="11" font-family="var(--mono)" fill="var(--accent)">kf</text>';
+      s += '<rect x="'+(rx+36)+'" y="158" width="100" height="12" rx="2" fill="var(--tint)"/><rect x="'+(rx+36)+'" y="158" width="'+st.kf+'" height="12" rx="2" fill="var(--accent)"/>';
+      // kr bar
+      s += '<text x="'+(rx+14)+'" y="192" font-size="11" font-family="var(--mono)" fill="var(--accent2)">kr</text>';
+      s += '<rect x="'+(rx+36)+'" y="182" width="100" height="12" rx="2" fill="var(--tint)"/><rect x="'+(rx+36)+'" y="182" width="'+st.kr+'" height="12" rx="2" fill="var(--accent2)"/>';
+      s += '<text x="'+(rx+76)+'" y="213" text-anchor="middle" font-size="10.2" fill="var(--muted)">'+(act==='heat'?'升温: kf, kr 同增!':(act==='cat'?'催化剂: 同倍加速':'仅 T 与催化剂改 k'))+'</text>';
+
+      svg.innerHTML = s;
+      frq.innerHTML = st.frq;
+      renderMath(frq);
+    }
+
+    rxnBtns.forEach(b => b.addEventListener('click', () => {
+      rxn = b.dataset.rxn;
+      rxnBtns.forEach(x => x.className = x === b ? 'btn' : 'btn ghost');
+      render();
+    }));
+    actBtns.forEach(b => b.addEventListener('click', () => {
+      act = b.dataset.act;
+      actBtns.forEach(x => x.className = x === b ? 'btn cobalt' : 'btn ghost');
+      render();
+    }));
+    render();
+  })();
+
+  /* ==================== STAGE 2: Qsp vs Ksp Precipitation & Buffered pH Lab ==================== */
+  (function initKspStage(){
+    const mBtns = [...document.querySelectorAll('#ksp-modes button')];
+    const ctrl = document.getElementById('ksp-ctrl');
+    const svg = document.getElementById('ksp-svg');
+    const foot = document.getElementById('ksp-foot');
+    let mode = 'frac';
+    let logAg = -7.2; // 10^-9 to 10^-4
+    let bufPH = 9.5;  // 7.0 to 12.0
+
+    const SALTS = [
+      {name:'AgCl', formula:'Ag⁺ + Cl⁻', anion:'0.010 M Cl⁻', ksp:1.8e-10, crit:1.8e-8, type:'1:1', col:'var(--accent2)', pptFill:'#eef4fb', pptStroke:'var(--accent2)',
+        q: ag => ag * 0.010},
+      {name:'Ag₂CrO₄', formula:'2Ag⁺ + CrO₄²⁻', anion:'0.20 M CrO₄²⁻', ksp:1.2e-12, crit:Math.sqrt(1.2e-12/0.20), type:'2:1', col:'var(--accent)', pptFill:'#f6b394', pptStroke:'var(--accent)',
+        q: ag => ag * ag * 0.20},
+      {name:'Ag₂CO₃', formula:'2Ag⁺ + CO₃²⁻', anion:'0.10 M CO₃²⁻', ksp:8.1e-12, crit:Math.sqrt(8.1e-12/0.10), type:'2:1', col:'var(--ok)', pptFill:'#e8dfa8', pptStroke:'var(--warn)',
+        q: ag => ag * ag * 0.10}
+    ];
+
+    function renderCtrl(){
+      if(mode === 'frac'){
+        const ag = Math.pow(10, logAg);
+        ctrl.innerHTML =
+          '<label style="flex:1;min-width:240px;font-size:12.8px;color:var(--ink-2)">滴加 $\\mathrm{AgNO_3}$ 后 $[\\mathrm{Ag^+}]$：<b id="ksp-agv" style="font-family:var(--mono);color:var(--accent)">'+ag.toExponential(2)+' M</b>' +
+          '<input id="ksp-agr" type="range" min="-9" max="-4" step="0.05" value="'+logAg+'" style="width:100%"></label>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+          '<button type="button" class="btn ghost" data-ja="-8.5">未沉淀</button>' +
+          '<button type="button" class="btn ghost" data-ja="-7.2">仅 AgCl 沉淀</button>' +
+          '<button type="button" class="btn ghost" data-ja="-5.3">Ag₂CrO₄ 析出</button>' +
+          '<button type="button" class="btn ghost" data-ja="-4.5">三者全沉</button></div>';
+        ctrl.querySelector('#ksp-agr').addEventListener('input', e => { logAg = +e.target.value; renderViz(); });
+        ctrl.querySelectorAll('[data-ja]').forEach(b => b.addEventListener('click', () => {
+          logAg = +b.dataset.ja;
+          ctrl.querySelector('#ksp-agr').value = logAg;
+          renderViz();
+        }));
+      } else {
+        ctrl.innerHTML =
+          '<label style="flex:1;min-width:240px;font-size:12.8px;color:var(--ink-2)">固定缓冲溶液 $\\mathrm{pH}$：<b id="ksp-phv" style="font-family:var(--mono);color:var(--accent)">'+bufPH.toFixed(1)+'</b>' +
+          '<input id="ksp-phr" type="range" min="7.0" max="12.0" step="0.1" value="'+bufPH+'" style="width:100%"></label>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+          '<button type="button" class="btn ghost" data-jp="7.0">Q17.82(a) pH 7.0</button>' +
+          '<button type="button" class="btn ghost" data-jp="9.5">Q17.82(b) pH 9.5</button>' +
+          '<button type="button" class="btn ghost" data-jp="11.8">Q17.82(c) pH 11.8</button></div>';
+        ctrl.querySelector('#ksp-phr').addEventListener('input', e => { bufPH = +e.target.value; renderViz(); });
+        ctrl.querySelectorAll('[data-jp]').forEach(b => b.addEventListener('click', () => {
+          bufPH = +b.dataset.jp;
+          ctrl.querySelector('#ksp-phr').value = bufPH;
+          renderViz();
+        }));
+      }
+      renderMath(ctrl);
+    }
+
+    function renderViz(){
+      let s = '';
+      if(mode === 'frac'){
+        const ag = Math.pow(10, logAg);
+        const agLbl = document.getElementById('ksp-agv');
+        if(agLbl) agLbl.textContent = ag.toExponential(2) + ' M';
+
+        const p1 = ag > SALTS[0].crit;
+        const p2 = ag > SALTS[1].crit;
+        const p3 = ag > SALTS[2].crit;
+
+        // Left: Burette + Beaker + Layered Precipitates
+        s += '<text x="148" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">混合阴离子烧杯 · 滴加 AgNO₃(aq)</text>';
+        // Dropper tip
+        s += '<path d="M138 26h20v18l-7 10h-6l-7-10V26z" fill="var(--accent2-soft)" stroke="var(--accent2)" stroke-width="1.4"/>';
+        s += '<circle cx="148" cy="64" r="3.5" fill="var(--accent2)"/>';
+        s += '<text x="184" y="46" font-size="11" font-family="var(--mono)" fill="var(--accent2)">Ag⁺ 滴入</text>';
+        // Beaker
+        s += '<path d="M56 76v146a10 10 0 0 0 10 10h164a10 10 0 0 0 10-10V76" fill="none" stroke="var(--ink-2)" stroke-width="2"/>';
+        s += '<rect x="59" y="96" width="178" height="133" rx="6" fill="var(--accent2-soft)" opacity="0.34"/>';
+        // Precipitate layers at bottom
+        if(p1){
+          s += '<rect x="61" y="210" width="174" height="18" rx="4" fill="'+SALTS[0].pptFill+'" stroke="'+SALTS[0].pptStroke+'" stroke-width="1.3"/>';
+          s += '<text x="148" y="223" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">第 1 层白色沉淀：AgCl(s)</text>';
+        }
+        if(p2){
+          s += '<rect x="61" y="191" width="174" height="18" rx="3" fill="'+SALTS[1].pptFill+'" stroke="'+SALTS[1].pptStroke+'" stroke-width="1.3"/>';
+          s += '<text x="148" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">第 2 层砖红沉淀：Ag₂CrO₄(s)</text>';
+        }
+        if(p3){
+          s += '<rect x="61" y="172" width="174" height="18" rx="3" fill="'+SALTS[2].pptFill+'" stroke="'+SALTS[2].pptStroke+'" stroke-width="1.3"/>';
+          s += '<text x="148" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">第 3 层浅黄沉淀：Ag₂CO₃(s)</text>';
+        }
+        // Floating ions in solution
+        const ionPos = [[86,118],[124,114],[168,116],[210,120],[98,148],[146,144],[194,148],[124,162]];
+        const ionList = [
+          {t:'Cl⁻', c:'var(--accent2)', show:!p1},
+          {t:'Cl⁻', c:'var(--accent2)', show:!p1},
+          {t:'CrO₄²⁻', c:'var(--accent)', show:!p2},
+          {t:'CrO₄²⁻', c:'var(--accent)', show:!p2},
+          {t:'CrO₄²⁻', c:'var(--accent)', show:true},
+          {t:'CO₃²⁻', c:'var(--ok)', show:!p3},
+          {t:'CO₃²⁻', c:'var(--ok)', show:true},
+          {t:'Ag⁺', c:'var(--ink)', show:true}
+        ];
+        ionList.forEach((it, idx) => {
+          if(!it.show) return;
+          const [ix, iy] = ionPos[idx];
+          s += '<circle cx="'+ix+'" cy="'+iy+'" r="11" fill="'+it.c+'" opacity="0.86"/><text x="'+ix+'" y="'+(iy+3.3)+'" text-anchor="middle" font-size="7.2" font-weight="700" fill="var(--card)">'+it.t+'</text>';
+        });
+        s += '<text x="148" y="250" text-anchor="middle" font-size="11" fill="var(--muted)">沉淀顺序：AgCl (1st) → Ag₂CrO₄ (2nd) → Ag₂CO₃ (3rd)</text>';
+
+        // Right: 3 Qsp / Ksp log saturation bars
+        const bx0 = 310, bx1 = 840;
+        s += '<text x="575" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">三种银盐过饱和度对数表：log₁₀(Qsp / Ksp)（过红线 = 0 即析出沉淀！）</text>';
+        // Scale from -6 to +4
+        const sx = lg => bx0 + ((Math.max(-6, Math.min(4, lg)) + 6)/10)*(bx1 - bx0);
+        const xZero = sx(0);
+        s += '<rect x="'+xZero.toFixed(1)+'" y="34" width="'+(bx1 - xZero).toFixed(1)+'" height="190" fill="var(--bad-soft)" opacity="0.55"/>';
+        s += '<line x1="'+xZero.toFixed(1)+'" y1="30" x2="'+xZero.toFixed(1)+'" y2="230" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 3"/>';
+        s += '<text x="'+xZero.toFixed(1)+'" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad)">临界线 Qsp = Ksp</text>';
+        s += '<text x="'+bx0+'" y="246" font-size="10.5" fill="var(--muted)">未饱和 (Q &lt; Ksp)</text>';
+        s += '<text x="'+bx1+'" y="246" text-anchor="end" font-size="10.5" fill="var(--bad)">过饱和沉淀 (Q &gt; Ksp)</text>';
+
+        SALTS.forEach((sl, idx) => {
+          const y = 58 + idx*62;
+          const qVal = sl.q(ag);
+          const ratio = Math.log10(qVal / sl.ksp);
+          const ppt = qVal > sl.ksp;
+          const barX = sx(ratio);
+          s += '<text x="'+bx0+'" y="'+(y-7)+'" font-size="12.5" font-weight="700" fill="'+sl.col+'">'+sl.name+'（'+sl.type+' · Ksp = '+sl.ksp.toExponential(1)+' · 临界 [Ag⁺] = '+sl.crit.toExponential(1)+' M）</text>';
+          s += '<rect x="'+bx0+'" y="'+y+'" width="'+(bx1-bx0)+'" height="22" rx="3" fill="var(--tint)"/>';
+          s += '<rect x="'+bx0+'" y="'+y+'" width="'+Math.max(4, barX - bx0).toFixed(1)+'" height="22" rx="3" fill="'+(ppt?'var(--bad)':sl.col)+'" opacity="0.82"/>';
+          s += '<text x="'+(bx1-6)+'" y="'+(y+15)+'" text-anchor="end" font-size="11" font-weight="700" font-family="var(--mono)" fill="'+(ppt?'var(--card)':'var(--ink)')+'">'+(ppt?'✓ 沉淀析出':'未沉淀')+' · Q='+qVal.toExponential(1)+'</text>';
+        });
+
+        svg.innerHTML = s;
+        foot.innerHTML = '<strong>为什么 Ksp 最大的 AgCl 反而最先沉淀？</strong>因为 <code>AgCl</code> 为 $1:1$ 型（无需开平方根），临界 $[\\mathrm{Ag^+}] = 1.8\\times 10^{-8}\\text{ M}$ 远低于需开方的 <code>Ag₂CrO₄</code>（$2.4\\times 10^{-6}\\text{ M}$）与 <code>Ag₂CO₃</code>（$9.0\\times 10^{-6}\\text{ M}$）。';
+      } else {
+        const phLbl = document.getElementById('ksp-phv');
+        if(phLbl) phLbl.textContent = bufPH.toFixed(1);
+        const ksp = 1.6e-13, M = 89.0;
+        const poh = 14 - bufPH;
+        const oh = Math.pow(10, -poh);
+        const sMol = ksp / (oh * oh);
+        const sGL = sMol * M;
+        const logS = Math.log10(sMol);
+
+        // Left: Beaker showing OH- crowding & Mn(OH)2 solid pile
+        s += '<text x="148" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">缓冲 pH = '+bufPH.toFixed(1)+' 烧杯 · Mn(OH)₂(s)</text>';
+        s += '<path d="M56 44v178a10 10 0 0 0 10 10h164a10 10 0 0 0 10-10V44" fill="none" stroke="var(--ink-2)" stroke-width="2"/>';
+        s += '<rect x="59" y="64" width="178" height="165" rx="6" fill="var(--accent-soft)" opacity="0.4"/>';
+        // Solid height scales up with pH (higher pH = lower solubility = thicker precipitate)
+        const pileH = Math.round(12 + ((bufPH - 7)/5)*64);
+        s += '<rect x="61" y="'+(228-pileH)+'" width="174" height="'+pileH+'" rx="4" fill="var(--accent-tape)" stroke="var(--accent)" stroke-width="1.4"/>';
+        s += '<text x="148" y="'+(228-pileH/2+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">底部固体 Mn(OH)₂(s)</text>';
+        // OH- count grows with pH, Mn2+ count shrinks with pH
+        const nOH = Math.max(1, Math.min(9, Math.round((bufPH - 6.8)*1.7)));
+        const nMn = Math.max(1, Math.min(8, Math.round((12.2 - bufPH)*1.5)));
+        for(let i=0;i<nOH;i++){
+          const x = 76 + (i*29)%148, y = 80 + (i*23)%56;
+          s += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="var(--rose)" opacity="0.88"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" font-size="7" font-weight="700" fill="var(--card)">OH⁻</text>';
+        }
+        for(let i=0;i<nMn;i++){
+          const x = 84 + (i*37+17)%136, y = 104 + (i*19)%42;
+          s += '<circle cx="'+x+'" cy="'+y+'" r="8.5" fill="var(--accent2)" opacity="0.88"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" font-size="6.8" font-weight="700" fill="var(--card)">Mn²⁺</text>';
+        }
+        s += '<text x="148" y="250" text-anchor="middle" font-size="11" fill="var(--muted)">pH 越高 → 同离子 OH⁻ 越挤 → 固体越多</text>';
+
+        // Right: log10(S) vs pH plot (slope = -2)
+        const x0 = 330, x1 = 838, y0 = 216, y1 = 36;
+        const sx = p => x0 + ((p - 7)/5)*(x1 - x0);
+        const sy = ls => y0 - ((ls + 10)/12)*(y0 - y1); // logS from -10 to +2
+        s += '<text x="584" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">对数溶解度曲线：log₁₀ S = log₁₀ Ksp + 28 - 2·pH（斜率 = -2）</text>';
+        s += '<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="var(--ink-2)" stroke-width="1.4"/>';
+        s += '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="var(--ink-2)" stroke-width="1.4"/>';
+        [7,8,9,10,11,12].forEach(p => {
+          const x = sx(p).toFixed(1);
+          s += '<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+4)+'" stroke="var(--muted)"/><text x="'+x+'" y="'+(y0+18)+'" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">pH '+p+'</text>';
+        });
+        [-10,-7,-4,-1,2].forEach(ls => {
+          const y = sy(ls).toFixed(1);
+          s += '<line x1="'+(x0-4)+'" y1="'+y+'" x2="'+x0+'" y2="'+y+'" stroke="var(--muted)"/><text x="'+(x0-8)+'" y="'+(+y+3.5)+'" text-anchor="end" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">10^'+ls+'</text>';
+        });
+        // Line from pH 7 to 12
+        const ls7 = Math.log10(ksp / 1e-14), ls12 = Math.log10(ksp / 1e-4);
+        s += '<line x1="'+sx(7).toFixed(1)+'" y1="'+sy(ls7).toFixed(1)+'" x2="'+sx(12).toFixed(1)+'" y2="'+sy(ls12).toFixed(1)+'" stroke="var(--accent2)" stroke-width="2.8"/>';
+        // 3 Homework anchors
+        [[7.0,'(a)'],[9.5,'(b)'],[11.8,'(c)']].forEach(([ap, tag]) => {
+          const als = Math.log10(ksp / Math.pow(10, -2*(14-ap)));
+          s += '<circle cx="'+sx(ap).toFixed(1)+'" cy="'+sy(als).toFixed(1)+'" r="4.5" fill="var(--card)" stroke="var(--ok)" stroke-width="2"/>';
+          s += '<text x="'+(sx(ap)+8).toFixed(1)+'" y="'+(sy(als)-6).toFixed(1)+'" font-size="10.5" font-weight="600" fill="var(--ok)">'+tag+'</text>';
+        });
+        // Current marker
+        const cx = sx(bufPH), cy = sy(logS);
+        s += '<line x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+cx.toFixed(1)+'" y2="'+y0+'" stroke="var(--accent)" stroke-dasharray="3 3"/>';
+        s += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>';
+        // Readout badge
+        s += '<rect x="626" y="42" width="204" height="72" rx="3" fill="var(--paper)" stroke="var(--rule-2)" stroke-dasharray="4 3"/>';
+        s += '<text x="728" y="61" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">[OH⁻] = '+oh.toExponential(2)+' M</text>';
+        s += '<text x="728" y="83" text-anchor="middle" font-size="13.5" font-weight="700" font-family="var(--mono)" fill="var(--accent)">S = '+sMol.toExponential(2)+' M</text>';
+        s += '<text x="728" y="102" text-anchor="middle" font-size="12" font-family="var(--mono)" fill="var(--accent2)">= '+sGL.toExponential(2)+' g/L</text>';
+
+        svg.innerHTML = s;
+        foot.innerHTML = '<strong>致命陷阱警示（Q17.82）</strong>：因为缓冲液把 $[\\mathrm{OH^-}]$ 钉死为常数（$10^{-(14-\\mathrm{pH})}$），此时 $[\\mathrm{OH^-}] \\neq 2S$，<strong>严禁套用 $4S^3=K_{sp}$</strong>！pH 每升高 1 单位，$[\\mathrm{OH^-}]$ 增 10 倍，溶解度 $S=K_{sp}/[\\mathrm{OH^-}]^2$ 按平方反比暴跌 <strong>100 倍</strong>。';
+      }
+      renderMath(foot);
+    }
+
+    mBtns.forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.km;
+      mBtns.forEach(x => x.className = x === b ? 'btn' : 'btn ghost');
+      renderCtrl();
+      renderViz();
+    }));
+    renderCtrl();
+    renderViz();
+  })();
+
+  if(document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => renderMath(document.body));
+  else renderMath(document.body);
+  window.addEventListener('load', () => renderMath(document.body));
+})();
+</script>
+</body>
+</html>

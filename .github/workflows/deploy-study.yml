@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'finals-2027/**'
       - 'study/**'
       - 'deploy/study.caddy'
       - 'deploy/aggregate-study-stats.py'
