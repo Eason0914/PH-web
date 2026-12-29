@@ -1,6 +1,6 @@
 # 08 · AP Physics C: Mechanics 期末核心复习笔记
 
-> 适用对象：Eason（上海平和 10.7，AP Physics 1 = 5，已掌握代数基础）
+> 适用说明：代数基础简写，聚焦 AP Physics C: Mechanics 微积分建模与高危易错点。
 > 配套交互手帐：[08_AP_Physics_C_Mechanics_复习手帐.html](./08_AP_Physics_C_Mechanics_复习手帐.html) ｜ 返回总览：[期末复习总入口.md](../期末复习总入口.md)
 
 ---
@@ -12,7 +12,6 @@
 | **考试时间** | **2027-01-08（周五）09:00–10:30**（90 分钟，压轴最后一场，考完考周结束） |
 | **考场** | **Room 412** ⚠️ **换考场提醒（平时教室 413 → 考场 412）** |
 | **监考 / 权重** | 尹璐（任课监考）/ 吴元（副监考），27 人参考 ｜ Final Exam 占 Semester 1 总评 **20%** |
-| **历史基线** | 1st MT `45/50`（中位 32.5），Midterm `100/100`（中位 83），3rd MT `49/50`（中位 43） |
 | **考前硬截止** | **2026-12-27（周日）20:00** 提交 `Weekly check of coursework - Week 17`（Momentum Chapter Review MCQ 18 题 + FRQ Q1&Q2，Q3 选做，老师注明为 **Final Review 第一部分**） |
 
 > **Week 17 提交前核查提醒（基于本地已写稿件）**
@@ -113,7 +112,7 @@ $$W = \int_{\vec{r}_i}^{\vec{r}_f} \vec{F}\cdot d\vec{r} = \int_{x_i}^{x_f} F_x\
 $$F_x(x) = -\frac{dU}{dx}, \qquad \Delta U = -W_c = -\int_{x_i}^{x_f} F_x(x)\,dx$$
 
 - **保守力判据**：任意闭合路径做功为零（$\oint \vec{F}\cdot d\vec{r} = 0$），或做功只与起止位置有关而与路径无关。
-- **非线性弹簧实战（直击 Eason 3rd MT 前错点）**：
+- **非线性弹簧实战（高频失分点）**：
   - 已知 $U_s(\Delta y) = \frac{1}{2}k(\Delta y)^3$，求悬挂物块 $m$ 静止平衡伸长量时，**严禁套 $k\Delta y = mg$**。先求导得弹力大小 $|F_s| = \left|-\frac{dU_s}{d(\Delta y)}\right| = \frac{3}{2}k(\Delta y)^2$，再令 $\frac{3}{2}k(\Delta y)^2 = mg \Rightarrow \Delta y = \sqrt{\frac{2mg}{3k}}$。
   - 已知压缩非线性弹簧所需**外力** $F_{\text{ext}}(x) = e^{kx}$，弹簧自身保守力为 $F_s(x) = -e^{kx}$，故 $\Delta U = -\int_0^D (-e^{kx})\,dx = \frac{1}{k}(e^{kD} - 1)$。注意两处负号抵消，压缩势能必为正值。
 
@@ -182,7 +181,7 @@ $$F_x(x) = -\frac{dU}{dx}, \qquad \Delta U = -W_c = -\int_{x_i}^{x_f} F_x(x)\,dx
 
 ---
 
-## 四、高频丢分红线与 Eason 个人易错档案
+## 四、高频丢分红线与典型错题档案
 
 全部条目均对应本学期真实作业、测验与讨论记录：
 
@@ -214,7 +213,7 @@ $$F_x(x) = -\frac{dU}{dx}, \qquad \Delta U = -W_c = -\int_{x_i}^{x_f} F_x(x)\,dx
 
 | 阶段 | 建议时段 | 核心任务 | 预计时长 |
 | :--- | :--- | :--- | :---: |
-| **Step 0（硬截止）** | **12/27（周日）晚 20:00 前** | 修正 W17 MCQ Q4（改为 C 36 J）与 FRQ Q1(a)(d) 过程，合并 PDF 提交 ManageBac | 20 min |
+| **Step 0（硬截止）** | **12/27（周日）晚 20:00 前** | 完成 W17 Momentum Review（重点复盘 MCQ Q4 两段碰撞损能与 FRQ Q1 冲量面积过程） | 20 min |
 | **Step 1（核心深化）** | **1/2 或 1/3（考前预热）** | 通读本笔记模块一 + 模块二，用交互手帐实操势能井 $U(x)$ 与碰撞质心舞台，重刷 `3.3/3.4 Quiz` 错点 | 1.5 h |
 | **Step 2（压轴专攻）** | **1/7（周四）下午无考空档** | ① 手推两类线性阻力 ODE ② 限时刷 2–3 道 Unit 3+4 综合 FRQ（碰撞+弹簧+斜面/抛体）③ 过一遍 5 大实验线性化模板 | 2.5 h |
 | **Step 3（考前速查）** | **1/8（周五）早 08:00–08:40** | 切换手帐至「考前速查卡」视图过公式口袋 + 9 条丢分红线，确认直奔 **Room 412（非 413）** | 30 min |

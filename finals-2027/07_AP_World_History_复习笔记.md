@@ -1,6 +1,6 @@
-# 07 · AP World History 期末复习笔记（2027 冬季）
+# 07 · AP World History 期末复习笔记（2026 冬季）
 
-> 配套交互手帐：[07_AP_World_History_复习手帐.html](file:///E:/MB资料/期末复习/07_AP_World_History_复习手帐.html) ｜ 分科入口卡：[07_AP_World_History.md](file:///E:/MB资料/期末复习/07_AP_World_History.md)
+> 配套交互手帐：[07_AP_World_History_复习手帐.html](./07_AP_World_History_复习手帐.html)
 
 ---
 
@@ -14,26 +14,25 @@
 
 ### 2. 精确考纲核实（截至 2026-12-26 ManageBac 全量同步）
 
-经逐一核对 `E:\MB资料\AP World History\` 全部 Files、Class Stream（6 条）与 Tasks（29 项），**ManageBac 目前暂无单独发布的 Final Exam 范围通知**（`[待考前向 James Lacey 确认]`）。根据本学期已授课件与期中后测评记录，教学内容明确划分如下：
+综合本学期全部课程 PPT、Class Stream 与作业测评，**ManageBac 目前暂无单独发布的 Final Exam 范围通知**（`[待考前向 James Lacey 确认]`）。根据本学期已授课件与期中后测评记录，教学内容明确划分如下：
 
 | 优先级 | 模块与时间跨度 | 对应课件（全部已核实） | 测评状态与备考定位 |
 | :--- | :--- | :--- | :--- |
 | **P0 最高危（未测新课）** | **Unit 6.1–6.3** Imperialism（1750–1900） | `6.1 Motives`、`6.2 State Expansion`、`6.3 Indigenous Responses`（Stream 刚补下） | **尚未考过任何 Quiz/SAQ/LEQ**，期末必出新题与材料题 |
-| **P1 核心重点（期中后）** | **Unit 5.5–5.9** 工业扩张与回应（1750–1900） | `5.5&8 Responses to Capitalism`、`5.6 Government's Role`、`5.7&9 Economic & Social Changes` | Quiz `1.8/2`、LEQ 原始 `4/5`（用 Lacey$ 补至 `5/5`），多国对比与经济体制最易混淆 |
-| **P1 核心重点（期中后）** | **Unit 4.4–4.7** 海权帝国深化（1450–1750）与 **Unit 5.1–5.4** 启蒙革命一工（1750–1900） | `4.4`、`4.5`、`4.6&7`、`5.1`、`5.2`、`5.3&4` | 4.4–4.7 Quiz `1.8/2`、Mini LEQ `4/4`，5.1–5.4 Quiz `2/2`、SAQ `3/3`，属期末核心主干 |
-| **P2 底座复核（防累积考）** | **Unit 1–4.3**（1200–1750） | `1&2.1–1&2.7`、`3.1–3.3`、`4.1&2`、`4.3` | 期中已拿 `52/52` 满分，只需速扫跨期因果与高频对比，防止期末考全学期累积 |
+| **P1 核心重点（期中后）** | **Unit 5.5–5.9** 工业扩张与回应（1750–1900） | `5.5&8 Responses to Capitalism`、`5.6 Government's Role`、`5.7&9 Economic & Social Changes` | 高频测评区，LEQ 提分主战场 |
+| **P1 核心重点（期中后）** | **Unit 4.4–4.7** 海权帝国深化（1450–1750）与 **Unit 5.1–5.4** 启蒙革命一工（1750–1900） | `4.4`、`4.5`、`4.6&7`、`5.1`、`5.2`、`5.3&4` | 期中后核心脉络，SAQ 与 LEQ 高频素材区 |
+| **P2 底座复核（防累积考）** | **Unit 1–4.3**（1200–1750） | `1&2.1–1&2.7`、`3.1–3.3`、`4.1&2`、`4.3` | 期中前已系统测评，只需速扫跨期因果与高频对比，防止期末累积考 |
 | **明确不考** | **Unit 6.4–6.8**、**Unit 7–9**（1900–Present）、**完整 DBQ** | 无对应课件发放，仅 10/16 做过一次 `Doc Analysis Practice U3` | 下学期进度，本学期未讲授，无需投入时间 |
 
 **考前需向 James Lacey 确认的两件事**：
 1. 期末是否偏重期中后（Unit 4.4–6.3）还是全学期累积（Unit 1–6.3）。
 2. 写作部分考查 SAQ、完整 LEQ 还是两类组合（期中 90 分钟结构为 `KMCQ 10 题 + APMCQ 15 题 + SAQ 选 2/3`，期中后连续两次考核了 LEQ）。
 
-### 3. Eason 历史表现诊断与建议复习时长（总计约 4.5 小时）
-- **核心优势**：Midterm `52/52`（KMCQ `10/10` + APMCQ `30/30` + SAQ `12/12`），史观清晰，材料解读准确率极高。
+### 3. 提分重点诊断与建议复习时长（总计约 4.5 小时）
 - **三个真实失分信号（来自 ManageBac 成绩与评语）**：
-  1. **LEQ 论证完整度（12/15 LEQ 原始分 `4/5`）**：距离原始满分差 1 分，通常卡在 Counterargument / Complexity 展开不足，或 Analysis 未显式扣回 Extent 程度判断。
+  1. **LEQ 论证完整度（突破 Complexity）**：失分往往卡在 Counterargument / Complexity 展开不足，或 Analysis 未显式扣回 Extent 程度判断。
   2. **SAQ 机制链条与命名史实密度（10/14 SAQ B/C 各得 `0.5/1`）**：老师明确指出只写大概念（如「feudalism 分权」「蒙古宗教宽容」）会扣半分，必须落地到具体族群/地区与因果机制（如贵族养兵使国王依赖其军力、Ilkhanate 容忍波斯穆斯林信 Islam 以降低反抗）。
-  3. **多国/多制度细节辨析（Quiz 4.4–7 与 Quiz 5.5–9 均为 `1.8/2`）**：4.4–4.7 强迫劳动形态区分、5.6 五国政府现代化成败归因、5.7–5.9 资本主义金融工具与改良法案年份容易记串。
+  3. **多国/多制度细节辨析（Unit 4.4–5.9）**：4.4–4.7 强迫劳动形态区分、5.6 五国政府现代化成败归因、5.7–5.9 资本主义金融工具与改良法案年份容易记串。
 - **建议复习节奏（4.5 小时）**：Unit 6.1–6.3 精读建框架（1.2h）→ Unit 5.5–5.9 五国对比与制度辨析（1.0h）→ Unit 4.4–4.7 + 5.1–5.4 核心脉络与易错词复核（0.8h）→ SAQ TEA 与 LEQ 提纲实战演练（1.0h）→ Unit 1–4.3 跨期快扫与考前证据表抽背（0.5h）。
 
 ---
@@ -242,7 +241,7 @@ Afro-Eurasia 商网联通 + Pax Mongolica
 
 ## 七、期中底座速通整合：Unit 1–4.3 防累积考胶囊（1200–1750）
 
-> 本部分已在期中拿到 `52/52` 满分，若期末不累积考可跳过，若累积考只需 20 分钟速查下表锚点即可：
+> 期中前已覆盖此区间，若期末不累积考可跳过，若累积考只需 20 分钟速查下表锚点即可：
 
 - **Unit 1&2 区域锚点（1200–1450）**：
   - **East Asia**：Song China（960–1279）科举制 + Neo-Confucianism + 缠足 + 纸币/大运河/占城稻（Champa rice 两熟促人口猛增）+ 指南针火药印刷福船（junks）→ 禅宗入日成 Zen。Ming（1368–1644）郑和（1405–1433）国家资助朝贡航行（对比宋代私商贸易）。日本封建幕府武士。
@@ -262,7 +261,7 @@ Afro-Eurasia 商网联通 + Pax Mongolica
 
 ---
 
-## 八、写作提分手术台：SAQ 与 LEQ 高分模板与 Eason 纠偏
+## 八、写作提分手术台：SAQ 与 LEQ 高分模板与纠偏
 
 ### 1. SAQ 强制 TEA 结构（直击 10/14 失分点）
 每个小问写 3 句即可，严格对应 **T-E-A**，绝不泛泛而谈：
@@ -270,11 +269,11 @@ Afro-Eurasia 商网联通 + Pax Mongolica
 - **E（Evidence）**：讲清该史实的**具体运作机制**（带人名/地名/年份/制度名）。
 - **A（Analysis）**：用 `Because` / `which led to` / `demonstrating that` 闭合因果，直接回扣题干核心动词。
 
-**Eason 真实扣分纠偏示范（对比 10/14 老师评语）**：
+**典型扣分纠偏示范（对齐课堂评语）**：
 - ❌ 泛化写法（0.5/1）：*Mongol rulers practiced religious tolerance, allowing conquered peoples to keep their religion.*
 - ✅ 满分 TEA（1/1）：*One way Mongol rulers administered conquered populations between 1200 and 1450 was through religious toleration. For example, rulers of the Ilkhanate in Persia allowed Muslim subjects to continue practicing Islam and employed Persian bureaucrats in local administration. Because conquered populations did not face forced religious conversion, this policy reduced resistance and helped maintain political stability across the empire.*
 
-### 2. LEQ 5 分满格模板（对齐 James Lacey 两份 Workshop PPT，攻克 12/15 `4/5` 原始分）
+### 2. LEQ 5 分满格模板（对齐 James Lacey 两份 Workshop PPT）
 James Lacey 的 5 分 LEQ 核心结构（建议考场配时：审题列纲 5m + 写作 32m + 复核 3m）：
 1. **第一段 · Contextualization（3–4 句）+ Thesis（1–2 句）**：
    - **Contextualization**：明确写本时期**之前**铺垫出该议题的大背景（例如写 1750–1900 工业化影响，先铺 1450–1750 重商主义殖民资本积累 + 英国农业革命与圈地运动）。

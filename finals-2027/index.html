@@ -117,6 +117,7 @@ button { border: 0; padding: 0; background: none; color: inherit; font: inherit;
 main { padding: 0 var(--edge) 20px; min-width: 0; max-width: 1680px; margin: 0 auto; }
 .view { display: none; min-width: 0; max-width: 100%; }
 .view.is-active { display: block; animation: enter 320ms var(--ease); }
+.site-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; line-height: 1.45; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 .mast { min-height: 112px; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 h1 { font: 900 clamp(46px, 4.6vw, 68px)/1 var(--head); letter-spacing: -.03em; white-space: nowrap; }
@@ -134,7 +135,7 @@ h1 { font: 900 clamp(46px, 4.6vw, 68px)/1 var(--head); letter-spacing: -.03em; w
 
 /* 色域墙，每块高度等于该科节数 */
 .wall {
-  --u: clamp(25px, calc((100svh - 522px) / 8), 56px);
+  --u: clamp(24px, calc((100svh - 566px) / 8), 54px);
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px;
 }
 .day { min-width: 0; max-width: 100%; }
@@ -473,6 +474,7 @@ h1 { font: 900 clamp(46px, 4.6vw, 68px)/1 var(--head); letter-spacing: -.03em; w
     </div>
     <div class="cal" id="cal"></div>
   </section>
+  <p class="site-note">说明：考场号、分班进度与复习计划为整理者个人课表版本，请以各自考表与任课老师通知为准</p>
 </main>
 
 <nav class="tabs" aria-label="底部导航">
@@ -598,7 +600,7 @@ const PLAN_DAYS = [
     date: "2026-12-27", short: "12/27", wk: "周日",
     tasks: [
       { id: "d27-1", time: "09:00", subjectId: "general", category: "hum", relocated: false, kind: "deadline", title: "定稿并提交 Seminar IRR", href: "./reader.html?doc=" + encodeURIComponent("期末复习总计划.md") },
-      { id: "d27-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "deadline", title: "改 W17 Q4→C 36J 并提交" },
+      { id: "d27-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "deadline", title: "完成物理 W17 动量复习并提交" },
       { id: "d27-3", time: "15:00", subjectId: "chem", category: "stem", relocated: false, kind: "deadline", title: "刷化学期末复习卷并涂卡" },
       { id: "d27-4", time: "19:30", subjectId: "general", category: "all", relocated: false, kind: "prep", title: "列周一向 4 老师确认清单" }
     ]

@@ -6,7 +6,6 @@
 - **考场与提醒**：**Room 417**（换考场提醒：平时教室 412 调整至考场 417）
 - **监考老师**：杨九如（任课监考）/ 彭艳东（副监考），考场 29 人
 - **总评权重**：Final Exam 占学期总评 **25%**（核实自 `1. Limits and continuity (1).pptx` 第 3 页。另 Midterm 15%、Monthly Exams 20%、Homework 15%、Tests/Quizzes/Projects 10%、Class performance 10%、Attendance 5%）
-- **历史基线**：Midterm `100/100`，1st Assessment `100/100`，Test `100/100`，Homework `99/100`
 - **题型与计算器规定**：`[UNVERIFIED]` ManageBac 暂无期末考纲公告，卷面题型比例、是否划分 No-Calculator 与 Calculator 两部分、TI-Nspire CX II CAS 允许范围及小数保留位数（AP 通用 3 位小数，课堂板书曾出现 6 位）均需考前向杨老师确认。参考期中模拟卷结构为 MCQ + FRQ，含表格、图像与隐函数综合题
 
 ---
@@ -194,15 +193,15 @@ $$\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f(v(x))\cdot v'(x) - f(u(x))\cdot u'
 
 ---
 
-## 四、高频易错红线与 Eason 个人薄弱点
+## 四、高频易错红线与典型失分点
 
-> 综合个人档案（`academic-profile.md`）、12 月月考批改丢分记录（`月考复习.docx`）与 12 月最新积分课件红笔强调：
+> 综合 12 月月考高频扣分点（`月考复习.docx`）与 12 月最新积分课件红笔强调：
 
 1. **复合函数看图求极限误判 DNE**（个人记录）：遇到 $f(g(x))$ 先追踪内层 $g(x)$ 从哪一侧逼近 $b$，再取外层对应单侧极限
 2. **用 FTC 求 Total Area 忘记分段取绝对值**（个人记录）：跨越 $x$ 轴的曲线必须先解零点，把负区段积分取反后累加
 3. **混淆 Critical Point 与 Stationary Point**（个人记录）：Critical point 包含 $f'$ 不存在处（尖角/垂直切线），Stationary point 仅含 $f'=0$
-4. **Optimization 只算 $f'=0$ 漏写 Domain 与极值证明**（月考实测丢分）：如 $y=\sqrt{x}$ 到 $(3/2,0)$ 最近距离、槽角 $\theta$ 最大体积两题均因未写 Domain 或未用 sign chart / 二阶导证明最值被扣分
-5. **Related Rates 链式求导、消元与单位失误**（月考实测丢分）：
+4. **Optimization 只算 $f'=0$ 漏写 Domain 与极值证明**（月考高频丢分）：如 $y=\sqrt{x}$ 到 $(3/2,0)$ 最近距离、槽角 $\theta$ 最大体积两题均因未写 Domain 或未用 sign chart / 二阶导证明最值被扣分
+5. **Related Rates 链式求导、消元与单位失误**（月考高频丢分）：
    - $\frac{d}{dt}(\sin\theta)=\cos\theta\cdot\frac{d\theta}{dt}$（曾误写成 $\sin\theta\cdot\frac{d\theta}{dt}$）
    - 15 ft 三角槽先用相似消去宽度再求导，答案写长度速率 $\text{ft/min}$ 而非 $\text{ft}^3/\text{min}$
    - $\text{cm}^3$ 与 $\text{m}$ 先换算统一，流出速率 $dV/dt$ 必带负号
@@ -217,7 +216,7 @@ $$\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f(v(x))\cdot v'(x) - f(u(x))\cdot u'
 
 ## 五、考前复习优先级、时长建议与自检清单
 
-### 建议复习优先级与时长分配（共约 3.5–4 小时，匹配满分基线）
+### 建议复习优先级与时长分配（共约 3.5–4 小时）
 
 1. **高优（约 1.5 小时）· Unit 6B & 6C 最新积分技巧**：刷通 `7.4 Integration by partial fraction(1).docx` 全部 12 题（练长除法 + 系数补偿）与 `Indefinite Integral2(1).pptx` 中的 Tabular IBP、循环 IBP、AP 2008 #5c 与 2015 #5d，快速过一遍 `7.2` 末尾三角代换与定积分换元换限
 2. **高优（约 1 小时）· Unit 6A 定积分与 FTC 综合 FRQ**：重点演练累积函数 $g(x)=\int_a^x f(t)\,dt$ 图像分析、Total Area 零点分段、不等宽表格梯形和与 Average Value

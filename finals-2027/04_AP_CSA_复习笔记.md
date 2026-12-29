@@ -5,12 +5,11 @@
 - **考试时间**：2027-01-05（周二）12:30–14:00（90 分钟，与上午高一语文结束间隔 2 小时）
 - **考场**：**Room 409**（换考场提醒：平时教室 414 调整至 **409**）
 - **监考**：吴元（任课监考）/ 周昭（副监考），参考人数 25 人
-- **个人基线**：Midterm `91/100`（中位数 73，MCQ 错第 4、6、8 题），First Assessment `96.36/100`，Quiz 1 `19/19`，近期 `ScopeAndThis 13/14`，`PassReturnValues 13/16`，`FRQ Class Creation 8/9`，`Array Creation Lab 9/10`，`ScoreBoard Lab 10/10`
 - **复习优先级与建议总时长（约 3.5 小时）**：
   1. **P0（90 分钟）**：Unit 3（`static` vs `final`、`private` 同类互访、Pass-by-Value 内存模型、`this` 与作用域遮蔽）+ Unit 4 1D Array 核心算法手写与追踪（`WeatherStats` / `ArrayTransformer` / `Sound` 同类题）
   2. **P1（60 分钟）**：Unit 2 期中后新内容（`for` 循环计数、嵌套循环行列与三角形、`break` vs `return`、String 滑窗遍历）+ 12/24 新上传的 Unit 4.3 `2D Array` 与 Unit 4.5 `ArrayList` 核心操作与漏删坑
   3. **P2（40 分钟）**：Unit 1 高频细碎坑速扫（整型除法与强转位置、`+=` 与拼接、`Math.random()` 边界、`void` 与 `null`）+ 纸笔限时手写 2 道短 FRQ（无 IDE 补全，专练括号与分号零笔误）
-  4. **考前 20 分钟（1/5 午休后）**：只刷本文第四节「高频报错红线 + Eason 错题复盘」与第五节「FRQ 自检清单」
+  4. **考前 20 分钟（1/5 午休后）**：只刷本文第四节「高频报错红线 + 典型错题复盘」与第五节「FRQ 自检清单」
 
 ---
 
@@ -307,7 +306,7 @@
 
 ---
 
-## 四、高频报错红线与 Eason 真实错题复盘
+## 四、高频报错红线与典型错题复盘
 
 ### 1. 三类报错速查红线
 
@@ -324,19 +323,19 @@
 | **运行期** | `ArithmeticException` | 整数除以 0 或对 0 取余（注意：`double` 除以 `0.0` 得 `Infinity`/`NaN`，不抛该异常） |
 | **运行期** | `ConcurrentModificationException` | 在增强型 `for-each` 循环体中调用 `list.add(...)` 或 `list.remove(...)` |
 
-### 2. Eason 本学期真实错题与扣分复盘（逐条清零）
+### 2. 本学期高频错题与扣分复盘（逐条清零）
 
 | 来源与成绩 | 当时的错误写法 / 误选 | 根因诊断与考场修正铁律 |
 | :--- | :--- | :--- |
-| **`PassReturnValues` Q1** (13/16) | 看到 `private static String maxWord` 误选「初始化后值不能修改」 | **混淆 `static` 与 `final`**：`static` 只表示全类唯一一份，值随时可改，`final` 才禁止重新赋值 |
-| **`PassReturnValues` Q6** (13/16) | `BoolTest.isGreater(BoolTest other)` 漏选 `other.one`，只选 `other.getOne()` | **误把 `private` 当对象级权限**：同类源码内任何方法可直接访问同类另一对象的 `private` 字段 |
-| **`PassReturnValues` Q14** (13/16) | 认为 `doSomething(aThing, amt)` 会同时把外部 `amt` 加 1 | **忽略基本类型 Pass-by-Value**：`item.increment()` 改堆对象生效，`value++` 只改栈帧副本，返回即销毁 |
+| **`PassReturnValues` Q1** | 看到 `private static String maxWord` 误选「初始化后值不能修改」 | **混淆 `static` 与 `final`**：`static` 只表示全类唯一一份，值随时可改，`final` 才禁止重新赋值 |
+| **`PassReturnValues` Q6** | `BoolTest.isGreater(BoolTest other)` 漏选 `other.one`，只选 `other.getOne()` | **误把 `private` 当对象级权限**：同类源码内任何方法可直接访问同类另一对象的 `private` 字段 |
+| **`PassReturnValues` Q14** | 认为 `doSomething(aThing, amt)` 会同时把外部 `amt` 加 1 | **忽略基本类型 Pass-by-Value**：`item.increment()` 改堆对象生效，`value++` 只改栈帧副本，返回即销毁 |
 | **`Constructor_Methods` Q6** | 试图把 `void raisePrice` 改返回 `double` 而不是写 `price += amount;` | Mutator 必须真正更新实例变量，仅仅 `return price + amount;` 不会保存新价格 |
 | **`Constructor_Methods` Q11** | 以为 `changer(String x, int y)` 会改变调用者的 `s` 和 `n` | `String` 不可变，形参 `x = x + "peace"` 只改本地引用副本，原 `s` 仍是 `"world"` |
 | **`Constructor_Methods` Q14 / Q17** | 漏看重载构造器偏移 `low` 到 `low + size - 1`，FRQ 构造器漏写 `public` | 读题圈出前置条件与边界公式，类头/构造器/公开方法头强制核对 `public` |
-| **`Code Lab: Array Creation`** (9/10) | `ran[i] = (int)(Math.random() * 10);`（生成 `0–9` 而非 `1–9`） | 先算个数 `max - min + 1 = 9`，再加起点 `+ 1`：`(int)(Math.random() * 9) + 1` |
-| **`FRQ: GameSpinner`** (8/9) | 写了 `if rand == 0` 漏括号、`(int)Math.random() * sector + 1` 缺括号、把状态更新塞进 `currentRun()` | `if (...)` 必须带括号，`Math.random()` 乘积必须整体括起来，accessor（getter）**绝不能带修改状态的副作用** |
-| **`FRQ: Sound`** (12/22 提交图) | `limitAmplitude` 末尾在 `return valueChanged;` 前多打了一个 `}` | 手写方法每写完一对 `{ }` 立刻缩进对齐，交卷前从下往上数花括号配对 |
+| **`Code Lab: Array Creation`** | `ran[i] = (int)(Math.random() * 10);`（生成 `0–9` 而非 `1–9`） | 先算个数 `max - min + 1 = 9`，再加起点 `+ 1`：`(int)(Math.random() * 9) + 1` |
+| **`FRQ: GameSpinner`** | 写了 `if rand == 0` 漏括号、`(int)Math.random() * sector + 1` 缺括号、把状态更新塞进 `currentRun()` | `if (...)` 必须带括号，`Math.random()` 乘积必须整体括起来，accessor（getter）**绝不能带修改状态的副作用** |
+| **`FRQ: Sound`** | `limitAmplitude` 末尾在 `return valueChanged;` 前多打了一个 `}` | 手写方法每写完一对 `{ }` 立刻缩进对齐，交卷前从下往上数花括号配对 |
 | **期中前老坑防复发** | `str += str + 0 + 8`、`double num = 9 / 4;`、`void` 塞进 `println`、交换缺 `temp`、`if` 顺序截断 | 代码追踪题**一律在草稿纸画变量状态表**，绝不靠心算跳步 |
 
 ---

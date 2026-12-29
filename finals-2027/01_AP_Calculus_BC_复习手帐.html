@@ -1327,19 +1327,19 @@ body.mode-ref .ref-view{display:block}
         <div class="beat-body">
           <div class="clinic-grid">
             <div class="clinic-card">
-              <div class="clinic-hd">Optimization 过程漏项<span>月考实测丢分</span></div>
+              <div class="clinic-hd">Optimization 过程漏项<span>月考高频丢分</span></div>
               <div class="clinic-row bad"><strong>病灶</strong>：求 $y=\sqrt{x}$ 到 $(3/2,0)$ 最近距离或槽角 $\theta$ 最大体积时，解出 $f'=0$ 直接写答案。</div>
               <div class="clinic-row good"><strong>处方</strong>：强制写齐三件套：① 消元成单变量函数 ② 明确 <strong>Domain</strong>（如 $0<\theta<\frac{\pi}{2}$）③ 用 sign chart / 二阶导 / 端点比较<strong>证明</strong>全局最值。</div>
             </div>
 
             <div class="clinic-card">
-              <div class="clinic-hd">三角槽求导与单位混用<span>月考实测丢分</span></div>
+              <div class="clinic-hd">三角槽求导与单位混用<span>月考高频丢分</span></div>
               <div class="clinic-row bad"><strong>病灶</strong>：对 $\sin\theta$ 求导误写成 $\sin\theta\cdot\frac{d\theta}{dt}$，$800\text{ cm}^3/\text{s}$ 与米混算，15 ft 槽未消宽且写错单位。</div>
               <div class="clinic-row good"><strong>处方</strong>：$\frac{d}{dt}(\sin\theta)=\cos\theta\cdot\theta'$，动笔前统一 $\text{m}$ 与 $\text{cm}$，锥/槽先用相似消元再求导，水深速率单位是 $\text{ft/min}$。</div>
             </div>
 
             <div class="clinic-card">
-              <div class="clinic-hd">半球碗符号与半径率<span>月考实测丢分</span></div>
+              <div class="clinic-hd">半球碗符号与半径率<span>月考高频丢分</span></div>
               <div class="clinic-row bad"><strong>病灶</strong>：流出速率漏负号，水面半径 $r$ 的变化率关系未建立导致卡壳。</div>
               <div class="clinic-row good"><strong>处方</strong>：流出/缩短必带负号 $dV/dt = -6$，展开 $V=\pi Ry^2-\frac{\pi}{3}y^3$ 求 $y'$，再对 $r^2=2Ry-y^2$ 隐式求导得 $r'$。</div>
             </div>
@@ -1384,9 +1384,9 @@ body.mode-ref .ref-view{display:block}
         <div class="master-summary">核心：复合函数极限看内层逼近方向，隐函数二阶导必代回 y'，反函数求导先换坐标 f(b)=a。</div>
 
         <div class="beat-body">
-          <!-- Productive Failure #2: Eason's #1 Personal Pitfall -->
+          <!-- Productive Failure #2: High-Frequency Pitfall -->
           <div class="pf-hook" id="pf2">
-            <div class="pf-tag">10 秒直觉纸条 · 个人档案 1 号高频坑</div>
+            <div class="pf-tag">10 秒直觉纸条 · 复合极限 1 号高频坑</div>
             <p class="pf-q">看图求 $\lim_{x\to 2} f(g(x))$：已知 $x\to 2$ 时 $g(x)$ 从两侧都<strong>严格小于 $3$ 地逼近 $3$</strong>（即 $g(x)\to 3^-$），而 $f$ 在 $x=3$ 处有跳跃间断，满足 $\lim_{u\to 3^-} f(u) = 5$、$\lim_{u\to 3^+} f(u) = 1$。该复合极限等于？</p>
             <div class="pf-opts">
               <button class="pf-opt" type="button">DNE（因为 $f$ 在 $3$ 处左右极限不等）</button>
@@ -1558,7 +1558,7 @@ body.mode-ref .ref-view{display:block}
       </div>
 
       <div class="ref-card">
-        <h3>5. Eason 个人易错红线<span>PERSONAL TRAPS</span></h3>
+        <h3>5. 考前高频易错红线<span>HIGH-RISK TRAPS</span></h3>
         <ul>
           <li><strong>复合极限看图</strong>：$g(x)$ 单侧逼近 $b^-$ 时只查 $f$ 在 $b^-$ 的单侧极限，别直接写 DNE。</li>
           <li><strong>Total Area</strong>：用 FTC 前先找被积函数零点，负区段取反相加。</li>

@@ -1028,7 +1028,7 @@ body.mode-ref .ref-view{display:block}
         </div>
 
         <details class="fold">
-          <summary>展开折页：GameSpinner FRQ 完整修正代码（对照 11/24 失分点） <span class="fold-meta">8/9 → 9/9</span></summary>
+          <summary>展开折页：GameSpinner FRQ 完整满分示范代码 <span class="fold-meta">FRQ 示范</span></summary>
           <div class="fold-in">
             <p>核心要点：随机数先乘 <code>sector</code> 再强转，<code>if (...)</code> 必须有圆括号，状态更新只在 <code>spin()</code> 完成，<code>currentRun()</code> 保持纯只读无副作用。</p>
 <pre><code><span class="kw">public class</span> <span class="ty">GameSpinner</span> {
@@ -1312,7 +1312,7 @@ samples = trimmed;</code></pre>
       <div class="beat-hd">
         <div class="beat-title-wrap">
           <span class="beat-idx">05.</span>
-          <h2>Eason 真实错题诊所、代码追踪回忆卡与 FRQ 自检清单</h2>
+          <h2>高频错题诊所、代码追踪回忆卡与 FRQ 自检清单</h2>
         </div>
         <button class="master-btn" type="button">盖章 · 已掌握</button>
       </div>
@@ -1333,13 +1333,13 @@ samples = trimmed;</code></pre>
           </div>
 
           <div class="clinic-card">
-            <div class="clinic-hd">随机数公式漏 +1 变 0–9 <span>Array Creation Lab 9/10</span></div>
+            <div class="clinic-hd">随机数公式漏 +1 变 0–9 <span>Array Creation Lab 高频坑</span></div>
             <div class="clinic-row bad"><span class="clinic-tag">病灶</span>题目要求 1–9，写成了 <code>(int)(Math.random() * 10)</code> 实际生成 0–9</div>
             <div class="clinic-row good"><span class="clinic-tag">处方</span>口诀「乘个数 + 起点」：1–9 共 9 个数，写 <code>(int)(Math.random() * 9) + 1</code></div>
           </div>
 
           <div class="clinic-card">
-            <div class="clinic-hd">if 漏括号 &amp; Getter 藏副作用 <span>GameSpinner FRQ 8/9</span></div>
+            <div class="clinic-hd">if 漏括号 &amp; Getter 藏副作用 <span>GameSpinner FRQ 高频坑</span></div>
             <div class="clinic-row bad"><span class="clinic-tag">病灶</span>写了 <code>if rand == 0</code> 编译错，且在 <code>currentRun()</code> 里更新 <code>curRun</code></div>
             <div class="clinic-row good"><span class="clinic-tag">处方</span>条件永远包圆括号 <code>if (...)</code>。状态变更全放 mutator (<code>spin()</code>)，getter 严格只读</div>
           </div>
@@ -1351,7 +1351,7 @@ samples = trimmed;</code></pre>
           </div>
 
           <div class="clinic-card">
-            <div class="clinic-hd">手写方法末尾多打闭合花括号 <span>Sound FRQ 提交图</span></div>
+            <div class="clinic-hd">手写方法末尾多打闭合花括号 <span>Sound FRQ 手写坑</span></div>
             <div class="clinic-row bad"><span class="clinic-tag">病灶</span><code>limitAmplitude</code> 在 <code>return valueChanged;</code> 前多了一个 <code>}</code> 提前闭合方法</div>
             <div class="clinic-row good"><span class="clinic-tag">处方</span>写完方法立刻从底向上给每对 <code>{ }</code> 连线配对，确认 <code>return</code> 在方法大括号内</div>
           </div>
@@ -1555,7 +1555,7 @@ System.out.<span class="fn">println</span>(sum);</code></pre>
   <div class="ref-board">
     <div class="date-script">Quick Reference · AP Computer Science A (2027-01-05 · Room 409)</div>
     <h1 class="chapter-title" style="font-size:27px;margin:4px 0">考前 10 分钟速查卡片</h1>
-    <p style="margin:0;color:var(--muted);font-size:13.8px">只保留考纲边界、核心内存铁律、循环与数组公式及个人失分红线，点击顶栏「精读手帐」随时切回交互视图。</p>
+    <p style="margin:0;color:var(--muted);font-size:13.8px">只保留考纲边界、核心内存铁律、循环与数组公式及高频失分红线，点击顶栏「精读手帐」随时切回交互视图。</p>
     <div class="ref-grid">
       <div class="ref-card">
         <h3>考纲与 Quick Reference <span>2025–2026 CED</span></h3>
@@ -1591,7 +1591,7 @@ System.out.<span class="fn">println</span>(sum);</code></pre>
       </div>
 
       <div class="ref-card c2">
-        <h3>Eason 专属防丢分红线 <span>Past Mistakes</span></h3>
+        <h3>考前高频防丢分红线 <span>COMMON TRAPS</span></h3>
         <ul>
           <li>绝不再混淆 <code>static</code> 与 <code>final</code>（<code>PassReturnValues Q1</code>）</li>
           <li><code>doSomething(obj, intVal)</code> 只改 <code>obj</code> 堆状态，不改外部 <code>intVal</code>（<code>Q14</code>）</li>
@@ -1787,7 +1787,7 @@ System.out.<span class="fn">println</span>(sum);</code></pre>
   const ORG_DATA = [
     { desc:'期中已考，期末仍作为基础渗透所有追踪题与 FRQ。重点防整型除法、强转位置、+= 左结合与 Math.random() 边界。', eq:'(int)(Math.random() * (max - min + 1)) + min' },
     { desc:'期中只考到 while。for 循环计数、break 仅跳内层、嵌套循环三角形与 String 滑窗遍历均为期中后新增高频考点。', eq:'i <= s.length() - target.length()' },
-    { desc:'期中后最核心失分区（PassReturnValues 13/16，ScopeAndThis 13/14）。必吃透 static、private 同类互访、Pass-by-Value 与 this。', eq:'this.field = field; | other.privateField' },
+    { desc:'期中后最核心失分区（PassReturnValues、ScopeAndThis 高频考点）。必吃透 static、private 同类互访、Pass-by-Value 与 this。', eq:'this.field = field; | other.privateField' },
     { desc:'12 月连续 4 次密集练习（ScoreBoard / Sound / ArrayAccess）。必熟 8 大原地与重建算法模板，防越界与 for-each 误改。', eq:'while (i < a.length && a[i] == 0) i++;' },
     { desc:'12/24 刚刚上传课件，考前需向吴老师确认期末权重。重点抓 2D 行列维数、列主序下标与 ArrayList.remove() 漏删修法。', eq:'m.length / m[0].length | list.remove(i); i--;' },
     { desc:'2025–2026 新版 4-Unit CED 已永久删除 Inheritance（继承/多态）。本学期亦未上 File I/O、排序查找与递归专题。', eq:'No extends / super / charAt / do-while' }

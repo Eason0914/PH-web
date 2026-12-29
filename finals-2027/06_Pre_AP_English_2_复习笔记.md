@@ -9,7 +9,6 @@
 ### 1. 考务信息
 - **考试时间**：2027-01-06（周三）13:15–14:30（共 75 分钟，上午 AP Chemistry 结束后有 2h45m 午休）
 - **考场与监考**：Room 414（与平时教室一致），任课监考 Trystan Hopkins / 副监考 Timothy Vlieger
-- **个人基线诊断**：平时 CITR 章节小测稳定在 `9–10/10`（情节记忆扎实），Monthly 2 `48/49 (A)`，Holden Characterization PPT `40/40 (A)`。真实薄弱环节集中在三处：**Tone pop quiz (`15/20, C+`)**、早期 **Holden Analytical Paragraph (`17/20, B+`)**，以及 **Figurative language quiz (`36/40, A-`)** 中的细微术语辨析。
 
 ### 2. 官方考察范围（考什么 vs. 不考什么）
 - **唯一考查文本**：J.D. Salinger 的 ***The Catcher in the Rye***（全书 26 章）。
@@ -83,7 +82,7 @@
   - **L (Looks)**：外貌与肢体/衣着符号（6 英尺 2.5 英寸的身高与一侧白发反衬其心理年龄、反复戴上或藏进口袋的红猎帽）。
 - **人物类型定位**：Holden 是典型的 **Round Character**（多面、内在冲突强烈、自相矛盾），且具有微妙的 **Dynamic** 弧线（从试图静止一切、充当悬崖边的守望者，到第 25 章在旋转木马前接受孩子必须自己伸手抓金环）。
 
-### 5. Tone 精准词库补强（直击 Eason `15/20` 短板）
+### 5. Tone 精准词库补强
 核自 `Poster_Activity__1_.pdf`（七大类）、`Holden_Voice_Components.docx.pdf` 与 `tone_explanation.pdf`（DIDLS：Diction, Imagery, Details, Language, Syntax）。写作时**不要只反复写 negative / sad / angry**，直接换用下列精准 Tone 词：
 
 | 语气分组 | 高频精准 Tone 词 | 适用 Holden 场景与信号词 |
@@ -102,7 +101,7 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 3. **Loaded language（情绪负荷词）**：高频词 `"phony"`, `"crap"`, `"morons"` 将读者强行拉入他的偏见滤镜。
 4. **Stereotypes & Generalizations（以偏概全）**：动辄下全称判断（`"People never notice anything."`, `"People are always ruining things for you."`）。
 
-### 7. 修辞术语易混辨析（补强 `36/40` 小短板）
+### 7. 修辞术语易混辨析
 核自 `Figurative_Language_Student_Cheat_Sheet__1_.pdf`：
 - **Verbal Irony vs. Situational Irony vs. Dramatic Irony**：
   - Verbal = 口是心非（说反话，如 Holden 讽刺 Ackley `"You're a real prince"`）。
@@ -117,7 +116,7 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 
 ## 三、*The Catcher in the Rye* 背景素材与万能证据库
 
-> **核实声明**：本节全部小说引语均逐字核对本地原著文件 `E:\MB资料\Pre-AP English 2\Files\catcher_in_the_rye_pdf.pdf`（115 页版），标注对应章节与该 PDF 页码，确保零编造。
+> **核实声明**：本节全部小说引语均逐字核对课堂发放的 *The Catcher in the Rye*（115 页 PDF 版），标注对应章节与页码。
 
 ### 1. Introduction 背景素材盒（限 1–2 句自改，严禁整句照抄或剧透）
 核自课堂视频 `The_Catcher_in_the_Rye____Context___J.D._Salinger.mp4` 与 `SuperSummary_Study_Guide.pdf`（p. 6–7, 53）：
@@ -164,7 +163,7 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 
 ---
 
-## 四、写作诊所：弱句诊断与 Eason 真实草稿手术
+## 四、写作诊所：弱句诊断与典型草稿重构
 
 ### 诊所 1 · Plot Summary vs. Literary Argument
 - **弱（复述剧情）**：*Holden buys a red hunting hat in New York and wears it when he leaves Pencey, though he sometimes puts it in his pocket.*
@@ -176,7 +175,7 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 - **强 Theme Thesis**：*In The Catcher in the Rye, Salinger uses Holden's cynical diction, the recurring symbol of the red hunting hat, and his aborted attempts to call Jane Gallagher to suggest that using judgment as emotional armor deepens isolation rather than preventing hurt.*
 - **强 Characterization (STEAL) Thesis**：*In The Catcher in the Rye, Salinger uses Holden's defensive speech, haunted inner thoughts, and impulsive actions to characterize him as outwardly cynical yet deeply vulnerable, revealing how unresolved grief traps him between childhood innocence and adult reality.*
 
-### 诊所 3 · Eason 真实旧稿定向手术（取材自 `He thinks that the adult world is phony.docx`）
+### 诊所 3 · 典型分析段重构示范（Holden & Stradlater）
 - **原稿诊断**：
   > *"Holden is alienated because of his arrogance, he often criticize people and always think that everyone around him is phony, so he looks down on them. For example, he calls Stradlater a 'secret slob'"*
 - **四个高频失分病灶**：
@@ -190,7 +189,7 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 ### 诊所 4 · 完整 Theme 范例主体段解剖（核对 3–4 句 Explanation 比例）
 > **[P]** Salinger further develops the conflict between preserving innocence and accepting growth through the contrasting symbols of the rye field and the carousel's gold ring. **[E1]** Earlier in the novel, Holden tells Phoebe that he wants to "catch everybody if they start to go over the cliff" (Ch. 22), yet by the end he watches her reach for the gold ring and admits that "if they fall off they fall off, but it's bad if you say anything to them" (Ch. 25). **[E2-1]** In the earlier fantasy, the cliff acts as a metaphor for the sudden loss of childhood purity, casting Holden in an impossible role as a solitary protector. **[E2-2]** By contrast, his quiet acceptance at the carousel marks a clear tonal shift from anxious control to bittersweet restraint. **[E2-3]** Allowing children to reach for the gold ring implies that taking risks, and even failing, is an unavoidable part of maturing rather than a catastrophe he can prevent. **[L]** Through this symbolic progression, Salinger suggests that genuine love for the innocent requires letting them grow up instead of trying to freeze them in time.
 
-### 诊所 5 · Eason 语法与学术规范 4 条红线
+### 诊所 5 · 语法与学术规范 4 条红线
 1. **绝不写 Comma Splice**：两套主谓结构之间不能只放逗号，改用句号、并列连词（`, yet` / `, so`）或从属连词（`because` / `although`）。
 2. **全程 Literary Present Tense**：分析文本事件与作者手法一律用**一般现在时**（`Salinger portrays`, `Holden insists`, `he criticizes`），写完专门扫一遍 `he / Salinger / the symbol` 后的动词 `-s`。
 3. **短引语无缝嵌入**：永远不要让引号单独占一整句。像这样融进语法骨架：`Holden dismisses conventional storytelling as "all that David Copperfield kind of crap"`。
@@ -207,10 +206,10 @@ Holden 采用**回顾式有限第一人称（retrospective first-person limited 
 - [ ] **Evidence 准确度**：每段是否都有精准细节或无缝嵌入的短引语，无生造原话？
 - [ ] **Explanation 厚度**：数一数每个主体段的 Explanation 是否达到 **3–4 句**，且真的拆解了用词、语气、象征或矛盾，而非复述剧情？
 - [ ] **Link & Conclusion**：每段尾句是否回扣 Thesis？结论是否用新措辞综合升华，而非机械复制引言？
-- [ ] **Eason 专属排雷**：逐行扫除 **comma splice**、第三人称单数 `-s`、时态混用以及口语化评判。
+- [ ] **语法高频排雷**：逐行扫除 **comma splice**、第三人称单数 `-s`、时态混用以及口语化评判。
 
-### 给 Eason 的高效复习方案（总计约 2.5–3 小时）
+### 考前高效复习方案（总计约 2.5–3 小时）
 因平时小测 `9–10/10` 说明全书剧情已稳，考前不要重读整本书，集中火力攻克提分最快的 3 块：
-1. **40 min · 词库与术语补洞**：精背本文第二章的 **Tone 精准词表**（补 `15/20` 短板）与 **修辞易混辨析**（补 `36/40` 短板）。
+1. **40 min · 词库与术语补洞**：精背本文第二章的 **Tone 精准词表**与 **修辞易混辨析**。
 2. **40 min · 背熟 6–8 组万能短引语**：重点默写本文第三章表格里的**加粗短词组**（如 `"David Copperfield kind of crap"`, `"terrific liar"`, `"secret slob"`, `"back row"`, `"people shooting hat"`, `"where they go, the ducks"`, `"catch everybody"`, `"if they fall off they fall off"`），做到闭卷也能准确拼写并瞬间联想到对应 Theme 与 STEAL。
 3. **90 min · 实战限时演练（最关键）**：任选 SuperSummary p. 51 一道真题（如 *How does the symbolic meaning of Holden's red hunting hat change?* 或 *How does Salinger characterize Holden as both cynical and vulnerable?*），严格计时 **75 分钟** 手写或打字完成 1 篇完整 Essay，再用最后 **15 分钟** 按「考场 9 分钟审校清单」逐句红笔自改，专门检查 Explanation 是否写足 3–4 句与有无逗号拼接。
