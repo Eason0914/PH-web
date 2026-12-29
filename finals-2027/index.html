@@ -1,249 +1,956 @@
-﻿<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#FAF9F5"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#141413"><meta name="color-scheme" content="light dark"><title>2027 期末复习</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap"></noscript><style>
-:root{color-scheme:light;--paper:#FAF9F5;--surface:#F5F4ED;--strong:#E8E6DC;--ink:#141413;--ink2:#30302E;--muted:#5E5D59;--subtle:#87867F;--line:#DEDCD1;--line2:#C2C0B6;--terra:#A15A46;--serif:"Noto Serif SC",Georgia,"Songti SC",serif;--sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--max:1240px;--g:clamp(16px,4vw,48px);--ease:cubic-bezier(.23,1,.32,1)}:root[data-theme=dark]{color-scheme:dark;--paper:#141413;--surface:#20201D;--strong:#2D2D29;--ink:#FAF9F5;--ink2:#E5E2D9;--muted:#B7B4AC;--subtle:#96938B;--line:#3D3D3A;--line2:#65635D;--terra:#D28B72}*,*:before,*:after{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:clip}html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color 160ms var(--ease),color 160ms var(--ease)}a{color:inherit;text-decoration:none}button,a,[role=button]{touch-action:manipulation}button,[role=button]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button{border:0;padding:0;color:inherit;background:none;font:inherit;cursor:pointer}h1,h2,h3,p{margin:0}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.topbar-inner{max-width:var(--max);min-height:64px;margin:auto;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:600 18px/1 var(--serif);white-space:nowrap}.desktop-nav{display:flex;align-items:stretch;align-self:stretch;gap:22px}.nav-tab{position:relative;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;transition:color 160ms var(--ease)}.nav-tab.is-active{color:var(--ink);font-weight:600}.nav-tab.is-active:after{position:absolute;right:0;bottom:-1px;left:0;height:2px;background:var(--ink);content:""}.topbar-right{display:flex;align-items:center;gap:16px}.plan-link,.theme-btn{min-height:44px;display:inline-flex;align-items:center;font-size:13px}.plan-link{color:var(--muted);transition:color 160ms var(--ease)}.theme-btn{padding:0 10px;border:1px solid var(--line2);border-radius:4px;font-family:var(--mono);transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
-.main{max-width:var(--max);margin:auto;padding:48px var(--g) calc(80px + env(safe-area-inset-bottom,0px))}.view-panel{display:none}.view-panel.is-active{display:block}.page-head{padding-bottom:22px;border-bottom:1px solid var(--line)}.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px}.page-title{font:600 clamp(30px,4.2vw,48px)/1.18 var(--serif);letter-spacing:-.02em}.page-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px;color:var(--muted);font-size:13px}.page-meta span{white-space:nowrap}.filter-row{display:flex;align-items:center;gap:18px;padding:16px 0 24px;border-bottom:1px solid var(--line)}.filter-btn,.mode-btn{min-height:36px;padding:0 4px;color:var(--muted);font-size:14px;transition:color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}.filter-btn.is-active,.mode-btn.is-active{color:var(--ink);border-bottom:2px solid var(--ink)}.filter-btn .mono{margin-left:4px;font-size:13px}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding-top:24px}.p-card{min-width:0;display:grid;grid-template-columns:116px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color 160ms var(--ease),background-color 160ms var(--ease),transform 160ms var(--ease)}.p-card.is-hidden{display:none}.p-card.is-highlighted{border-color:var(--subj-color)}.p-swatch{min-height:184px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;background:var(--subj-color);color:var(--subj-on)}.p-no{font:600 30px/1 var(--mono)}.p-code{font:13px/1.35 var(--mono);overflow-wrap:anywhere}.p-body{min-width:0;padding:18px;display:flex;flex-direction:column}.p-title{font:600 21px/1.25 var(--serif);overflow-wrap:anywhere}.p-keywords{margin-top:9px;color:var(--muted);font-size:14px}.p-meta{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--muted);font:13px/1.4 var(--mono)}.room-change{color:var(--terra)}.progress-line{height:2px;margin-top:10px;background:var(--line)}.progress-line>span{display:block;height:100%;background:var(--subj-color)}.p-foot{margin-top:14px;display:flex}.open-btn{width:100%;min-height:46px;padding:0 16px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line2);border-radius:4px;color:var(--ink);font-size:15px;font-weight:600;transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}.open-btn-solid{min-height:46px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);border:1px solid var(--ink);border-radius:4px;color:var(--paper);font-size:15px;font-weight:600;white-space:nowrap;transition:opacity 160ms var(--ease),transform 160ms var(--ease)}.open-arrow{font-family:var(--mono);transition:transform 160ms var(--ease)}
-.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}.section-heading h1{font:600 clamp(28px,3.6vw,40px)/1.2 var(--serif)}.section-note{color:var(--muted);font-size:13px}.tt-desktop{display:grid;grid-template-columns:72px repeat(5,minmax(150px,1fr));margin-top:24px;border-top:1px solid var(--line);overflow-x:auto}.tt-axis,.tt-col{position:relative;min-height:470px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.tt-axis{color:var(--muted)}.tt-day-head{min-height:70px;padding:14px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.tt-corner{min-height:70px;padding:14px 10px;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.axis-t{position:absolute;left:10px;font:13px var(--mono);transform:translateY(-50%)}.axis-t.is-top{transform:translateY(4px)}.tt-rule{position:absolute;right:0;left:0;border-top:1px dashed var(--line)}.tt-break{position:absolute;top:174px;right:8px;left:8px;color:var(--subtle);font-size:13px}.tt-block{position:absolute;right:8px;left:8px;min-height:70px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:var(--surface);border:1px solid var(--subj-color);border-radius:4px;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}.tt-block.is-selected{background:var(--strong)}.tt-free{position:absolute;right:8px;bottom:8px;left:8px;color:var(--muted);font-size:13px}.tt-mobile{display:none;margin-top:20px}.tt-detail{margin-top:18px;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:2px solid var(--subj-color);border-bottom:1px solid var(--line)}.tt-detail-title{font:600 19px/1.3 var(--serif)}.tt-detail-meta{margin-top:4px;color:var(--muted);font:13px var(--mono)}.detail-actions{display:flex;flex-wrap:wrap;gap:12px}
-.plan-toolbar{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.plan-filters,.plan-modes{display:flex;flex-wrap:wrap;gap:16px}.plan-progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.plan-progress-track{width:120px;height:2px;background:var(--line)}.plan-progress-fill{display:block;height:100%;width:0;background:var(--ink)}.date-strip{display:flex;gap:6px;padding:18px 0;overflow-x:auto;scrollbar-width:thin}.date-btn{flex:0 0 96px;min-height:58px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;text-align:left;transition:border-color 160ms var(--ease),background-color 160ms var(--ease),transform 160ms var(--ease)}.date-btn.is-active{background:var(--strong);border-color:var(--ink)}.date-top{display:flex;justify-content:space-between;gap:6px;font:13px var(--mono)}.date-wk{margin-top:4px;color:var(--muted);font-size:13px}.plan-day{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.plan-day-head{padding:16px 0;display:flex;justify-content:space-between;gap:16px;font:600 18px var(--serif)}.plan-row{min-height:58px;padding:8px 0;display:grid;grid-template-columns:30px 100px minmax(0,1fr) 72px;align-items:center;gap:10px;border-top:1px solid var(--line)}.plan-row.is-done .plan-title{color:var(--subtle);text-decoration:line-through}.check{appearance:none;width:19px;height:19px;margin:0;flex:0 0 auto;border:1.5px solid var(--line2);border-radius:3px;background:var(--paper);cursor:pointer;position:relative;transition:background-color 140ms var(--ease),border-color 140ms var(--ease)}.check:checked{background:var(--ink);border-color:var(--ink)}.check:checked:after{content:"";position:absolute;left:5px;top:1.5px;width:5.5px;height:10px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(42deg)}.plan-time{color:var(--muted);font:13px var(--mono)}.plan-title{min-width:0;font-size:15px}.row-link{color:var(--muted);font-size:13px;text-align:right}.overview-matrix{display:none;padding-top:18px;overflow-x:auto}.overview-matrix.is-open{display:block}.ov-cols{min-width:1080px;display:grid;grid-template-columns:repeat(13,minmax(120px,1fr));gap:12px}.ov-day{min-height:180px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:4px}.ov-day-head{display:flex;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--line);font:13px var(--mono)}.ov-task{display:flex;gap:7px;padding-top:10px;font-size:13px}.mobile-tabbar{display:none}
-@media(hover:hover) and (pointer:fine){.nav-tab:hover,.plan-link:hover,.filter-btn:hover,.mode-btn:hover{color:var(--ink)}.theme-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}.p-card:hover{border-color:var(--ink)}.p-card:hover .open-btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}.p-card:hover .open-arrow{transform:translateX(3px)}.open-btn-solid:hover{opacity:.88}.open-btn-solid:hover .open-arrow{transform:translateX(3px)}.tt-block:hover,.date-btn:hover{border-color:var(--ink)}}.nav-tab:active,.theme-btn:active,.p-card:active,.open-btn-solid:active,.filter-btn:active,.mode-btn:active,.tt-block:active,.date-btn:active{transform:scale(.988)}
-@media(max-width:840px){.topbar-inner{gap:12px}.desktop-nav{gap:10px}.title-row{align-items:flex-start;flex-direction:column;gap:10px}.page-meta{justify-content:flex-start}.subject-grid{grid-template-columns:1fr}.p-swatch{min-height:176px}.tt-desktop{display:none}.tt-mobile{display:grid;gap:12px}.m-day{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px}.m-day-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.m-exam{width:100%;min-height:58px;padding:10px 0;display:grid;grid-template-columns:112px minmax(0,1fr) 55px;gap:8px;align-items:center;text-align:left;border-bottom:1px solid var(--line);border-top:2px solid var(--subj-color)}.m-exam strong{font:600 16px var(--serif)}.m-exam-room{text-align:right;font:13px var(--mono)}.m-day-note{padding-top:10px;color:var(--muted);font-size:13px}.tt-detail{align-items:flex-start;flex-direction:column}}@media(max-width:680px){.topbar-inner{min-height:58px;padding:0 16px}.brand{font-size:16px}.desktop-nav{display:none}.topbar-right{gap:8px}.plan-link{display:none}.main{padding:30px 16px calc(86px + env(safe-area-inset-bottom,0px))}.page-title{font-size:32px}.page-meta{display:grid;gap:4px}.filter-row{gap:14px;overflow-x:auto}.p-card{grid-template-columns:92px minmax(0,1fr)}.p-swatch{min-height:186px;padding:12px 10px}.p-no{font-size:26px}.p-body{padding:15px 14px 13px}.p-title{font-size:19px}.p-meta{padding-top:16px;font-size:13px}.plan-toolbar{align-items:flex-start;flex-direction:column}.plan-row{grid-template-columns:28px 82px minmax(0,1fr)}.row-link{grid-column:3;text-align:left}.mobile-tabbar{position:fixed;right:0;bottom:0;left:0;z-index:30;display:block;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--paper);border-top:1px solid var(--line)}.mobile-tabbar-grid{display:grid;grid-template-columns:repeat(3,1fr);min-height:56px}.m-tab{min-height:56px;color:var(--muted);font-size:14px;transition:color 160ms var(--ease),transform 160ms var(--ease)}.m-tab.is-active{color:var(--ink);font-weight:600}.m-tab.is-active:before{display:block;width:22px;height:2px;margin:0 auto 7px;background:var(--ink);content:""}.m-tab:active{transform:scale(.985)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style></head><body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="#notes">2027 期末复习</a><nav class="desktop-nav" aria-label="主视图切换"><button class="nav-tab is-active" type="button" data-tab="notes">笔记</button><button class="nav-tab" type="button" data-tab="timetable">考表</button><button class="nav-tab" type="button" data-tab="schedule">计划</button></nav><div class="topbar-right"><a class="plan-link" href="./reader.html?doc=%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E8%AE%A1%E5%88%92.md">总计划</a><button class="theme-btn" id="theme-btn" type="button" aria-label="切换明暗主题">夜间</button></div></div></header>
-<main class="main"><section class="view-panel is-active" id="panel-notes" aria-label="八科复习笔记"><header class="page-head"><div class="title-row"><h1 class="page-title">期末复习笔记</h1><div class="page-meta mono"><span id="countdown-line">计算中</span><span id="learned-total">已学 0/48 节</span></div></div></header><div class="filter-row" id="subject-filters" aria-label="学科筛选"></div><div class="subject-grid" id="subject-grid"></div><p class="section-note" style="margin-top:28px">1/4–1/8 统考周 · 快捷键 1 笔记 / 2 考表 / 3 计划</p></section>
-<section class="view-panel" id="panel-timetable" aria-label="五日考表"><div class="section-heading"><h1>五日考表</h1><span class="section-note mono">1/4–1/8 · 8 场</span></div><div class="tt-desktop" id="tt-desktop"></div><div class="tt-mobile" id="tt-mobile"></div><div class="tt-detail" id="tt-detail"></div></section>
-<section class="view-panel" id="panel-schedule" aria-label="十三日复习计划"><div class="section-heading"><h1>十三日复习计划</h1><a class="plan-link" href="./reader.html?doc=%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E8%AE%A1%E5%88%92.md">打开总计划 ↗</a></div><div class="plan-toolbar"><div class="plan-filters" id="plan-filters"></div><div class="plan-modes"><button class="mode-btn is-active" type="button" data-plan-mode="focus">单日</button><button class="mode-btn" type="button" data-plan-mode="overview">全览</button></div><div class="plan-progress"><span class="mono" id="plan-progress-label">0 / 0</span><span class="plan-progress-track"><span class="plan-progress-fill" id="plan-progress-fill"></span></span></div></div><div id="plan-focus-wrap"><div class="date-strip" id="date-strip" role="tablist" aria-label="选择日期"></div><div class="plan-day" id="plan-day"></div></div><div class="overview-matrix" id="overview-matrix"><div class="ov-cols" id="ov-cols"></div></div></section></main>
-<nav class="mobile-tabbar" aria-label="底部导航"><div class="mobile-tabbar-grid"><button class="m-tab is-active" type="button" data-tab="notes">笔记</button><button class="m-tab" type="button" data-tab="timetable">考表</button><button class="m-tab" type="button" data-tab="schedule">计划</button></div></nav>
-<script>(function(){"use strict";if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});const STORE_PREFIX="eason-winter-2027",THEME_KEY=STORE_PREFIX+":theme",PLAN_KEY=STORE_PREFIX+":plan:v1";
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#F0EEE9">
+<meta name="color-scheme" content="light dark">
+<title>2027 冬季期末</title>
+<meta name="description" content="八科手帐、五日考表与十三日复习计划">
+<script>
+(function () {
+  var t = "";
+  try { t = localStorage.getItem("eason-winter-2027:theme") || ""; } catch (e) {}
+  if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E5%85%AB%E7%A7%91%E6%89%8B%E5%B8%90%E4%BA%94%E6%97%A5%E8%80%83%E8%A1%A8%E5%A4%8D%E4%B9%A0%E8%AE%A1%E5%88%92%E9%AB%98%E4%B8%80%E6%94%BF%E6%B2%BB%E8%AF%AD%E6%96%87%E4%B8%8B%E5%8D%88%E6%97%A0%E6%9C%9F%E6%9C%AB%E5%86%AC%E5%AD%A3%E5%A4%A9%E5%B0%8F%E6%97%B6%E5%88%86&display=swap" media="print" onload="this.media='all'">
+<noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E5%85%AB%E7%A7%91%E6%89%8B%E5%B8%90%E4%BA%94%E6%97%A5%E8%80%83%E8%A1%A8%E5%A4%8D%E4%B9%A0%E8%AE%A1%E5%88%92%E9%AB%98%E4%B8%80%E6%94%BF%E6%B2%BB%E8%AF%AD%E6%96%87%E4%B8%8B%E5%8D%88%E6%97%A0%E6%9C%9F%E6%9C%AB%E5%86%AC%E5%AD%A3%E5%A4%A9%E5%B0%8F%E6%97%B6%E5%88%86&display=swap">
+</noscript>
+<style>
+/* 底色取 Pantone 11-4201 Cloud Dancer */
+:root {
+  color-scheme: light;
+  --paper: #F0EEE9;
+  --sheet: #FAF8F4;
+  --ink: #1B1916;
+  --soft: #5C574F;
+  --line: #D3CFC6;
+  --mark: #1B1916;
+  --on-mark: #F0EEE9;
+  --text: "Archivo", "Helvetica Neue", Arial, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --head: "Archivo", "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --edge: clamp(24px, 3vw, 48px);
+  --bar: 60px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171513;
+  --sheet: #211E1B;
+  --ink: #F0EEE9;
+  --soft: #B5AEA3;
+  --line: #3B3732;
+  --mark: #F0EEE9;
+  --on-mark: #171513;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+a, button, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.arw { width: 18px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform 240ms var(--ease); }
+.num { font-family: var(--head); font-stretch: 62%; font-weight: 800; line-height: .82; letter-spacing: -.01em; }
+
+/* 细条与小框要从底色里分得出来，墙面大色块仍用原色 */
+.dots i, .task { --fine: var(--c); }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .dots i:not(.is-done) { --fine: color-mix(in oklab, var(--c) 86%, #1B1916); }
+  [data-theme="dark"] :is(.dots i, .task) { --fine: color-mix(in oklab, var(--c) 70%, #FFF); }
+}
+.task.is-exam { --fine: var(--c); }
+[data-theme="dark"] .task.is-exam { --fine: var(--c); }
+
+/* 换考场标签，全站同一写法 */
+.room { white-space: nowrap; }
+.room.is-moved { padding: 0 7px; background: var(--mark); color: var(--on-mark); font-weight: 600; }
+.room.is-moved b { font-weight: 800; }
+
+/* 顶栏 */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: background-color 240ms var(--ease);
+}
+.bar-in {
+  height: var(--bar); padding: 0 var(--edge);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; white-space: nowrap; }
+.nav { display: flex; align-self: stretch; gap: 32px; }
+.nav button {
+  position: relative; min-width: 44px; display: inline-flex; align-items: center; gap: 8px;
+  color: var(--soft); font-size: 16px; transition: color 160ms var(--ease);
+}
+.nav kbd { font: 600 13px/1 var(--text); }
+.nav button::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 280ms var(--ease);
+}
+.nav button[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.nav button[aria-current="page"]::after { transform: scaleX(1); }
+.theme { justify-self: end; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: flex-end; gap: 9px; font-size: 15px; }
+.theme i { width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 50%; overflow: hidden; }
+.theme i::before { content: ""; display: block; width: 6px; height: 12px; background: currentColor; }
+
+/* 视图与刊头 */
+main { padding: 0 var(--edge) 20px; min-width: 0; max-width: 1680px; margin: 0 auto; }
+.view { display: none; min-width: 0; max-width: 100%; }
+.view.is-active { display: block; animation: enter 320ms var(--ease); }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+.mast { min-height: 112px; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+h1 { font: 900 clamp(46px, 4.6vw, 68px)/1 var(--head); letter-spacing: -.03em; white-space: nowrap; }
+.mast-side { display: flex; align-items: center; gap: 40px; min-width: 0; }
+.big { font-size: 44px; white-space: nowrap; }
+.big small { margin: 0 6px 0 3px; font: 600 15px/1 var(--text); font-stretch: 100%; letter-spacing: 0; }
+.big small:last-child { margin-right: 0; }
+.cap { display: block; margin-bottom: 9px; color: var(--soft); font-size: 14px; line-height: 1.2; }
+
+/* 联动色样，默认下一场，悬停哪科显示哪科 */
+.next { display: grid; grid-template-columns: 68px 176px 168px; align-items: center; gap: 16px; }
+.next-chip { width: 68px; height: 68px; padding: 9px; display: flex; align-items: flex-end; background: var(--c); color: var(--on); font-size: 36px; transition: background-color 260ms var(--ease), color 260ms var(--ease); }
+.next-name { display: block; font-weight: 700; font-size: 17px; line-height: 1.25; }
+.next-when { color: var(--soft); font-size: 14px; }
+
+/* 色域墙，每块高度等于该科节数 */
+.wall {
+  --u: clamp(25px, calc((100svh - 522px) / 8), 56px);
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px;
+}
+.day { min-width: 0; max-width: 100%; }
+.day-head { height: 40px; padding-top: 10px; display: flex; align-items: baseline; gap: 8px; border-top: 2px solid var(--ink); }
+.day-head .num { font-size: 27px; }
+.day-head span:last-child { font-size: 15px; }
+.pair { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 0; }
+.chip { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.field {
+  position: relative; height: calc(var(--u) * var(--n)); margin-top: calc(var(--u) * (8 - var(--n)) + 14px);
+  padding: 13px 12px 11px; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--c); color: var(--on);
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+.no { font-size: clamp(54px, 5.2vw, 88px); }
+.pan { font-size: 13px; line-height: 1.3; font-weight: 500; }
+.pan b { display: block; font-weight: 700; }
+.ticks { position: absolute; top: 0; right: 0; bottom: 0; width: 24px; display: flex; flex-direction: column-reverse; }
+.ticks i { flex: 1; display: grid; place-items: center; border-top: 1px solid var(--on); width: 9px; margin-left: 15px; }
+.ticks i:last-child { border-top-color: transparent; }
+.ticks i.is-done { background: var(--on); }
+.label { padding: 13px 8px 12px 0; min-width: 0; }
+.name { min-height: 2.36em; word-break: keep-all; text-wrap: balance; font: 800 clamp(17px, 1.42vw, 21px)/1.18 var(--head); font-stretch: 92%; letter-spacing: -.01em; }
+.kw { margin-top: 7px; color: var(--soft); font-size: 14px; line-height: 1.35; white-space: nowrap; word-spacing: -.1em; }
+.when { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 15px; line-height: 1.35; font-weight: 600; }
+.when .date { display: none; }
+.go { margin-right: 12px; }
+.go a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; white-space: nowrap; }
+.go-main { border-top: 2px solid var(--ink); font-weight: 700; transition: background-color 220ms var(--ease), color 220ms var(--ease), padding 220ms var(--ease); }
+.go-main::after { content: ""; position: absolute; inset: 0; }
+.go .go-alt { position: relative; z-index: 1; border-top: 1px solid var(--line); color: var(--soft); }
+.prog { position: static; margin-top: 6px; color: var(--soft); font-size: 14px; line-height: 1.35; }
+
+/* 五日考表 */
+.tally { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.tt { --m: clamp(1.25px, calc((100svh - 284px) / 330), 2.1px); display: grid; grid-template-columns: 58px repeat(5, minmax(0, 1fr)); column-gap: 14px; min-width: 0; }
+.tt-head { min-width: 0; height: 66px; padding-top: 12px; display: flex; align-items: baseline; gap: 8px; border-top: 2px solid var(--ink); }
+.tt-head .num { font-size: 40px; }
+.tt-head em { margin-left: auto; color: var(--soft); font-style: normal; font-size: 14px; }
+.tt-axis, .tt-col { position: relative; min-width: 0; height: calc(var(--m) * 330 + 20px); }
+.tt-axis span { position: absolute; top: calc(var(--m) * var(--s)); color: var(--soft); font-size: 14px; line-height: 1; }
+.tt-col::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line); }
+.tt-hour { position: absolute; left: 0; right: 0; top: calc(var(--m) * var(--s)); border-top: 1px solid var(--line); }
+.exam {
+  position: absolute; left: 0; right: 0; top: calc(var(--m) * var(--s)); height: calc(var(--m) * var(--d));
+  padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  background: var(--c); color: var(--on); transition: transform 280ms var(--ease);
+}
+.exam strong { font: 800 clamp(18px, 1.6vw, 24px)/1.1 var(--head); font-stretch: 92%; letter-spacing: -.01em; }
+.exam span { font-size: 14px; line-height: 1.35; font-weight: 600; }
+.exam-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; }
+.exam .room.is-moved, .next .room.is-moved { background: var(--on); color: var(--c); }
+.rest { position: absolute; left: 0; right: 0; top: calc(var(--m) * var(--s)); height: calc(var(--m) * var(--d)); display: grid; place-items: center; }
+.rest::before { content: ""; position: absolute; left: 50%; top: 7px; bottom: 7px; width: 13px; transform: translateX(-50%); border: solid var(--ink); border-width: 1px 0; }
+.rest::after { content: ""; position: absolute; left: 50%; top: 7px; bottom: 7px; border-left: 1px solid var(--ink); }
+.rest span { position: relative; z-index: 1; padding: 5px 10px; background: var(--paper); font-weight: 700; font-size: 16px; }
+.open { position: absolute; left: 0; right: 0; top: calc(var(--m) * var(--s) + 10px); height: calc(var(--m) * var(--d) - 10px); padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; border: 2px solid var(--ink); background: var(--sheet); }
+.open strong { font: 900 clamp(26px, 2.6vw, 38px)/1.05 var(--head); letter-spacing: -.03em; }
+.fin { position: absolute; left: 0; right: 0; top: calc(var(--m) * var(--s)); padding-top: 14px; font-weight: 700; font-size: 16px; }
+.tt-m { display: none; }
+
+/* 复习计划 */
+.full { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--ink); font-weight: 700; white-space: nowrap; }
+.tools { padding-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.seg { display: flex; }
+.seg button { min-width: 68px; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); margin-left: -1px; font-size: 15px; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.seg button:first-child { margin-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.strip { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 8px; min-width: 0; max-width: 100%; }
+.strip button { min-width: 0; min-height: 80px; padding: 0 0 8px; display: flex; flex-direction: column; text-align: left; color: var(--soft); border-bottom: 3px solid transparent; transition: color 160ms var(--ease), border-color 160ms var(--ease); }
+.strip button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.dots { width: 100%; height: 12px; margin-bottom: 14px; display: flex; gap: 2px; }
+.dots i { flex: 1; border: 2px solid var(--fine); }
+.dots i.is-done { background: var(--fine); }
+.strip .num { font-size: 27px; }
+.strip .wk { margin-top: 8px; font-size: 14px; line-height: 1.2; }
+.focus { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 8px; align-items: start; min-width: 0; }
+.focus-date .num { display: block; font-size: clamp(120px, 14vw, 216px); letter-spacing: -.03em; }
+.focus-date p { margin-top: 20px; font-size: 17px; font-weight: 700; }
+.task { position: relative; min-width: 0; min-height: clamp(64px, 9.4svh, 88px); display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+.task:first-child { border-top: 2px solid var(--ink); }
+.task:last-child { border-bottom: 1px solid var(--line); }
+.task label { flex: 1; min-width: 0; padding: 10px 0; display: grid; grid-template-columns: 8px 24px 96px minmax(0, 1fr); align-items: center; gap: 16px; cursor: pointer; }
+.task label::before { content: ""; align-self: stretch; margin: -10px 0; background: var(--fine); }
+.task-time { color: var(--soft); font-size: 16px; }
+.task-title { font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; line-height: 1.35; }
+.task-link { min-width: 72px; padding: 0 14px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--soft); font-size: 15px; white-space: nowrap; }
+.task.is-exam { background: var(--c); color: var(--on); border-color: transparent; }
+.task.is-exam .task-time, .task.is-exam .task-link { color: inherit; }
+.task.is-exam .task-title { font-weight: 800; }
+.is-done .task-title { text-decoration: line-through; text-decoration-thickness: 2px; }
+.is-done:not(.is-exam) .task-title { color: var(--soft); }
+.tick { appearance: none; color: inherit; position: relative; width: 24px; height: 24px; margin: 0; flex: none; border: 2px solid currentColor; background: none; cursor: pointer; }
+.tick::after { content: ""; position: absolute; left: 6px; top: 1px; width: 8px; height: 14px; border: solid var(--paper); border-width: 0 3px 3px 0; transform: rotate(42deg) scale(.4); opacity: 0; transition: transform 200ms var(--ease), opacity 120ms; }
+.tick:checked { background: currentColor; }
+.tick:checked::after { transform: rotate(42deg); opacity: 1; }
+.is-exam .tick::after { border-color: var(--c); }
+.none { padding: 20px 0; border-top: 2px solid var(--ink); color: var(--soft); font-size: 17px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 26px 14px; min-width: 0; }
+.cal-day { min-width: 0; }
+.cal-head { width: 100%; min-height: 44px; padding: 10px 0; display: flex; align-items: baseline; gap: 8px; border-top: 2px solid var(--ink); text-align: left; }
+.cal-head .num { font-size: 27px; }
+.cal-head .cnt { margin-left: auto; color: var(--soft); font-size: 14px; }
+.cal .task { min-height: 48px; border: 0; margin-bottom: 4px; }
+.cal .task label { grid-template-columns: 5px 20px minmax(0, 1fr); gap: 9px; padding: 6px 6px 6px 0; }
+.cal .task label::before { margin: -6px 0; }
+.cal .task-title { font-size: 14px; font-weight: 500; }
+.cal .is-exam .task-title { font-weight: 700; }
+.cal .tick { width: 20px; height: 20px; }
+.cal .tick::after { left: 5px; top: 0; width: 6px; height: 12px; }
+.cal .none { padding: 6px 0; border: 0; font-size: 14px; }
+[hidden] { display: none !important; }
+.tabs { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav button:hover, .strip button:hover, .task-link:hover, .go .go-alt:hover { color: var(--ink); }
+  .task.is-exam .task-link:hover { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+  .go .go-alt:hover, .full:hover .arw { text-decoration: underline; text-underline-offset: 4px; }
+  .full:hover .arw, .go a:hover .arw { transform: translateX(4px); }
+  .seg button:not([aria-pressed="true"]):hover { background: var(--sheet); }
+}
+@media (min-width: 768px) {
+  .chip:focus-within .field { transform: translateY(-14px); box-shadow: 0 14px 0 var(--c); }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .chip:hover .field { transform: translateY(-14px); box-shadow: 0 14px 0 var(--c); }
+  .chip:hover .go-main:not(:has(+ .go-alt:hover)) { background: var(--c); color: var(--on); padding: 0 10px; }
+  .exam:hover { transform: translateX(6px); }
+}
+
+@media (min-width: 1360px) { .kw { word-spacing: 0; } }
+
+/* 平板，两天一排再三天一排 */
+@media (min-width: 768px) and (max-width: 1239px) {
+  .wall { --u: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+  .day { grid-column: span 2; }
+  .day.is-single { grid-column: span 1; }
+  .no { font-size: 56px; }
+  .name { font-size: 19px; }
+  .kw { word-spacing: 0; }
+  .open { padding: 10px; }
+  .open strong { font-size: 22px; white-space: nowrap; }
+  .focus-date .num { font-size: clamp(88px, 12vw, 140px); }
+  .nav { gap: 22px; }
+  .mast-side { gap: 24px; }
+  .next { grid-template-columns: 68px 150px 150px; }
+  .big { font-size: 36px; }
+  .cal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .exam { padding: 8px; }
+  .exam .time-end { display: none; }
+  .tt-head em { display: none; }
+  .tt { column-gap: 8px; }
+  .strip { gap: 6px; }
+  .strip .num { font-size: 22px; }
+}
+
+/* 手机，色域墙转成横向色带 */
+@media (max-width: 767.98px) {
+  :root { --edge: 16px; --bar: 50px; }
+  .bar-in { grid-template-columns: minmax(0, 1fr) auto; border-bottom: 0; }
+  .nav { display: none; }
+  main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .mast { min-height: 0; padding: 8px 0 16px; flex-wrap: wrap; gap: 14px 16px; }
+  h1 { font-size: 44px; }
+  .big { font-size: 34px; }
+
+  #panel-notes .mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  #panel-notes .mast-side { display: contents; }
+  .next { grid-column: 1 / -1; grid-row: 2; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; }
+  .next-chip { width: 48px; height: 48px; padding: 7px; font-size: 26px; }
+  .next-count .cap { display: none; }
+  .next-name { font-size: 16px; }
+  .total { text-align: right; }
+  .total .cap { margin-bottom: 7px; }
+
+  .wall { margin: 0 calc(var(--edge) * -1); grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .day-head { display: none; }
+  .pair { grid-auto-flow: row; }
+  .chip {
+    min-height: 112px; padding: 10px 0 10px 18px;
+    display: grid; grid-template-columns: 38px minmax(0, 1fr) 92px; grid-template-rows: auto auto auto auto; align-content: center; column-gap: 8px;
+    background: var(--c); color: var(--on);
+  }
+  .field, .label { display: contents; }
+  .no { grid-column: 1; grid-row: 1 / 3; padding-top: 3px; font-size: 36px; }
+  .prog { grid-column: 1; grid-row: 4; align-self: center; margin: 0; color: inherit; font-size: 14px; font-weight: 700; }
+  .prog span { display: none; }
+  .name { grid-column: 2; grid-row: 1; min-height: 0; font-size: 19px; line-height: 1.2; font-stretch: 88%; }
+  .kw { grid-column: 2; grid-row: 2; margin: 2px 0 0; color: inherit; font-size: 14px; word-spacing: 0; }
+  .pan { grid-column: 2; grid-row: 3; font-size: 13px; line-height: 1.4; }
+  .pan b { display: inline; font-weight: 500; }
+  .when { grid-column: 2; grid-row: 4; margin-top: 3px; flex-direction: row; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; }
+  .when .date { display: inline; }
+  .when .time-end, .when .lab { display: none; }
+  .chip .room.is-moved { background: var(--on); color: var(--c); }
+  .ticks { left: 0; right: auto; width: 7px; }
+  .ticks i { width: 7px; margin: 0; }
+  .go { grid-column: 3; grid-row: 1 / 5; margin: -10px 0; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); border-left: 1px solid var(--on); }
+  .go a { justify-content: center; font-size: 15px; }
+  .go .arw { display: none; }
+  .go-main { border-top: 0; font-weight: 800; }
+  .go .go-alt { border-top-color: var(--on); color: inherit; }
+  .chip + .chip { border-top: 1px solid var(--paper); }
+  .go a:active { background: var(--on); color: var(--c); }
+  .chip :focus-visible { outline-color: var(--on); outline-offset: -4px; }
+
+  #panel-timetable .mast { flex-wrap: nowrap; align-items: flex-end; }
+  .tally .big { display: none; }
+  .tt { display: none; }
+  .tt-m { display: grid; gap: 14px; min-width: 0; }
+  .m-day { min-width: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); border-top: 2px solid var(--ink); }
+  .m-date { padding-top: 12px; }
+  .m-date .num { display: block; font-size: 34px; }
+  .m-date p { margin-top: 7px; font-size: 14px; }
+  .exam { position: static; height: auto; min-height: 62px; padding: 9px 12px 10px; }
+  .exam strong { font-size: 19px; }
+  .m-rest { position: relative; padding-left: 34px; height: 34px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .m-rest::before { content: ""; position: absolute; left: 12px; top: 5px; bottom: 5px; width: 9px; border: solid var(--ink); border-width: 1px 0; }
+  .m-rest::after { content: ""; position: absolute; left: 16px; top: 5px; bottom: 5px; border-left: 1px solid var(--ink); }
+  .m-open { padding: 11px 12px 12px; margin-top: 6px; border: 2px solid var(--ink); background: var(--sheet); font-size: 15px; }
+  .m-open strong { display: block; font: 900 24px/1.2 var(--head); letter-spacing: -.02em; }
+  .m-fin { padding: 12px; font-size: 15px; font-weight: 700; }
+
+  #panel-schedule .mast { flex-wrap: nowrap; align-items: flex-end; }
+  #panel-schedule .cap { display: none; }
+  #panel-schedule .mast { gap: 12px; }
+  #panel-schedule .mast-side { gap: 14px; }
+  #panel-schedule .big { font-size: 30px; }
+  .full .arw { display: none; }
+  .task { min-height: 64px; }
+  .tools { flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+  .seg button { min-width: 50px; padding: 0 12px; }
+  .full { font-size: 15px; gap: 8px; }
+  .strip { margin: 0 calc(var(--edge) * -1); max-width: none; padding: 0 var(--edge); display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip button { flex: 0 0 54px; }
+  .dots { height: 9px; margin-bottom: 10px; }
+  .dots i { border-width: 1.5px; }
+  .focus { margin-top: 18px; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .focus-date { display: none; }
+  .task label { grid-template-columns: 6px 24px minmax(0, 1fr); gap: 0 12px; }
+  .task label::before { grid-row: 1 / 3; }
+  .task .tick { grid-row: 1 / 3; }
+  .task-time { grid-column: 3; align-self: end; font-size: 14px; line-height: 1.3; }
+  .task-title { grid-column: 3; align-self: start; font-size: 16px; }
+  .task-link { min-width: 58px; padding: 0 10px 0 8px; font-size: 14px; }
+  .task-link .arw { display: none; }
+
+  .cal { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cal-day { border-top: 1px solid var(--line); }
+  .cal-day:last-child { border-bottom: 1px solid var(--line); }
+  .cal-head { min-height: 50px; padding: 0; align-items: center; border: 0; }
+  .cal-head .num { width: 58px; font-size: 26px; }
+  .cal-head .dots { width: 92px; margin: 0 0 0 auto; }
+  .cal-head .cnt { width: 30px; margin-left: 4px; text-align: right; }
+  .cal-body { padding-bottom: 12px; }
+  .cal-day:not(.is-open) .cal-body { display: none; }
+  .cal .task-title { grid-column: 3; grid-row: 1 / 3; align-self: center; font-size: 16px; }
+
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: var(--paper); border-top: 1px solid var(--ink); transition: background-color 240ms var(--ease);
+  }
+  .tabs button { position: relative; min-height: 56px; color: var(--soft); font-size: 15px; }
+  .tabs button::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--ink); transform: scaleX(0); transition: transform 240ms var(--ease); }
+  .tabs button[aria-current="page"] { color: var(--ink); font-weight: 800; }
+  .tabs button[aria-current="page"]::before { transform: scaleX(1); }
+}
+@media (max-width: 349.98px) {
+  h1 { font-size: 36px; }
+  .chip { grid-template-columns: 36px minmax(0, 1fr) 70px; column-gap: 6px; padding-left: 14px; }
+  .go a { font-size: 14px; }
+  .when { gap: 5px; }
+  .seg button { min-width: 46px; padding: 0 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arw" viewBox="0 0 18 12"><path d="M0 6h16M11 1l5 5-5 5"/></symbol></svg>
+
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#notes">2027 冬季期末</a>
+  <nav class="nav" aria-label="主视图">
+    <button type="button" data-tab="notes"><kbd>1</kbd>八科手帐</button>
+    <button type="button" data-tab="timetable"><kbd>2</kbd>五日考表</button>
+    <button type="button" data-tab="schedule"><kbd>3</kbd>复习计划</button>
+  </nav>
+  <button class="theme" id="theme-btn" type="button"><i aria-hidden="true"></i><span id="theme-word">夜间</span></button>
+</div></header>
+
+<main>
+  <section class="view" id="panel-notes" aria-labelledby="h-notes">
+    <header class="mast">
+      <h1 id="h-notes">八科手帐</h1>
+      <div class="mast-side">
+        <div class="next" id="next"></div>
+        <div class="total"><span class="cap">已学节数</span><span class="num big" id="learned-total">0/48</span></div>
+      </div>
+    </header>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <section class="view" id="panel-timetable" aria-labelledby="h-timetable">
+    <header class="mast">
+      <h1 id="h-timetable">五日考表</h1>
+      <div class="tally"><span class="room is-moved" id="moved-count"></span><span class="num big">1/4–1/8</span></div>
+    </header>
+    <div class="tt" id="tt"></div>
+    <div class="tt-m" id="tt-m"></div>
+  </section>
+
+  <section class="view" id="panel-schedule" aria-labelledby="h-schedule">
+    <header class="mast">
+      <h1 id="h-schedule">复习计划</h1>
+      <div class="mast-side">
+        <div><span class="cap">已完成</span><span class="num big" id="plan-total" aria-live="polite"></span></div>
+        <a class="full" href="./reader.html?doc=%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E6%80%BB%E8%AE%A1%E5%88%92.md">完整总计划<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a>
+      </div>
+    </header>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="科目筛选">
+        <button type="button" data-filter="all">全部</button><button type="button" data-filter="stem">理工</button><button type="button" data-filter="hum">人文</button>
+      </div>
+      <div class="seg" role="group" aria-label="显示方式">
+        <button type="button" data-plan-mode="focus">单日</button><button type="button" data-plan-mode="overview">全览</button>
+      </div>
+    </div>
+    <div id="plan-focus">
+      <div class="strip" id="strip" role="group" aria-label="选择日期"></div>
+      <div class="focus"><div class="focus-date" id="focus-date"></div><div id="focus-list"></div></div>
+    </div>
+    <div class="cal" id="cal"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="底部导航">
+  <button type="button" data-tab="notes">八科手帐</button><button type="button" data-tab="timetable">五日考表</button><button type="button" data-tab="schedule">复习计划</button>
+</nav>
+
+<script>
+(function () {
+"use strict";
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+
+const STORE_PREFIX = "eason-winter-2027", THEME_KEY = "eason-winter-2027:theme", PLAN_KEY = "eason-winter-2027:plan:v1";
+
 const DAYS_EXAM = [
-    { id: "2027-01-04", md: "1/4", wk: "周一", susp: "停课 14:00", breakText: "午休 2h30m" },
-    { id: "2027-01-05", md: "1/5", wk: "周二", susp: "停课 14:00", breakText: "午休 2h00m" },
-    { id: "2027-01-06", md: "1/6", wk: "周三", susp: "停课 14:30", breakText: "午休 2h45m" },
-    { id: "2027-01-07", md: "1/7", wk: "周四", susp: "停课 14:30", breakText: "下午无考", freePm: "下午无个人考，专攻周五物理" },
-    { id: "2027-01-08", md: "1/8", wk: "周五", susp: "停课 10:30", breakText: "10:30 结束", endPm: "10:30 全部统考收官" }
-  ];
+  { id: "2027-01-04", md: "1/4", wk: "周一", susp: "停课 14:00", breakText: "午休 2h30m" },
+  { id: "2027-01-05", md: "1/5", wk: "周二", susp: "停课 14:00", breakText: "午休 2h00m" },
+  { id: "2027-01-06", md: "1/6", wk: "周三", susp: "停课 14:30", breakText: "午休 2h45m" },
+  { id: "2027-01-07", md: "1/7", wk: "周四", susp: "停课 14:30", breakText: "下午无考", freePm: "下午无个人考，专攻周五物理" },
+  { id: "2027-01-08", md: "1/8", wk: "周五", susp: "停课 10:30", breakText: "10:30 结束", endPm: "10:30 全部统考收官" }
+];
 
-  const SUBJECTS = [
-    {
-      id: "calc", no: "01", en: "AP Calculus BC", shortName: "Calculus BC",
-      category: "stem", relocated: true,
-      pantone: "15-0343 Greenery", color: "#88B04B", textColor: "#3F6B36", onColor: "#14200B",
-      day: "2027-01-04", dateShort: "1/4 周一", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
-      room: "417", regularRoom: "412",
-      keywords: "积分 · IBP · 导数",
-      totalSections: 6,
-      htmlHref: "./01_AP_Calculus_BC_复习手帐.html",
-      mdDoc: "01_AP_Calculus_BC_复习笔记.md",
-      storageKey: "final-2027:calc-bc:v1"
-    },
-    {
-      id: "politics", no: "02", en: "Native Politics", shortName: "高一政治",
-      category: "hum", relocated: false,
-      pantone: "16-1546 Living Coral", color: "#FF6F61", textColor: "#C94A3E", onColor: "#FFFFFF",
-      day: "2027-01-04", dateShort: "1/4 周一", slot: "pm", start: "13:00", end: "14:00", startMin: 780, dur: 60,
-      room: "414", regularRoom: "414",
-      keywords: "7 板块 · 法治 · 优绩",
-      totalSections: 8,
-      htmlHref: "./02_Native_Politics_复习手帐.html",
-      mdDoc: "02_Native_Politics_复习笔记.md",
-      storageKey: "politics-dossier-2027-v1"
-    },
-    {
-      id: "chinese", no: "03", en: "Chinese 高一语文", shortName: "高一语文",
-      category: "hum", relocated: false,
-      pantone: "18-1750 Viva Magenta", color: "#BB2649", textColor: "#9E1F3E", onColor: "#FFFFFF",
-      day: "2027-01-05", dateShort: "1/5 周二", slot: "am", start: "09:15", end: "10:30", startMin: 555, dur: 75,
-      room: "414", regularRoom: "414",
-      keywords: "李白 · 四篇 · 作文",
-      totalSections: 7,
-      htmlHref: "./03_Chinese_复习手帐.html",
-      mdDoc: "03_Chinese_复习笔记.md",
-      storageKey: "zh_final_folio_2027_v1"
-    },
-    {
-      id: "csa", no: "04", en: "AP Computer Science A", shortName: "AP CSA",
-      category: "stem", relocated: true,
-      pantone: "17-3938 Very Peri", color: "#6667AB", textColor: "#56579C", onColor: "#FFFFFF",
-      day: "2027-01-05", dateShort: "1/5 周二", slot: "pm", start: "12:30", end: "14:00", startMin: 750, dur: 90,
-      room: "409", regularRoom: "414",
-      keywords: "类内存 · 数组 · 无继承",
-      totalSections: 5,
-      htmlHref: "./04_AP_CSA_复习手帐.html",
-      mdDoc: "04_AP_CSA_复习笔记.md",
-      storageKey: "csa-final-2027-notebook:v1"
-    },
-    {
-      id: "chem", no: "05", en: "AP Chemistry", shortName: "AP Chemistry",
-      category: "stem", relocated: false,
-      pantone: "13-1023 Peach Fuzz", color: "#FFBE98", textColor: "#C25C3C", onColor: "#2C160C",
-      day: "2027-01-06", dateShort: "1/6 周三", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
-      room: "412", regularRoom: "412",
-      keywords: "Ch15–17 · 平衡",
-      totalSections: 5,
-      htmlHref: "./05_AP_Chemistry_复习手帐.html",
-      mdDoc: "05_AP_Chemistry_复习笔记.md",
-      storageKey: "final-2027:ap-chemistry:journal"
-    },
-    {
-      id: "english", no: "06", en: "Pre-AP English 2", shortName: "English 2",
-      category: "hum", relocated: false,
-      pantone: "18-3838 Ultra Violet", color: "#5F4B8B", textColor: "#513D7A", onColor: "#FFFFFF",
-      day: "2027-01-06", dateShort: "1/6 周三", slot: "pm", start: "13:15", end: "14:30", startMin: 795, dur: 75,
-      room: "414", regularRoom: "414",
-      keywords: "CITR · Tone · PEEL",
-      totalSections: 5,
-      htmlHref: "./06_Pre_AP_English_2_复习手帐.html",
-      mdDoc: "06_Pre_AP_English_2_复习笔记.md",
-      storageKey: "exam2027:pre-ap-english-2:v1"
-    },
-    {
-      id: "apwh", no: "07", en: "AP World History", shortName: "World History",
-      category: "hum", relocated: false,
-      pantone: "17-1230 Mocha Mousse", color: "#A47864", textColor: "#8F634F", onColor: "#FFFFFF",
-      day: "2027-01-07", dateShort: "1/7 周四", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
-      room: "414", regularRoom: "414",
-      keywords: "U4–6 · 五国 · LEQ",
-      totalSections: 6,
-      htmlHref: "./07_AP_World_History_复习手帐.html",
-      mdDoc: "07_AP_World_History_复习笔记.md",
-      storageKey: "apwh-final-ledger-2027:v1"
-    },
-    {
-      id: "physics", no: "08", en: "AP Physics C: Mech", shortName: "Physics C",
-      category: "stem", relocated: true,
-      pantone: "19-4052 Classic Blue", color: "#0F4C81", textColor: "#0F4C81", onColor: "#FFFFFF",
-      day: "2027-01-08", dateShort: "1/8 周五", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
-      room: "412", regularRoom: "413",
-      keywords: "U1–4 · 动量 · 势能",
-      totalSections: 6,
-      htmlHref: "./08_AP_Physics_C_Mechanics_复习手帐.html",
-      mdDoc: "08_AP_Physics_C_Mechanics_复习笔记.md",
-      storageKey: "phys-c-final-2027:v1"
+const SUBJECTS = [
+  {
+    id: "calc", no: "01", en: "AP Calculus BC", shortName: "Calculus BC",
+    category: "stem", relocated: true,
+    pantone: "15-0343 Greenery", color: "#88B04B", textColor: "#3F6B36", onColor: "#14200B",
+    day: "2027-01-04", dateShort: "1/4 周一", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
+    room: "417", regularRoom: "412",
+    keywords: "积分 · IBP · 导数",
+    totalSections: 6,
+    htmlHref: "./01_AP_Calculus_BC_复习手帐.html",
+    mdDoc: "01_AP_Calculus_BC_复习笔记.md",
+    storageKey: "final-2027:calc-bc:v1"
+  },
+  {
+    id: "politics", no: "02", en: "Native Politics", shortName: "高一政治",
+    category: "hum", relocated: false,
+    pantone: "16-1546 Living Coral", color: "#FF6F61", textColor: "#C94A3E", onColor: "#FFFFFF",
+    day: "2027-01-04", dateShort: "1/4 周一", slot: "pm", start: "13:00", end: "14:00", startMin: 780, dur: 60,
+    room: "414", regularRoom: "414",
+    keywords: "7 板块 · 法治 · 优绩",
+    totalSections: 8,
+    htmlHref: "./02_Native_Politics_复习手帐.html",
+    mdDoc: "02_Native_Politics_复习笔记.md",
+    storageKey: "politics-dossier-2027-v1"
+  },
+  {
+    id: "chinese", no: "03", en: "Chinese 高一语文", shortName: "高一语文",
+    category: "hum", relocated: false,
+    pantone: "18-1750 Viva Magenta", color: "#BB2649", textColor: "#9E1F3E", onColor: "#FFFFFF",
+    day: "2027-01-05", dateShort: "1/5 周二", slot: "am", start: "09:15", end: "10:30", startMin: 555, dur: 75,
+    room: "414", regularRoom: "414",
+    keywords: "李白 · 四篇 · 作文",
+    totalSections: 7,
+    htmlHref: "./03_Chinese_复习手帐.html",
+    mdDoc: "03_Chinese_复习笔记.md",
+    storageKey: "zh_final_folio_2027_v1"
+  },
+  {
+    id: "csa", no: "04", en: "AP Computer Science A", shortName: "AP CSA",
+    category: "stem", relocated: true,
+    pantone: "17-3938 Very Peri", color: "#6667AB", textColor: "#56579C", onColor: "#FFFFFF",
+    day: "2027-01-05", dateShort: "1/5 周二", slot: "pm", start: "12:30", end: "14:00", startMin: 750, dur: 90,
+    room: "409", regularRoom: "414",
+    keywords: "类内存 · 数组 · 无继承",
+    totalSections: 5,
+    htmlHref: "./04_AP_CSA_复习手帐.html",
+    mdDoc: "04_AP_CSA_复习笔记.md",
+    storageKey: "csa-final-2027-notebook:v1"
+  },
+  {
+    id: "chem", no: "05", en: "AP Chemistry", shortName: "AP Chemistry",
+    category: "stem", relocated: false,
+    pantone: "13-1023 Peach Fuzz", color: "#FFBE98", textColor: "#C25C3C", onColor: "#2C160C",
+    day: "2027-01-06", dateShort: "1/6 周三", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
+    room: "412", regularRoom: "412",
+    keywords: "Ch15–17 · 平衡",
+    totalSections: 5,
+    htmlHref: "./05_AP_Chemistry_复习手帐.html",
+    mdDoc: "05_AP_Chemistry_复习笔记.md",
+    storageKey: "final-2027:ap-chemistry:journal"
+  },
+  {
+    id: "english", no: "06", en: "Pre-AP English 2", shortName: "English 2",
+    category: "hum", relocated: false,
+    pantone: "18-3838 Ultra Violet", color: "#5F4B8B", textColor: "#513D7A", onColor: "#FFFFFF",
+    day: "2027-01-06", dateShort: "1/6 周三", slot: "pm", start: "13:15", end: "14:30", startMin: 795, dur: 75,
+    room: "414", regularRoom: "414",
+    keywords: "CITR · Tone · PEEL",
+    totalSections: 5,
+    htmlHref: "./06_Pre_AP_English_2_复习手帐.html",
+    mdDoc: "06_Pre_AP_English_2_复习笔记.md",
+    storageKey: "exam2027:pre-ap-english-2:v1"
+  },
+  {
+    id: "apwh", no: "07", en: "AP World History", shortName: "World History",
+    category: "hum", relocated: false,
+    pantone: "17-1230 Mocha Mousse", color: "#A47864", textColor: "#8F634F", onColor: "#FFFFFF",
+    day: "2027-01-07", dateShort: "1/7 周四", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
+    room: "414", regularRoom: "414",
+    keywords: "U4–6 · 五国 · LEQ",
+    totalSections: 6,
+    htmlHref: "./07_AP_World_History_复习手帐.html",
+    mdDoc: "07_AP_World_History_复习笔记.md",
+    storageKey: "apwh-final-ledger-2027:v1"
+  },
+  {
+    id: "physics", no: "08", en: "AP Physics C: Mech", shortName: "Physics C",
+    category: "stem", relocated: true,
+    pantone: "19-4052 Classic Blue", color: "#0F4C81", textColor: "#0F4C81", onColor: "#FFFFFF",
+    day: "2027-01-08", dateShort: "1/8 周五", slot: "am", start: "09:00", end: "10:30", startMin: 540, dur: 90,
+    room: "412", regularRoom: "413",
+    keywords: "U1–4 · 动量 · 势能",
+    totalSections: 6,
+    htmlHref: "./08_AP_Physics_C_Mechanics_复习手帐.html",
+    mdDoc: "08_AP_Physics_C_Mechanics_复习笔记.md",
+    storageKey: "phys-c-final-2027:v1"
+  }
+];
+
+const PLAN_DAYS = [
+  {
+    date: "2026-12-27", short: "12/27", wk: "周日",
+    tasks: [
+      { id: "d27-1", time: "09:00", subjectId: "general", category: "hum", relocated: false, kind: "deadline", title: "定稿并提交 Seminar IRR", href: "./reader.html?doc=" + encodeURIComponent("期末复习总计划.md") },
+      { id: "d27-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "deadline", title: "改 W17 Q4→C 36J 并提交" },
+      { id: "d27-3", time: "15:00", subjectId: "chem", category: "stem", relocated: false, kind: "deadline", title: "刷化学期末复习卷并涂卡" },
+      { id: "d27-4", time: "19:30", subjectId: "general", category: "all", relocated: false, kind: "prep", title: "列周一向 4 老师确认清单" }
+    ]
+  },
+  {
+    date: "2026-12-28", short: "12/28", wk: "周一",
+    tasks: [
+      { id: "d28-1", time: "08:00", subjectId: "chem", category: "stem", relocated: false, kind: "deadline", title: "交化学复习卷并听讲评" },
+      { id: "d28-2", time: "放学 90m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "精读 APWH U6.1–6.3 新课" },
+      { id: "d28-3", time: "晚间 75m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "打通微积分 IBP 与部分分式" }
+    ]
+  },
+  {
+    date: "2026-12-29", short: "12/29", wk: "周二",
+    tasks: [
+      { id: "d29-1", time: "课堂", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "听化学复习卷讲评记错因" },
+      { id: "d29-2", time: "晚间 90m", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "攻化学 Ch16 例 16.13 与弱碱" },
+      { id: "d29-3", time: "晚间 60m", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "精读语文李白并抽背易错字" }
+    ]
+  },
+  {
+    date: "2026-12-30", short: "12/30", wk: "周三",
+    tasks: [
+      { id: "d30-1", time: "答疑", subjectId: "chem", category: "stem", relocated: false, kind: "prep", title: "清零化学 Ch16/17 疑问" },
+      { id: "d30-2", time: "晚间 90m", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "扫 CSA U3 内存与 1D 数组" },
+      { id: "d30-3", time: "晚间 60m", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "背英语 Tone 词库并修病句" }
+    ]
+  },
+  {
+    date: "2026-12-31", short: "12/31", wk: "周四",
+    tasks: [
+      { id: "d31-1", time: "上午 90m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "过微积分 U6A 与导数应用" },
+      { id: "d31-2", time: "下午 90m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "过 APWH 五国改革与 LEQ 反驳" },
+      { id: "d31-3", time: "晚间 45m", subjectId: "politics", category: "hum", relocated: false, kind: "study", title: "读政治板块 1–3/6 默 24 字" }
+    ]
+  },
+  {
+    date: "2027-01-01", short: "1/1", wk: "周五",
+    tasks: [
+      { id: "d01-1", time: "上午 100m", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "算化学 Ch17 缓冲与 Q17.82/89" },
+      { id: "d01-2", time: "下午 90m", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "背 8 组短引语限时写 1 篇文" },
+      { id: "d01-3", time: "晚间 60m", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "备语文作文预案排前三篇坑" }
+    ]
+  },
+  {
+    date: "2027-01-02", short: "1/2", wk: "周六",
+    tasks: [
+      { id: "d02-1", time: "上午 90m", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "过 CSA 2D/List 手写 2 道 FRQ" },
+      { id: "d02-2", time: "下午 90m", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "精读物理 U4 动量与 U3 势能" },
+      { id: "d02-3", time: "晚间 75m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "串 APWH U4.4–5.4 练提纲" }
+    ]
+  },
+  {
+    date: "2027-01-03", short: "1/3", wk: "周日",
+    tasks: [
+      { id: "d03-1", time: "上午 100m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "微积分闭环并锁计算器 RAD" },
+      { id: "d03-2", time: "下午 75m", subjectId: "politics", category: "hum", relocated: false, kind: "study", title: "补政治板块 4/5/7 挖空 2 遍" },
+      { id: "d03-3", time: "晚间 45m", subjectId: "general", category: "all", relocated: true, kind: "prep", title: "翻语文/CSA 速查核 417 考场" }
+    ]
+  },
+  {
+    date: "2027-01-04", short: "1/4", wk: "周一",
+    tasks: [
+      { id: "d04-1", time: "09:00", subjectId: "calc", category: "stem", relocated: true, kind: "exam", title: "统考 · Calc BC（换 417）" },
+      { id: "d04-2", time: "午休", subjectId: "politics", category: "hum", relocated: false, kind: "prep", title: "过政治速查与 24 字默写" },
+      { id: "d04-3", time: "13:00", subjectId: "politics", category: "hum", relocated: false, kind: "exam", title: "统考 · 高一政治（414）" },
+      { id: "d04-4", time: "16:00", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "复盘语文李白、12 坑与附加题" },
+      { id: "d04-5", time: "19:00", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "复盘 CSA 诊所与 API 口袋" }
+    ]
+  },
+  {
+    date: "2027-01-05", short: "1/5", wk: "周二",
+    tasks: [
+      { id: "d05-1", time: "09:15", subjectId: "chinese", category: "hum", relocated: false, kind: "exam", title: "统考 · 高一语文（414 写题）" },
+      { id: "d05-2", time: "午休", subjectId: "csa", category: "stem", relocated: true, kind: "prep", title: "过 CSA 清单提前赴 409" },
+      { id: "d05-3", time: "12:30", subjectId: "csa", category: "stem", relocated: true, kind: "exam", title: "统考 · AP CSA（换 409）" },
+      { id: "d05-4", time: "16:00", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "复盘化学：默全公式与 Ch15–17" },
+      { id: "d05-5", time: "19:30", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "复盘英语：8 组引语与 Tone 词" }
+    ]
+  },
+  {
+    date: "2027-01-06", short: "1/6", wk: "周三",
+    tasks: [
+      { id: "d06-1", time: "09:00", subjectId: "chem", category: "stem", relocated: false, kind: "exam", title: "统考 · AP Chemistry（412）" },
+      { id: "d06-2", time: "午休", subjectId: "english", category: "hum", relocated: false, kind: "prep", title: "过英语考场 8 步审校清单" },
+      { id: "d06-3", time: "13:15", subjectId: "english", category: "hum", relocated: false, kind: "exam", title: "统考 · English 2（414）" },
+      { id: "d06-4", time: "16:30", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "全攻 APWH U6、五国与 LEQ" }
+    ]
+  },
+  {
+    date: "2027-01-07", short: "1/7", wk: "周四",
+    tasks: [
+      { id: "d07-1", time: "09:00", subjectId: "apwh", category: "hum", relocated: false, kind: "exam", title: "统考 · AP World History（414）" },
+      { id: "d07-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "推物理阻力 ODE + 3 道 FRQ" },
+      { id: "d07-3", time: "15:30", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "过物理 5 大实验线性化模板" },
+      { id: "d07-4", time: "晚间", subjectId: "physics", category: "stem", relocated: true, kind: "prep", title: "扫 9 条红线，核明早 412" }
+    ]
+  },
+  {
+    date: "2027-01-08", short: "1/8", wk: "周五",
+    tasks: [
+      { id: "d08-1", time: "08:00", subjectId: "physics", category: "stem", relocated: true, kind: "prep", title: "扫物理公式口袋提前赴 412" },
+      { id: "d08-2", time: "09:00", subjectId: "physics", category: "stem", relocated: true, kind: "exam", title: "统考 · Physics C（换 412 收官）" }
+    ]
+  }
+];
+
+/* 珊瑚与摩卡上白字对比不足，墙面改用深墨 */
+const FIELD_INK = { politics: "#210B07", apwh: "#170B05" };
+const TABS = ["notes", "timetable", "schedule"];
+const SUBJ_MAP = Object.fromEntries(SUBJECTS.map(function (s) { return [s.id, s]; }));
+const phone = matchMedia("(max-width: 767.98px)");
+const ARROW = '<svg class="arw" aria-hidden="true"><use href="#arw"/></svg>';
+
+let activeFilter = "all", planMode = "focus", activeDateIdx = pickInitialDateIdx(), planState = loadJson(PLAN_KEY, {}), pointed = null;
+const openDays = new Set([activeDateIdx]);
+
+function $(id) { return document.getElementById(id); }
+function loadJson(k, f) { try { const r = localStorage.getItem(k); if (!r) return f; const p = JSON.parse(r); return p && typeof p === "object" ? p : f; } catch (e) { return f; } }
+function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function readerHref(d) { return "./reader.html?doc=" + encodeURIComponent(d); }
+function readTabFromHash() { const h = (location.hash || "").replace(/^#/, ""); return h === "timetable" || h === "schedule" ? h : "notes"; }
+function pickInitialDateIdx() {
+  const n = new Date(), d = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  const i = PLAN_DAYS.findIndex(function (x) { return x.date === d; });
+  return i >= 0 ? i : 0;
+}
+function tone(s) { return s ? "--c:" + s.color + ";--on:" + (FIELD_INK[s.id] || s.onColor) : "--c:var(--ink);--on:var(--paper)"; }
+function room(s) { return s.relocated ? '<span class="room is-moved"><b>' + esc(s.room) + "</b> 原" + esc(s.regularRoom) + "</span>" : '<span class="room">' + esc(s.room) + "</span>"; }
+function span(s) { return "<span>" + esc(s.start) + '<span class="time-end">–' + esc(s.end) + "</span></span>"; }
+
+/* 主题 */
+function applyTheme(m) {
+  document.documentElement.dataset.theme = m;
+  $("theme-word").textContent = m === "dark" ? "日间" : "夜间";
+  $("theme-btn").setAttribute("aria-label", m === "dark" ? "切换到日间模式" : "切换到夜间模式");
+  document.querySelector('meta[name="theme-color"]').content = m === "dark" ? "#171513" : "#F0EEE9";
+}
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+$("theme-btn").addEventListener("click", function () {
+  const m = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(m);
+  try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+});
+
+/* 视图切换 */
+function switchTab(t, skip) {
+  if (!TABS.includes(t)) t = "notes";
+  TABS.forEach(function (x) { $("panel-" + x).classList.toggle("is-active", x === t); });
+  document.querySelectorAll("[data-tab]").forEach(function (b) {
+    if (b.getAttribute("data-tab") === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (!skip) try { history.replaceState(null, "", "#" + t); } catch (e) {}
+  scrollTo({ top: 0, behavior: "instant" });
+  if (t === "schedule") centerStrip();
+}
+
+/* 已学进度，兼容各科手帐的多种存法 */
+function readSubjectStamps(s) {
+  if (!s.storageKey) return 0;
+  try {
+    const r = localStorage.getItem(s.storageKey);
+    if (!r) return 0;
+    const d = JSON.parse(r);
+    if (!d || typeof d !== "object") return 0;
+    if (Array.isArray(d.mastered)) return d.mastered.length;
+    if (d.mastered && typeof d.mastered === "object") return Object.values(d.mastered).filter(Boolean).length;
+    return Object.entries(d).filter(function (kv) { return (kv[0].startsWith("m:") || kv[0].startsWith("mastered:")) && kv[1] === true; }).length;
+  } catch (e) { return 0; }
+}
+function renderWall() {
+  $("wall").innerHTML = DAYS_EXAM.map(function (d) {
+    const list = SUBJECTS.filter(function (s) { return s.day === d.id; });
+    return '<section class="day' + (list.length === 1 ? " is-single" : "") + '"><div class="day-head"><span class="num">' + esc(d.md) + "</span><span>" + esc(d.wk) + '</span></div><div class="pair">' + list.map(function (s) {
+      const pan = s.pantone.split(" ");
+      return '<article class="chip" data-subject="' + esc(s.id) + '" style="' + tone(s) + ";--n:" + s.totalSections + '">' +
+        '<div class="field"><span class="num no">' + esc(s.no) + '</span><p class="pan"><b>' + esc(pan[0]) + "</b> " + esc(pan.slice(1).join(" ")) + '</p><span class="ticks" aria-hidden="true">' + "<i></i>".repeat(s.totalSections) + "</span></div>" +
+        '<div class="label"><h2 class="name">' + esc(s.en) + '</h2><p class="kw">' + esc(s.keywords) + '</p><p class="when"><span class="date">' + esc(s.dateShort) + "</span>" + span(s) + room(s) + '</p><p class="prog"><span>已学 </span><b></b></p></div>' +
+        '<div class="go"><a class="go-main" href="' + esc(s.htmlHref) + '" aria-label="' + esc(s.en) + ' 互动手帐">互动手帐' + ARROW + '</a><a class="go-alt" href="' + esc(readerHref(s.mdDoc)) + '" aria-label="' + esc(s.en) + ' 精排笔记">精排笔记</a></div></article>';
+    }).join("") + "</div></section>";
+  }).join("");
+}
+/* 只改数字与刻度，不重建节点，返回页面时点击不会落空 */
+function updateProgress() {
+  let total = 0, learned = 0;
+  SUBJECTS.forEach(function (s) {
+    const n = Math.min(readSubjectStamps(s), s.totalSections), el = document.querySelector('[data-subject="' + s.id + '"]');
+    total += s.totalSections; learned += n;
+    el.querySelector(".prog b").textContent = n + "/" + s.totalSections;
+    el.querySelectorAll(".ticks i").forEach(function (i, k) { i.classList.toggle("is-done", k < n); });
+  });
+  $("learned-total").textContent = learned + "/" + total;
+}
+
+/* 联动色样 */
+function at(s, t) { return new Date(s.day + "T" + t + ":00+08:00"); }
+function unit(n, u) { return n + "<small>" + u + "</small>"; }
+function renderNext() {
+  const now = new Date(), upcoming = SUBJECTS.find(function (s) { return at(s, s.end) > now; });
+  const s = pointed || upcoming || SUBJECTS[SUBJECTS.length - 1], gap = at(s, s.start) - now;
+  let count;
+  if (gap > 0) {
+    const m = Math.floor(gap / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    count = d ? unit(d, "天") + unit(h, "小时") : h ? unit(h, "小时") + unit(m % 60, "分") : unit(m, "分");
+  } else count = "<small>" + (at(s, s.end) > now ? "考试中" : upcoming ? "已考完" : "统考已收官") + "</small>";
+  $("next").style.cssText = tone(s);
+  $("next").innerHTML = '<span class="num next-chip">' + esc(s.no) + '</span><p><strong class="next-name">' + esc(s.shortName) + '</strong><span class="next-when">' + esc(s.dateShort + " " + s.start) + '</span></p><p class="next-count"><span class="cap">' + (gap > 0 ? "距开考" : "状态") + '</span><span class="num big">' + count + "</span></p>";
+}
+function point(e) {
+  const el = e.target.closest ? e.target.closest("[data-subject]") : null, s = el ? SUBJ_MAP[el.getAttribute("data-subject")] : null;
+  if (s !== pointed) { pointed = s; renderNext(); }
+}
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  $("wall").addEventListener("pointerover", point);
+  $("wall").addEventListener("pointerleave", function () { pointed = null; renderNext(); });
+  $("wall").addEventListener("focusin", point);
+  $("wall").addEventListener("focusout", function () { pointed = null; renderNext(); });
+}
+
+/* 五日考表 */
+function mins(t) { const p = t.split(":"); return p[0] * 60 + +p[1] - 540; }
+function examLink(s) {
+  return '<a class="exam" href="' + esc(s.htmlHref) + '" style="' + tone(s) + ";--s:" + (s.startMin - 540) + ";--d:" + s.dur + '"><strong>' + esc(s.shortName) + '</strong><span class="exam-meta">' + span(s) + room(s) + "</span></a>";
+}
+function renderTimetable() {
+  $("moved-count").textContent = SUBJECTS.filter(function (s) { return s.relocated; }).length + " 场换考场";
+  let head = "<div></div>", cols = '<div class="tt-axis" aria-hidden="true">', small = "", hours = "";
+  for (let m = 0; m <= 300; m += 60) {
+    cols += '<span style="--s:' + m + '">' + String(9 + m / 60).padStart(2, "0") + ":00</span>";
+    hours += '<div class="tt-hour" style="--s:' + m + '"></div>';
+  }
+  cols += "</div>";
+  DAYS_EXAM.forEach(function (d) {
+    const list = SUBJECTS.filter(function (s) { return s.day === d.id; }), am = list[0], pm = list[1], from = mins(am.end);
+    head += '<div class="tt-head"><span class="num">' + esc(d.md) + "</span><span>" + esc(d.wk) + "</span><em>" + esc(d.susp) + "</em></div>";
+    let big = "", mob = "";
+    if (pm) {
+      big = '<div class="rest" style="--s:' + from + ";--d:" + (pm.startMin - 540 - from) + '"><span>' + esc(d.breakText) + "</span></div>";
+      mob = '<p class="m-rest">' + esc(d.breakText) + "</p>";
+    } else if (d.freePm) {
+      const inner = "<strong>" + esc(d.breakText) + "</strong><span>" + esc(d.freePm.split("，")[1]) + "</span>";
+      big = '<div class="open" style="--s:' + from + ";--d:" + (330 - from) + '">' + inner + "</div>";
+      mob = '<div class="m-open">' + inner + "</div>";
+    } else if (d.endPm) {
+      big = '<p class="fin" style="--s:' + from + '">' + esc(d.endPm) + "</p>";
+      mob = '<p class="m-fin">' + esc(d.endPm) + "</p>";
     }
-  ];
+    cols += '<div class="tt-col">' + hours + examLink(am) + big + (pm ? examLink(pm) : "") + "</div>";
+    small += '<section class="m-day"><div class="m-date"><span class="num">' + esc(d.md) + "</span><p>" + esc(d.wk) + "</p></div><div>" + examLink(am) + mob + (pm ? examLink(pm) : "") + "</div></section>";
+  });
+  $("tt").innerHTML = head + cols;
+  $("tt-m").innerHTML = small;
+}
 
-  const PLAN_DAYS = [
-    {
-      date: "2026-12-27", short: "12/27", wk: "周日",
-      tasks: [
-        { id: "d27-1", time: "09:00", subjectId: "general", category: "hum", relocated: false, kind: "deadline", title: "定稿并提交 Seminar IRR", href: "./reader.html?doc=" + encodeURIComponent("期末复习总计划.md") },
-        { id: "d27-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "deadline", title: "改 W17 Q4→C 36J 并提交" },
-        { id: "d27-3", time: "15:00", subjectId: "chem", category: "stem", relocated: false, kind: "deadline", title: "刷化学期末复习卷并涂卡" },
-        { id: "d27-4", time: "19:30", subjectId: "general", category: "all", relocated: false, kind: "prep", title: "列周一向 4 老师确认清单" }
-      ]
-    },
-    {
-      date: "2026-12-28", short: "12/28", wk: "周一",
-      tasks: [
-        { id: "d28-1", time: "08:00", subjectId: "chem", category: "stem", relocated: false, kind: "deadline", title: "交化学复习卷并听讲评" },
-        { id: "d28-2", time: "放学 90m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "精读 APWH U6.1–6.3 新课" },
-        { id: "d28-3", time: "晚间 75m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "打通微积分 IBP 与部分分式" }
-      ]
-    },
-    {
-      date: "2026-12-29", short: "12/29", wk: "周二",
-      tasks: [
-        { id: "d29-1", time: "课堂", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "听化学复习卷讲评记错因" },
-        { id: "d29-2", time: "晚间 90m", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "攻化学 Ch16 例 16.13 与弱碱" },
-        { id: "d29-3", time: "晚间 60m", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "精读语文李白并抽背易错字" }
-      ]
-    },
-    {
-      date: "2026-12-30", short: "12/30", wk: "周三",
-      tasks: [
-        { id: "d30-1", time: "答疑", subjectId: "chem", category: "stem", relocated: false, kind: "prep", title: "清零化学 Ch16/17 疑问" },
-        { id: "d30-2", time: "晚间 90m", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "扫 CSA U3 内存与 1D 数组" },
-        { id: "d30-3", time: "晚间 60m", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "背英语 Tone 词库并修病句" }
-      ]
-    },
-    {
-      date: "2026-12-31", short: "12/31", wk: "周四",
-      tasks: [
-        { id: "d31-1", time: "上午 90m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "过微积分 U6A 与导数应用" },
-        { id: "d31-2", time: "下午 90m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "过 APWH 五国改革与 LEQ 反驳" },
-        { id: "d31-3", time: "晚间 45m", subjectId: "politics", category: "hum", relocated: false, kind: "study", title: "读政治板块 1–3/6 默 24 字" }
-      ]
-    },
-    {
-      date: "2027-01-01", short: "1/1", wk: "周五",
-      tasks: [
-        { id: "d01-1", time: "上午 100m", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "算化学 Ch17 缓冲与 Q17.82/89" },
-        { id: "d01-2", time: "下午 90m", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "背 8 组短引语限时写 1 篇文" },
-        { id: "d01-3", time: "晚间 60m", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "备语文作文预案排前三篇坑" }
-      ]
-    },
-    {
-      date: "2027-01-02", short: "1/2", wk: "周六",
-      tasks: [
-        { id: "d02-1", time: "上午 90m", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "过 CSA 2D/List 手写 2 道 FRQ" },
-        { id: "d02-2", time: "下午 90m", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "精读物理 U4 动量与 U3 势能" },
-        { id: "d02-3", time: "晚间 75m", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "串 APWH U4.4–5.4 练提纲" }
-      ]
-    },
-    {
-      date: "2027-01-03", short: "1/3", wk: "周日",
-      tasks: [
-        { id: "d03-1", time: "上午 100m", subjectId: "calc", category: "stem", relocated: true, kind: "study", title: "微积分闭环并锁计算器 RAD" },
-        { id: "d03-2", time: "下午 75m", subjectId: "politics", category: "hum", relocated: false, kind: "study", title: "补政治板块 4/5/7 挖空 2 遍" },
-        { id: "d03-3", time: "晚间 45m", subjectId: "general", category: "all", relocated: true, kind: "prep", title: "翻语文/CSA 速查核 417 考场" }
-      ]
-    },
-    {
-      date: "2027-01-04", short: "1/4", wk: "周一",
-      tasks: [
-        { id: "d04-1", time: "09:00", subjectId: "calc", category: "stem", relocated: true, kind: "exam", title: "统考 · Calc BC（换 417）" },
-        { id: "d04-2", time: "午休", subjectId: "politics", category: "hum", relocated: false, kind: "prep", title: "过政治速查与 24 字默写" },
-        { id: "d04-3", time: "13:00", subjectId: "politics", category: "hum", relocated: false, kind: "exam", title: "统考 · 高一政治（414）" },
-        { id: "d04-4", time: "16:00", subjectId: "chinese", category: "hum", relocated: false, kind: "study", title: "复盘语文李白、12 坑与附加题" },
-        { id: "d04-5", time: "19:00", subjectId: "csa", category: "stem", relocated: true, kind: "study", title: "复盘 CSA 诊所与 API 口袋" }
-      ]
-    },
-    {
-      date: "2027-01-05", short: "1/5", wk: "周二",
-      tasks: [
-        { id: "d05-1", time: "09:15", subjectId: "chinese", category: "hum", relocated: false, kind: "exam", title: "统考 · 高一语文（414 写题）" },
-        { id: "d05-2", time: "午休", subjectId: "csa", category: "stem", relocated: true, kind: "prep", title: "过 CSA 清单提前赴 409" },
-        { id: "d05-3", time: "12:30", subjectId: "csa", category: "stem", relocated: true, kind: "exam", title: "统考 · AP CSA（换 409）" },
-        { id: "d05-4", time: "16:00", subjectId: "chem", category: "stem", relocated: false, kind: "study", title: "复盘化学：默全公式与 Ch15–17" },
-        { id: "d05-5", time: "19:30", subjectId: "english", category: "hum", relocated: false, kind: "study", title: "复盘英语：8 组引语与 Tone 词" }
-      ]
-    },
-    {
-      date: "2027-01-06", short: "1/6", wk: "周三",
-      tasks: [
-        { id: "d06-1", time: "09:00", subjectId: "chem", category: "stem", relocated: false, kind: "exam", title: "统考 · AP Chemistry（412）" },
-        { id: "d06-2", time: "午休", subjectId: "english", category: "hum", relocated: false, kind: "prep", title: "过英语考场 8 步审校清单" },
-        { id: "d06-3", time: "13:15", subjectId: "english", category: "hum", relocated: false, kind: "exam", title: "统考 · English 2（414）" },
-        { id: "d06-4", time: "16:30", subjectId: "apwh", category: "hum", relocated: false, kind: "study", title: "全攻 APWH U6、五国与 LEQ" }
-      ]
-    },
-    {
-      date: "2027-01-07", short: "1/7", wk: "周四",
-      tasks: [
-        { id: "d07-1", time: "09:00", subjectId: "apwh", category: "hum", relocated: false, kind: "exam", title: "统考 · AP World History（414）" },
-        { id: "d07-2", time: "13:30", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "推物理阻力 ODE + 3 道 FRQ" },
-        { id: "d07-3", time: "15:30", subjectId: "physics", category: "stem", relocated: true, kind: "study", title: "过物理 5 大实验线性化模板" },
-        { id: "d07-4", time: "晚间", subjectId: "physics", category: "stem", relocated: true, kind: "prep", title: "扫 9 条红线，核明早 412" }
-      ]
-    },
-    {
-      date: "2027-01-08", short: "1/8", wk: "周五",
-      tasks: [
-        { id: "d08-1", time: "08:00", subjectId: "physics", category: "stem", relocated: true, kind: "prep", title: "扫物理公式口袋提前赴 412" },
-        { id: "d08-2", time: "09:00", subjectId: "physics", category: "stem", relocated: true, kind: "exam", title: "统考 · Physics C（换 412 收官）" }
-      ]
-    }
-  ];
+/* 复习计划 */
+function shown(d) { return d.tasks.filter(function (t) { return activeFilter === "all" || t.category === activeFilter || t.category === "all"; }); }
+function doneIn(ts) { return ts.filter(function (t) { return !!planState[t.id]; }).length; }
+function dots(ts) { return '<span class="dots" aria-hidden="true">' + ts.map(function (t) { return '<i class="' + (planState[t.id] ? "is-done" : "") + '" style="' + tone(SUBJ_MAP[t.subjectId]) + '"></i>'; }).join("") + "</span>"; }
+function taskRow(t, full) {
+  const s = SUBJ_MAP[t.subjectId], href = s ? s.htmlHref : t.href, done = !!planState[t.id];
+  return '<li class="task' + (t.kind === "exam" ? " is-exam" : "") + (done ? " is-done" : "") + '" style="' + tone(s) + '"><label><input class="tick" type="checkbox" data-task-id="' + esc(t.id) + '"' + (done ? " checked" : "") + ">" + (full ? '<span class="task-time">' + esc(t.time) + "</span>" : "") + '<span class="task-title">' + esc(t.title) + "</span></label>" +
+    (full && href ? '<a class="task-link" href="' + esc(href) + '" aria-label="' + esc(s ? s.shortName + " 手帐" : "总计划") + '">' + (s ? "手帐" : "总计划") + ARROW + "</a>" : "") + "</li>";
+}
+function taskList(ts, full) { return ts.length ? "<ul>" + ts.map(function (t) { return taskRow(t, full); }).join("") + "</ul>" : '<p class="none">这天没有' + (activeFilter === "stem" ? "理工" : "人文") + "任务</p>"; }
+function renderCounts() {
+  const all = PLAN_DAYS.flatMap(shown);
+  $("plan-total").textContent = doneIn(all) + "/" + all.length;
+  $("strip").querySelectorAll("button").forEach(function (b, i) {
+    const ts = shown(PLAN_DAYS[i]);
+    b.querySelector(".dots").outerHTML = dots(ts);
+    b.setAttribute("aria-label", PLAN_DAYS[i].short + " " + PLAN_DAYS[i].wk + " 完成 " + doneIn(ts) + "/" + ts.length);
+  });
+  document.querySelectorAll("#focus-date p, .cal-day").forEach(function (el) {
+    const ts = shown(PLAN_DAYS[el.dataset.idx]), c = el.querySelector(".cnt"), k = el.querySelector(".dots");
+    c.textContent = doneIn(ts) + "/" + ts.length;
+    if (k) k.outerHTML = dots(ts);
+  });
+}
+function renderSchedule() {
+  document.querySelectorAll("[data-plan-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-plan-mode") === planMode); });
+  document.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === activeFilter); });
+  const focus = planMode === "focus";
+  $("plan-focus").hidden = !focus;
+  $("cal").hidden = focus;
+  if (focus) {
+    const day = PLAN_DAYS[activeDateIdx];
+    if (!$("strip").children.length) $("strip").innerHTML = PLAN_DAYS.map(function (d, i) { return '<button type="button" data-date-idx="' + i + '"><span class="dots"></span><span class="num">' + esc(d.short) + '</span><span class="wk">' + esc(d.wk) + "</span></button>"; }).join("");
+    $("strip").querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === activeDateIdx); });
+    $("focus-date").innerHTML = '<span class="num">' + esc(day.short) + '</span><p data-idx="' + activeDateIdx + '">' + esc(day.wk) + ' 完成 <span class="cnt"></span></p>';
+    $("focus-list").innerHTML = taskList(shown(day), true);
+    $("cal").innerHTML = "";
+  } else {
+    const tag = phone.matches;
+    $("cal").innerHTML = PLAN_DAYS.map(function (d, i) {
+      const inner = '<span class="num">' + esc(d.short) + "</span><span>" + esc(d.wk) + "</span>" + (tag ? '<span class="dots"></span>' : "") + '<span class="cnt"></span>', open = openDays.has(i);
+      return '<section class="cal-day' + (open ? " is-open" : "") + '" data-idx="' + i + '">' + (tag ? '<button type="button" class="cal-head" data-open-day="' + i + '" aria-expanded="' + open + '">' + inner + "</button>" : '<div class="cal-head">' + inner + "</div>") + '<div class="cal-body">' + taskList(shown(d), false) + "</div></section>";
+    }).join("");
+  }
+  renderCounts();
+}
+function centerStrip() {
+  const box = $("strip"), b = box.children[activeDateIdx];
+  if (b) box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2;
+}
 
-const TABS=["notes","timetable","schedule"],SUBJ_MAP=Object.fromEntries(SUBJECTS.map(function(s){return[s.id,s]})),FILTERS=[{id:"all",label:"全部"},{id:"stem",label:"理工"},{id:"hum",label:"人文"}];let activeTab=readTabFromHash(),activeFilter="all",planMode="focus",activeDateIdx=pickInitialDateIdx(),selectedExamId="calc",planState=loadJson(PLAN_KEY,{});
-function loadJson(k,f){try{const r=localStorage.getItem(k);if(!r)return f;const p=JSON.parse(r);return p&&typeof p==="object"?p:f}catch(e){return f}}function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function readerHref(d){return"./reader.html?doc="+encodeURIComponent(d)}function readTabFromHash(){const h=(location.hash||"").replace(/^#/,"");return h==="timetable"||h==="schedule"?h:"notes"}function pickInitialDateIdx(){const n=new Date(),d=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"),i=PLAN_DAYS.findIndex(function(x){return x.date===d});return i>=0?i:0}
-const themeBtn=document.getElementById("theme-btn");function applyTheme(m){document.documentElement.dataset.theme=m;themeBtn.textContent=m==="dark"?"日间":"夜间"}let savedTheme="";try{savedTheme=localStorage.getItem(THEME_KEY)||""}catch(e){}applyTheme(savedTheme==="dark"||savedTheme==="light"?savedTheme:(matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));themeBtn.addEventListener("click",function(){const m=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(m);try{localStorage.setItem(THEME_KEY,m)}catch(e){}});
-function switchTab(t,skip){if(!TABS.includes(t))t="notes";activeTab=t;TABS.forEach(function(x){document.getElementById("panel-"+x).classList.toggle("is-active",x===t)});document.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("is-active",b.getAttribute("data-tab")===t)});if(!skip)try{history.replaceState(null,"","#"+t)}catch(e){}scrollTo({top:0,behavior:"instant"})}function readSubjectStamps(s){if(!s.storageKey)return 0;try{const r=localStorage.getItem(s.storageKey);if(!r)return 0;const d=JSON.parse(r);if(!d||typeof d!=="object")return 0;if(Array.isArray(d.mastered))return d.mastered.length;if(d.mastered&&typeof d.mastered==="object")return Object.values(d.mastered).filter(Boolean).length;return Object.entries(d).filter(function(kv){return(kv[0].startsWith("m:")||kv[0].startsWith("mastered:"))&&kv[1]===true}).length}catch(e){return 0}}function matchesSubjectFilter(s){return activeFilter==="all"||s.category===activeFilter}function matchesTaskFilter(t){return activeFilter==="all"||t.category===activeFilter||t.category==="all"}function room(s){return s.relocated?'<span class="room-change">'+esc(s.room)+" · 原"+esc(s.regularRoom)+"</span>":esc(s.room)}
-function updateMeta(){const now=new Date(),first=new Date("2027-01-04T09:00:00+08:00"),last=new Date("2027-01-08T10:30:00+08:00"),line=document.getElementById("countdown-line");if(now<first){const d=first-now;line.textContent="距首场 1/4 09:00 Calculus BC · 还剩 "+Math.floor(d/86400000)+" 天 "+Math.floor(d%86400000/3600000)+" 小时"}else if(now<=last){const n=SUBJECTS.find(function(s){return new Date(s.day+"T"+s.end+":00+08:00")>now});line.textContent=n?"考试进行中 · "+n.shortName+" · "+n.room:"统考周"}else line.textContent="统考已收官 · 1/4–1/8";let total=0,learned=0;SUBJECTS.forEach(function(s){total+=s.totalSections;learned+=readSubjectStamps(s)});document.getElementById("learned-total").textContent="已学 "+learned+"/"+total+" 节"}
-function renderFilters(){const h=FILTERS.map(function(f){const c=f.id==="all"?SUBJECTS.length:SUBJECTS.filter(function(s){return s.category===f.id}).length;return'<button type="button" class="filter-btn'+(activeFilter===f.id?" is-active":"")+'" data-filter="'+f.id+'">'+f.label+' <span class="mono">'+c+"</span></button>"}).join("");document.getElementById("subject-filters").innerHTML=h;document.getElementById("plan-filters").innerHTML=h}
-function renderSubjects(){document.getElementById("subject-grid").innerHTML=SUBJECTS.map(function(s){const n=readSubjectStamps(s),p=Math.min(100,Math.round(n/s.totalSections*100));return'<a class="p-card'+(matchesSubjectFilter(s)?"":" is-hidden")+'" id="card-'+esc(s.id)+'" href="'+esc(s.htmlHref)+'" style="--subj-color:'+esc(s.color)+";--subj-on:"+esc(s.onColor)+'"><div class="p-swatch"><span class="p-no">'+esc(s.no)+'</span><span class="p-code">'+esc(s.pantone)+'</span></div><div class="p-body"><h2 class="p-title">'+esc(s.en)+'</h2><p class="p-keywords">'+esc(s.keywords)+'</p><div class="p-meta"><span>'+esc(s.dateShort)+" "+esc(s.start)+" · "+room(s)+'</span><span>已学 '+n+"/"+s.totalSections+'</span></div><div class="progress-line"><span style="width:'+p+'%"></span></div><div class="p-foot"><span class="open-btn"><span>打开手帐</span><span class="open-arrow" aria-hidden="true">→</span></span></div></div></a>'}).join("")}
-function examPos(s){const k=1.75,h=Math.round(s.dur*k),top=s.slot==="am"?Math.round((s.startMin-540)*k):Math.round(204+(s.startMin-750)*k);return"top:"+top+"px;height:"+h+"px;"}function renderDetail(){const s=SUBJ_MAP[selectedExamId]||SUBJECTS[0],el=document.getElementById("tt-detail");el.style.setProperty("--subj-color",s.color);el.innerHTML='<div><div class="tt-detail-title">'+esc(s.no+" "+s.en)+'</div><div class="tt-detail-meta">'+esc(s.dateShort+" · "+s.start+"–"+s.end+" · ")+room(s)+'</div></div><div class="detail-actions"><a class="open-btn-solid" href="'+esc(s.htmlHref)+'"><span>打开手帐</span><span class="open-arrow" aria-hidden="true">→</span></a></div>'}
-function renderTimetable(){let h='<div class="tt-corner">时间</div>';DAYS_EXAM.forEach(function(d){h+='<div class="tt-day-head"><strong class="mono">'+esc(d.md+" "+d.wk)+'</strong><div class="section-note">'+esc(d.susp)+'</div></div>'});h+='<div class="tt-axis"><span class="axis-t is-top" style="top:0">09:00</span><span class="axis-t" style="top:162px">10:30</span><span class="axis-t" style="top:204px">12:30</span><span class="axis-t" style="top:366px">14:00</span><span class="axis-t" style="top:430px">14:30</span></div>';DAYS_EXAM.forEach(function(d){let c='<div class="tt-rule" style="top:27px"></div><div class="tt-rule" style="top:258px"></div><div class="tt-rule" style="top:366px"></div><div class="tt-break">'+esc(d.breakText)+'</div>';SUBJECTS.filter(function(s){return s.day===d.id}).forEach(function(s){c+='<button type="button" class="tt-block'+(selectedExamId===s.id?" is-selected":"")+'" data-inspect-exam="'+esc(s.id)+'" style="--subj-color:'+esc(s.color)+";"+examPos(s)+'"><span class="mono">'+esc(s.start+" · ")+room(s)+'</span><strong>'+esc(s.shortName)+'</strong><span class="section-note">'+esc(s.dur)+'m</span></button>'});if(d.freePm||d.endPm)c+='<div class="tt-free"><strong>'+esc(d.freePm||d.endPm)+'</strong></div>';h+='<div class="tt-col">'+c+'</div>'});document.getElementById("tt-desktop").innerHTML=h;document.getElementById("tt-mobile").innerHTML=DAYS_EXAM.map(function(d){const es=SUBJECTS.filter(function(s){return s.day===d.id}).map(function(s){return'<button type="button" class="m-exam" data-inspect-exam="'+esc(s.id)+'" style="--subj-color:'+esc(s.color)+'"><span class="mono">'+esc(s.start+"–"+s.end)+'</span><strong>'+esc(s.shortName)+'</strong><span class="m-exam-room">'+room(s)+'</span></button>'}).join("");return'<section class="m-day"><div class="m-day-head"><strong class="mono">'+esc(d.md+" "+d.wk)+'</strong><span class="section-note">'+esc(d.breakText)+'</span></div>'+es+((d.freePm||d.endPm)?'<p class="m-day-note">'+esc(d.freePm||d.endPm)+'</p>':'')+'</section>'}).join("");renderDetail()}
-function taskLink(t){const s=SUBJ_MAP[t.subjectId];return s?'<a class="row-link" href="'+esc(s.htmlHref)+'">手帐 ↗</a>':t.href?'<a class="row-link" href="'+esc(t.href)+'">总计划 ↗</a>':'<span></span>'}function planRow(t){const d=!!planState[t.id];return'<div class="plan-row'+(d?" is-done":"")+'"><input class="check" type="checkbox" data-task-id="'+esc(t.id)+'"'+(d?" checked":"")+' aria-label="勾选 '+esc(t.title)+'"><span class="plan-time">'+esc(t.time)+'</span><span class="plan-title">'+esc(t.title)+'</span>'+taskLink(t)+'</div>'}
-function renderSchedule(){document.querySelectorAll("[data-plan-mode]").forEach(function(b){b.classList.toggle("is-active",b.getAttribute("data-plan-mode")===planMode)});document.getElementById("plan-focus-wrap").style.display=planMode==="focus"?"block":"none";document.getElementById("overview-matrix").classList.toggle("is-open",planMode==="overview");let total=0,done=0;PLAN_DAYS.forEach(function(d){d.tasks.forEach(function(t){if(matchesTaskFilter(t)){total++;if(planState[t.id])done++}})});document.getElementById("plan-progress-label").textContent=done+" / "+total;document.getElementById("plan-progress-fill").style.width=(total?Math.round(done/total*100):0)+"%";document.getElementById("date-strip").innerHTML=PLAN_DAYS.map(function(d,i){const ts=d.tasks.filter(matchesTaskFilter),n=ts.filter(function(t){return!!planState[t.id]}).length;return'<button type="button" class="date-btn'+(i===activeDateIdx?" is-active":"")+'" data-date-idx="'+i+'"><span class="date-top"><span>'+esc(d.short)+'</span><span>'+n+"/"+ts.length+'</span></span><span class="date-wk">'+esc(d.wk)+'</span></button>'}).join("");const day=PLAN_DAYS[activeDateIdx]||PLAN_DAYS[0],tasks=day.tasks.filter(matchesTaskFilter);document.getElementById("plan-day").innerHTML='<div class="plan-day-head"><span>'+esc(day.short+" "+day.wk)+'</span><span class="mono section-note">'+tasks.filter(function(t){return!!planState[t.id]}).length+" / "+tasks.length+'</span></div>'+tasks.map(planRow).join("");document.getElementById("ov-cols").innerHTML=PLAN_DAYS.map(function(d){const ts=d.tasks.filter(matchesTaskFilter);return'<section class="ov-day"><div class="ov-day-head"><span>'+esc(d.short+" "+d.wk)+'</span><span>'+ts.filter(function(t){return!!planState[t.id]}).length+'/'+ts.length+'</span></div>'+ts.map(function(t){const c=!!planState[t.id];return'<label class="ov-task'+(c?" is-done":"")+'"><input class="check" type="checkbox" data-task-id="'+esc(t.id)+'"'+(c?" checked":"")+'><span>'+esc(t.title)+'</span></label>'}).join("")+'</section>'}).join("")}
-document.addEventListener("click",function(e){const t=e.target.closest("[data-tab]");if(t){switchTab(t.getAttribute("data-tab"));return}const f=e.target.closest("[data-filter]");if(f){activeFilter=f.getAttribute("data-filter");renderFilters();renderSubjects();renderSchedule();return}const m=e.target.closest("[data-plan-mode]");if(m){planMode=m.getAttribute("data-plan-mode");renderSchedule();return}const d=e.target.closest("[data-date-idx]");if(d){activeDateIdx=Number(d.getAttribute("data-date-idx"))||0;renderSchedule();return}const x=e.target.closest("[data-inspect-exam]");if(x){selectedExamId=x.getAttribute("data-inspect-exam");renderTimetable()}});document.addEventListener("change",function(e){const c=e.target.closest("[data-task-id]");if(!c)return;planState[c.getAttribute("data-task-id")]=c.checked;saveJson(PLAN_KEY,planState);renderSchedule()});document.addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==="1")switchTab("notes");if(e.key==="2")switchTab("timetable");if(e.key==="3")switchTab("schedule")});addEventListener("hashchange",function(){switchTab(readTabFromHash(),true)});addEventListener("focus",function(){updateMeta();renderSubjects();renderSchedule()});renderFilters();renderSubjects();renderTimetable();renderSchedule();updateMeta();switchTab(activeTab,true);setInterval(updateMeta,30000)})();</script></body></html>
+document.addEventListener("click", function (e) {
+  const el = e.target.closest("[data-tab],[data-filter],[data-plan-mode],[data-date-idx],[data-open-day]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.tab) switchTab(d.tab);
+  else if (d.filter) { activeFilter = d.filter; renderSchedule(); }
+  else if (d.planMode) { planMode = d.planMode; renderSchedule(); centerStrip(); }
+  else if (d.dateIdx) { activeDateIdx = Number(d.dateIdx) || 0; renderSchedule(); centerStrip(); }
+  else {
+    const i = Number(d.openDay), open = !openDays.has(i);
+    if (open) openDays.add(i); else openDays.delete(i);
+    el.setAttribute("aria-expanded", open);
+    el.parentNode.classList.toggle("is-open", open);
+  }
+});
+document.addEventListener("change", function (e) {
+  const c = e.target.closest("[data-task-id]");
+  if (!c) return;
+  planState = loadJson(PLAN_KEY, planState);
+  planState[c.getAttribute("data-task-id")] = c.checked;
+  saveJson(PLAN_KEY, planState);
+  c.closest(".task").classList.toggle("is-done", c.checked);
+  renderCounts();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  const i = ["1", "2", "3"].indexOf(e.key);
+  if (i >= 0) switchTab(TABS[i]);
+});
+addEventListener("hashchange", function () { switchTab(readTabFromHash(), true); });
+function refresh() { renderNext(); updateProgress(); }
+addEventListener("focus", refresh);
+addEventListener("pageshow", refresh);
+addEventListener("storage", function (e) {
+  refresh();
+  if (e.key === PLAN_KEY) { planState = loadJson(PLAN_KEY, {}); renderSchedule(); }
+});
+phone.addEventListener("change", renderSchedule);
 
+renderWall();
+renderTimetable();
+renderSchedule();
+refresh();
+switchTab(readTabFromHash(), true);
+setInterval(renderNext, 30000);
+})();
+</script>
+</body>
+</html>
